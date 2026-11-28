@@ -33,10 +33,10 @@ test('getActiveSectionId selects the last section at or above threshold', () => 
   assert.equal(getActiveSectionId([], 140), null);
 });
 
-test('getPagesInGroup and getPageIndexMap cover all 13 documentation pages', () => {
+test('getPagesInGroup and getPageIndexMap cover all 15 documentation pages', () => {
   assert.equal(getPagesInGroup('Pengantar').length, 1);
   assert.equal(getPagesInGroup('Fondasi').length, 3);
-  assert.equal(getPagesInGroup('Komponen').length, 9);
+  assert.equal(getPagesInGroup('Komponen').length, 11);
   const indexMap = getPageIndexMap();
   assert.equal(indexMap.overview, '01');
   assert.equal(indexMap.tabs, '08');
@@ -45,6 +45,8 @@ test('getPagesInGroup and getPageIndexMap cover all 13 documentation pages', () 
   assert.equal(indexMap.modal, '11');
   assert.equal(indexMap.notifications, '12');
   assert.equal(indexMap.loading, '13');
+  assert.equal(indexMap.charts, '14');
+  assert.equal(indexMap.calendar, '15');
 });
 
 test('filterCommandItems returns matching pages, live sections, and actions', () => {

@@ -11,7 +11,9 @@ export type DocPageId =
   | 'forms'
   | 'modal'
   | 'notifications'
-  | 'loading';
+  | 'loading'
+  | 'charts'
+  | 'calendar';
 
 export interface DocPageMeta {
   id: DocPageId;
@@ -139,6 +141,24 @@ export const DOC_PAGES: DocPageMeta[] = [
     description:
       'Paket loading layar penuh tanpa kartu: Spinner Orbit Prisma Astral di tengah layar dipadukan dengan aurora gradien lembut di keempat sisi layar.',
     keywords: ['loading', 'spinner', 'muat', 'proses', 'overlay', 'aurora', 'animasi'],
+  },
+  {
+    id: 'charts',
+    group: 'Komponen',
+    title: 'Chart & Diagram',
+    shortTitle: 'Chart',
+    description:
+      'Komponen visualisasi data bergaya kristal 4 warna Orias untuk dashboard & analitik: diagram area, batang grup/tumpuk, donat distribusi, dan sparkline.',
+    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline'],
+  },
+  {
+    id: 'calendar',
+    group: 'Komponen',
+    title: 'Kalender',
+    shortTitle: 'Kalender',
+    description:
+      'Komponen kalender kristal 4 warna Orias & DatePicker mengambang: pilihan tanggal tunggal, rentang pita Biru Ice, pemilih bulan/tahun cepat, penanda agenda, dan pintasan dashboard.',
+    keywords: ['kalender', 'calendar', 'tanggal', 'date', 'datepicker', 'rentang', 'range', 'jadwal', 'agenda'],
   },
 ];
 
@@ -603,6 +623,7 @@ const ICON_KINETIC_MAP: Record<string, IconKineticType> = {
   sliders: 'dial-sweep',
   search: 'dial-sweep',
   clock: 'dial-sweep',
+  calendar: 'dial-sweep',
   reset: 'dial-sweep',
   swap: 'dial-sweep',
   'chart-bar': 'telemetry-surge',
@@ -636,6 +657,8 @@ export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   modal: 'modal-prism',
   notifications: 'bell',
   loading: 'loader',
+  charts: 'chart-bar',
+  calendar: 'calendar',
 };
 
 export function getIconKineticProfile(iconId: string): IconKineticProfile {

@@ -1,13 +1,18 @@
 // ============================================================================
-// @bayuharlanpriangga/orias-ui — Official Orias UI Design System (v1.1.1)
+// @bayuharlanpriangga/orias-ui — Official Orias UI Design System (v1.2.0)
 // Single source of truth for components, hooks, design tokens & motion physics.
 // ============================================================================
 
 // Core UI Components & Hooks
 export * from './components/OriasActionMenu';
+export * from './components/OriasAreaChart';
+export * from './components/OriasBarChart';
 export * from './components/OriasButton';
+export * from './components/OriasCalendar';
 export * from './components/OriasCard';
 export * from './components/OriasCodeBlock';
+export * from './components/OriasDatePicker';
+export * from './components/OriasDonutChart';
 export * from './components/OriasDropDown';
 export * from './components/OriasIcon';
 export * from './components/OriasInput';
@@ -20,11 +25,14 @@ export * from './components/OriasNotification';
 export * from './components/OriasPageStage';
 export * from './components/OriasRadio';
 export * from './components/OriasSideNavigation';
+export * from './components/OriasSparkline';
 export * from './components/OriasSwitchMenu';
 export * from './components/OriasTabs';
 export * from './components/OriasToggle';
 
-// Design Tokens, Color Contrast, Motion Physics & Scroll Utilities
+// Design Tokens, Color Contrast, Motion Physics, Chart/Calendar Math & Scroll Utilities
+export * from './tokens/calendarUtils';
+export * from './tokens/chartUtils';
 export * from './tokens/designTokens';
 export * from './tokens/tabPhysics';
 export * from './tokens/scrollReveal';

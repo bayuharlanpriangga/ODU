@@ -14,6 +14,8 @@ import { FormsPage } from './pages/FormsPage';
 import { ModalPage } from './pages/ModalPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { LoadingPage } from './pages/LoadingPage';
+import { ChartsPage } from './pages/ChartsPage';
+import { CalendarPage } from './pages/CalendarPage';
 import { DOC_PAGES, type DocPageId } from '@orias/ui';
 
 function readHashPage(): DocPageId {
@@ -71,6 +73,10 @@ export default function App() {
         return <NotificationsPage />;
       case 'loading':
         return <LoadingPage />;
+      case 'charts':
+        return <ChartsPage />;
+      case 'calendar':
+        return <CalendarPage />;
       default:
         return (
           <OverviewPage

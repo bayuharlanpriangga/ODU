@@ -449,6 +449,21 @@ export function OriasSvgIcon({
         </svg>
       );
 
+    case 'calendar':
+      return (
+        <svg {...common}>
+          <g transform="translate(1.4, 1.4)" stroke="none" fill={fill} fillOpacity={fillOpacity}>
+            <rect x="4" y="5.6" width="16" height="14.4" rx="4" />
+          </g>
+          <rect x="4" y="5.6" width="16" height="14.4" rx="4" />
+          <path d="M4.2 10.2H19.8" stroke={accent} />
+          <path d="M8.4 3.4V6.6M15.6 3.4V6.6" stroke={accent} />
+          <circle cx="8.8" cy="14" r="1.15" fill={accent} stroke="none" />
+          <circle cx="12.2" cy="14" r="1.15" fill={accent} stroke="none" />
+          <AstralSpark cx={16.1} cy={15.2} r={2.2} color={spark} />
+        </svg>
+      );
+
     case 'bell':
       return (
         <svg {...common}>

@@ -1772,6 +1772,157 @@
   animation: orias-wand-label-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ============================================================================
+ * ORIAS CRYSTAL CHARTS & DIAGRAMS
+ * 4-Color Crystal Data Surfaces, Floating Prism Tooltip & Smooth Motion
+ * ============================================================================ */
+
+.orias-chart-tooltip {
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 249, 255, 0.97) 100%) padding-box,
+    linear-gradient(115deg, #5227CC 0%, #49A6F2 54%, #93D2FF 78%, #FFD426 100%) border-box;
+  box-shadow:
+    0 12px 26px -10px rgba(26, 20, 41, 0.24),
+    0 3px 10px -4px rgba(82, 39, 204, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes orias-chart-bar-rise {
+  0% {
+    opacity: 0.2;
+    transform: scaleY(0.12);
+  }
+  72% {
+    opacity: 1;
+    transform: scaleY(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.orias-chart-bar-rise {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: orias-chart-bar-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes orias-chart-area-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orias-chart-area-reveal {
+  animation: orias-chart-area-reveal 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes orias-chart-donut-spin {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.orias-chart-donut-spin {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: orias-chart-donut-spin 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes orias-chart-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.orias-chart-skeleton {
+  background: linear-gradient(
+    90deg,
+    #E9ECF2 0%,
+    #F4F7FC 40%,
+    #E5F4FF 55%,
+    #E9ECF2 100%
+  );
+  background-size: 220% 100%;
+  animation: orias-chart-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* ============================================================================
+ * ORIAS CRYSTAL CALENDAR & DATE PICKER
+ * 4-Color Crystal Shell, Selected Royal Crystal Cell & Directional Month Glide
+ * ============================================================================ */
+
+.orias-calendar-shell {
+  border-radius: 18px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(165deg, #FFFFFF 0%, #FAFBFD 65%, #F6FAFF 100%) padding-box,
+    linear-gradient(125deg, #5227CC 0%, #49A6F2 48%, #93D2FF 76%, #FFD426 100%) border-box;
+  box-shadow:
+    0 12px 28px -16px rgba(82, 39, 204, 0.24),
+    0 3px 10px -4px rgba(73, 166, 242, 0.14);
+}
+
+.orias-calendar-popover {
+  box-shadow:
+    0 24px 56px -12px rgba(26, 20, 41, 0.22),
+    0 8px 24px -6px rgba(73, 166, 242, 0.24);
+}
+
+.orias-calendar-day-selected {
+  background: linear-gradient(145deg, #6B42E8 0%, #5227CC 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 2.5px 0 0 #3A1899,
+    0 6px 14px -6px rgba(82, 39, 204, 0.55);
+}
+
+@keyframes orias-cal-slide-next {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes orias-cal-slide-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.orias-cal-slide-next {
+  animation: orias-cal-slide-next 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.orias-cal-slide-prev {
+  animation: orias-cal-slide-prev 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
