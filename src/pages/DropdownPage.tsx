@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { CodeBlock } from '../components/CodeBlock';
 import {
+  OriasActionMenu,
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
   OriasTabs,
-  useIconBursts,
 } from '@orias/ui';
 
 const ENV_OPTIONS = [
@@ -27,25 +26,25 @@ const ACTION_MENU_ITEMS = [
   {
     id: 'salin',
     label: 'Salin Tautan Komponen',
-    desc: 'Bagikan alamat pratinjau langsung',
+    description: 'Bagikan alamat pratinjau langsung',
     iconId: 'copy',
   },
   {
     id: 'ekspor',
     label: 'Unduh Token CSS',
-    desc: 'Ekspor variabel warna & animasi',
+    description: 'Ekspor variabel warna & animasi',
     iconId: 'download',
   },
   {
     id: 'gaya',
     label: 'Terapkan Tema Kristal',
-    desc: 'Sinkronkan 4 warna utama Orias',
+    description: 'Sinkronkan 4 warna utama Orias',
     iconId: 'spark-prism',
   },
   {
     id: 'keamanan',
     label: 'Audit Aksesibilitas',
-    desc: 'Periksa navigasi keyboard & fokus',
+    description: 'Periksa navigasi keyboard & fokus',
     iconId: 'shield',
   },
 ] as const;
@@ -155,7 +154,6 @@ function StarIcon({ size = 11 }: { size?: number }) {
 export function DropdownPage() {
   const [envValue, setEnvValue] = useState('prod');
   const [swatchValue, setSwatchValue] = useState('ungu');
-  const [actionMenuOpen, setActionMenuOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState<string>('gaya');
 
   const [animMode, setAnimMode] = useState<DropdownAnimMode>('spring');
@@ -164,81 +162,11 @@ export function DropdownPage() {
   const [stageReplayTick, setStageReplayTick] = useState(1);
   const [stageSelected, setStageSelected] = useState<string>('spring-opt-1');
 
-  const actionMenuRef = useRef<HTMLDivElement>(null);
-  const actionPopoverRef = useRef<HTMLDivElement>(null);
-  const [actionPopoverStyle, setActionPopoverStyle] = useState<CSSProperties | null>(null);
-  const { bursts, triggerBurst } = useIconBursts();
-
-  const updateActionPopoverPosition = useCallback(() => {
-    const triggerWrap = actionMenuRef.current;
-    if (!triggerWrap) return;
-    const rect = triggerWrap.getBoundingClientRect();
-    const gap = 10;
-    const viewportH = window.innerHeight;
-    const spaceBelow = viewportH - rect.bottom - gap;
-    const spaceAbove = rect.top - gap;
-    const openUpward = spaceBelow < 240 && spaceAbove > spaceBelow;
-
-    if (openUpward) {
-      setActionPopoverStyle({
-        position: 'fixed',
-        left: rect.left,
-        width: rect.width,
-        bottom: viewportH - rect.top + gap,
-      });
-    } else {
-      setActionPopoverStyle({
-        position: 'fixed',
-        left: rect.left,
-        width: rect.width,
-        top: rect.bottom + gap,
-      });
-    }
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!actionMenuOpen) {
-      setActionPopoverStyle(null);
-      return;
-    }
-    updateActionPopoverPosition();
-  }, [actionMenuOpen, updateActionPopoverPosition]);
-
-  useEffect(() => {
-    if (!actionMenuOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (
-        !actionMenuRef.current?.contains(target) &&
-        !actionPopoverRef.current?.contains(target)
-      ) {
-        setActionMenuOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActionMenuOpen(false);
-    };
-    const onViewportChange = () => updateActionPopoverPosition();
-    document.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('resize', onViewportChange, { passive: true });
-    window.addEventListener('scroll', onViewportChange, { capture: true, passive: true });
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', onViewportChange);
-      window.removeEventListener('scroll', onViewportChange, true);
-    };
-  }, [actionMenuOpen, updateActionPopoverPosition]);
-
   const replayStage = (nextMode?: DropdownAnimMode) => {
     if (nextMode) setAnimMode(nextMode);
     setStageOpen(true);
     setStageReplayTick((n) => n + 1);
   };
-
-  const activeActionMeta =
-    ACTION_MENU_ITEMS.find((item) => item.id === selectedAction) ?? ACTION_MENU_ITEMS[0];
 
   return (
     <div className="space-y-10">
@@ -301,97 +229,12 @@ export function DropdownPage() {
             <span className="block text-xs font-semibold text-[#1A1429]">
               Menu Aksi Konteks (Popover Ikon)
             </span>
-            <div ref={actionMenuRef} className="relative">
-              <button
-                type="button"
-                data-testid="dropdown-action-trigger"
-                aria-haspopup="menu"
-                aria-expanded={actionMenuOpen}
-                onClick={() => {
-                  triggerBurst('action-menu-trigger');
-                  setActionMenuOpen((o) => !o);
-                }}
-                className={`w-full h-11 px-3.5 rounded-[13px] text-sm font-semibold flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 ${
-                  actionMenuOpen ? 'orias-tab-active text-[#1A1429]' : 'orias-dropdown-trigger text-[#1A1429]'
-                }`}
-              >
-                <span className="inline-flex items-center gap-2 min-w-0">
-                  <OriasAnimatedIcon
-                    iconId={activeActionMeta.iconId}
-                    size={16}
-                    variant="duotone-purple"
-                    burstKey={bursts['action-menu-trigger'] ?? 0}
-                    compact
-                  />
-                  <span className="truncate">{activeActionMeta.label}</span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={`inline-flex transition-transform duration-200 ${
-                    actionMenuOpen ? 'rotate-180' : ''
-                  }`}
-                >
-                  <OriasAnimatedIcon iconId="chevron-down" size={15} variant="duotone-purple" compact />
-                </span>
-              </button>
-
-              {actionMenuOpen &&
-                actionPopoverStyle &&
-                typeof document !== 'undefined' &&
-                createPortal(
-                  <div
-                    ref={actionPopoverRef}
-                    role="menu"
-                    data-testid="dropdown-action-menu"
-                    style={actionPopoverStyle}
-                    className="orias-dropdown-prism z-[90] p-2 space-y-1"
-                  >
-                    {ACTION_MENU_ITEMS.map((item, idx) => {
-                      const isSelected = item.id === selectedAction;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setSelectedAction(item.id);
-                            setActionMenuOpen(false);
-                          }}
-                          style={{ animationDelay: `${idx * 35}ms` }}
-                          className={`orias-dropdown-item-cascade w-full px-3 py-2.5 rounded-[12px] text-left flex items-center justify-between gap-2.5 cursor-pointer transition-all duration-150 ${
-                            isSelected
-                              ? 'orias-nav-active text-[#1A1429]'
-                              : 'border border-transparent text-[#1A1429] hover:bg-[#EFEAFE]/55'
-                          }`}
-                        >
-                          <span className="flex items-center gap-2.5 min-w-0">
-                            <OriasAnimatedIcon
-                              iconId={item.iconId}
-                              size={16}
-                              variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
-                              compact
-                            />
-                            <span className="min-w-0">
-                              <span className="block text-xs font-semibold truncate">
-                                {item.label}
-                              </span>
-                              <span className="block text-[10px] text-[#545A6E] truncate">
-                                {item.desc}
-                              </span>
-                            </span>
-                          </span>
-                          {isSelected && (
-                            <span className="orias-nav-star-land inline-flex shrink-0">
-                              <StarIcon size={11} />
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>,
-                  document.body
-                )}
-            </div>
+            <OriasActionMenu
+              items={ACTION_MENU_ITEMS}
+              activeId={selectedAction}
+              onSelect={setSelectedAction}
+              triggerAriaLabel="Menu aksi konteks komponen"
+            />
             <p className="text-[11px] text-[#545A6E]">
               Klik untuk melihat daftar ikon berurutan dalam panel kristal.
             </p>

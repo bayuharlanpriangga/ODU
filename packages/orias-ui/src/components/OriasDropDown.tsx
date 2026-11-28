@@ -6,15 +6,18 @@ export interface OriasDropDownOption {
   value: string;
   label: string;
   swatch?: string;
+  iconId?: string;
 }
 
-interface OriasDropDownProps {
+export interface OriasDropDownProps {
   id?: string;
   value: string;
   options: readonly OriasDropDownOption[];
   onChange: (nextValue: string) => void;
   ariaLabel?: string;
   size?: 'sm' | 'md';
+  /** Stagger option entrance with Orias cascade animation. Defaults to `true`. */
+  cascade?: boolean;
   className?: string;
 }
 
@@ -44,6 +47,7 @@ export function OriasDropDown({
   onChange,
   ariaLabel,
   size = 'md',
+  cascade = true,
   className = '',
 }: OriasDropDownProps) {
   const [open, setOpen] = useState(false);
@@ -171,7 +175,7 @@ export function OriasDropDown({
             style={menuStyle}
             className="orias-dropdown-prism z-[90] p-2 space-y-1 overflow-y-auto"
           >
-            {options.map((opt) => {
+            {options.map((opt, idx) => {
               const isSelected = opt.value === value;
               return (
                 <button
@@ -184,7 +188,14 @@ export function OriasDropDown({
                     setOpen(false);
                     triggerRef.current?.focus();
                   }}
-                  className={`w-full px-3 py-2 rounded-[12px] text-left flex items-center justify-between gap-2.5 transition-all duration-150 active:scale-[0.985] cursor-pointer ${
+                  style={
+                    cascade
+                      ? { animationDelay: `${Math.min(idx * 26, 180)}ms` }
+                      : undefined
+                  }
+                  className={`${
+                    cascade ? 'orias-dropdown-item-cascade ' : ''
+                  }w-full px-3 py-2 rounded-[12px] text-left flex items-center justify-between gap-2.5 transition-all duration-150 active:scale-[0.985] cursor-pointer ${
                     size === 'sm' ? 'text-xs' : 'text-sm'
                   } ${
                     isSelected
@@ -198,6 +209,14 @@ export function OriasDropDown({
                         aria-hidden="true"
                         className="w-3.5 h-3.5 rounded-full border border-[#1A1429]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] shrink-0"
                         style={{ backgroundColor: opt.swatch }}
+                      />
+                    )}
+                    {opt.iconId && (
+                      <OriasAnimatedIcon
+                        iconId={opt.iconId}
+                        size={size === 'sm' ? 14 : 15}
+                        variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
+                        compact
                       />
                     )}
                     <span className="truncate">{opt.label}</span>
@@ -243,6 +262,14 @@ export function OriasDropDown({
               aria-hidden="true"
               className="w-3.5 h-3.5 rounded-full border border-[#1A1429]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] shrink-0"
               style={{ backgroundColor: selected.swatch }}
+            />
+          )}
+          {selected?.iconId && (
+            <OriasAnimatedIcon
+              iconId={selected.iconId}
+              size={size === 'sm' ? 14 : 15}
+              variant="duotone-purple"
+              compact
             />
           )}
           <span className="truncate">{selected?.label ?? ''}</span>
