@@ -1,0 +1,37 @@
+{
+  "name": "@orias/ui",
+  "version": "1.0.0",
+  "description": "Orias SaaS UI Component Library & Design System — Putih Perak, Biru Ice, Ungu Royal, dan Kuning Cerah.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./src/styles/orias.css"
+  },
+  "files": [
+    "dist",
+    "src/styles/orias.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "keywords": [
+    "orias",
+    "design-system",
+    "react",
+    "tailwindcss",
+    "ui-library"
+  ],
+  "license": "MIT"
+}

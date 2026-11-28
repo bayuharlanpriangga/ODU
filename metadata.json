@@ -1,0 +1,6 @@
+{
+  "name": "Lustra — Sistem Desain UI & Portofolio Pribadi",
+  "description": "Sistem desain antarmuka pribadi bergaya presisi bezel perak dengan palet putih perak, ungu royal, biru ice, dan kuning cerah, lengkap dengan panduan tipografi, penguji kontras, komponen siap pakai, dan portofolio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

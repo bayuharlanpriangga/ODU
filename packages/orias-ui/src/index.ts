@@ -1,0 +1,23 @@
+// ============================================================================
+// @orias/ui — Official Orias SaaS Design System & Component Library (v1.0.0)
+// Single source of truth for components, hooks, design tokens & motion physics.
+// ============================================================================
+
+// Core UI Components & Hooks
+export * from './components/OriasButton';
+export * from './components/OriasCard';
+export * from './components/OriasDropDown';
+export * from './components/OriasIcon';
+export * from './components/OriasInput';
+export * from './components/OriasLoadingOverlay';
+export * from './components/OriasMagicTabs';
+export * from './components/OriasModal';
+export * from './components/OriasNotification';
+export * from './components/OriasTabs';
+export * from './components/OriasToggle';
+
+// Design Tokens, Color Contrast, Motion Physics & Scroll Utilities
+export * from './tokens/designTokens';
+export * from './tokens/tabPhysics';
+export * from './tokens/scrollReveal';
+export * from './tokens/navigationUtils';

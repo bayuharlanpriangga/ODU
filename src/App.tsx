@@ -1,0 +1,100 @@
+import { useEffect, useState } from 'react';
+import { DocsShell } from './components/DocsShell/DocsShell';
+import { TokenExportModal } from './components/TokenExportModal';
+import { OverviewPage } from './pages/OverviewPage';
+import { ColorPage } from './pages/ColorPage';
+import { TypographyPage } from './pages/TypographyPage';
+import { IconsPage } from './pages/IconsPage';
+import { ButtonsPage } from './pages/ButtonsPage';
+import { CardsPage } from './pages/CardsPage';
+import { NavigationPage } from './pages/NavigationPage';
+import { TabsPage } from './pages/TabsPage';
+import { DropdownPage } from './pages/DropdownPage';
+import { FormsPage } from './pages/FormsPage';
+import { ModalPage } from './pages/ModalPage';
+import { NotificationsPage } from './pages/NotificationsPage';
+import { LoadingPage } from './pages/LoadingPage';
+import { DOC_PAGES, type DocPageId } from '@orias/ui';
+
+function readHashPage(): DocPageId {
+  const hash = window.location.hash.replace(/^#/, '') as DocPageId;
+  return DOC_PAGES.some((p) => p.id === hash) ? hash : 'overview';
+}
+
+export default function App() {
+  const [activePage, setActivePage] = useState<DocPageId>(() => readHashPage());
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+
+  useEffect(() => {
+    const onHashChange = () => setActivePage(readHashPage());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleSelectPage = (id: DocPageId) => {
+    setActivePage(id);
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(null, '', `#${id}`);
+    }
+  };
+
+  const renderPage = () => {
+    switch (activePage) {
+      case 'overview':
+        return (
+          <OverviewPage
+            onSelectPage={handleSelectPage}
+            onOpenExport={() => setExportModalOpen(true)}
+          />
+        );
+      case 'colors':
+        return <ColorPage />;
+      case 'typography':
+        return <TypographyPage />;
+      case 'icons':
+        return <IconsPage />;
+      case 'buttons':
+        return <ButtonsPage />;
+      case 'cards':
+        return <CardsPage />;
+      case 'navigation':
+        return <NavigationPage />;
+      case 'tabs':
+        return <TabsPage />;
+      case 'dropdown':
+        return <DropdownPage />;
+      case 'forms':
+        return <FormsPage />;
+      case 'modal':
+        return <ModalPage onOpenExport={() => setExportModalOpen(true)} />;
+      case 'notifications':
+        return <NotificationsPage />;
+      case 'loading':
+        return <LoadingPage />;
+      default:
+        return (
+          <OverviewPage
+            onSelectPage={handleSelectPage}
+            onOpenExport={() => setExportModalOpen(true)}
+          />
+        );
+    }
+  };
+
+  return (
+    <>
+      <DocsShell
+        activePage={activePage}
+        onSelectPage={handleSelectPage}
+        onOpenExport={() => setExportModalOpen(true)}
+      >
+        {renderPage()}
+      </DocsShell>
+
+      <TokenExportModal
+        open={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+      />
+    </>
+  );
+}
