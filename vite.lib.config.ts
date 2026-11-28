@@ -10,6 +10,7 @@ import { defineConfig } from 'vite';
  * - packages/orias-ui/dist/styles.css (Compiled Orias theme + component CSS)
  */
 export default defineConfig({
+  publicDir: false,
   plugins: [react(), tailwindcss()],
   build: {
     outDir: path.resolve(import.meta.dirname, 'packages/orias-ui/dist'),
