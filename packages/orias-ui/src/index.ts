@@ -1,5 +1,5 @@
 // ============================================================================
-// @bayuharlanpriangga/orias-ui — Official Orias SaaS Design System (v1.1.0)
+// @bayuharlanpriangga/orias-ui — Official Orias UI Design System (v1.1.1)
 // Single source of truth for components, hooks, design tokens & motion physics.
 // ============================================================================
 
@@ -18,6 +18,7 @@ export * from './components/OriasMobileDock';
 export * from './components/OriasModal';
 export * from './components/OriasNotification';
 export * from './components/OriasPageStage';
+export * from './components/OriasRadio';
 export * from './components/OriasSideNavigation';
 export * from './components/OriasSwitchMenu';
 export * from './components/OriasTabs';

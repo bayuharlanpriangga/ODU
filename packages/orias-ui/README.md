@@ -243,7 +243,7 @@ export function DashboardLayout() {
 | `OriasModal` | Dialog kristal bertepi gradien 4 warna dengan bintang sudut & penutupan Escape/backdrop. |
 | `OriasToastViewport`, `OriasBanner`, `useOriasToasts` | Sistem notifikasi toast melayang & banner 4 status (`info`, `success`, `warning`, `error`). |
 | `OriasLoadingOverlay` & `OriasSpinner` | Overlay loading layar penuh tanpa kartu (*Astral Prism Orbit* + *4-Edge Screen Aurora Veil*). |
-| `OriasInput`, `OriasTextarea`, `OriasToggle` | Input fokus gradien 4 warna + bintang sudut & sakelar toggle kristal. |
+| `OriasInput`, `OriasRadio`, `OriasRadioGroup`, `OriasToggle` | Input fokus gradien 4 warna + bintang sudut, tombol radio kristal ber-halo, & sakelar toggle bintang. |
 | `OriasAnimatedIcon`, `OriasIcon`, `useIconBursts` | 24 ikon vektor kustom dengan animasi kinetik saat diklik. |
 | `OriasCodeBlock` | Panel blok kode murni berkanvas Perak-Ice cerah dengan pita prisma 4 warna, nomor baris, & tombol salin kinetik. |
 

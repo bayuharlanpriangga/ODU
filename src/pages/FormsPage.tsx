@@ -4,6 +4,7 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
+  OriasRadioGroup,
   OriasToggle,
   useIconBursts,
   validateDemoForm,
@@ -87,7 +88,6 @@ export function FormsPage() {
   const [autoSync, setAutoSync] = useState(true);
   const [strictAudit, setStrictAudit] = useState(false);
   const [region, setRegion] = useState<'id' | 'sg' | 'eu'>('id');
-  const [regionTick, setRegionTick] = useState(0);
   const [errors, setErrors] = useState<DemoFormErrors>({});
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const { bursts, triggerBurst } = useIconBursts();
@@ -247,97 +247,17 @@ export function FormsPage() {
 
           {/* Radio Group + Switches */}
           <div className="pt-5 border-t border-[#E5EAF5] grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            <fieldset>
-              <legend className="text-xs font-semibold text-[#1A1429] mb-3">
-                Wilayah Server Utama (Radio)
-              </legend>
-              <div className="grid grid-cols-3 gap-2.5">
-                {(
-                  [
-                    { id: 'id', label: 'Jakarta' },
-                    { id: 'sg', label: 'Singapura' },
-                    { id: 'eu', label: 'Frankfurt' },
-                  ] as const
-                ).map((opt) => {
-                  const isSelected = region === opt.id;
-                  return (
-                    <label
-                      key={opt.id}
-                      className={`orias-radio-card px-3 py-3 text-xs font-semibold flex items-center gap-2.5 cursor-pointer select-none ${
-                        isSelected
-                          ? 'orias-radio-card-active text-[#1A1429]'
-                          : 'text-[#545A6E] hover:text-[#1A1429]'
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="server-region"
-                        value={opt.id}
-                        checked={isSelected}
-                        onChange={() => {
-                          setRegion(opt.id);
-                          setRegionTick((t) => t + 1);
-                        }}
-                        className="sr-only"
-                      />
-
-                      {/* Custom Magical Crystal Radio Orb */}
-                      <span
-                        aria-hidden="true"
-                        className={`relative inline-flex w-5 h-5 items-center justify-center rounded-full shrink-0 transition-all duration-200 ${
-                          isSelected
-                            ? 'border border-white/60 shadow-[0_2px_8px_rgba(82,39,204,0.42)]'
-                            : 'border-[1.75px] border-[#C4CEE0] bg-white shadow-[inset_0_1.5px_3px_rgba(26,20,41,0.08)]'
-                        }`}
-                        style={
-                          isSelected
-                            ? {
-                                background:
-                                  'linear-gradient(135deg, #5227CC 0%, #49A6F2 100%)',
-                              }
-                            : undefined
-                        }
-                      >
-                        {isSelected && regionTick > 0 && (
-                          <span
-                            key={`halo-${opt.id}-${regionTick}`}
-                            className="orias-radio-halo pointer-events-none absolute inset-0 rounded-full border-2 border-[#49A6F2] bg-[#E5F4FF]/45"
-                          />
-                        )}
-                        {isSelected ? (
-                          <span
-                            key={`orb-${opt.id}-${regionTick}`}
-                            className="orias-radio-orb-pop inline-flex items-center justify-center"
-                          >
-                            <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
-                              <path
-                                d="M8 0.8L9.9 6.1L15.2 8L9.9 9.9L8 15.2L6.1 9.9L0.8 8L6.1 6.1L8 0.8Z"
-                                fill="#FFD426"
-                              />
-                            </svg>
-                          </span>
-                        ) : (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4DBE6] transition-transform duration-200 group-hover:scale-110" />
-                        )}
-                      </span>
-
-                      <span className="truncate">{opt.label}</span>
-
-                      {/* Twinkling Corner Citrine Star on Selected Radio */}
-                      {isSelected && (
-                        <span
-                          key={`rstar-${opt.id}-${regionTick}`}
-                          aria-hidden="true"
-                          className="orias-nav-star-land pointer-events-none absolute -top-1 -right-1 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.45)]"
-                        >
-                          <CitrineStar size={10} />
-                        </span>
-                      )}
-                    </label>
-                  );
-                })}
-              </div>
-            </fieldset>
+            <OriasRadioGroup
+              name="server-region"
+              legend="Wilayah Server Utama (Radio)"
+              value={region}
+              onChange={setRegion}
+              options={[
+                { value: 'id', label: 'Jakarta' },
+                { value: 'sg', label: 'Singapura' },
+                { value: 'eu', label: 'Frankfurt' },
+              ]}
+            />
 
             <div className="space-y-3">
               <p className="text-xs font-semibold text-[#1A1429]">

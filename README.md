@@ -1,6 +1,6 @@
 # Orias Design System & UI Library (`@bayuharlanpriangga/orias-ui`)
 
-Sistem desain antarmuka SaaS dan library komponen React + TypeScript berbasis 4 warna kristal — **Putih Perak**, **Biru Ice**, **Ungu Royal**, dan **Kuning Cerah** — lengkap dengan seluruh animasi khas, navigasi desktop & mobile, portal dropdown, modal, notifikasi, dan overlay loading.
+Sistem desain antarmuka **Orias UI** dan library komponen React + TypeScript berbasis 4 warna kristal — **Putih Perak**, **Biru Ice**, **Ungu Royal**, dan **Kuning Cerah** — lengkap dengan seluruh animasi khas, navigasi desktop & mobile, portal dropdown, modal, notifikasi, dan overlay loading.
 
 Repository ini berisi:
 - **`packages/orias-ui`** — Library npm siap pakai (`@bayuharlanpriangga/orias-ui`) yang dipublikasikan ke GitHub Packages.
