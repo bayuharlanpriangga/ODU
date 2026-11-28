@@ -40,8 +40,17 @@ const MAGIC_DEMO_TABS = [
   { id: 'semua', label: 'Semua' },
   { id: 'navigasi', label: 'Navigasi' },
   { id: 'aksi', label: 'Aksi' },
-  { id: 'data', label: 'Data & SaaS' },
+  { id: 'data', label: 'Data' },
   { id: 'status', label: 'Status' },
+  { id: 'keamanan', label: 'Keamanan' },
+  { id: 'integrasi', label: 'Integrasi' },
+  { id: 'analitik', label: 'Analitik' },
+  { id: 'automasi', label: 'Automasi' },
+  { id: 'notifikasi', label: 'Notifikasi' },
+  { id: 'laporan', label: 'Laporan' },
+  { id: 'pengaturan', label: 'Pengaturan' },
+  { id: 'dokumentasi', label: 'Dokumentasi' },
+  { id: 'sistem', label: 'Sistem' },
 ] as const;
 
 const TABS_CODE_TABS = [
@@ -283,14 +292,15 @@ export function TabsPage() {
             04. Tab Tongkat Sihir (Tanpa Jalur Pembungkus + Slingshot)
           </h2>
           <p className="text-xs text-[#545A6E] mt-0.5">
-            Tab melayang bebas tanpa jalur pembungkus luar dengan animasi perpindahan highlight Slingshot 3-kanal. Klik tongkat sihir untuk menyembunyikan menjadi partikel bintang atau memanggilnya kembali.
+            Tab melayang bebas tanpa jalur pembungkus luar dengan animasi Slingshot 3-kanal. Saat kategori melebihi lebar ke kanan, tab dapat digeser (slide) secara horizontal, dan saat tab ditutup label kategori aktif selain Semua berpindah ke tombol tongkat sihir.
           </p>
         </div>
-        <div className="p-6 bg-[#F4F5F8] min-h-[104px] flex flex-wrap items-center">
+        <div className="p-6 bg-[#F4F5F8] min-h-[104px] flex items-center min-w-0">
           <OriasMagicTabs
             tabs={MAGIC_DEMO_TABS}
             value={magicActive}
             onChange={(next) => setMagicActive(next)}
+            defaultTabId="semua"
             defaultOpen
             speedMultiplier={speedMultiplier}
             ariaLabel="Demo Tab Tongkat Sihir"
@@ -299,6 +309,7 @@ export function TabsPage() {
             collapsedHint="Tab tersembunyi — klik tongkat sihir untuk memunculkannya kembali."
             wandTestId="tabs-page-wand-btn"
             tabsTestId="tabs-page-magic-tabs"
+            className="w-full"
           />
         </div>
       </section>

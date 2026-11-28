@@ -108,3 +108,77 @@ export function calculateVerticalCometGlide(
     settleDurationMs,
   };
 }
+
+export interface MagicWandLabelInput<T extends string> {
+  tabs: readonly { id: T; label: string }[];
+  value: T;
+  /** True when tabs are open or summoning; label only transfers into wand when tabs are closing/closed. */
+  isTabsOpen?: boolean;
+  defaultTabId?: T;
+  showActiveLabelInWand?: boolean;
+}
+
+/**
+ * Resolves the label shown inside the Magic Wand button.
+ * Only displays when the tab strip is closing or closed (`!isTabsOpen`)
+ * and the active tab is not the default ("Semua" / first tab).
+ */
+export function resolveMagicWandActiveLabel<T extends string>({
+  tabs,
+  value,
+  isTabsOpen = false,
+  defaultTabId,
+  showActiveLabelInWand = true,
+}: MagicWandLabelInput<T>): string | null {
+  if (!showActiveLabelInWand || isTabsOpen || tabs.length === 0) return null;
+  const effectiveDefaultId = defaultTabId ?? tabs[0]?.id;
+  if (effectiveDefaultId === undefined || value === effectiveDefaultId) {
+    return null;
+  }
+  const activeTab = tabs.find((t) => t.id === value);
+  const label = activeTab?.label?.trim() ?? '';
+  return label.length > 0 ? label : null;
+}
+
+export interface HorizontalSlideState {
+  isOverflowing: boolean;
+  canScrollLeft: boolean;
+  canScrollRight: boolean;
+}
+
+export function getHorizontalSlideState(
+  scrollLeft: number,
+  clientWidth: number,
+  scrollWidth: number,
+  threshold = 4
+): HorizontalSlideState {
+  const safeClient = Math.max(0, clientWidth);
+  const safeScroll = Math.max(safeClient, scrollWidth);
+  const isOverflowing = safeScroll - safeClient > threshold;
+  if (!isOverflowing) {
+    return {
+      isOverflowing: false,
+      canScrollLeft: false,
+      canScrollRight: false,
+    };
+  }
+  const clampedLeft = Math.max(0, Math.min(scrollLeft, safeScroll - safeClient));
+  return {
+    isOverflowing: true,
+    canScrollLeft: clampedLeft > threshold,
+    canScrollRight: clampedLeft + safeClient < safeScroll - threshold,
+  };
+}
+
+export function computeTargetTabScrollLeft(
+  tabLeft: number,
+  tabWidth: number,
+  viewportWidth: number,
+  scrollWidth: number
+): number {
+  const maxScroll = Math.max(0, scrollWidth - viewportWidth);
+  if (maxScroll <= 0) return 0;
+  const centered = tabLeft + tabWidth / 2 - viewportWidth / 2;
+  return Math.round(Math.max(0, Math.min(maxScroll, centered)));
+}
+

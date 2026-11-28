@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {
   calculateSlingshotBridge,
   calculateVerticalCometGlide,
+  computeTargetTabScrollLeft,
+  getHorizontalSlideState,
   getTabDirection,
+  resolveMagicWandActiveLabel,
 } from './tabPhysics';
 
 test('getTabDirection returns 1 when moving right and -1 when moving left', () => {
@@ -77,4 +80,78 @@ test('calculateVerticalCometGlide clamps comet tail for long downward and upward
   assert.equal(up.targetTop, 20);
   assert.equal(up.stretchTop, 20);
   assert.equal(up.stretchHeight, 38 + 84);
+});
+
+test('resolveMagicWandActiveLabel shows active non-default label only when tabs are closing or closed', () => {
+  const tabs = [
+    { id: 'semua', label: 'Semua' },
+    { id: 'navigasi', label: 'Navigasi' },
+    { id: 'integrasi', label: 'Integrasi' },
+  ] as const;
+
+  // Open tabs never show label inside the wand button
+  assert.equal(
+    resolveMagicWandActiveLabel({ tabs, value: 'navigasi', isTabsOpen: true }),
+    null
+  );
+  // Closing/closed tabs show label only for non-default tabs
+  assert.equal(
+    resolveMagicWandActiveLabel({ tabs, value: 'semua', isTabsOpen: false }),
+    null
+  );
+  assert.equal(
+    resolveMagicWandActiveLabel({ tabs, value: 'navigasi', isTabsOpen: false }),
+    'Navigasi'
+  );
+  assert.equal(
+    resolveMagicWandActiveLabel({
+      tabs,
+      value: 'navigasi',
+      isTabsOpen: false,
+      defaultTabId: 'navigasi',
+    }),
+    null
+  );
+  assert.equal(
+    resolveMagicWandActiveLabel({
+      tabs,
+      value: 'integrasi',
+      isTabsOpen: false,
+      showActiveLabelInWand: false,
+    }),
+    null
+  );
+});
+
+test('getHorizontalSlideState detects overflow and left/right scroll boundaries', () => {
+  assert.deepEqual(getHorizontalSlideState(0, 400, 380), {
+    isOverflowing: false,
+    canScrollLeft: false,
+    canScrollRight: false,
+  });
+
+  assert.deepEqual(getHorizontalSlideState(0, 400, 720), {
+    isOverflowing: true,
+    canScrollLeft: false,
+    canScrollRight: true,
+  });
+
+  assert.deepEqual(getHorizontalSlideState(160, 400, 720), {
+    isOverflowing: true,
+    canScrollLeft: true,
+    canScrollRight: true,
+  });
+
+  assert.deepEqual(getHorizontalSlideState(320, 400, 720), {
+    isOverflowing: true,
+    canScrollLeft: true,
+    canScrollRight: false,
+  });
+});
+
+test('computeTargetTabScrollLeft centers tab within clamped horizontal bounds', () => {
+  assert.equal(computeTargetTabScrollLeft(0, 80, 400, 720), 0);
+  assert.equal(computeTargetTabScrollLeft(360, 100, 400, 720), 210);
+  assert.equal(computeTargetTabScrollLeft(640, 80, 400, 720), 320);
+  assert.equal(computeTargetTabScrollLeft(100, 80, 400, 300), 0);
 });

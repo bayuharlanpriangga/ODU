@@ -1743,6 +1743,35 @@
   animation: orias-edge-beam-y 2.3s cubic-bezier(0.4, 0, 0.2, 1) 1.45s infinite reverse;
 }
 
+/* OriasMagicTabs Horizontal Slide Viewport & Active Wand Label */
+.orias-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.orias-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes orias-wand-label-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(1px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.orias-wand-label-pop {
+  animation: orias-wand-label-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1758,4 +1787,5 @@
     pointer-events: auto !important;
   }
 }
+
 

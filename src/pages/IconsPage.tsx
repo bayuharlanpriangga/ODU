@@ -120,24 +120,24 @@ export function IconsPage() {
       {/* Compact Magical Toolbar: Left Trackless Magic Wand Slingshot Tabs · Right Expanding Search */}
       <section
         aria-label="Kontrol katalog ikon"
-        className="flex flex-wrap items-center justify-between gap-3 min-h-[46px]"
+        className="flex items-center justify-between gap-3 min-h-[46px] min-w-0"
       >
-        {/* Left: Reusable Trackless Magic Wand Summoner + Chromatic Prism Slingshot Tabs */}
+        {/* Left: Reusable Trackless Magic Wand Summoner + Horizontal Slide Slingshot Tabs */}
         <OriasMagicTabs
           tabs={CATEGORY_TABS}
           value={category}
           onChange={(next) => setCategory(next)}
+          defaultTabId="all"
           ariaLabel="Kategori katalog ikon"
           wandAriaLabelOpen="Sembunyikan tab kategori ikon"
           wandAriaLabelClosed="Tampilkan tab kategori ikon dengan tongkat sihir"
-          resettableFilterValue="all"
-          onResetFilter={() => setCategory('all')}
           wandTestId="magic-tabs-wand-btn"
           tabsTestId="magic-category-tabs"
+          className="flex-1 min-w-0"
         />
 
         {/* Right (Pojok Kanan Atas Halaman): Compact Expanding Search Icon Button */}
-        <div className="ml-auto flex items-center justify-end">
+        <div className="shrink-0 flex items-center justify-end">
           <div
             data-testid="icon-search-container"
             data-expanded={isSearchExpanded}
