@@ -1,0 +1,39 @@
+name: Publish Orias UI Package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-orias-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & GitHub Packages registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@bayuharlanpriangga'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Orias UI unit tests
+        run: npm test
+
+      - name: Build @bayuharlanpriangga/orias-ui bundle & types
+        run: npm run build:lib
+
+      - name: Publish to GitHub Packages
+        working-directory: packages/orias-ui
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

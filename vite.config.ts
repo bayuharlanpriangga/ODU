@@ -31,6 +31,8 @@ export default defineConfig(() => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        '@bayuharlanpriangga/orias-ui/theme.css': path.resolve(__dirname, 'packages/orias-ui/src/styles/orias.css'),
+        '@bayuharlanpriangga/orias-ui': path.resolve(__dirname, 'packages/orias-ui/src/index.ts'),
         '@orias/ui/theme.css': path.resolve(__dirname, 'packages/orias-ui/src/styles/orias.css'),
         '@orias/ui': path.resolve(__dirname, 'packages/orias-ui/src/index.ts'),
       },

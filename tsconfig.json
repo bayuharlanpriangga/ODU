@@ -22,6 +22,9 @@
       ],
       "@orias/ui": [
         "./packages/orias-ui/src/index.ts"
+      ],
+      "@bayuharlanpriangga/orias-ui": [
+        "./packages/orias-ui/src/index.ts"
       ]
     },
     "allowImportingTsExtensions": true,

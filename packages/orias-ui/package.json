@@ -1,5 +1,5 @@
 {
-  "name": "@orias/ui",
+  "name": "@bayuharlanpriangga/orias-ui",
   "version": "1.0.0",
   "description": "Orias SaaS UI Component Library & Design System — Putih Perak, Biru Ice, Ungu Royal, dan Kuning Cerah.",
   "type": "module",
@@ -22,6 +22,15 @@
   "sideEffects": [
     "*.css"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bayuharlanpriangga/ODU.git",
+    "directory": "packages/orias-ui"
+  },
+  "homepage": "https://github.com/bayuharlanpriangga/ODU#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "peerDependencies": {
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
