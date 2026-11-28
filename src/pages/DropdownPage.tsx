@@ -5,6 +5,7 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
+  OriasPlaygroundCard,
   OriasTabs,
 } from '@orias/ui';
 
@@ -171,90 +172,79 @@ export function DropdownPage() {
   return (
     <div className="space-y-10">
       {/* 1. Core OriasDropDown Styles */}
-      <section className="orias-card-prism overflow-visible">
-        <div className="px-6 py-4 border-b border-[#E9ECF2]">
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            01. Gaya Dropdown Kristal
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Menggantikan dropdown bawaan sistem dengan panel kristal melayang bertepi gradien 4 warna, bintang sitrin aktif, dan putaran panah halus.
+      <OriasPlaygroundCard
+        title="01. Gaya Dropdown Kristal"
+        description="Menggantikan dropdown bawaan sistem dengan panel kristal melayang bertepi gradien 4 warna, bintang sitrin aktif, dan putaran panah halus."
+        overflowVisible
+        bodyClassName="grid grid-cols-1 md:grid-cols-3 gap-6"
+        testId="dropdown-styles-playground"
+      >
+        {/* Standard md dropdown */}
+        <div className="space-y-2">
+          <label
+            htmlFor="dropdown-demo-env"
+            className="block text-xs font-semibold text-[#1A1429]"
+          >
+            Dropdown Standar (md)
+          </label>
+          <OriasDropDown
+            id="dropdown-demo-env"
+            ariaLabel="Dropdown standar lingkungan deploy"
+            value={envValue}
+            onChange={setEnvValue}
+            options={ENV_OPTIONS}
+            size="md"
+          />
+          <p className="text-[11px] text-[#545A6E]">
+            Aktif: <span className="font-mono text-[#5227CC]">{envValue}</span>
           </p>
         </div>
 
-        <div className="p-6 bg-[#F4F5F8] grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Standard md dropdown */}
-          <div className="space-y-2">
-            <label
-              htmlFor="dropdown-demo-env"
-              className="block text-xs font-semibold text-[#1A1429]"
-            >
-              Dropdown Standar (md)
-            </label>
-            <OriasDropDown
-              id="dropdown-demo-env"
-              ariaLabel="Dropdown standar lingkungan deploy"
-              value={envValue}
-              onChange={setEnvValue}
-              options={ENV_OPTIONS}
-              size="md"
-            />
-            <p className="text-[11px] text-[#545A6E]">
-              Aktif: <span className="font-mono text-[#5227CC]">{envValue}</span>
-            </p>
-          </div>
-
-          {/* Compact sm dropdown with color swatch dots */}
-          <div className="space-y-2">
-            <label
-              htmlFor="dropdown-demo-swatch"
-              className="block text-xs font-semibold text-[#1A1429]"
-            >
-              Dropdown Swatch Warna (sm)
-            </label>
-            <OriasDropDown
-              id="dropdown-demo-swatch"
-              ariaLabel="Dropdown aksen warna Orias"
-              value={swatchValue}
-              onChange={setSwatchValue}
-              options={SWATCH_OPTIONS}
-              size="sm"
-            />
-            <p className="text-[11px] text-[#545A6E]">
-              Cocok untuk pemilih tema, status, atau kategori berwarna.
-            </p>
-          </div>
-
-          {/* Action / Context Menu Dropdown */}
-          <div className="space-y-2">
-            <span className="block text-xs font-semibold text-[#1A1429]">
-              Menu Aksi Konteks (Popover Ikon)
-            </span>
-            <OriasActionMenu
-              items={ACTION_MENU_ITEMS}
-              activeId={selectedAction}
-              onSelect={setSelectedAction}
-              triggerAriaLabel="Menu aksi konteks komponen"
-            />
-            <p className="text-[11px] text-[#545A6E]">
-              Klik untuk melihat daftar ikon berurutan dalam panel kristal.
-            </p>
-          </div>
+        {/* Compact sm dropdown with color swatch dots */}
+        <div className="space-y-2">
+          <label
+            htmlFor="dropdown-demo-swatch"
+            className="block text-xs font-semibold text-[#1A1429]"
+          >
+            Dropdown Swatch Warna (sm)
+          </label>
+          <OriasDropDown
+            id="dropdown-demo-swatch"
+            ariaLabel="Dropdown aksen warna Orias"
+            value={swatchValue}
+            onChange={setSwatchValue}
+            options={SWATCH_OPTIONS}
+            size="sm"
+          />
+          <p className="text-[11px] text-[#545A6E]">
+            Cocok untuk pemilih tema, status, atau kategori berwarna.
+          </p>
         </div>
-      </section>
+
+        {/* Action / Context Menu Dropdown */}
+        <div className="space-y-2">
+          <span className="block text-xs font-semibold text-[#1A1429]">
+            Menu Aksi Konteks (Popover Ikon)
+          </span>
+          <OriasActionMenu
+            items={ACTION_MENU_ITEMS}
+            activeId={selectedAction}
+            onSelect={setSelectedAction}
+            triggerAriaLabel="Menu aksi konteks komponen"
+          />
+          <p className="text-[11px] text-[#545A6E]">
+            Klik untuk melihat daftar ikon berurutan dalam panel kristal.
+          </p>
+        </div>
+      </OriasPlaygroundCard>
 
       {/* 2. Interactive Dropdown Animation Playground */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2] flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#1A1429]">
-              02. Ruang Uji Animasi Dropdown
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Bandingkan gerakan masuk panel kristal (Spring Pop &amp; Kaskade Bertahap) dengan mode normal maupun lambat.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
+      <OriasPlaygroundCard
+        title="02. Ruang Uji Animasi Dropdown"
+        description="Bandingkan gerakan masuk panel kristal (Spring Pop & Kaskade Bertahap) dengan mode normal maupun lambat."
+        testId="dropdown-anim-playground"
+        headerAction={
+          <>
             <OriasTabs
               ariaLabel="Mode animasi dropdown"
               value={animMode}
@@ -287,10 +277,10 @@ export function DropdownPage() {
             >
               Putar Ulang
             </OriasButton>
-          </div>
-        </div>
-
-        <div className="p-6 bg-[#F4F5F8] orias-draft-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          </>
+        }
+        bodyClassName="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+      >
           {/* Live Stage Preview */}
           <div className="lg:col-span-7 flex flex-col items-center justify-start py-4 min-h-[300px]">
             <div className="w-full max-w-sm">
@@ -444,8 +434,7 @@ export function DropdownPage() {
               </ul>
             </div>
           </div>
-        </div>
-      </section>
+      </OriasPlaygroundCard>
 
       {/* 3. Code Block */}
       <section className="space-y-3">

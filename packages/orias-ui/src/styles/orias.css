@@ -199,26 +199,6 @@
   color: #1A1429;
 }
 
-/* Soft glowing rounded magic-wand accent inside the left edge */
-.orias-nav-active::before,
-.orias-nav-comet-pill::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 7px;
-  bottom: 7px;
-  width: 3.5px;
-  border-radius: 999px;
-  background: var(--orias-scrollbar-gradient-y);
-  box-shadow: 0 0 8px rgba(82, 39, 204, 0.34);
-  transition: opacity 200ms ease;
-  pointer-events: none;
-}
-
-[data-collapsed="true"] .orias-nav-comet-pill::before {
-  opacity: 0;
-}
-
 .orias-nav-comet-gliding {
   box-shadow:
     0 4px 0 0 rgba(147, 210, 255, 0.85),
@@ -1921,6 +1901,278 @@
 
 .orias-cal-slide-prev {
   animation: orias-cal-slide-prev 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ============================================================================
+ * ORIAS PLAYGROUND CARD (RUANG UJI KRISTAL)
+ * Steady 4-Color Crystal Lab Frame + Architectural Blueprint Grid Stage
+ * ============================================================================ */
+
+.orias-playground-card {
+  border-radius: 18px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%) padding-box,
+    linear-gradient(
+      132deg,
+      rgba(82, 39, 204, 0.34) 0%,
+      rgba(73, 166, 242, 0.52) 48%,
+      rgba(147, 210, 255, 0.56) 74%,
+      rgba(255, 212, 38, 0.64) 100%
+    ) border-box;
+  box-shadow:
+    0 3px 0 0 rgba(212, 219, 230, 0.72),
+    0 16px 32px -20px rgba(82, 39, 204, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.orias-playground-stage {
+  background-color: #F6F8FC;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(147, 210, 255, 0.16), transparent 46%),
+    radial-gradient(circle at 100% 100%, rgba(82, 39, 204, 0.06), transparent 44%),
+    linear-gradient(to right, rgba(203, 213, 229, 0.48) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 229, 0.48) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+.orias-playground-stage-ice {
+  background-color: #EAF5FF;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(255, 212, 38, 0.12), transparent 44%),
+    linear-gradient(to right, rgba(73, 166, 242, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(73, 166, 242, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.orias-playground-stage-ink {
+  background-color: #1A1429;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(82, 39, 204, 0.28), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(73, 166, 242, 0.16), transparent 48%),
+    linear-gradient(to right, rgba(147, 210, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 210, 255, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* ============================================================================
+ * ORIAS PRODUCT CARD (KARTU PRODUK E-COMMERCE MAGIS & PLAYFUL)
+ * 4-Color Crystal Shell + Spring Levitation + Iridescent Sheen + Upload Canvas
+ * ============================================================================ */
+
+.orias-product-card {
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(166deg, #FFFFFF 0%, #FBFCFF 62%, #F4F9FF 100%),
+    linear-gradient(
+      138deg,
+      rgba(82, 39, 204, 0.3) 0%,
+      rgba(73, 166, 242, 0.48) 46%,
+      rgba(147, 210, 255, 0.56) 72%,
+      rgba(255, 212, 38, 0.6) 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 4px 0 0 rgba(196, 212, 236, 0.72),
+    0 14px 28px -18px rgba(82, 39, 204, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  transition:
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 240ms ease;
+}
+
+.orias-product-card:hover {
+  transform: translateY(-6px) scale(1.008);
+  background-image:
+    linear-gradient(166deg, #FFFFFF 0%, #FAF7FF 56%, #EEF7FF 100%),
+    var(--orias-scrollbar-gradient-x);
+  box-shadow:
+    0 7px 0 0 rgba(147, 210, 255, 0.86),
+    0 24px 40px -16px rgba(82, 39, 204, 0.32),
+    0 0 0 1px rgba(255, 212, 38, 0.32),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-product-card-featured {
+  background-image:
+    linear-gradient(162deg, #FFFFFF 0%, #FAF6FF 52%, #FFFDF0 100%),
+    var(--orias-scrollbar-gradient-x);
+  box-shadow:
+    0 5px 0 0 rgba(147, 210, 255, 0.85),
+    0 18px 34px -14px rgba(82, 39, 204, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-product-stage {
+  background-color: #F4F7FC;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(147, 210, 255, 0.28), transparent 48%),
+    radial-gradient(circle at 88% 86%, rgba(255, 212, 38, 0.2), transparent 46%),
+    radial-gradient(circle at 84% 16%, rgba(82, 39, 204, 0.1), transparent 44%),
+    linear-gradient(160deg, #F8FAFF 0%, #EFF5FF 64%, #FFFDF4 100%);
+  border: 1px solid rgba(196, 212, 236, 0.72);
+}
+
+.orias-product-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.48) 46%,
+    rgba(255, 212, 38, 0.16) 53%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orias-product-card:hover .orias-product-sheen {
+  transform: translateX(120%);
+}
+
+.orias-product-media-img {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orias-product-card:hover .orias-product-media-img {
+  transform: scale(1.045);
+}
+
+/* Interactive Blank Product Upload Canvas */
+.orias-product-upload-canvas {
+  position: relative;
+  border-radius: inherit;
+  border: 1.5px dashed rgba(73, 166, 242, 0.65);
+  background-image:
+    linear-gradient(to right, rgba(147, 210, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 210, 255, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-product-upload-canvas:hover {
+  border-color: #5227CC;
+  background-color: rgba(239, 234, 254, 0.42);
+}
+
+.orias-product-upload-dragging .orias-product-upload-canvas {
+  border-color: #5227CC;
+  background-color: rgba(229, 244, 255, 0.72);
+  transform: scale(0.985);
+}
+
+.orias-canvas-glyph-float {
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-product-upload-canvas:hover .orias-canvas-glyph-float {
+  transform: translateY(-4px) rotate(-3deg) scale(1.06);
+}
+
+/* Playful Wishlist Crystal Heart Button & Sparkle Pop */
+.orias-heart-btn {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(212, 219, 230, 0.92);
+  box-shadow:
+    0 2px 0 rgba(212, 219, 230, 0.65),
+    0 8px 16px -8px rgba(26, 20, 41, 0.18);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.orias-heart-btn:hover {
+  transform: translateY(-1.5px) scale(1.06);
+  border-color: #93D2FF;
+}
+
+.orias-heart-btn:active {
+  transform: scale(0.92);
+}
+
+.orias-heart-btn-active {
+  background: linear-gradient(145deg, #F5F0FF 0%, #EAF6FF 65%, #FFFBE3 100%);
+  border-color: #7B57E8;
+  box-shadow:
+    0 2.5px 0 rgba(147, 210, 255, 0.78),
+    0 10px 18px -8px rgba(82, 39, 204, 0.34);
+}
+
+@keyframes orias-heart-pop {
+  0% { transform: scale(0.75); }
+  45% { transform: scale(1.32) rotate(-8deg); }
+  75% { transform: scale(0.92) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.orias-heart-pop {
+  animation: orias-heart-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-heart-sparks {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.orias-heart-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+@keyframes orias-heart-spark-1 {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-18px, -22px) scale(1.1); }
+}
+
+@keyframes orias-heart-spark-2 {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(16px, -20px) scale(1); }
+}
+
+@keyframes orias-heart-spark-3 {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(14px, 16px) scale(0.9); }
+}
+
+.orias-heart-spark-1 {
+  background: #FFD426;
+  animation: orias-heart-spark-1 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-heart-spark-2 {
+  background: #49A6F2;
+  animation: orias-heart-spark-2 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-heart-spark-3 {
+  background: #7B57E8;
+  animation: orias-heart-spark-3 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes orias-cart-pop {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+.orias-cart-pop {
+  animation: orias-cart-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

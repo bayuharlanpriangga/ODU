@@ -927,12 +927,6 @@ export const ACTIVE_HIGHLIGHT_CSS_SNIPPET = `/* Orias Palette-Gradient Active Na
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }
-.orias-nav-active::before {
-  content: "";
-  position: absolute;
-  left: -1px; top: -1px; bottom: -1px; width: 3.5px;
-  background: linear-gradient(180deg, #5227CC 0%, #49A6F2 46%, #93D2FF 72%, #FFD426 100%);
-}
 .orias-tab-active::after {
   content: "";
   position: absolute;

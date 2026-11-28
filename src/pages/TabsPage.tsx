@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CodeBlock } from '../components/CodeBlock';
 import {
   OriasMagicTabs,
+  OriasPlaygroundCard,
   OriasTabPanel,
   OriasTabs,
   type SlingshotBridge,
@@ -152,16 +153,11 @@ export function TabsPage() {
   return (
     <div className="space-y-10">
       {/* 1. Chromatic Prism Slingshot Tabs + Animation Playground */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2] flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#1A1429]">
-              01. Chromatic Prism Slingshot &amp; Transisi Panel Searah
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Indikator kapsul prisma 4 warna meluncur elastis dengan bias 3 kanal (Ungu · Biru Ice · Kuning) dan bintang sitrin di sudut kanan atas.
-            </p>
-          </div>
+      <OriasPlaygroundCard
+        title="01. Chromatic Prism Slingshot & Transisi Panel Searah"
+        description="Indikator kapsul prisma 4 warna meluncur elastis dengan bias 3 kanal (Ungu · Biru Ice · Kuning) dan bintang sitrin di sudut kanan atas."
+        testId="tabs-slingshot-playground"
+        headerAction={
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-[#545A6E]">Kecepatan:</span>
             <OriasTabs
@@ -175,144 +171,128 @@ export function TabsPage() {
               ]}
             />
           </div>
-        </div>
+        }
+        bodyClassName="space-y-4"
+      >
+        <div className="flex flex-col items-start gap-4">
+          <OriasTabs
+            ariaLabel="Demo Chromatic Prism Slingshot"
+            value={activeTab}
+            onChange={(next, dir) => {
+              setTabDir(dir);
+              setActiveTab(next);
+            }}
+            onTelemetry={(bridge) => setLastBridge(bridge)}
+            speedMultiplier={speedMultiplier}
+            fullWidth
+            className="max-w-xl"
+            tabs={DEMO_TABS.map(({ id, label }) => ({ id, label }))}
+          />
 
-        <div className="p-6 bg-[#F4F5F8] space-y-4">
-          <div className="flex flex-col items-start gap-4">
-            <OriasTabs
-              ariaLabel="Demo Chromatic Prism Slingshot"
-              value={activeTab}
-              onChange={(next, dir) => {
-                setTabDir(dir);
-                setActiveTab(next);
-              }}
-              onTelemetry={(bridge) => setLastBridge(bridge)}
-              speedMultiplier={speedMultiplier}
-              fullWidth
-              className="max-w-xl"
-              tabs={DEMO_TABS.map(({ id, label }) => ({ id, label }))}
-            />
+          <OriasTabPanel
+            panelKey={activeTab}
+            direction={tabDir}
+            speedMultiplier={speedMultiplier}
+            className="w-full max-w-xl rounded-[14px] bg-white border border-[#D4DBE6] p-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_6px_18px_-12px_rgba(82,39,204,0.18)]"
+          >
+            <div>
+              <p className="text-sm font-bold text-[#1A1429]">{activeMeta.label}</p>
+              <p className="mt-0.5 text-xs text-[#545A6E]">{activeMeta.summary}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-1 rounded-[9px] bg-[#E5F4FF] border border-[#93D2FF] font-mono text-[11px] font-semibold text-[#0A549E]">
+                {activeMeta.metric}
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-[#5227CC]">
+                {tabDir > 0 ? '→ Maju' : '← Mundur'}
+              </span>
+            </div>
+          </OriasTabPanel>
 
-            <OriasTabPanel
-              panelKey={activeTab}
-              direction={tabDir}
-              speedMultiplier={speedMultiplier}
-              className="w-full max-w-xl rounded-[14px] bg-white border border-[#D4DBE6] p-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_6px_18px_-12px_rgba(82,39,204,0.18)]"
-            >
-              <div>
-                <p className="text-sm font-bold text-[#1A1429]">{activeMeta.label}</p>
-                <p className="mt-0.5 text-xs text-[#545A6E]">{activeMeta.summary}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-[9px] bg-[#E5F4FF] border border-[#93D2FF] font-mono text-[11px] font-semibold text-[#0A549E]">
-                  {activeMeta.metric}
-                </span>
-                <span className="font-mono text-[11px] font-semibold text-[#5227CC]">
-                  {tabDir > 0 ? '→ Maju' : '← Mundur'}
-                </span>
-              </div>
-            </OriasTabPanel>
-
-            <p
-              data-testid="tab-slingshot-telemetry"
-              className="font-mono text-[11px] text-[#545A6E] tabular-nums"
-            >
-              {lastBridge
-                ? `Jembatan ${lastBridge.bridgeWidth}px · Stretch ${lastBridge.stretchDurationMs}ms → Snap ${lastBridge.settleDurationMs}ms`
-                : 'Klik lompat dari Ringkasan ke Tagihan untuk melihat rentangan prisma 3-kanal.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Size Variants & Layout Modes */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-[#D4DBE6] rounded-[16px] overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-[#E9ECF2]">
-            <h2 className="font-display text-base font-bold text-[#1A1429]">
-              02. Varian Ringkas (xs) untuk Filter Cepat
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Cocok untuk pengalih rentang waktu di atas grafik atau bilah alat.
-            </p>
-          </div>
-          <div className="p-6 bg-[#F4F5F8] flex-1 flex flex-col items-start justify-center gap-3">
-            <OriasTabs
-              ariaLabel="Rentang waktu analitik"
-              value={sizeXsTab}
-              onChange={(next) => setSizeXsTab(next)}
-              size="xs"
-              speedMultiplier={speedMultiplier}
-              tabs={[
-                { id: 'harian', label: 'Harian' },
-                { id: 'mingguan', label: 'Mingguan' },
-                { id: 'bulanan', label: 'Bulanan' },
-              ]}
-            />
-            <span className="font-mono text-[11px] text-[#545A6E]">
-              Rentang terpilih: <strong className="text-[#5227CC]">{sizeXsTab}</strong>
-            </span>
-          </div>
-        </div>
-
-        <div className="bg-white border border-[#D4DBE6] rounded-[16px] overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-[#E9ECF2]">
-            <h2 className="font-display text-base font-bold text-[#1A1429]">
-              03. Varian Lebar Penuh (md · fullWidth)
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Membagi kolom sama rata di dalam kartu pengaturan atau dialog modal.
-            </p>
-          </div>
-          <div className="p-6 bg-[#F4F5F8] flex-1 flex flex-col justify-center gap-3">
-            <OriasTabs
-              ariaLabel="Tab pengaturan penuh"
-              value={sizeMdTab}
-              onChange={(next) => setSizeMdTab(next)}
-              size="md"
-              fullWidth
-              speedMultiplier={speedMultiplier}
-              tabs={[
-                { id: 'profil', label: 'Profil' },
-                { id: 'keamanan', label: 'Keamanan' },
-                { id: 'integrasi', label: 'Integrasi' },
-              ]}
-            />
-            <span className="font-mono text-[11px] text-[#545A6E]">
-              Panel aktif: <strong className="text-[#5227CC]">{sizeMdTab}</strong>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Magic Wand Summoner Tabs (Trackless + Chromatic Prism Slingshot) */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2]">
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            04. Tab Tongkat Sihir (Tanpa Jalur Pembungkus + Slingshot)
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Tab melayang bebas tanpa jalur pembungkus luar dengan animasi Slingshot 3-kanal. Saat kategori melebihi lebar ke kanan, tab dapat digeser (slide) secara horizontal, dan saat tab ditutup label kategori aktif selain Semua berpindah ke tombol tongkat sihir.
+          <p
+            data-testid="tab-slingshot-telemetry"
+            className="font-mono text-[11px] text-[#545A6E] tabular-nums"
+          >
+            {lastBridge
+              ? `Jembatan ${lastBridge.bridgeWidth}px · Stretch ${lastBridge.stretchDurationMs}ms → Snap ${lastBridge.settleDurationMs}ms`
+              : 'Klik lompat dari Ringkasan ke Tagihan untuk melihat rentangan prisma 3-kanal.'}
           </p>
         </div>
-        <div className="p-6 bg-[#F4F5F8] min-h-[104px] flex items-center min-w-0">
-          <OriasMagicTabs
-            tabs={MAGIC_DEMO_TABS}
-            value={magicActive}
-            onChange={(next) => setMagicActive(next)}
-            defaultTabId="semua"
-            defaultOpen
+      </OriasPlaygroundCard>
+
+      {/* 2. Size Variants & Layout Modes */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <OriasPlaygroundCard
+          title="02. Varian Ringkas (xs) untuk Filter Cepat"
+          description="Cocok untuk pengalih rentang waktu di atas grafik atau bilah alat."
+          bodyClassName="flex flex-col items-start justify-center gap-3"
+          testId="tabs-xs-playground"
+        >
+          <OriasTabs
+            ariaLabel="Rentang waktu analitik"
+            value={sizeXsTab}
+            onChange={(next) => setSizeXsTab(next)}
+            size="xs"
             speedMultiplier={speedMultiplier}
-            ariaLabel="Demo Tab Tongkat Sihir"
-            wandAriaLabelOpen="Sembunyikan tab sihir"
-            wandAriaLabelClosed="Munculkan tab sihir"
-            collapsedHint="Tab tersembunyi — klik tongkat sihir untuk memunculkannya kembali."
-            wandTestId="tabs-page-wand-btn"
-            tabsTestId="tabs-page-magic-tabs"
-            className="w-full"
+            tabs={[
+              { id: 'harian', label: 'Harian' },
+              { id: 'mingguan', label: 'Mingguan' },
+              { id: 'bulanan', label: 'Bulanan' },
+            ]}
           />
-        </div>
-      </section>
+          <span className="font-mono text-[11px] text-[#545A6E]">
+            Rentang terpilih: <strong className="text-[#5227CC]">{sizeXsTab}</strong>
+          </span>
+        </OriasPlaygroundCard>
+
+        <OriasPlaygroundCard
+          title="03. Varian Lebar Penuh (md · fullWidth)"
+          description="Membagi kolom sama rata di dalam kartu pengaturan atau dialog modal."
+          bodyClassName="flex flex-col justify-center gap-3"
+          testId="tabs-full-playground"
+        >
+          <OriasTabs
+            ariaLabel="Tab pengaturan penuh"
+            value={sizeMdTab}
+            onChange={(next) => setSizeMdTab(next)}
+            size="md"
+            fullWidth
+            speedMultiplier={speedMultiplier}
+            tabs={[
+              { id: 'profil', label: 'Profil' },
+              { id: 'keamanan', label: 'Keamanan' },
+              { id: 'integrasi', label: 'Integrasi' },
+            ]}
+          />
+          <span className="font-mono text-[11px] text-[#545A6E]">
+            Panel aktif: <strong className="text-[#5227CC]">{sizeMdTab}</strong>
+          </span>
+        </OriasPlaygroundCard>
+      </div>
+
+      {/* 3. Magic Wand Summoner Tabs (Trackless + Chromatic Prism Slingshot) */}
+      <OriasPlaygroundCard
+        title="04. Tab Tongkat Sihir (Tanpa Jalur Pembungkus + Slingshot)"
+        description="Tab melayang bebas tanpa jalur pembungkus luar dengan animasi Slingshot 3-kanal. Saat kategori melebihi lebar ke kanan, tab dapat digeser (slide) secara horizontal, dan saat tab ditutup label kategori aktif selain Semua berpindah ke tombol tongkat sihir."
+        bodyClassName="min-h-[104px] flex items-center min-w-0"
+        testId="tabs-magic-playground"
+      >
+        <OriasMagicTabs
+          tabs={MAGIC_DEMO_TABS}
+          value={magicActive}
+          onChange={(next) => setMagicActive(next)}
+          defaultTabId="semua"
+          defaultOpen
+          speedMultiplier={speedMultiplier}
+          ariaLabel="Demo Tab Tongkat Sihir"
+          wandAriaLabelOpen="Sembunyikan tab sihir"
+          wandAriaLabelClosed="Munculkan tab sihir"
+          collapsedHint="Tab tersembunyi — klik tongkat sihir untuk memunculkannya kembali."
+          wandTestId="tabs-page-wand-btn"
+          tabsTestId="tabs-page-magic-tabs"
+          className="w-full"
+        />
+      </OriasPlaygroundCard>
 
       {/* Code Block */}
       <section className="space-y-3">

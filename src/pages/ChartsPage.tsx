@@ -4,6 +4,7 @@ import {
   OriasAreaChart,
   OriasBarChart,
   OriasDonutChart,
+  OriasPlaygroundCard,
   OriasSparkline,
   OriasTabs,
   OriasToggle,
@@ -190,17 +191,12 @@ export function ChartsPage() {
   return (
     <div className="space-y-10">
       {/* 01. Crystal Area & Line Chart */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2] flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#1A1429]">
-              01. Diagram Area &amp; Garis Prisma
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Kurva Bezier monoton 4 warna Orias dengan gradien tembus cahaya, garis bidik interaktif, dan tooltip prisma mengambang. Klik legenda untuk menyaring seri data.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
+      <OriasPlaygroundCard
+        title="01. Diagram Area & Garis Prisma"
+        description="Kurva Bezier monoton 4 warna Orias dengan gradien tembus cahaya, garis bidik interaktif, dan tooltip prisma mengambang. Klik legenda untuk menyaring seri data."
+        testId="charts-area-playground"
+        headerAction={
+          <>
             <OriasTabs
               ariaLabel="Rentang waktu grafik area"
               value={range}
@@ -223,51 +219,45 @@ export function ChartsPage() {
                 { id: 'empty', label: 'Kosong' },
               ]}
             />
-          </div>
-        </div>
-
-        <div className="p-6 bg-[#F4F5F8] space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-medium text-[#545A6E] tabular-nums">
-              {currentArea.summary}
-            </p>
-            <div className="inline-flex items-center gap-2.5">
-              <span className="text-xs font-medium text-[#545A6E]">Isian Gradien Area</span>
-              <OriasToggle
-                checked={showAreaFill}
-                onChange={setShowAreaFill}
-                ariaLabel="Aktifkan isian gradien area"
-              />
-            </div>
-          </div>
-
-          <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
-            <OriasAreaChart
-              key={`${range}-${areaState}`}
-              labels={areaState === 'empty' ? [] : currentArea.labels}
-              series={areaState === 'empty' ? [] : currentArea.series}
-              valuePrefix="Rp "
-              valueSuffix="jt"
-              showAreaFill={showAreaFill}
-              loading={areaState === 'loading'}
-              ariaLabel="Tren pendapatan, pengguna aktif, dan transaksi"
-              testId="demo-area-chart"
+          </>
+        }
+        bodyClassName="space-y-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs font-medium text-[#545A6E] tabular-nums">
+            {currentArea.summary}
+          </p>
+          <div className="inline-flex items-center gap-2.5">
+            <span className="text-xs font-medium text-[#545A6E]">Isian Gradien Area</span>
+            <OriasToggle
+              checked={showAreaFill}
+              onChange={setShowAreaFill}
+              ariaLabel="Aktifkan isian gradien area"
             />
           </div>
         </div>
-      </section>
+
+        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+          <OriasAreaChart
+            key={`${range}-${areaState}`}
+            labels={areaState === 'empty' ? [] : currentArea.labels}
+            series={areaState === 'empty' ? [] : currentArea.series}
+            valuePrefix="Rp "
+            valueSuffix="jt"
+            showAreaFill={showAreaFill}
+            loading={areaState === 'loading'}
+            ariaLabel="Tren pendapatan, pengguna aktif, dan transaksi"
+            testId="demo-area-chart"
+          />
+        </div>
+      </OriasPlaygroundCard>
 
       {/* 02. Crystal Bar Chart (Grouped & Stacked) */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2] flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#1A1429]">
-              02. Diagram Batang Kristal (Grup &amp; Tumpuk)
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Batang berkepala kristal dengan kilau tepi atas, animasi naik bertahap, serta sorotan kolom saat diarahkan kursor.
-            </p>
-          </div>
+      <OriasPlaygroundCard
+        title="02. Diagram Batang Kristal (Grup & Tumpuk)"
+        description="Batang berkepala kristal dengan kilau tepi atas, animasi naik bertahap, serta sorotan kolom saat diarahkan kursor."
+        testId="charts-bar-playground"
+        headerAction={
           <OriasTabs
             ariaLabel="Mode tampilan diagram batang"
             value={barMode}
@@ -278,22 +268,20 @@ export function ChartsPage() {
               { id: 'stacked', label: 'Tumpuk' },
             ]}
           />
+        }
+      >
+        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+          <OriasBarChart
+            key={barMode}
+            mode={barMode}
+            labels={BAR_LABELS}
+            series={BAR_SERIES}
+            valueSuffix="rb"
+            ariaLabel="Perbandingan trafik kanal per kuartal"
+            testId="demo-bar-chart"
+          />
         </div>
-
-        <div className="p-6 bg-[#F4F5F8]">
-          <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
-            <OriasBarChart
-              key={barMode}
-              mode={barMode}
-              labels={BAR_LABELS}
-              series={BAR_SERIES}
-              valueSuffix="rb"
-              ariaLabel="Perbandingan trafik kanal per kuartal"
-              testId="demo-bar-chart"
-            />
-          </div>
-        </div>
-      </section>
+      </OriasPlaygroundCard>
 
       {/* 03. Crystal Donut Distribution & Inline KPI Sparklines */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">

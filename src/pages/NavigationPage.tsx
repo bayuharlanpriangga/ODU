@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { CodeBlock } from '../components/CodeBlock';
-import { OriasAnimatedIcon, OriasButton, useIconBursts } from '@orias/ui';
+import {
+  OriasAnimatedIcon,
+  OriasButton,
+  OriasPagination,
+  OriasPlaygroundCard,
+  OriasTabs,
+  useIconBursts,
+} from '@orias/ui';
 
 const DESKTOP_ITEMS = [
   { id: 'home', label: 'Home', iconId: 'grid' },
@@ -89,6 +96,26 @@ const glide = calculateVerticalCometGlide(prevRect, nextRect);
   />
 </header>`,
   },
+  {
+    id: 'paginasi',
+    label: 'Paginasi',
+    title: 'OriasPagination.tsx — Komponen Paginasi Kristal Mandiri',
+    code: `import { useState } from 'react';
+import { OriasPagination } from '@bayuharlanpriangga/orias-ui';
+
+export function TablePagination() {
+  const [page, setPage] = useState(2);
+
+  return (
+    <OriasPagination
+      page={page}
+      totalPages={12}
+      onPageChange={setPage}
+      showStatus
+    />
+  );
+}`,
+  },
 ] as const;
 
 function NavStar({ size = 11 }: { size?: number }) {
@@ -116,6 +143,8 @@ export function NavigationPage() {
   // Additional navigation patterns
   const [activeStep, setActiveStep] = useState(2);
   const [pageNumber, setPageNumber] = useState(2);
+  const [totalPageMode, setTotalPageMode] = useState<'5' | '12'>('5');
+  const totalPages = totalPageMode === '5' ? 5 : 12;
   const { bursts, triggerBurst } = useIconBursts();
 
   const currentMobilePage = MOBILE_PAGES[mobilePageIdx] ?? MOBILE_PAGES[0];
@@ -503,109 +532,95 @@ export function NavigationPage() {
       </section>
 
       {/* 3. Tahapan Alur Kerja & Paginasi */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Workflow Stepper */}
-        <div className="lg:col-span-7 bg-white border border-[#D4DBE6] rounded-[16px] overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-[#E9ECF2]">
-            <h2 className="font-display text-base font-bold text-[#1A1429]">
-              03. Tahapan Alur Kerja (Stepper)
-            </h2>
+        <OriasPlaygroundCard
+          title="03. Tahapan Alur Kerja (Stepper)"
+          bodyClassName="flex items-center"
+          testId="nav-stepper-playground"
+        >
+          <div className="w-full grid grid-cols-3 gap-2.5">
+            {[
+              { step: 1, title: '01. Skema' },
+              { step: 2, title: '02. Integrasi' },
+              { step: 3, title: '03. Publikasi' },
+            ].map((item) => {
+              const current = item.step === activeStep;
+              const done = item.step < activeStep;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setActiveStep(item.step)}
+                  className={`p-3.5 rounded-[12px] text-left border transition-all cursor-pointer ${
+                    current
+                      ? 'orias-tab-active text-[#1A1429]'
+                      : done
+                      ? 'bg-[#E5F4FF] border-[#93D2FF] text-[#0A549E]'
+                      : 'bg-white border-[#D4DBE6] text-[#545A6E] hover:border-[#93D2FF]'
+                  }`}
+                >
+                  <span className="block text-xs font-semibold">{item.title}</span>
+                  <span className="mt-2.5 block h-1.5 rounded-full bg-[#E9ECF2] overflow-hidden">
+                    <span
+                      className={`block h-full rounded-full ${
+                        current
+                          ? 'w-full'
+                          : done
+                          ? 'w-full bg-[#49A6F2]'
+                          : 'w-0'
+                      }`}
+                      style={
+                        current
+                          ? { background: 'var(--orias-scrollbar-gradient-x)' }
+                          : undefined
+                      }
+                    />
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <div className="p-5 bg-[#F4F5F8] flex-1 flex items-center">
-            <div className="w-full grid grid-cols-3 gap-2.5">
-              {[
-                { step: 1, title: '01. Skema' },
-                { step: 2, title: '02. Integrasi' },
-                { step: 3, title: '03. Publikasi' },
-              ].map((item) => {
-                const current = item.step === activeStep;
-                const done = item.step < activeStep;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => setActiveStep(item.step)}
-                    className={`p-3.5 rounded-[12px] text-left border transition-all cursor-pointer ${
-                      current
-                        ? 'orias-tab-active text-[#1A1429]'
-                        : done
-                        ? 'bg-[#E5F4FF] border-[#93D2FF] text-[#0A549E]'
-                        : 'bg-white border-[#D4DBE6] text-[#545A6E] hover:border-[#93D2FF]'
-                    }`}
-                  >
-                    <span className="block text-xs font-semibold">{item.title}</span>
-                    <span className="mt-2.5 block h-1.5 rounded-full bg-[#E9ECF2] overflow-hidden">
-                      <span
-                        className={`block h-full rounded-full ${
-                          current
-                            ? 'w-full'
-                            : done
-                            ? 'w-full bg-[#49A6F2]'
-                            : 'w-0'
-                        }`}
-                        style={
-                          current
-                            ? { background: 'var(--orias-scrollbar-gradient-x)' }
-                            : undefined
-                        }
-                      />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        </OriasPlaygroundCard>
 
         {/* Pagination */}
-        <div className="lg:col-span-5 bg-white border border-[#D4DBE6] rounded-[16px] overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-[#E9ECF2] flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-bold text-[#1A1429]">
-              04. Paginasi Kristal
-            </h2>
-            <span className="font-mono text-xs text-[#545A6E] tabular-nums">
-              Hal {pageNumber} / 5
-            </span>
-          </div>
-          <div className="p-5 bg-[#F4F5F8] flex-1 flex items-center justify-center">
-            <div className="inline-flex items-center gap-1.5">
-              <OriasButton
-                variant="outline"
-                size="icon"
-                iconId="chevron-left"
-                iconVariant="mono"
-                disabled={pageNumber <= 1}
-                onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
-                aria-label="Halaman sebelumnya"
-                className="!w-9 !h-9"
+        <OriasPlaygroundCard
+          title="04. Paginasi Kristal"
+          testId="nav-pagination-playground"
+          headerAction={
+            <div className="flex items-center gap-2">
+              <OriasTabs
+                ariaLabel="Jumlah halaman demo paginasi"
+                value={totalPageMode}
+                onChange={(next) => {
+                  setTotalPageMode(next);
+                  setPageNumber((p) => Math.min(p, next === '5' ? 5 : 12));
+                }}
+                size="xs"
+                tabs={[
+                  { id: '5', label: '5 Hal' },
+                  { id: '12', label: '12 Hal' },
+                ]}
               />
-              {[1, 2, 3, 4, 5].map((num) => (
-                <OriasButton
-                  key={num}
-                  variant={pageNumber === num ? 'primary' : 'outline'}
-                  size="icon"
-                  onClick={() => setPageNumber(num)}
-                  aria-label={`Halaman ${num}`}
-                  aria-current={pageNumber === num ? 'page' : undefined}
-                  className="!w-9 !h-9 font-mono text-xs tabular-nums"
-                >
-                  {num}
-                </OriasButton>
-              ))}
-              <OriasButton
-                variant="outline"
-                size="icon"
-                iconId="chevron-right"
-                iconVariant="mono"
-                disabled={pageNumber >= 5}
-                onClick={() => setPageNumber((p) => Math.min(5, p + 1))}
-                aria-label="Halaman berikutnya"
-                className="!w-9 !h-9"
-              />
+              <span
+                data-testid="demo-pagination-readout"
+                className="font-mono text-xs text-[#545A6E] tabular-nums"
+              >
+                Hal {pageNumber} / {totalPages}
+              </span>
             </div>
-          </div>
-        </div>
-      </section>
+          }
+          bodyClassName="flex items-center justify-center"
+        >
+          <OriasPagination
+            page={pageNumber}
+            totalPages={totalPages}
+            onPageChange={setPageNumber}
+            ariaLabel="Demo paginasi kristal Orias"
+            testId="demo-pagination"
+          />
+        </OriasPlaygroundCard>
+      </div>
 
       {/* 4. Code Block */}
       <section className="space-y-3">

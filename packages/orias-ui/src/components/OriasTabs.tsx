@@ -7,6 +7,7 @@ import {
 } from 'react';
 import {
   calculateSlingshotBridge,
+  computeTargetTabScrollLeft,
   getTabDirection,
   type SlingshotBridge,
 } from '../tokens/tabPhysics';
@@ -52,6 +53,7 @@ export function OriasTabs<T extends string>({
   className = '',
   onTelemetry,
 }: OriasTabsProps<T>) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const prevBoxRef = useRef<IndicatorBox | null>(null);
@@ -153,6 +155,21 @@ export function OriasTabs<T extends string>({
   }, [value, speedMultiplier]);
 
   useEffect(() => {
+    const scrollEl = scrollContainerRef.current;
+    const activeBtn = buttonRefs.current[value];
+    if (!scrollEl || !activeBtn || fullWidth || wrap) return;
+    if (scrollEl.scrollWidth <= scrollEl.clientWidth + 1) return;
+
+    const targetLeft = computeTargetTabScrollLeft(
+      activeBtn.offsetLeft,
+      activeBtn.offsetWidth,
+      scrollEl.clientWidth,
+      scrollEl.scrollWidth
+    );
+    scrollEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [value, fullWidth, wrap]);
+
+  useEffect(() => {
     const node = containerRef.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(() => {
@@ -204,19 +221,21 @@ export function OriasTabs<T extends string>({
 
   const showChromaticTrails = phase !== 'idle' && trailBox !== null;
 
-  return (
+  const isScrollableRow = !fullWidth && !wrap;
+
+  const trackContent = (
     <div
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
       data-slingshot-phase={phase}
-      className={`relative p-1.5 rounded-[14px] bg-[#EAEFF7]/90 border border-[#D4DBE6] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)] gap-1 ${
-        fullWidth
-          ? 'grid w-full'
-          : wrap
-          ? 'inline-flex flex-wrap items-center'
-          : 'inline-flex items-center'
-      } ${className}`}
+      className={
+        isScrollableRow
+          ? 'relative p-1.5 gap-1 inline-flex items-center shrink-0'
+          : `relative p-1.5 rounded-[14px] bg-[#EAEFF7]/90 border border-[#D4DBE6] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)] gap-1 max-w-full ${
+              fullWidth ? 'grid w-full' : 'inline-flex flex-wrap items-center'
+            } ${className}`
+      }
       style={
         fullWidth
           ? { gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }
@@ -348,7 +367,7 @@ export function OriasTabs<T extends string>({
             onClick={() => handleSelect(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={`relative z-10 ${paddingClass} rounded-[10px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer border border-transparent ${
-              fullWidth ? 'w-full text-center' : ''
+              fullWidth ? 'w-full text-center' : 'shrink-0'
             } ${mono ? 'font-mono' : ''} ${uppercase ? 'uppercase' : ''} ${
               isActive
                 ? 'text-[#1A1429]'
@@ -361,6 +380,19 @@ export function OriasTabs<T extends string>({
       })}
     </div>
   );
+
+  if (isScrollableRow) {
+    return (
+      <div
+        ref={scrollContainerRef}
+        className={`inline-flex max-w-full overflow-x-auto orias-no-scrollbar rounded-[14px] bg-[#EAEFF7]/90 border border-[#D4DBE6] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)] ${className}`}
+      >
+        {trackContent}
+      </div>
+    );
+  }
+
+  return trackContent;
 }
 
 interface OriasTabPanelProps {

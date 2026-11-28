@@ -23,6 +23,9 @@ export * from './components/OriasMobileDock';
 export * from './components/OriasModal';
 export * from './components/OriasNotification';
 export * from './components/OriasPageStage';
+export * from './components/OriasPagination';
+export * from './components/OriasPlaygroundCard';
+export * from './components/OriasProductCard';
 export * from './components/OriasRadio';
 export * from './components/OriasSideNavigation';
 export * from './components/OriasSparkline';
@@ -30,10 +33,12 @@ export * from './components/OriasSwitchMenu';
 export * from './components/OriasTabs';
 export * from './components/OriasToggle';
 
-// Design Tokens, Color Contrast, Motion Physics, Chart/Calendar Math & Scroll Utilities
+// Design Tokens, Color Contrast, Motion Physics, Chart/Calendar/Pagination/Product Math & Scroll Utilities
 export * from './tokens/calendarUtils';
 export * from './tokens/chartUtils';
 export * from './tokens/designTokens';
+export * from './tokens/paginationUtils';
+export * from './tokens/productCardUtils';
 export * from './tokens/tabPhysics';
 export * from './tokens/scrollReveal';
 export * from './tokens/navigationUtils';

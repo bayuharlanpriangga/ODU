@@ -18,7 +18,7 @@ const TONE_META: Record<
     iconVariant: 'duotone-ice' | 'duotone-purple' | 'citrine-accent' | 'mono';
     bgClass: string;
     borderStyle: string;
-    wandGradient: string;
+    progressGradient: string;
     badgeText: string;
     badgeBg: string;
   }
@@ -28,7 +28,7 @@ const TONE_META: Record<
     iconVariant: 'duotone-ice',
     bgClass: 'bg-gradient-to-r from-[#F0F8FF] via-[#FFFFFF] to-[#F5FAFF]',
     borderStyle: '#93D2FF',
-    wandGradient: 'linear-gradient(180deg, #49A6F2 0%, #93D2FF 100%)',
+    progressGradient: 'linear-gradient(90deg, #49A6F2 0%, #93D2FF 100%)',
     badgeText: 'text-[#0A549E]',
     badgeBg: 'bg-[#E5F4FF]',
   },
@@ -37,7 +37,7 @@ const TONE_META: Record<
     iconVariant: 'duotone-purple',
     bgClass: 'bg-gradient-to-r from-[#F5F0FF] via-[#F4FAFF] to-[#FFFCE8]',
     borderStyle: '#7B57E8',
-    wandGradient: 'var(--orias-scrollbar-gradient-y)',
+    progressGradient: 'var(--orias-scrollbar-gradient-x)',
     badgeText: 'text-[#5227CC]',
     badgeBg: 'bg-[#EFEAFE]',
   },
@@ -46,7 +46,7 @@ const TONE_META: Record<
     iconVariant: 'citrine-accent',
     bgClass: 'bg-gradient-to-r from-[#FFFBE3] via-[#FFFFFF] to-[#FFFDF2]',
     borderStyle: '#F2BE00',
-    wandGradient: 'linear-gradient(180deg, #FFD426 0%, #E5B800 100%)',
+    progressGradient: 'linear-gradient(90deg, #FFD426 0%, #E5B800 100%)',
     badgeText: 'text-[#8F6E00]',
     badgeBg: 'bg-[#FFF5C2]',
   },
@@ -55,7 +55,7 @@ const TONE_META: Record<
     iconVariant: 'mono',
     bgClass: 'bg-gradient-to-r from-[#FFF1F4] via-[#FFFFFF] to-[#FFF7F9]',
     borderStyle: '#FB7185',
-    wandGradient: 'linear-gradient(180deg, #E11D48 0%, #FB7185 100%)',
+    progressGradient: 'linear-gradient(90deg, #E11D48 0%, #FB7185 100%)',
     badgeText: 'text-[#BE123C]',
     badgeBg: 'bg-[#FFE4E9]',
   },
@@ -90,15 +90,8 @@ export function OriasBanner({
       role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'}
       data-testid={testId}
       style={{ borderColor: meta.borderStyle }}
-      className={`relative rounded-[16px] border-[1.5px] ${meta.bgClass} pl-5 pr-4 py-3.5 shadow-[0_3px_0_rgba(147,210,255,0.34),0_12px_24px_-16px_rgba(82,39,204,0.2)] flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-3.5 transition-all duration-200`}
+      className={`relative rounded-[16px] border-[1.5px] ${meta.bgClass} px-4 py-3.5 shadow-[0_3px_0_rgba(147,210,255,0.34),0_12px_24px_-16px_rgba(82,39,204,0.2)] flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-3.5 transition-all duration-200`}
     >
-      {/* Left Luminous Vertical Wand Bar */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-2 top-2.5 bottom-2.5 w-1 rounded-full"
-        style={{ background: meta.wandGradient }}
-      />
-
       <div className="flex items-start gap-3 min-w-0">
         <span
           className={`w-9 h-9 rounded-[11px] ${meta.badgeBg} inline-flex items-center justify-center shrink-0 mt-0.5`}
@@ -208,10 +201,7 @@ export function OriasToastViewport({ toasts, onDismiss }: OriasToastViewportProp
               className="orias-toast-progress pointer-events-none absolute bottom-0 left-0 right-0 h-[3px]"
               style={
                 {
-                  background:
-                    toast.tone === 'success'
-                      ? 'var(--orias-scrollbar-gradient-x)'
-                      : meta.wandGradient,
+                  background: meta.progressGradient,
                   '--toast-duration': `${duration}ms`,
                 } as CSSProperties
               }

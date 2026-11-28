@@ -3,6 +3,7 @@ import { CodeBlock } from '../components/CodeBlock';
 import {
   OriasCalendar,
   OriasDatePicker,
+  OriasPlaygroundCard,
   OriasTabs,
   createCalendarDate,
   formatOriasDate,
@@ -184,17 +185,12 @@ export function CalendarPage() {
   return (
     <div className="space-y-10">
       {/* 01. Interactive Orias Crystal Calendar */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2] flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#1A1429]">
-              01. Kalender Kristal Interaktif (Tunggal &amp; Rentang)
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Tanggal aktif bersinar Ungu Royal dengan bintang sitrin di sudutnya, rentang dihubungkan pita Biru Ice, serta klik nama bulan/tahun untuk melompat cepat.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
+      <OriasPlaygroundCard
+        title="01. Kalender Kristal Interaktif (Tunggal & Rentang)"
+        description="Tanggal aktif bersinar Ungu Royal dengan bintang sitrin di sudutnya, rentang dihubungkan pita Biru Ice, serta klik nama bulan/tahun untuk melompat cepat."
+        testId="calendar-main-playground"
+        headerAction={
+          <>
             <OriasTabs
               ariaLabel="Mode seleksi kalender"
               value={calMode}
@@ -215,10 +211,10 @@ export function CalendarPage() {
                 { id: 'sun', label: 'Mulai Minggu' },
               ]}
             />
-          </div>
-        </div>
-
-        <div className="p-6 bg-[#F4F5F8] grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-6 items-start">
+          </>
+        }
+        bodyClassName="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-6 items-start"
+      >
           {/* Crystal Calendar */}
           <div className="flex justify-center lg:justify-start">
             <OriasCalendar
@@ -292,49 +288,42 @@ export function CalendarPage() {
               )}
             </div>
           </div>
-        </div>
-      </section>
+      </OriasPlaygroundCard>
 
       {/* 02. Floating DatePicker Inputs */}
-      <section className="orias-card-prism overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E9ECF2]">
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            02. Input Pemilih Tanggal (OriasDatePicker)
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Pemicu kristal mengambang yang membuka kalender melalui portal aman di atas layar, lengkap dengan pintasan rentang cepat untuk filter dashboard.
+      <OriasPlaygroundCard
+        title="02. Input Pemilih Tanggal (OriasDatePicker)"
+        description="Pemicu kristal mengambang yang membuka kalender melalui portal aman di atas layar, lengkap dengan pintasan rentang cepat untuk filter dashboard."
+        testId="calendar-datepicker-playground"
+        bodyClassName="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"
+      >
+        <div className="space-y-2">
+          <OriasDatePicker
+            label="Tanggal Tunggal (Jadwal Rilis)"
+            mode="single"
+            value={pickerDate}
+            onChange={setPickerDate}
+            events={demoSchedule}
+            testId="demo-single-datepicker"
+          />
+          <p className="text-xs text-[#545A6E] tabular-nums">
+            Nilai aktif: <strong className="text-[#1A1429]">{pickerDate ? formatOriasDate(pickerDate, 'long') : '—'}</strong>
           </p>
         </div>
 
-        <div className="p-6 bg-[#F4F5F8] grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div className="space-y-2">
-            <OriasDatePicker
-              label="Tanggal Tunggal (Jadwal Rilis)"
-              mode="single"
-              value={pickerDate}
-              onChange={setPickerDate}
-              events={demoSchedule}
-              testId="demo-single-datepicker"
-            />
-            <p className="text-xs text-[#545A6E] tabular-nums">
-              Nilai aktif: <strong className="text-[#1A1429]">{pickerDate ? formatOriasDate(pickerDate, 'long') : '—'}</strong>
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <OriasDatePicker
-              label="Rentang Tanggal Analitik (dengan Pintasan Cepat)"
-              mode="range"
-              rangeValue={pickerRange}
-              onRangeChange={setPickerRange}
-              testId="demo-range-datepicker"
-            />
-            <p className="text-xs text-[#545A6E] tabular-nums">
-              Periode aktif: <strong className="text-[#5227CC]">{formatOriasDateRange(pickerRange) || '—'}</strong>
-            </p>
-          </div>
+        <div className="space-y-2">
+          <OriasDatePicker
+            label="Rentang Tanggal Analitik (dengan Pintasan Cepat)"
+            mode="range"
+            rangeValue={pickerRange}
+            onRangeChange={setPickerRange}
+            testId="demo-range-datepicker"
+          />
+          <p className="text-xs text-[#545A6E] tabular-nums">
+            Periode aktif: <strong className="text-[#5227CC]">{formatOriasDateRange(pickerRange) || '—'}</strong>
+          </p>
         </div>
-      </section>
+      </OriasPlaygroundCard>
 
       {/* Code Block */}
       <section className="space-y-3">

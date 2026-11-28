@@ -71,7 +71,7 @@ const NOTIFICATION_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Notifikasi',
-    title: 'OriasNotification.css — Toast Kristal & Banner Bilah Sihir',
+    title: 'OriasNotification.css — Toast & Banner Kristal Orias',
     code: `/* Toast Mengambang memakai Bingkai Kristal 4 Warna Orias */
 .orias-toast-card {
   border-radius: 16px;
@@ -82,11 +82,13 @@ const NOTIFICATION_CODE_TABS = [
   box-shadow: 0 3px 0 rgba(147, 210, 255, 0.4), 0 18px 34px -16px rgba(82, 39, 204, 0.25);
 }
 
-/* Bilah Penanda Vertikal di Sisi Kiri Banner */
-.orias-banner-wand {
-  width: 4px;
-  border-radius: 9999px;
-  background: var(--orias-scrollbar-gradient-y);
+/* Banner Status Kristal Bersih tanpa Garis Sisi */
+.orias-banner-card {
+  border-radius: 16px;
+  border: 1.5px solid #7B57E8;
+  padding: 14px 16px;
+  background: linear-gradient(90deg, #F5F0FF 0%, #F4FAFF 54%, #FFFCE8 100%);
+  box-shadow: 0 3px 0 rgba(147, 210, 255, 0.34), 0 12px 24px -16px rgba(82, 39, 204, 0.2);
 }`,
   },
   {
