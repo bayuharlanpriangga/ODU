@@ -1,7 +1,7 @@
 {
   "name": "@bayuharlanpriangga/orias-ui",
-  "version": "1.2.0",
-  "description": "Orias UI Component Library & Design System — Putih Perak, Biru Ice, Ungu Royal, dan Kuning Cerah.",
+  "version": "1.2.1",
+  "description": "Orias UI Component Library & Design System",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
