@@ -1,6 +1,6 @@
 # Orias UI (`@bayuharlanpriangga/orias-ui`)
 
-Library komponen UI React + TypeScript berbasis sistem desain **Orias** bergaya magis & playful — lengkap dengan komponen tombol, kontrol formulir, kartu KPI & produk e-commerce, navigasi desktop & mobile, paginasi, tab magis, portal dropdown, modal, notifikasi, loading halaman & progress aksi, visualisasi chart, kalender, ikon kinetik, serta token desain siap pakai.
+Library komponen UI React + TypeScript berbasis sistem desain **Orias** bergaya magis & playful — lengkap dengan panggung Home Dunia Fantasi & tongkat sihir interaktif, komponen tombol, kontrol formulir, kartu KPI & produk e-commerce, navigasi desktop & mobile, paginasi, tab magis, portal dropdown, modal biasa & buku panduan Grimoire 3D, notifikasi, loading halaman & progress aksi, visualisasi chart & Birth Chart Astrologi, kalender, 78 kartu Tarot Arcana 3D, ikon garis bersih & 27 ikon Astrologi, serta token desain siap pakai.
 
 - **React**: `>= 18.0.0` (mendukung React 18 & 19)
 - **TypeScript**: deklarasi tipe `.d.ts` bawaan lengkap
@@ -259,6 +259,60 @@ export function AnalyticsStatus({ progress }: { progress: number }) {
 }
 ```
 
+### Contoh 4 — Kartu Tarot 3D, Ikon Astrologi & Birth Chart
+
+```tsx
+import {
+  OriasAstrologyIcon,
+  OriasBirthChart,
+  OriasTarotCard,
+  drawRandomTarotCards,
+} from '@bayuharlanpriangga/orias-ui';
+
+export function MetaphysicsShowcase() {
+  const spread = drawRandomTarotCards(3, { allowReversed: true });
+
+  return (
+    <div className="space-y-8">
+      {/* 3 Kartu Tarot 3D Interaktif */}
+      <div className="flex flex-wrap gap-4">
+        {spread.map((item) => (
+          <OriasTarotCard
+            key={item.card.id}
+            card={item.card}
+            reversed={item.reversed}
+            defaultFaceDown
+            flippable
+          />
+        ))}
+      </div>
+
+      {/* Ikon Planet & Zodiak (default garis bersih, terisi saat active) */}
+      <div className="flex items-center gap-3">
+        <OriasAstrologyIcon id="mercury" size={24} />
+        <OriasAstrologyIcon id="chiron" size={24} active />
+        <OriasAstrologyIcon id="leo" size={24} active />
+      </div>
+
+      {/* Diagram Birth Chart Bulat Interaktif */}
+      <OriasBirthChart
+        ascendant={132.4}
+        midheaven={38.2}
+        placements={[
+          { id: 'sun', longitude: 344.6 },
+          { id: 'moon', longitude: 196.2 },
+          { id: 'mercury', longitude: 332.8, retrograde: true },
+          { id: 'north-node', longitude: 22.7 },
+          { id: 'chiron', longitude: 18.2 },
+          { id: 'lilith', longitude: 148.9 },
+          { id: 'fortune', longitude: 280.8 },
+        ]}
+      />
+    </div>
+  );
+}
+```
+
 ---
 
 ## Daftar Komponen & Hook
@@ -310,8 +364,11 @@ export function AnalyticsStatus({ progress }: { progress: number }) {
 | `OriasBarChart` | Diagram batang kristal (`mode: 'grouped' | 'stacked'`) dengan animasi naik bertahap & tooltip. |
 | `OriasDonutChart` | Diagram donat distribusi interaktif dengan pembacaan persentase di pusat cincin. |
 | `OriasSparkline` | Kurva tren mini untuk baris metrik KPI & tabel analitik. |
+| `OriasBirthChart` | Diagram Birth Chart Astrologi bulat interaktif: cincin 12 Zodiak berwarna elemen, 12 Rumah + sumbu AC/DC/MC/IC, penempatan planet anti-tumpuk memakai `OriasAstrologyIcon`, jaring aspek otomatis (`computeBirthChartAspects`), & sorotan interaktif. |
 | `OriasCalendar` & `OriasDatePicker` | Kalender & pemilih tanggal kristal (pilihan tunggal, rentang pita Biru Ice, penanda agenda, pintasan cepat). |
-| `OriasAnimatedIcon`, `OriasIcon`, `useIconBursts` | 24+ ikon vektor *Astral Crystal Offset* dengan 5 profil animasi kinetik saat diklik. |
+| `OriasTarotCard`, `OriasTarotArtwork`, `OriasTarotCardBack` | Pustaka lengkap 78 kartu Tarot bergaya magis-playful Orias (22 Major Arcana + 56 Minor Arcana elemen Pentacles, Swords, Cups, Wands) lengkap dengan flip 3D, motif belakang Grimoire, posisi tegak/terbalik, serta utilitas `ORIAS_TAROT_DECK`, `getMinorArcanaBySuit`, & `drawRandomTarotCards`. |
+| `OriasSvgIcon`, `OriasAnimatedIcon`, `OriasIconBurstStage`, `useIconBursts` | 24+ ikon vektor garis bersih Orias (isian muncul rapi hanya saat `active={true}`) dengan 5 profil animasi kinetik & percikan bintang saat diklik. |
+| `OriasAstrologyIcon`, `OriasAnimatedAstrologyIcon` | 27 ikon Astrologi garis bersih dengan animasi klik kinetik seragam (`OriasIconBurstStage`) & state `active`: 15 Planet/Titik (`sun`–`pluto`, `north-node`, `south-node`, `chiron`, `lilith`, `fortune`) dan 12 Tanda Zodiak (`aries`–`pisces`) berwarna otomatis sesuai elemen (Api, Bumi, Udara, Air). |
 | `OriasCodeBlock` | Panel blok kode murni berkanvas Perak-Ice cerah dengan pita prisma 4 warna, nomor baris, & tombol salin kinetik. |
 
 ---
@@ -324,6 +381,8 @@ export function AnalyticsStatus({ progress }: { progress: number }) {
 - **Aksi**: `plus-chamfer`, `sliders`, `copy`, `download`, `search`, `spark-prism`, `spark-magic`, `play`, `reset`, `swap`, `close`
 - **Data & SaaS**: `chart-bar`, `database`, `users`, `billing`, `shield`, `terminal`, `calendar`, `table-grid`, `sort`
 - **Status**: `check-bezel`, `alert-chamfer`, `info-prism`, `clock`, `bell`, `lock`
+- **Astrologi — Planet & Titik (`OriasAstrologyIcon`)**: `sun`, `moon`, `mercury`, `venus`, `mars`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, `north-node`, `south-node`, `chiron`, `lilith`, `fortune`
+- **Astrologi — Tanda Zodiak (`OriasAstrologyIcon`)**: `aries`, `taurus`, `gemini`, `cancer`, `leo`, `virgo`, `libra`, `scorpio`, `sagittarius`, `capricorn`, `aquarius`, `pisces`
 
 ---
 
@@ -333,7 +392,8 @@ Seluruh token inti tersedia sebagai CSS Custom Properties maupun ekspor TypeScri
 
 - **Warna & Kontras WCAG**: `COLOR_FAMILIES`, `ALL_COLOR_TOKENS`, `hexToRgb`, `calculateRelativeLuminance`, `calculateContrastRatio`, `getWcagRating`
 - **Tipografi & Motion**: `TYPE_SCALE`, `MOTION_TOKENS`, `getMotionTokenCss`
-- **Ikon**: `ICON_CATALOG`, `filterIcons`, `ICON_KINETIC_PROFILES`, `getIconKineticProfile`
+- **Ikon & Astrologi**: `ICON_CATALOG`, `filterIcons`, `ICON_KINETIC_PROFILES`, `getIconKineticProfile`, `ORIAS_ASTROLOGY_PLANETS`, `ORIAS_ASTROLOGY_SIGNS`, `ORIAS_ASTROLOGY_ICONS`, `ASTROLOGY_ELEMENT_META`, `getZodiacSignsByElement`, `getAstrologyKineticProfile`
+- **Tarot & Birth Chart**: `ORIAS_TAROT_DECK`, `ORIAS_MAJOR_ARCANA`, `ORIAS_MINOR_ARCANA`, `TAROT_SUIT_META`, `getMinorArcanaBySuit`, `drawRandomTarotCards`, `longitudeToSignDegree`, `resolvePlanetLayouts`, `computeBirthChartAspects`
 - **Utilitas Komponen**: `calendarUtils`, `chartUtils`, `navigationUtils`, `paginationUtils`, `productCardUtils`, `scrollReveal`, `tabPhysics`
 
 | Keluarga Warna | Variabel CSS Utama | Kode Hex |

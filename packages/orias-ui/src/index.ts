@@ -6,7 +6,9 @@
 // Core UI Components & Hooks
 export * from './components/OriasActionMenu';
 export * from './components/OriasAreaChart';
+export * from './components/OriasAstrologyIcon';
 export * from './components/OriasBarChart';
+export * from './components/OriasBirthChart';
 export * from './components/OriasButton';
 export * from './components/OriasCalendar';
 export * from './components/OriasCard';
@@ -35,14 +37,19 @@ export * from './components/OriasSideNavigation';
 export * from './components/OriasSparkline';
 export * from './components/OriasSwitchMenu';
 export * from './components/OriasTabs';
+export * from './components/OriasTarotArtwork';
+export * from './components/OriasTarotCard';
 export * from './components/OriasToggle';
 
 // Design Tokens, Color Contrast, Motion Physics, Chart/Calendar/Pagination/Product Math & Scroll Utilities
+export * from './tokens/astrologyIcons';
+export * from './tokens/birthChartUtils';
 export * from './tokens/calendarUtils';
 export * from './tokens/chartUtils';
 export * from './tokens/designTokens';
 export * from './tokens/paginationUtils';
 export * from './tokens/productCardUtils';
 export * from './tokens/tabPhysics';
+export * from './tokens/tarotDeck';
 export * from './tokens/scrollReveal';
 export * from './tokens/navigationUtils';

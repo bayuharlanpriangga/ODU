@@ -4,14 +4,16 @@ import { Diagram } from './Diagram';
 import { Batang } from './Batang';
 import { Donut } from './Donut';
 import { Sparkline } from './Sparkline';
+import { Astrology } from './Astrology';
 
-type ChartSubPage = 'diagram' | 'batang' | 'donut' | 'sparkline';
+type ChartSubPage = 'diagram' | 'batang' | 'donut' | 'sparkline' | 'astrology';
 
 const CHART_SUBPAGE_TABS: readonly { id: ChartSubPage; label: string }[] = [
   { id: 'diagram', label: 'Diagram' },
   { id: 'batang', label: 'Batang' },
   { id: 'donut', label: 'Donut' },
   { id: 'sparkline', label: 'Sparkline' },
+  { id: 'astrology', label: 'Astrology' },
 ];
 
 export function ChartsPage() {
@@ -49,8 +51,10 @@ export function ChartsPage() {
           <Batang />
         ) : activeSubPage === 'donut' ? (
           <Donut />
-        ) : (
+        ) : activeSubPage === 'sparkline' ? (
           <Sparkline />
+        ) : (
+          <Astrology />
         )}
       </OriasTabPanel>
     </div>

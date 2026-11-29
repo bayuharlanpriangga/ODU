@@ -15,7 +15,8 @@ export type DocPageId =
   | 'notifications'
   | 'loading'
   | 'charts'
-  | 'calendar';
+  | 'calendar'
+  | 'tarot';
 
 export interface DocPageMeta {
   id: DocPageId;
@@ -70,8 +71,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Ikonografi',
     shortTitle: 'Ikon',
     description:
-      'Pustaka ikon Astral Crystal Offset bergaya magis & playful lengkap dengan animasi klik interaktif dan salin kode SVG/JSX.',
-    keywords: ['ikon', 'icon', 'svg', 'duotone', 'astral', 'simbol', 'grafis', 'animasi'],
+      'Pustaka ikon Astral Crystal Offset & 27 ikon Astrologi (Planet, North/South Node, Chiron, Lilith, Fortune, serta 12 Tanda Zodiak berwarna elemen).',
+    keywords: ['ikon', 'icon', 'svg', 'duotone', 'astral', 'simbol', 'grafis', 'animasi', 'astrologi', 'planet', 'zodiak', 'aries', 'leo', 'mercury', 'chiron', 'lilith', 'fortune', 'north node'],
   },
   {
     id: 'buttons',
@@ -160,8 +161,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Chart & Diagram',
     shortTitle: 'Chart',
     description:
-      'Komponen visualisasi data bergaya kristal 4 warna Orias untuk dashboard & analitik: diagram area, batang grup/tumpuk, donat distribusi, dan sparkline.',
-    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline'],
+      'Komponen visualisasi data bergaya kristal 4 warna Orias untuk dashboard & analitik: diagram area, batang grup/tumpuk, donat distribusi, sparkline, dan birth chart astrologi.',
+    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline', 'astrology', 'astrologi', 'birthchart', 'birth chart', 'natal', 'zodiak'],
   },
   {
     id: 'calendar',
@@ -171,6 +172,15 @@ export const DOC_PAGES: DocPageMeta[] = [
     description:
       'Komponen kalender kristal 4 warna Orias & DatePicker mengambang: pilihan tanggal tunggal, rentang pita Biru Ice, pemilih bulan/tahun cepat, penanda agenda, dan pintasan dashboard.',
     keywords: ['kalender', 'calendar', 'tanggal', 'date', 'datepicker', 'rentang', 'range', 'jadwal', 'agenda'],
+  },
+  {
+    id: 'tarot',
+    group: 'Komponen',
+    title: 'Tarot',
+    shortTitle: 'Tarot',
+    description:
+      'Pustaka lengkap 78 aset kartu Tarot Arcana (22 Major Arcana & 56 Minor Arcana per elemen Pentacles, Swords, Cups, dan Wands) bergaya kristal magis & playful siap pakai.',
+    keywords: ['tarot', 'arcana', 'major', 'minor', 'pentacles', 'swords', 'cups', 'wands', 'kartu', 'ramalan', 'elemen'],
   },
 ];
 
@@ -196,6 +206,7 @@ export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   loading: 'loader',
   charts: 'chart-bar',
   calendar: 'calendar',
+  tarot: 'spark-magic',
 };
 
 export function searchDocPages(query: string): DocPageMeta[] {

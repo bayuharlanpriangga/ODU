@@ -459,6 +459,7 @@ export function OriasSideNavigation({
                               size={17}
                               strokeWidth={1.75}
                               variant={isActive ? 'duotone-purple' : 'duotone-ice'}
+                              active={isActive}
                               burstKey={bursts[`nav-${item.id}`] ?? 0}
                               compact
                             />
@@ -603,6 +604,7 @@ export function OriasSideNavigation({
                                 size={16}
                                 strokeWidth={1.75}
                                 variant={isActive ? 'duotone-purple' : 'duotone-ice'}
+                                active={isActive}
                                 burstKey={bursts[`nav-${item.id}`] ?? 0}
                                 compact
                               />

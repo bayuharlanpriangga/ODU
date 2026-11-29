@@ -16,6 +16,7 @@ import { NotificationsPage } from './pages/Notifications/Page';
 import { LoadingPage } from './pages/Loading/Page';
 import { ChartsPage } from './pages/Charts/Page';
 import { CalendarPage } from './pages/CalendarPage';
+import { TarotPage } from './pages/Tarot/Page';
 import { DOC_PAGES, type DocPageId } from './data/docPages';
 
 function readHashPage(): DocPageId {
@@ -80,6 +81,8 @@ export default function App() {
         return <ChartsPage />;
       case 'calendar':
         return <CalendarPage />;
+      case 'tarot':
+        return <TarotPage />;
       default:
         return (
           <OverviewPage
