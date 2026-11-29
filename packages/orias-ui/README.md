@@ -329,6 +329,7 @@ export function MetaphysicsShowcase() {
 | `OriasPageStage` & `useOriasScrollReveal` | Sapuan cahaya *Prism Portal Sweep* & animasi *Crystal Levitation* saat konten masuk layar. |
 | `OriasHomeStage`, `OriasMagicWandOverlay`, `OriasStickerWord`, `OriasChaosCard`, `OriasHomeHero`, `OriasBentoGrid`, `OriasBentoTile` | Template halaman utama Dunia Fantasi & Meja Sihir Orias: latar parallax scroll (awan kristal, astrolabe berputar, pulau melayang, bulan sabit, & konstelasi bintang), tongkat sihir interaktif di pojok (`showMagicWand`) yang memancarkan energi prisma 4 warna dan mengikis hanya bagian objek/teks yang tersentuh lalu pulih kembali, stiker kata 3D klik-goyang, kartu miring *draggable*, serta bento asimetris. |
 | `OriasPagination` | Paginasi kristal dengan ellipsis otomatis dan status halaman opsional. |
+| `OriasSearchBar` | Search bar khas Orias: default berupa tombol ikon kaca pembesar kristal, mengembang halus (*spring expand*) menjadi input prisma 4 warna saat diklik (`expandDirection: 'left' | 'right'`, `size: 'sm' | 'md'`, auto-focus & tutup dengan `Escape`). |
 
 ### Tombol, Kontrol & Input
 | Export | Kegunaan |
@@ -336,6 +337,7 @@ export function MetaphysicsShowcase() {
 | `OriasButton` | Tombol kristal kenyal 3D — 4 varian (`primary`, `ice`, `citrine`, `outline`) dan 4 ukuran (`sm`, `md`, `lg`, `icon`) dengan percikan bintang saat diklik, `loading`, dan `disabled`. |
 | `OriasToggle` | Sakelar bintang prisma dengan animasi *squish-stretch*, bintang Sitrin aktif, dan cincin halo. |
 | `OriasRadio` & `OriasRadioGroup` | Tombol radio kristal (`variant: 'card' | 'inline'`) dengan pop bintang Sitrin dan cincin halo Biru Ice. |
+| `OriasCheckbox` & `OriasCheckboxGroup` | Checkbox kristal seragam dengan `OriasTable` (`variant: 'inline' | 'card'`, `size: 'sm' | 'md'`, dukungan `indeterminate` & multi-pilih). |
 | `OriasInput` | Input fokus border gradien 4 warna + bintang sudut aktif. |
 | `OriasDropDown` | Dropdown kristal berportal (`document.body`), auto-flip atas/bawah, kaskade opsi, swatch warna & ikon. |
 | `OriasActionMenu` | Menu aksi konteks berportal dengan ikon, deskripsi, dan kaskade opsi. |
@@ -365,11 +367,16 @@ export function MetaphysicsShowcase() {
 | `OriasDonutChart` | Diagram donat distribusi interaktif dengan pembacaan persentase di pusat cincin. |
 | `OriasSparkline` | Kurva tren mini untuk baris metrik KPI & tabel analitik. |
 | `OriasBirthChart` | Diagram Birth Chart Astrologi bulat interaktif: cincin 12 Zodiak berwarna elemen, 12 Rumah + sumbu AC/DC/MC/IC, penempatan planet anti-tumpuk memakai `OriasAstrologyIcon`, jaring aspek otomatis (`computeBirthChartAspects`), & sorotan interaktif. |
+| `OriasTable` & `OriasTableBadge` | Tabel data bergaya buku kristal fantasi 4 warna: mahkota pita prisma, header buram *sticky*, sorting kolom, pencarian, seleksi baris checkbox kristal, pengatur kepadatan (`compact`/`comfortable`/`spacious`), state shimmer loading & kosong, serta paginasi bawaan. |
 | `OriasCalendar` & `OriasDatePicker` | Kalender & pemilih tanggal kristal (pilihan tunggal, rentang pita Biru Ice, penanda agenda, pintasan cepat). |
-| `OriasTarotCard`, `OriasTarotArtwork`, `OriasTarotCardBack` | Pustaka lengkap 78 kartu Tarot bergaya magis-playful Orias (22 Major Arcana + 56 Minor Arcana elemen Pentacles, Swords, Cups, Wands) lengkap dengan flip 3D, motif belakang Grimoire, posisi tegak/terbalik, serta utilitas `ORIAS_TAROT_DECK`, `getMinorArcanaBySuit`, & `drawRandomTarotCards`. |
+| `OriasTimeDial` & `OriasTimePicker` | Pemilih waktu bergaya **Celestial Chrono-Dial** (astrolabe jam bundar interaktif berjarum bintang Sitrin, banner fase langit dinamis *Fajar/Siang/Senja/Malam*, cincin ganda 24j & mode 12j AM/PM, presisi 1 menit, serta ketik cepat `JJ:MM`). |
+| `OriasTarotCard`, `OriasTarotArtwork`, `OriasTarotCardBack` | Pustaka lengkap 78 kartu Tarot bergaya magis-playful Orias (22 Tarot Mayor + 56 Tarot Minor elemen Pentacles, Swords, Cups, Wands) lengkap dengan flip 3D, motif belakang Grimoire, posisi tegak/terbalik, serta utilitas `ORIAS_TAROT_DECK`, `getMinorArcanaBySuit`, & `drawRandomTarotCards`. |
+| `OriasTzolkinNawalCard`, `OriasTzolkinCastleCard`, `OriasTzolkinNawalArtwork`, `OriasTzolkinCastleArtwork` | Pustaka lengkap aset Tzolk'in bergaya magis-playful Orias dengan warna sesuai tipenya: 20 **Tzolkin Nawal** (kelompok Red, White, Blue, Yellow) & 5 **Tzolkin Castle** (Red, White, Blue, Yellow, Green) beserta katalog `ORIAS_TZOLKIN_NAWALS`, `ORIAS_TZOLKIN_CASTLES`, & `getTzolkinNawalsByColor`. |
 | `OriasSvgIcon`, `OriasAnimatedIcon`, `OriasIconBurstStage`, `useIconBursts` | 24+ ikon vektor garis bersih Orias (isian muncul rapi hanya saat `active={true}`) dengan 5 profil animasi kinetik & percikan bintang saat diklik. |
 | `OriasAstrologyIcon`, `OriasAnimatedAstrologyIcon` | 27 ikon Astrologi garis bersih dengan animasi klik kinetik seragam (`OriasIconBurstStage`) & state `active`: 15 Planet/Titik (`sun`–`pluto`, `north-node`, `south-node`, `chiron`, `lilith`, `fortune`) dan 12 Tanda Zodiak (`aries`–`pisces`) berwarna otomatis sesuai elemen (Api, Bumi, Udara, Air). |
 | `OriasCodeBlock` | Panel blok kode murni berkanvas Perak-Ice cerah dengan pita prisma 4 warna, nomor baris, & tombol salin kinetik. |
+| `OriasScanFrame` | Bingkai pemindai kasir POS (`mode: 'barcode' | 'qr'`) dengan 4 sudut prisma bernapas, sinar laser bintang 4 warna, segel sukses/gagal beranimasi, tombol flash/kamera/input SKU manual, serta slot `children` untuk stream `<video>` kamera asli. |
+| `OriasPinPad` | Layar & kartu enkripsi PIN keuangan (`length: 4 | 6`, `surface: 'card' | 'fullscreen'`) dengan soket bintang kristal 4 sudut, keypad 3D taktil berkilau, opsi `scrambleKeypad` anti-intip, dukungan penuh keyboard, animasi goyang salah, & perayaan buka brankas. |
 
 ---
 
@@ -393,8 +400,8 @@ Seluruh token inti tersedia sebagai CSS Custom Properties maupun ekspor TypeScri
 - **Warna & Kontras WCAG**: `COLOR_FAMILIES`, `ALL_COLOR_TOKENS`, `hexToRgb`, `calculateRelativeLuminance`, `calculateContrastRatio`, `getWcagRating`
 - **Tipografi & Motion**: `TYPE_SCALE`, `MOTION_TOKENS`, `getMotionTokenCss`
 - **Ikon & Astrologi**: `ICON_CATALOG`, `filterIcons`, `ICON_KINETIC_PROFILES`, `getIconKineticProfile`, `ORIAS_ASTROLOGY_PLANETS`, `ORIAS_ASTROLOGY_SIGNS`, `ORIAS_ASTROLOGY_ICONS`, `ASTROLOGY_ELEMENT_META`, `getZodiacSignsByElement`, `getAstrologyKineticProfile`
-- **Tarot & Birth Chart**: `ORIAS_TAROT_DECK`, `ORIAS_MAJOR_ARCANA`, `ORIAS_MINOR_ARCANA`, `TAROT_SUIT_META`, `getMinorArcanaBySuit`, `drawRandomTarotCards`, `longitudeToSignDegree`, `resolvePlanetLayouts`, `computeBirthChartAspects`
-- **Utilitas Komponen**: `calendarUtils`, `chartUtils`, `navigationUtils`, `paginationUtils`, `productCardUtils`, `scrollReveal`, `tabPhysics`
+- **Tarot, Tzolk'in & Birth Chart**: `ORIAS_TAROT_DECK`, `ORIAS_MAJOR_ARCANA`, `ORIAS_MINOR_ARCANA`, `TAROT_SUIT_META`, `getMinorArcanaBySuit`, `drawRandomTarotCards`, `ORIAS_TZOLKIN_NAWALS`, `ORIAS_TZOLKIN_CASTLES`, `TZOLKIN_COLOR_META`, `getTzolkinNawalsByColor`, `longitudeToSignDegree`, `resolvePlanetLayouts`, `computeBirthChartAspects`
+- **Utilitas Komponen**: `calendarUtils`, `timeUtils`, `tableUtils`, `securityScanUtils`, `chartUtils`, `navigationUtils`, `paginationUtils`, `productCardUtils`, `scrollReveal`, `tabPhysics`
 
 | Keluarga Warna | Variabel CSS Utama | Kode Hex |
 | :--- | :--- | :--- |

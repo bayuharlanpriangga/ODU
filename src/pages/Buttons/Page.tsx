@@ -3,13 +3,15 @@ import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
 import { Tombol } from './Tombol';
 import { Toggle } from './Toggle';
 import { Radio } from './Radio';
+import { CheckBox } from './CheckBox';
 
-type ButtonSubPage = 'tombol' | 'toggle' | 'radio';
+type ButtonSubPage = 'tombol' | 'toggle' | 'radio' | 'checkbox';
 
 const BUTTON_SUBPAGE_TABS: readonly { id: ButtonSubPage; label: string }[] = [
   { id: 'tombol', label: 'Tombol' },
   { id: 'toggle', label: 'Toggle' },
   { id: 'radio', label: 'Radio' },
+  { id: 'checkbox', label: 'CheckBox' },
 ];
 
 export function ButtonsPage() {
@@ -45,8 +47,10 @@ export function ButtonsPage() {
           <Tombol />
         ) : activeSubPage === 'toggle' ? (
           <Toggle />
-        ) : (
+        ) : activeSubPage === 'radio' ? (
           <Radio />
+        ) : (
+          <CheckBox />
         )}
       </OriasTabPanel>
     </div>

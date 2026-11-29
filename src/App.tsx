@@ -15,8 +15,10 @@ import { ModalPage } from './pages/Modals/Page';
 import { NotificationsPage } from './pages/Notifications/Page';
 import { LoadingPage } from './pages/Loading/Page';
 import { ChartsPage } from './pages/Charts/Page';
-import { CalendarPage } from './pages/CalendarPage';
-import { TarotPage } from './pages/Tarot/Page';
+import { DateTimePage } from './pages/DateTime/Page';
+import { TablePage } from './pages/TablePage';
+import { SecurityScanPage } from './pages/SecurityScan/Page';
+import { MetafisikaPage } from './pages/Metafisika/Page';
 import { DOC_PAGES, type DocPageId } from './data/docPages';
 
 function readHashPage(): DocPageId {
@@ -80,9 +82,13 @@ export default function App() {
       case 'charts':
         return <ChartsPage />;
       case 'calendar':
-        return <CalendarPage />;
-      case 'tarot':
-        return <TarotPage />;
+        return <DateTimePage />;
+      case 'table':
+        return <TablePage />;
+      case 'security-scan':
+        return <SecurityScanPage />;
+      case 'metafisika':
+        return <MetafisikaPage />;
       default:
         return (
           <OverviewPage

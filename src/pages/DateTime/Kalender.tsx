@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CodeBlock } from '../components/CodeBlock';
+import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasCalendar,
   OriasDatePicker,
@@ -100,7 +100,7 @@ export function DashboardDateFilters() {
   },
 ] as const;
 
-export function CalendarPage() {
+export function Kalender() {
   const today = useMemo(() => normalizeCalendarDate(new Date()), []);
 
   const [calMode, setCalMode] = useState<'single' | 'range'>('single');
@@ -117,7 +117,6 @@ export function CalendarPage() {
     end: today,
   });
 
-  // Grounded sample events distributed across distinct dates in the current month
   const demoSchedule = useMemo<DemoScheduleItem[]>(() => {
     const y = today.getFullYear();
     const m = today.getMonth();
@@ -183,11 +182,11 @@ export function CalendarPage() {
       : null;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 pb-12" data-testid="datetime-subpage-kalender">
       {/* 01. Interactive Orias Crystal Calendar */}
       <OriasPlaygroundCard
         title="01. Kalender Kristal Interaktif (Tunggal & Rentang)"
-        description="Tanggal aktif bersinar Ungu Royal dengan bintang sitrin di sudutnya, rentang dihubungkan pita Biru Ice, serta klik nama bulan/tahun untuk melompat cepat."
+        description="Tanggal aktif bersinar Ungu Royal dengan bintang sitrin di sudutnya, rentang dihubungkan pita gradien prisma, serta klik nama bulan/tahun untuk melompat cepat."
         testId="calendar-main-playground"
         headerAction={
           <>
@@ -215,79 +214,77 @@ export function CalendarPage() {
         }
         bodyClassName="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-6 items-start"
       >
-          {/* Crystal Calendar */}
-          <div className="flex justify-center lg:justify-start">
-            <OriasCalendar
-              mode={calMode}
-              value={selectedDate}
-              onChange={setSelectedDate}
-              rangeValue={selectedRange}
-              onRangeChange={setSelectedRange}
-              weekStartsOn={weekStart === 'mon' ? 1 : 0}
-              events={demoSchedule}
-              clearable
-              testId="demo-calendar"
-            />
-          </div>
+        <div className="flex justify-center lg:justify-start">
+          <OriasCalendar
+            mode={calMode}
+            value={selectedDate}
+            onChange={setSelectedDate}
+            rangeValue={selectedRange}
+            onRangeChange={setSelectedRange}
+            weekStartsOn={weekStart === 'mon' ? 1 : 0}
+            events={demoSchedule}
+            clearable
+            testId="demo-calendar"
+          />
+        </div>
 
-          {/* Live Readout & Agenda List (clean single-elevation surface) */}
-          <div className="bg-white border border-[#D4DBE6] rounded-[16px] p-5 space-y-4">
-            <div className="pb-4 border-b border-[#E9ECF2] flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <p className="text-xs font-medium text-[#545A6E]">
-                  {calMode === 'single' ? 'Tanggal Terpilih' : 'Rentang Terpilih'}
-                </p>
-                <p
-                  data-testid="calendar-selection-readout"
-                  className="mt-1 font-display text-lg font-bold text-[#1A1429]"
-                >
-                  {calMode === 'single'
-                    ? selectedDate
-                      ? formatOriasDate(selectedDate, 'long')
-                      : 'Belum ada tanggal dipilih'
-                    : formatOriasDateRange(selectedRange) || 'Pilih tanggal mulai & selesai'}
-                </p>
-              </div>
-              {calMode === 'range' && rangeDayCount !== null && (
-                <span className="font-mono text-xs font-semibold text-[#5227CC] tabular-nums">
-                  {rangeDayCount} hari
-                </span>
-              )}
-            </div>
-
+        <div className="bg-white border border-[#D4DBE6] rounded-[16px] p-5 space-y-4">
+          <div className="pb-4 border-b border-[#E9ECF2] flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold text-[#1A1429] mb-2">
-                Agenda pada Pilihan Ini ({matchingEvents.length})
+              <p className="text-xs font-medium text-[#545A6E]">
+                {calMode === 'single' ? 'Tanggal Terpilih' : 'Rentang Terpilih'}
               </p>
-
-              {matchingEvents.length === 0 ? (
-                <p className="text-xs text-[#646B82] py-4">
-                  Tidak ada agenda tercatat pada tanggal yang dipilih. Klik tanggal bertitik warna untuk melihat jadwal terkait.
-                </p>
-              ) : (
-                <div className="divide-y divide-[#E9ECF2]">
-                  {matchingEvents.map((ev, idx) => (
-                    <div
-                      key={`${ev.title}-${idx}`}
-                      className="py-3 flex items-center justify-between gap-4"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#1A1429] truncate">
-                          {ev.title}
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#545A6E] tabular-nums">
-                          {ev.category} · {formatOriasDate(ev.date, 'short')}
-                        </p>
-                      </div>
-                      <span className="font-mono text-xs font-semibold text-[#0A549E] shrink-0 tabular-nums">
-                        {ev.time}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <p
+                data-testid="calendar-selection-readout"
+                className="mt-1 font-display text-lg font-bold text-[#1A1429]"
+              >
+                {calMode === 'single'
+                  ? selectedDate
+                    ? formatOriasDate(selectedDate, 'long')
+                    : 'Belum ada tanggal dipilih'
+                  : formatOriasDateRange(selectedRange) || 'Pilih tanggal mulai & selesai'}
+              </p>
             </div>
+            {calMode === 'range' && rangeDayCount !== null && (
+              <span className="font-mono text-xs font-semibold text-[#5227CC] tabular-nums">
+                {rangeDayCount} hari
+              </span>
+            )}
           </div>
+
+          <div>
+            <p className="text-xs font-semibold text-[#1A1429] mb-2">
+              Agenda pada Pilihan Ini ({matchingEvents.length})
+            </p>
+
+            {matchingEvents.length === 0 ? (
+              <p className="text-xs text-[#646B82] py-4">
+                Tidak ada agenda tercatat pada tanggal yang dipilih. Klik tanggal bertitik warna untuk melihat jadwal terkait.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E9ECF2]">
+                {matchingEvents.map((ev, idx) => (
+                  <div
+                    key={`${ev.title}-${idx}`}
+                    className="py-3 flex items-center justify-between gap-4"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#1A1429] truncate">
+                        {ev.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#545A6E] tabular-nums">
+                        {ev.category} · {formatOriasDate(ev.date, 'short')}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-[#0A549E] shrink-0 tabular-nums">
+                      {ev.time}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
       </OriasPlaygroundCard>
 
       {/* 02. Floating DatePicker Inputs */}

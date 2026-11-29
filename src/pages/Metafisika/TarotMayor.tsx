@@ -15,7 +15,7 @@ const MAJOR_CODE_TABS = [
   {
     id: 'single',
     label: 'Kartu Tunggal',
-    title: 'TarotCardExample.tsx — Menampilkan Kartu Major Arcana 3D',
+    title: 'TarotCardExample.tsx — Menampilkan Kartu Tarot Mayor 3D',
     code: `import { OriasTarotCard } from '@bayuharlanpriangga/orias-ui';
 
 export function FeaturedStarCard() {
@@ -71,8 +71,8 @@ export function ThreeCardSpread() {
   },
   {
     id: 'catalog',
-    label: 'Data 22 Major',
-    title: 'majorCatalog.ts — Mengakses Katalog 22 Major Arcana',
+    label: 'Data 22 Mayor',
+    title: 'majorCatalog.ts — Mengakses Katalog 22 Tarot Mayor',
     code: `import {
   ORIAS_MAJOR_ARCANA,
   getTarotCardById,
@@ -81,7 +81,6 @@ export function ThreeCardSpread() {
 // Total 22 kartu (0 The Fool — XXI The World)
 console.log(ORIAS_MAJOR_ARCANA.length); // 22
 
-// Ambil kartu berdasarkan ID
 const sun = getTarotCardById('major-19');
 console.log(sun?.name, sun?.uprightMeaning);`,
   },
@@ -89,7 +88,7 @@ console.log(sun?.name, sun?.uprightMeaning);`,
 
 const SPREAD_POSITIONS = ['Masa Lalu', 'Masa Kini', 'Masa Depan'] as const;
 
-export function Major() {
+export function TarotMayor() {
   const [allFaceDown, setAllFaceDown] = useState(false);
   const [allReversed, setAllReversed] = useState(false);
   const [selectedCard, setSelectedCard] = useState<OriasTarotCardData | null>(null);
@@ -108,12 +107,11 @@ export function Major() {
   };
 
   return (
-    <div className="space-y-10 pb-12" data-testid="tarot-subpage-major">
-      {/* Interactive 3-Card Mini Reading Drawer */}
+    <div className="space-y-10 pb-12" data-testid="metafisika-subpage-tarot-mayor">
       {spread && (
         <OriasPlaygroundCard
           eyebrow="TEBARAN 3 KARTU · KLIK UNTUK MEMBUKA"
-          title="Ramalan Singkat Major Arcana"
+          title="Ramalan Singkat Tarot Mayor"
           description="Klik setiap kartu tertutup untuk membalik 3D dan melihat maknanya, atau tarik ulang tebaran baru."
           stageTone="ice"
           testId="tarot-major-spread-playground"
@@ -183,10 +181,9 @@ export function Major() {
         </OriasPlaygroundCard>
       )}
 
-      {/* 01. Complete 22 Major Arcana Gallery */}
       <OriasPlaygroundCard
-        eyebrow="MAJOR ARCANA · 22 ARKETIPE UTAMA (0 – XXI)"
-        title="01. Koleksi Lengkap 22 Kartu Major Arcana"
+        eyebrow="TAROT MAYOR · 22 ARKETIPE UTAMA (0 – XXI)"
+        title="01. Koleksi Lengkap 22 Kartu Tarot Mayor"
         description="Setiap kartu memiliki ilustrasi vektor kristal Orias tersendiri, sisi belakang Grimoire, serta dukungan posisi tegak & terbalik. Klik kartu mana saja untuk inspeksi besar dan salin kode JSX-nya."
         testId="tarot-major-gallery"
         padding="lg"
@@ -219,7 +216,7 @@ export function Major() {
             </OriasButton>
           </div>
         }
-        footer="Total 22 kartu Major Arcana (0 The Fool hingga XXI The World) — siap diimpor langsung dari @bayuharlanpriangga/orias-ui."
+        footer="Total 22 kartu Tarot Mayor (0 The Fool hingga XXI The World) — siap diimpor langsung dari @bayuharlanpriangga/orias-ui."
       >
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 justify-items-center">
           {ORIAS_MAJOR_ARCANA.map((card) => (
@@ -240,11 +237,10 @@ export function Major() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* 02. Code Specifications */}
       <section className="space-y-3">
         <div>
           <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            02. Pemakaian Aset Major Arcana di Proyek Tarot
+            02. Pemakaian Aset Tarot Mayor
           </h2>
           <p className="text-xs text-[#545A6E] mt-0.5">
             Gunakan komponen <code className="font-mono text-[#5227CC]">OriasTarotCard</code> dan helper <code className="font-mono text-[#5227CC]">drawRandomTarotCards</code> langsung dari paket library.

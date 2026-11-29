@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { CodeBlock } from '../components/CodeBlock';
 import {
   ASTROLOGY_ELEMENT_META,
@@ -10,6 +10,7 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasMagicTabs,
+  OriasSearchBar,
   OriasTabPanel,
   OriasTabs,
   filterAstrologyIcons,
@@ -219,24 +220,7 @@ export function IconsPage() {
   const [tileBursts, setTileBursts] = useState<Record<string, number>>({});
   const [inspectorBurst, setInspectorBurst] = useState<number>(0);
 
-  const searchInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (searchOpen) {
-      const focusTimer = window.setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, 60);
-      return () => window.clearTimeout(focusTimer);
-    }
-  }, [searchOpen]);
-
-  const handleCloseSearch = () => {
-    setSearch('');
-    setSearchOpen(false);
-  };
-
   const isAstrology = category === 'astrologi';
-  const isSearchExpanded = searchOpen || search.length > 0;
 
   // Standard Orias UI icons
   const filtered = isAstrology
@@ -301,85 +285,20 @@ export function IconsPage() {
           className="flex-1 min-w-0"
         />
 
-        {/* Right: Compact Expanding Search Icon Button */}
-        <div className="shrink-0 flex items-center justify-end">
-          <div
-            data-testid="icon-search-container"
-            data-expanded={isSearchExpanded}
-            className={`relative h-10 transition-[width] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)] ${
-              isSearchExpanded ? 'w-[228px] sm:w-[260px]' : 'w-10'
-            }`}
-          >
-            {!isSearchExpanded ? (
-              <button
-                type="button"
-                data-testid="icon-search-toggle"
-                aria-label="Buka pencarian ikon"
-                aria-expanded={false}
-                title="Cari ikon"
-                onClick={() => setSearchOpen(true)}
-                className="orias-dropdown-trigger w-10 h-10 rounded-[12px] inline-flex items-center justify-center cursor-pointer"
-              >
-                <OriasAnimatedIcon
-                  iconId="search"
-                  size={18}
-                  variant="duotone-ice"
-                  compact
-                />
-              </button>
-            ) : (
-              <div className="orias-input-wrap relative w-full h-10">
-                <label htmlFor="icon-search" className="sr-only">
-                  Cari ikon Orias
-                </label>
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none inline-flex z-10">
-                  <OriasAnimatedIcon
-                    iconId="search"
-                    size={16}
-                    variant="duotone-ice"
-                    compact
-                  />
-                </span>
-                <input
-                  ref={searchInputRef}
-                  id="icon-search"
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') {
-                      handleCloseSearch();
-                    }
-                  }}
-                  onBlur={() => {
-                    if (!search.trim()) {
-                      setSearchOpen(false);
-                    }
-                  }}
-                  placeholder={isAstrology ? 'Cari planet / zodiak...' : 'Cari ikon...'}
-                  className="orias-input-prism w-full h-10 pl-9.5 pr-8 text-xs font-medium text-[#1A1429] placeholder:text-[#8A91A6]"
-                />
-                <button
-                  type="button"
-                  data-testid="icon-search-close"
-                  aria-label="Tutup pencarian ikon"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleCloseSearch}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-[8px] inline-flex items-center justify-center text-[#545A6E] hover:text-[#5227CC] hover:bg-[#EFEAFE] transition-colors cursor-pointer"
-                >
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path
-                      d="M3 3L9 9M9 3L3 9"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
+        {/* Right: Signature Orias Expanding Search Bar */}
+        <OriasSearchBar
+          value={search}
+          onChange={setSearch}
+          expanded={searchOpen}
+          onExpandedChange={setSearchOpen}
+          expandDirection="left"
+          placeholder={isAstrology ? 'Cari planet / zodiak...' : 'Cari ikon...'}
+          ariaLabel="Cari ikon Orias"
+          openAriaLabel="Buka pencarian ikon"
+          clearAriaLabel="Tutup pencarian ikon"
+          testId="icon-search"
+          className="shrink-0"
+        />
       </section>
 
       {/* ==================== ASTROLOGY TAB VIEW (PLANET & TANDA SUBTABS) ==================== */}

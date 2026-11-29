@@ -74,7 +74,6 @@ export function TarotCardModal({
       }
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        {/* Left: Interactive Enlarged 3D Tarot Card */}
         <div className="md:col-span-5 flex flex-col items-center gap-3.5">
           <OriasTarotCard
             card={card}
@@ -105,7 +104,6 @@ export function TarotCardModal({
           </div>
         </div>
 
-        {/* Right: Keywords & Upright / Reversed Meanings */}
         <div className="md:col-span-7 space-y-4 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span

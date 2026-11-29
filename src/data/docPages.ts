@@ -16,7 +16,9 @@ export type DocPageId =
   | 'loading'
   | 'charts'
   | 'calendar'
-  | 'tarot';
+  | 'table'
+  | 'security-scan'
+  | 'metafisika';
 
 export interface DocPageMeta {
   id: DocPageId;
@@ -80,8 +82,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Tombol',
     shortTitle: 'Tombol',
     description:
-      'Ruang uji tombol kristal kenyal 3D, sakelar toggle bintang prisma, dan tombol radio kristal lengkap dengan animasi klik.',
-    keywords: ['tombol', 'button', 'toggle', 'radio', 'cta', 'aksi', 'animasi', 'loading', 'disabled'],
+      'Ruang uji tombol kristal kenyal 3D, sakelar toggle bintang prisma, tombol radio kristal, dan checkbox kristal lengkap dengan animasi klik.',
+    keywords: ['tombol', 'button', 'toggle', 'radio', 'checkbox', 'centang', 'cta', 'aksi', 'animasi', 'loading', 'disabled'],
   },
   {
     id: 'cards',
@@ -98,8 +100,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Navigasi',
     shortTitle: 'Navigasi',
     description:
-      'Pola navigasi aplikasi SaaS: desktop sidebar komet, dock & laci mobile, paginasi kristal, serta tahapan alur kerja.',
-    keywords: ['navigasi', 'navbar', 'sidebar', 'mobile', 'stepper', 'tahapan', 'paginasi', 'menu'],
+      'Pola navigasi aplikasi SaaS: desktop sidebar komet, dock & laci mobile, paginasi kristal, tahapan alur kerja, serta search bar kristal mengembang.',
+    keywords: ['navigasi', 'navbar', 'sidebar', 'mobile', 'stepper', 'tahapan', 'paginasi', 'menu', 'search', 'searchbar', 'search bar', 'pencarian'],
   },
   {
     id: 'tabs',
@@ -167,20 +169,38 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'calendar',
     group: 'Komponen',
-    title: 'Kalender',
-    shortTitle: 'Kalender',
+    title: 'Kalender & Waktu',
+    shortTitle: 'Kalender & Waktu',
     description:
-      'Komponen kalender kristal 4 warna Orias & DatePicker mengambang: pilihan tanggal tunggal, rentang pita Biru Ice, pemilih bulan/tahun cepat, penanda agenda, dan pintasan dashboard.',
-    keywords: ['kalender', 'calendar', 'tanggal', 'date', 'datepicker', 'rentang', 'range', 'jadwal', 'agenda'],
+      'Komponen kalender kristal 4 warna Orias, DatePicker mengambang, serta pemilih waktu bergaya Celestial Chrono-Dial (OriasTimeDial & OriasTimePicker) dengan fase langit hidup.',
+    keywords: ['kalender', 'calendar', 'tanggal', 'date', 'datepicker', 'rentang', 'range', 'jadwal', 'agenda', 'waktu', 'time', 'timepicker', 'jam', 'menit', 'chrono', 'dial'],
   },
   {
-    id: 'tarot',
+    id: 'table',
     group: 'Komponen',
-    title: 'Tarot',
-    shortTitle: 'Tarot',
+    title: 'Tabel',
+    shortTitle: 'Tabel',
     description:
-      'Pustaka lengkap 78 aset kartu Tarot Arcana (22 Major Arcana & 56 Minor Arcana per elemen Pentacles, Swords, Cups, dan Wands) bergaya kristal magis & playful siap pakai.',
-    keywords: ['tarot', 'arcana', 'major', 'minor', 'pentacles', 'swords', 'cups', 'wands', 'kartu', 'ramalan', 'elemen'],
+      'Komponen tabel data bergaya buku kristal fantasi 4 warna (OriasTable & OriasTableBadge): sorting, pencarian, seleksi baris, densitas, shimmer loading, dan paginasi terintegrasi.',
+    keywords: ['tabel', 'table', 'data', 'grid', 'sort', 'sorting', 'filter', 'daftar', 'baris', 'kolom', 'ledger'],
+  },
+  {
+    id: 'security-scan',
+    group: 'Komponen',
+    title: 'Keamanan & Scan',
+    shortTitle: 'Keamanan & Scan',
+    description:
+      'Komponen pemindai kasir Barcode/QRIS (OriasScanFrame) dengan bingkai laser prisma 4 warna dan layar enkripsi PIN keuangan (OriasPinPad) dengan bintang kristal serta keypad 3D anti-intip.',
+    keywords: ['keamanan', 'security', 'scan', 'scanner', 'kasir', 'pos', 'barcode', 'qr', 'qris', 'pin', 'enkripsi', 'keuangan', 'brankas', 'vault', 'keypad'],
+  },
+  {
+    id: 'metafisika',
+    group: 'Komponen',
+    title: 'Metafisika',
+    shortTitle: 'Metafisika',
+    description:
+      'Pustaka lengkap aset metafisika bergaya magis-playful Orias: 78 kartu Tarot (Tarot Mayor & Tarot Minor) serta 20 Tzolkin Nawal (4 warna) dan 5 Tzolkin Castle (5 warna).',
+    keywords: ['metafisika', 'tarot', 'mayor', 'minor', 'arcana', 'pentacles', 'swords', 'cups', 'wands', 'tzolkin', 'nawal', 'castle', 'red', 'white', 'blue', 'yellow', 'green', 'eagle', 'serpent', 'maya'],
   },
 ];
 
@@ -206,7 +226,9 @@ export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   loading: 'loader',
   charts: 'chart-bar',
   calendar: 'calendar',
-  tarot: 'spark-magic',
+  table: 'table-grid',
+  'security-scan': 'shield',
+  metafisika: 'spark-magic',
 };
 
 export function searchDocPages(query: string): DocPageMeta[] {

@@ -4,14 +4,16 @@ import { Desktop } from './Desktop';
 import { Mobile } from './Mobile';
 import { Paginasi } from './Paginasi';
 import { Tahapan } from './Tahapan';
+import { SearchBar } from './SearchBar';
 
-type NavigationSubPage = 'desktop' | 'mobile' | 'paginasi' | 'tahapan';
+type NavigationSubPage = 'desktop' | 'mobile' | 'paginasi' | 'tahapan' | 'search-bar';
 
 const NAVIGATION_SUBPAGE_TABS: readonly { id: NavigationSubPage; label: string }[] = [
   { id: 'desktop', label: 'Desktop' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'paginasi', label: 'Paginasi' },
   { id: 'tahapan', label: 'Tahapan' },
+  { id: 'search-bar', label: 'Search Bar' },
 ];
 
 export function NavigationPage() {
@@ -49,8 +51,10 @@ export function NavigationPage() {
           <Mobile />
         ) : activeSubPage === 'paginasi' ? (
           <Paginasi />
-        ) : (
+        ) : activeSubPage === 'tahapan' ? (
           <Tahapan />
+        ) : (
+          <SearchBar />
         )}
       </OriasTabPanel>
     </div>

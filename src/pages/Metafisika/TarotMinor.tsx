@@ -28,14 +28,13 @@ const MINOR_CODE_TABS = [
   {
     id: 'suit',
     label: 'Filter Elemen Minor',
-    title: 'MinorByElement.tsx — Mengambil Kartu Minor per Elemen',
+    title: 'MinorByElement.tsx — Mengambil Kartu Tarot Minor per Elemen',
     code: `import {
   OriasTarotCard,
   getMinorArcanaBySuit,
 } from '@bayuharlanpriangga/orias-ui';
 
 export function PentaclesGallery() {
-  // Pilihan suit: 'pentacles' | 'swords' | 'cups' | 'wands'
   const pentacles = getMinorArcanaBySuit('pentacles');
 
   return (
@@ -50,25 +49,20 @@ export function PentaclesGallery() {
   {
     id: 'full-deck',
     label: 'Semua 78 Kartu',
-    title: 'fullTarotDeck.ts — Menggabungkan Major + Minor (78 Kartu)',
+    title: 'fullTarotDeck.ts — Menggabungkan Tarot Mayor + Minor (78 Kartu)',
     code: `import {
   ORIAS_TAROT_DECK,
   drawRandomTarotCards,
   filterTarotDeck,
 } from '@bayuharlanpriangga/orias-ui';
 
-// 78 kartu lengkap (22 Major + 56 Minor)
 console.log(ORIAS_TAROT_DECK.length); // 78
-
-// Cari kartu elemen Udara (Swords)
 const airCards = filterTarotDeck({ arcana: 'minor', suit: 'swords' });
-
-// Tarik 5 kartu acak dari seluruh deck
 const reading = drawRandomTarotCards(5, { allowReversed: true });`,
   },
 ] as const;
 
-export function Minor() {
+export function TarotMinor() {
   const [activeSuit, setActiveSuit] = useState<MinorFilter>('all');
   const [allFaceDown, setAllFaceDown] = useState(false);
   const [allReversed, setAllReversed] = useState(false);
@@ -78,19 +72,18 @@ export function Minor() {
     activeSuit === 'all' ? TAROT_MINOR_SUIT_ORDER : [activeSuit];
 
   return (
-    <div className="space-y-10 pb-12" data-testid="tarot-subpage-minor">
-      {/* Element Switcher Bar inside Minor Arcana */}
+    <div className="space-y-10 pb-12" data-testid="metafisika-subpage-tarot-minor">
       <div
         data-testid="tarot-minor-element-controls"
         className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between bg-white/92 border border-[#D8E2F2] rounded-[16px] p-4 shadow-[0_2px_0_rgba(212,219,230,0.55)]"
       >
         <div className="space-y-1.5 min-w-0">
           <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5227CC]">
-            PENGELOMPOKAN ELEMEN MINOR ARCANA ({ORIAS_MINOR_ARCANA.length} KARTU)
+            PENGELOMPOKAN ELEMEN TAROT MINOR ({ORIAS_MINOR_ARCANA.length} KARTU)
           </p>
           <div className="overflow-x-auto orias-no-scrollbar">
             <OriasTabs<MinorFilter>
-              ariaLabel="Filter elemen Minor Arcana"
+              ariaLabel="Filter elemen Tarot Minor"
               value={activeSuit}
               onChange={setActiveSuit}
               size="xs"
@@ -119,7 +112,6 @@ export function Minor() {
         </div>
       </div>
 
-      {/* Elemental Suit Sections (Pentacles, Swords, Cups, Wands) */}
       {visibleSuits.map((suit, suitIdx) => {
         const meta = TAROT_SUIT_META[suit];
         const cards = getMinorArcanaBySuit(suit);
@@ -170,14 +162,13 @@ export function Minor() {
         );
       })}
 
-      {/* Code Specifications */}
       <section className="space-y-3">
         <div>
           <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            Pemakaian Aset Minor Arcana per Elemen
+            Pemakaian Aset Tarot Minor per Elemen
           </h2>
           <p className="text-xs text-[#545A6E] mt-0.5">
-            Ambil seluruh 56 kartu Minor atau pisahkan langsung berdasarkan elemen (<code className="font-mono text-[#5227CC]">pentacles</code>, <code className="font-mono text-[#5227CC]">swords</code>, <code className="font-mono text-[#5227CC]">cups</code>, <code className="font-mono text-[#5227CC]">wands</code>).
+            Ambil seluruh 56 kartu Minor atau pisahkan berdasarkan elemen (<code className="font-mono text-[#5227CC]">pentacles</code>, <code className="font-mono text-[#5227CC]">swords</code>, <code className="font-mono text-[#5227CC]">cups</code>, <code className="font-mono text-[#5227CC]">wands</code>).
           </p>
         </div>
         <CodeBlock tabs={MINOR_CODE_TABS} />
