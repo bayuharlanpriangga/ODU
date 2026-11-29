@@ -4,8 +4,6 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
-  OriasRadioGroup,
-  OriasToggle,
   useIconBursts,
   validateDemoForm,
   type DemoFormErrors,
@@ -15,7 +13,7 @@ const FORM_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Formulir',
-    title: 'OriasForms.css — Input Prisma 4 Warna, Radio & Toggle',
+    title: 'OriasForms.css — Input Prisma 4 Warna',
     code: `/* Input Prisma: Border Gradien 4 Warna saat Fokus */
 .orias-input-prism {
   border-radius: 13px;
@@ -35,19 +33,12 @@ const FORM_CODE_TABS = [
   {
     id: 'animasi',
     label: 'Animasi Formulir',
-    title: 'OriasForms.css — Animasi Fokus Bintang & Toggle On/Off',
+    title: 'OriasForms.css — Animasi Fokus Bintang Sudut',
     code: `/* Bintang Sudut Muncul Membal saat Kolom Input Aktif */
 .orias-input-wrap:focus-within .orias-input-focus-star {
   opacity: 1;
   transform: scale(1) rotate(0deg);
   transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease;
-}
-
-/* Sakelar OriasToggle: Knob Kenyal + Transisi Bintang On / Bulan Off */
-@keyframes orias-toggle-knob-pop {
-  0%   { transform: scale(1); }
-  45%  { transform: scale(1.18, 0.88); }
-  100% { transform: scale(1); }
 }`,
   },
   {
@@ -85,9 +76,6 @@ export function FormsPage() {
   const [email, setEmail] = useState('');
   const [scope, setScope] = useState('Aplikasi SaaS');
   const [searchFilter, setSearchFilter] = useState('');
-  const [autoSync, setAutoSync] = useState(true);
-  const [strictAudit, setStrictAudit] = useState(false);
-  const [region, setRegion] = useState<'id' | 'sg' | 'eu'>('id');
   const [errors, setErrors] = useState<DemoFormErrors>({});
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const { bursts, triggerBurst } = useIconBursts();
@@ -103,7 +91,7 @@ export function FormsPage() {
     setErrors({});
     triggerBurst('form-saved');
     setSavedNotice(
-      `Konfigurasi "${projectName.trim()}" (${scope}, wilayah ${region.toUpperCase()}) tersimpan.`
+      `Konfigurasi "${projectName.trim()}" (${scope}) tersimpan.`
     );
   };
 
@@ -241,49 +229,6 @@ export function FormsPage() {
                 >
                   <CitrineStar size={12} />
                 </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Radio Group + Switches */}
-          <div className="pt-5 border-t border-[#E5EAF5] grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            <OriasRadioGroup
-              name="server-region"
-              legend="Wilayah Server Utama (Radio)"
-              value={region}
-              onChange={setRegion}
-              options={[
-                { value: 'id', label: 'Jakarta' },
-                { value: 'sg', label: 'Singapura' },
-                { value: 'eu', label: 'Frankfurt' },
-              ]}
-            />
-
-            <div className="space-y-3">
-              <p className="text-xs font-semibold text-[#1A1429]">
-                Sakelar Pengaturan (Sakelar Bintang Prisma)
-              </p>
-
-              <div className="flex items-center justify-between gap-4 rounded-[13px] px-3.5 py-2.5 bg-[#F8FAFF] border border-[#E4EAF5]">
-                <span className="text-xs font-medium text-[#1A1429]">
-                  Sinkronisasi Token Otomatis
-                </span>
-                <OriasToggle
-                  checked={autoSync}
-                  onChange={setAutoSync}
-                  ariaLabel="Sinkronisasi Token Otomatis"
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-4 rounded-[13px] px-3.5 py-2.5 bg-[#F8FAFF] border border-[#E4EAF5]">
-                <span className="text-xs font-medium text-[#1A1429]">
-                  Aktifkan Audit Akses Ketat
-                </span>
-                <OriasToggle
-                  checked={strictAudit}
-                  onChange={setStrictAudit}
-                  ariaLabel="Aktifkan Audit Akses Ketat"
-                />
               </div>
             </div>
           </div>

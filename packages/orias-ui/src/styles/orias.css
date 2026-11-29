@@ -1793,16 +1793,47 @@
 @keyframes orias-chart-area-reveal {
   0% {
     opacity: 0;
-    transform: translateY(8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .orias-chart-area-reveal {
-  animation: orias-chart-area-reveal 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: orias-chart-area-reveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes orias-chart-line-draw {
+  0% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.orias-chart-line-draw {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  animation: orias-chart-line-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes orias-chart-area-sweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.orias-chart-area-sweep {
+  animation: orias-chart-area-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes orias-chart-donut-spin {

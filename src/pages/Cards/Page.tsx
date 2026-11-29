@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
-import { Kpi } from './Cards/Kpi';
-import { Product } from './Cards/Product';
+import { Kpi } from './Kpi';
+import { Product } from './Product';
 
 type CardSubPage = 'kpi' | 'produk';
 
@@ -16,7 +16,7 @@ export function CardsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Standalone Page-Level Magic Wand Category Tabs (Outside Playground Card) */}
+      {/* Standalone Page-Level Magic Wand Category Tabs (Closed by Default) */}
       <div
         data-testid="cards-subpage-nav"
         className="flex flex-wrap items-center justify-between gap-3"
@@ -25,8 +25,9 @@ export function CardsPage() {
           tabs={CARD_SUBPAGE_TABS}
           value={activeSubPage}
           defaultTabId="kpi"
-          defaultOpen
           ariaLabel="Sub-halaman kategori kartu Orias"
+          wandAriaLabelOpen="Sembunyikan tab kategori kartu"
+          wandAriaLabelClosed="Tampilkan tab kategori kartu dengan tongkat sihir"
           wandTestId="cards-magic-wand"
           tabsTestId="cards-magic-tabs"
           onChange={(next, dir) => {

@@ -249,6 +249,21 @@ export function OriasAreaChart({
                 <stop offset="100%" stopColor={s.style.fillEnd} stopOpacity="0.01" />
               </linearGradient>
             ))}
+            {computedPaths.map((s, seriesIdx) => (
+              <clipPath key={`clip-${s.id}`} id={`orias-area-clip-${uid}-${s.id}`}>
+                <rect
+                  x={PAD_LEFT}
+                  y={PAD_TOP - 8}
+                  width={plotWidth}
+                  height={plotHeight + 16}
+                  className="orias-chart-area-sweep"
+                  style={{
+                    transformOrigin: `${PAD_LEFT}px ${PAD_TOP}px`,
+                    animationDelay: `${seriesIdx * 110}ms`,
+                  }}
+                />
+              </clipPath>
+            ))}
           </defs>
 
           {/* Horizontal Hairline Grid & Tabular Y-Axis Ticks */}
@@ -305,14 +320,16 @@ export function OriasAreaChart({
             );
           })}
 
-          {/* Translucent Area Fills */}
+          {/* Translucent Area Fills (Synchronized Left-to-Right Sweep) */}
           {showAreaFill &&
-            computedPaths.map((s) => (
+            computedPaths.map((s, seriesIdx) => (
               <path
                 key={`area-${s.id}`}
                 d={s.areaPath}
                 fill={`url(#orias-area-grad-${uid}-${s.id})`}
+                clipPath={`url(#orias-area-clip-${uid}-${s.id})`}
                 className="orias-chart-area-reveal"
+                style={{ animationDelay: `${seriesIdx * 110}ms` }}
               />
             ))}
 
@@ -329,17 +346,19 @@ export function OriasAreaChart({
             />
           )}
 
-          {/* Smooth Monotone Crystal Lines */}
-          {computedPaths.map((s) => (
+          {/* Smooth Monotone Crystal Lines (Animated Stroke Draw) */}
+          {computedPaths.map((s, seriesIdx) => (
             <path
               key={`line-${s.id}`}
               d={s.linePath}
+              pathLength={100}
               fill="none"
               stroke={s.style.stroke}
               strokeWidth="2.6"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="orias-chart-area-reveal"
+              className="orias-chart-line-draw"
+              style={{ animationDelay: `${seriesIdx * 110}ms` }}
             />
           ))}
 
