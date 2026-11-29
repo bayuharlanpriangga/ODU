@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CodeBlock } from '../components/CodeBlock';
+import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasButton,
   OriasLoadingOverlay,
@@ -9,7 +9,7 @@ import {
 
 type OverlayMode = 'timed' | 'manual';
 
-const LOADING_CODE_TABS = [
+const HALAMAN_LOADING_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Loading',
@@ -36,24 +36,24 @@ const LOADING_CODE_TABS = [
     label: 'Animasi Loading',
     title: 'OriasLoadingOverlay.css — Orbit Astrolabe & Aliran Tepi Layar',
     code: `/* Cincin Prisma Luar Searah Jarum Jam + Orbit Bintang Berlawanan */
-@keyframes orias-spin-cw  { to { transform: rotate(360deg);  } }
-@keyframes orias-spin-ccw { to { transform: rotate(-360deg); } }
+@keyframes orias-orbit-cw  { to { transform: rotate(360deg);  } }
+@keyframes orias-orbit-ccw { to { transform: rotate(-360deg); } }
 
-@keyframes orias-core-pulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.9; }
-  50%      { transform: scale(1.12); opacity: 1; }
+@keyframes orias-core-star-pulse {
+  0%, 100% { transform: scale(0.86) rotate(0deg); opacity: 0.9; }
+  50%      { transform: scale(1.12) rotate(12deg); opacity: 1; }
 }
 
-.orias-orbit-cw  { transform-origin: 40px 40px; animation: orias-spin-cw 1.55s linear infinite; }
-.orias-orbit-ccw { transform-origin: 40px 40px; animation: orias-spin-ccw 2.4s linear infinite; }
-.orias-core-star-pulse { transform-origin: 40px 40px; animation: orias-core-pulse 1.6s ease-in-out infinite; }`,
+.orias-orbit-cw  { transform-origin: 40px 40px; animation: orias-orbit-cw 1.55s cubic-bezier(0.45, 0.12, 0.55, 0.88) infinite; }
+.orias-orbit-ccw { transform-origin: 40px 40px; animation: orias-orbit-ccw 2.4s linear infinite; }
+.orias-core-star-pulse { transform-origin: 40px 40px; animation: orias-core-star-pulse 1.8s ease-in-out infinite; }`,
   },
   {
     id: 'komponen',
     label: 'Komponen Loading',
     title: 'ExampleLoading.tsx — Satu Paket Spinner Tanpa Kartu + Aurora Tepi',
     code: `import { useState } from 'react';
-import { OriasButton, OriasLoadingOverlay } from '@orias/ui';
+import { OriasButton, OriasLoadingOverlay } from '@bayuharlanpriangga/orias-ui';
 
 export function ExampleLoading() {
   const [loading, setLoading] = useState(false);
@@ -75,7 +75,7 @@ export function ExampleLoading() {
   },
 ] as const;
 
-export function LoadingPage() {
+export function Halaman() {
   const [overlayMode, setOverlayMode] = useState<OverlayMode>('timed');
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -112,10 +112,10 @@ export function LoadingPage() {
   }, []);
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-10 pb-12" data-testid="loading-subpage-halaman">
       {/* 01. Live Fullscreen Launcher + Contained Mini-Viewport Preview */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-display text-lg font-bold text-[#1A1429]">
               01. Paket Loading Layar Penuh (Tanpa Kartu)
@@ -126,7 +126,7 @@ export function LoadingPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <OriasTabs
+            <OriasTabs<OverlayMode>
               ariaLabel="Mode pratinjau loading layar penuh"
               size="xs"
               value={overlayMode}
@@ -181,7 +181,6 @@ export function LoadingPage() {
 
       {/* 02. Cardless Spinner Scale & Iconic Package Breakdown */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Pure Cardless Spinner Scales directly on Silver-Ice Canvas */}
         <div className="lg:col-span-6 rounded-[16px] border border-[#D4DBE6] bg-gradient-to-br from-[#F7F8FC] via-[#F2F8FF] to-[#FFFDF4] p-6 flex flex-col justify-between gap-6">
           <div>
             <h2 className="font-display text-base font-bold text-[#1A1429]">
@@ -208,7 +207,6 @@ export function LoadingPage() {
           </div>
         </div>
 
-        {/* Anatomy Breakdown of the One-Package Style */}
         <div className="lg:col-span-6 bg-white border border-[#D4DBE6] rounded-[16px] p-6 space-y-4">
           <h2 className="font-display text-base font-bold text-[#1A1429]">
             Anatomi Satu Paket Visual
@@ -253,13 +251,13 @@ export function LoadingPage() {
       <section className="space-y-3">
         <div>
           <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            03. Cuplikan Kode Loading
+            03. Spesifikasi Kode Loading Halaman
           </h2>
           <p className="text-xs text-[#545A6E] mt-0.5">
-            Gunakan satu komponen <span className="font-mono text-[#5227CC]">OriasLoadingOverlay</span> untuk seluruh transisi pemuatan aplikasi.
+            Gunakan satu komponen <span className="font-mono text-[#5227CC]">OriasLoadingOverlay</span> untuk seluruh transisi pemuatan halaman.
           </p>
         </div>
-        <CodeBlock tabs={LOADING_CODE_TABS} />
+        <CodeBlock tabs={HALAMAN_LOADING_CODE_TABS} />
       </section>
 
       {/* Live Fullscreen Loading Overlay */}

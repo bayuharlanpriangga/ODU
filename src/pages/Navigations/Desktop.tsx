@@ -110,7 +110,8 @@ export function Desktop() {
           </OriasButton>
         }
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] overflow-hidden shadow-[0_12px_28px_-16px_rgba(82,39,204,0.2)] flex min-h-[296px]">
+        <div className="rounded-[16px] bg-white border border-[#D4DBE6] overflow-x-auto shadow-[0_12px_28px_-16px_rgba(82,39,204,0.2)]">
+          <div className="flex min-w-[540px] min-h-[296px]">
           {/* Desktop Sidebar Frame */}
           <aside
             className={`border-r border-[#E2E8F2] bg-gradient-to-b from-[#FAFBFD] via-[#F7FAFF] to-[#FFFDF5] p-3 transition-all duration-200 flex flex-col gap-1.5 shrink-0 ${
@@ -231,6 +232,7 @@ export function Desktop() {
                 </span>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </OriasPlaygroundCard>

@@ -6,11 +6,11 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
-  SCROLLBAR_CSS_SNIPPET,
   getWcagRating,
   useIconBursts,
   type ColorToken,
 } from '@orias/ui';
+import { SCROLLBAR_CSS_SNIPPET } from '../data/docShowcase';
 
 const SEMANTIC_ROLES = [
   {
@@ -224,9 +224,9 @@ export function ColorPage() {
       </section>
 
       {/* Live WCAG Contrast Checker */}
-      <section className="orias-card-prism p-6 sm:p-7">
+      <section className="orias-card-prism p-6 sm:p-7 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <p className="text-xs font-semibold text-[#5227CC]">
               Alat Uji Kontras WCAG 2.1
             </p>
@@ -234,8 +234,8 @@ export function ColorPage() {
               Simulasi Pasangan Teks &amp; Latar
             </h2>
 
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-3 items-end">
-              <div>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-end">
+              <div className="min-w-0">
                 <label
                   htmlFor="contrast-fg"
                   className="block text-xs font-semibold text-[#1A1429] mb-1.5"
@@ -256,18 +256,20 @@ export function ColorPage() {
                 />
               </div>
 
-              <OriasButton
-                variant="ice"
-                size="md"
-                iconId="swap"
-                onClick={handleSwapColors}
-                aria-label="Tukar warna teks dan latar"
-                className="!px-4"
-              >
-                Tukar
-              </OriasButton>
+              <div className="flex justify-start sm:justify-center lg:justify-start xl:justify-center">
+                <OriasButton
+                  variant="ice"
+                  size="md"
+                  iconId="swap"
+                  onClick={handleSwapColors}
+                  aria-label="Tukar warna teks dan latar"
+                  className="!px-4 shrink-0"
+                >
+                  Tukar
+                </OriasButton>
+              </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="contrast-bg"
                   className="block text-xs font-semibold text-[#1A1429] mb-1.5"
@@ -327,7 +329,7 @@ export function ColorPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <div
               className="border border-[#D4DBE6] p-5"
               style={{ backgroundColor: bgToken.hex, color: fgToken.hex }}

@@ -98,8 +98,8 @@ export function OriasPlaygroundCard({
             overflowVisible ? 'rounded-t-[16px]' : ''
           } ${headerClassName}`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0 flex-1">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="w-full md:min-w-0 md:flex-1">
               {eyebrow && (
                 <p className="font-mono text-[11px] font-semibold text-[#5227CC] mb-0.5">
                   {eyebrow}
@@ -122,7 +122,7 @@ export function OriasPlaygroundCard({
             </div>
 
             {headerAction && (
-              <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
+              <div className="flex flex-wrap items-center gap-2 w-full md:w-auto md:justify-end md:shrink-0 max-w-full">
                 {headerAction}
               </div>
             )}

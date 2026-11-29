@@ -8,15 +8,15 @@ import { IconsPage } from './pages/IconsPage';
 import { ButtonsPage } from './pages/Buttons/Page';
 import { CardsPage } from './pages/Cards/Page';
 import { NavigationPage } from './pages/Navigations/Page';
-import { TabsPage } from './pages/TabsPage';
+import { TabsPage } from './pages/Tabs/Page';
 import { DropdownPage } from './pages/DropdownPage';
 import { FormsPage } from './pages/FormsPage';
-import { ModalPage } from './pages/ModalPage';
-import { NotificationsPage } from './pages/NotificationsPage';
-import { LoadingPage } from './pages/LoadingPage';
+import { ModalPage } from './pages/Modals/Page';
+import { NotificationsPage } from './pages/Notifications/Page';
+import { LoadingPage } from './pages/Loading/Page';
 import { ChartsPage } from './pages/Charts/Page';
 import { CalendarPage } from './pages/CalendarPage';
-import { DOC_PAGES, type DocPageId } from '@orias/ui';
+import { DOC_PAGES, type DocPageId } from './data/docPages';
 
 function readHashPage(): DocPageId {
   const hash = window.location.hash.replace(/^#/, '') as DocPageId;
@@ -37,6 +37,9 @@ export default function App() {
     setActivePage(id);
     if (window.location.hash !== `#${id}`) {
       window.history.replaceState(null, '', `#${id}`);
+    }
+    if (id === 'overview') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   };
 
@@ -91,6 +94,7 @@ export default function App() {
     <>
       <DocsShell
         activePage={activePage}
+        fullBleed={activePage === 'overview'}
         onSelectPage={handleSelectPage}
         onOpenExport={() => setExportModalOpen(true)}
       >

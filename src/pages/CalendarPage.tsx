@@ -49,7 +49,7 @@ export function ScheduleCalendar() {
   {
     id: 'range',
     label: 'Rentang Tanggal',
-    title: 'OriasCalendar.tsx — Mode Rentang Pita Biru Ice',
+    title: 'OriasCalendar.tsx — Mode Rentang Pita Gradien Prisma',
     code: `import { useState } from 'react';
 import { OriasCalendar, type OriasDateRange } from '@bayuharlanpriangga/orias-ui';
 

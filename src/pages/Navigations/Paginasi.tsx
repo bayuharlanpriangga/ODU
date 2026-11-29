@@ -54,7 +54,7 @@ export function Paginasi() {
         testId="nav-pagination-playground"
         padding="lg"
         headerAction={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <OriasTabs<'5' | '12'>
               ariaLabel="Jumlah halaman demo paginasi"
               value={totalPageMode}

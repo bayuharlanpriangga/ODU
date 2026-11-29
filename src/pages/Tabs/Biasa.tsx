@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { CodeBlock } from '../components/CodeBlock';
+import { CodeBlock } from '../../components/CodeBlock';
 import {
-  OriasMagicTabs,
   OriasPlaygroundCard,
   OriasTabPanel,
   OriasTabs,
@@ -37,27 +36,10 @@ const DEMO_TABS: { id: DemoTabId; label: string; summary: string; metric: string
   },
 ];
 
-const MAGIC_DEMO_TABS = [
-  { id: 'semua', label: 'Semua' },
-  { id: 'navigasi', label: 'Navigasi' },
-  { id: 'aksi', label: 'Aksi' },
-  { id: 'data', label: 'Data' },
-  { id: 'status', label: 'Status' },
-  { id: 'keamanan', label: 'Keamanan' },
-  { id: 'integrasi', label: 'Integrasi' },
-  { id: 'analitik', label: 'Analitik' },
-  { id: 'automasi', label: 'Automasi' },
-  { id: 'notifikasi', label: 'Notifikasi' },
-  { id: 'laporan', label: 'Laporan' },
-  { id: 'pengaturan', label: 'Pengaturan' },
-  { id: 'dokumentasi', label: 'Dokumentasi' },
-  { id: 'sistem', label: 'Sistem' },
-] as const;
-
-const TABS_CODE_TABS = [
+const BIASA_CODE_TABS = [
   {
     id: 'style',
-    label: 'Style Tab',
+    label: 'Style Tab Biasa',
     title: 'OriasTabs.css — Desain Kapsul & Pil Prisma Aktif',
     code: `/* Trek Kapsul Pembungkus Tab */
 .orias-tab-track {
@@ -82,33 +64,19 @@ const TABS_CODE_TABS = [
   },
   {
     id: 'animasi',
-    label: 'Animasi Tab',
-    title: 'OriasTabs.css — Slingshot 3-Kanal & Tongkat Sihir',
-    code: `/* 1. Chromatic Prism Slingshot (Merentang 3 Kanal -> Kunci Target) */
+    label: 'Animasi Slingshot',
+    title: 'OriasTabs.ts — Chromatic Prism Slingshot 3-Kanal',
+    code: `/* Chromatic Prism Slingshot (Merentang 3 Kanal -> Kunci Target) */
 const bridge = calculateSlingshotBridge(prevBox, nextBox, speedMultiplier);
 // Fase 1: Merentang jembatan optik (Ungu 0ms · Ice +24ms · Kuning +48ms)
-// Fase 2: Snap cepat ke tab tujuan + kilau diagonal + bintang sudut
-
-/* 2. Tab Tongkat Sihir — Muncul Mengikuti Aliran Energi */
-@keyframes orias-magic-tab-summon {
-  0%   { opacity: 0; transform: translateX(-16px) translateY(6px) scale(0.68); filter: blur(4px); }
-  62%  { opacity: 1; transform: translateX(2px) translateY(-2.5px) scale(1.06); filter: blur(0); }
-  100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
-}
-
-/* 3. Menghilang Jadi Partikel Bintang */
-@keyframes orias-magic-stardust-poof {
-  0%   { opacity: 0; transform: translate(0, 0) scale(0.25) rotate(0deg); }
-  26%  { opacity: 1; transform: translate(calc(var(--dx)*0.42), calc(var(--dy)*0.42)) scale(1.22); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.15) rotate(var(--rot)); }
-}`,
+// Fase 2: Snap cepat ke tab tujuan + kilau diagonal + bintang sudut`,
   },
   {
     id: 'komponen',
-    label: 'Komponen Tab',
-    title: 'ExampleTabs.tsx — Pemakaian React + Tailwind',
+    label: 'Komponen Tab Biasa',
+    title: 'OriasTabs.tsx — Pemakaian React + Tailwind',
     code: `import { useState } from 'react';
-import { OriasTabs, OriasTabPanel } from '@orias/ui';
+import { OriasTabs, OriasTabPanel } from '@bayuharlanpriangga/orias-ui';
 
 export function ExampleTabs() {
   const [active, setActive] = useState<'ringkasan' | 'analitik' | 'tim'>('ringkasan');
@@ -138,7 +106,7 @@ export function ExampleTabs() {
   },
 ] as const;
 
-export function TabsPage() {
+export function Biasa() {
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 2>(1);
   const [activeTab, setActiveTab] = useState<DemoTabId>('ringkasan');
   const [tabDir, setTabDir] = useState<1 | -1>(1);
@@ -146,21 +114,20 @@ export function TabsPage() {
 
   const [sizeXsTab, setSizeXsTab] = useState<'harian' | 'mingguan' | 'bulanan'>('harian');
   const [sizeMdTab, setSizeMdTab] = useState<'profil' | 'keamanan' | 'integrasi'>('profil');
-  const [magicActive, setMagicActive] = useState<(typeof MAGIC_DEMO_TABS)[number]['id']>('semua');
 
   const activeMeta = DEMO_TABS.find((t) => t.id === activeTab) ?? DEMO_TABS[0];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10" data-testid="tabs-subpage-biasa">
       {/* 1. Chromatic Prism Slingshot Tabs + Animation Playground */}
       <OriasPlaygroundCard
         title="01. Chromatic Prism Slingshot & Transisi Panel Searah"
         description="Indikator kapsul prisma 4 warna meluncur elastis dengan bias 3 kanal (Ungu · Biru Ice · Kuning) dan bintang sitrin di sudut kanan atas."
         testId="tabs-slingshot-playground"
         headerAction={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-[#545A6E]">Kecepatan:</span>
-            <OriasTabs
+            <OriasTabs<'1x' | '0.5x'>
               ariaLabel="Kecepatan animasi tab"
               value={speedMultiplier === 1 ? '1x' : '0.5x'}
               onChange={(next) => setSpeedMultiplier(next === '1x' ? 1 : 2)}
@@ -175,7 +142,7 @@ export function TabsPage() {
         bodyClassName="space-y-4"
       >
         <div className="flex flex-col items-start gap-4">
-          <OriasTabs
+          <OriasTabs<DemoTabId>
             ariaLabel="Demo Chromatic Prism Slingshot"
             value={activeTab}
             onChange={(next, dir) => {
@@ -228,7 +195,7 @@ export function TabsPage() {
           bodyClassName="flex flex-col items-start justify-center gap-3"
           testId="tabs-xs-playground"
         >
-          <OriasTabs
+          <OriasTabs<'harian' | 'mingguan' | 'bulanan'>
             ariaLabel="Rentang waktu analitik"
             value={sizeXsTab}
             onChange={(next) => setSizeXsTab(next)}
@@ -251,7 +218,7 @@ export function TabsPage() {
           bodyClassName="flex flex-col justify-center gap-3"
           testId="tabs-full-playground"
         >
-          <OriasTabs
+          <OriasTabs<'profil' | 'keamanan' | 'integrasi'>
             ariaLabel="Tab pengaturan penuh"
             value={sizeMdTab}
             onChange={(next) => setSizeMdTab(next)}
@@ -270,36 +237,12 @@ export function TabsPage() {
         </OriasPlaygroundCard>
       </div>
 
-      {/* 3. Magic Wand Summoner Tabs (Trackless + Chromatic Prism Slingshot) */}
-      <OriasPlaygroundCard
-        title="04. Tab Tongkat Sihir (Tanpa Jalur Pembungkus + Slingshot)"
-        description="Tab melayang bebas tanpa jalur pembungkus luar dengan animasi Slingshot 3-kanal. Saat kategori melebihi lebar ke kanan, tab dapat digeser (slide) secara horizontal, dan saat tab ditutup label kategori aktif selain Semua berpindah ke tombol tongkat sihir."
-        bodyClassName="min-h-[104px] flex items-center min-w-0"
-        testId="tabs-magic-playground"
-      >
-        <OriasMagicTabs
-          tabs={MAGIC_DEMO_TABS}
-          value={magicActive}
-          onChange={(next) => setMagicActive(next)}
-          defaultTabId="semua"
-          defaultOpen
-          speedMultiplier={speedMultiplier}
-          ariaLabel="Demo Tab Tongkat Sihir"
-          wandAriaLabelOpen="Sembunyikan tab sihir"
-          wandAriaLabelClosed="Munculkan tab sihir"
-          collapsedHint="Tab tersembunyi — klik tongkat sihir untuk memunculkannya kembali."
-          wandTestId="tabs-page-wand-btn"
-          tabsTestId="tabs-page-magic-tabs"
-          className="w-full"
-        />
-      </OriasPlaygroundCard>
-
       {/* Code Block */}
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Cuplikan Kode Tab
+          Spesifikasi Kode Tab Biasa
         </h2>
-        <CodeBlock tabs={TABS_CODE_TABS} />
+        <CodeBlock tabs={BIASA_CODE_TABS} />
       </section>
     </div>
   );

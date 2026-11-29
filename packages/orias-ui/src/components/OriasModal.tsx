@@ -1,4 +1,5 @@
 import { useEffect, useId, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from './OriasIcon';
 
 export type OriasModalSize = 'sm' | 'md' | 'lg';
@@ -64,7 +65,7 @@ export function OriasModal({
 
   if (!open) return null;
 
-  return (
+  const dialogNode = (
     <div
       role="dialog"
       aria-modal="true"
@@ -128,4 +129,6 @@ export function OriasModal({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(dialogNode, document.body) : dialogNode;
 }

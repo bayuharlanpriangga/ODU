@@ -1,10 +1,12 @@
 import {
-  DOC_PAGES,
-  DOC_PAGE_ICON_MAP,
   OriasSideNavigation,
-  type DocPageId,
   type OriasSideNavItem,
 } from '@orias/ui';
+import {
+  DOC_PAGES,
+  DOC_PAGE_ICON_MAP,
+  type DocPageId,
+} from '../../data/docPages';
 
 interface SideNavigationProps {
   activePage: DocPageId;

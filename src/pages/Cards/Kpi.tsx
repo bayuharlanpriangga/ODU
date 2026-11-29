@@ -146,7 +146,7 @@ export function Kpi() {
             data-testid="kpi-prism-card"
             className="lg:col-span-7 p-6 text-[#1A1429] flex flex-col justify-between"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 pr-6 border-b border-[#E9ECF2]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 sm:pr-6 border-b border-[#E9ECF2]">
               <div>
                 <p className="text-xs font-medium text-[#545A6E]">Kartu Metrik KPI</p>
                 <h2 className="font-display text-lg font-bold text-[#1A1429]">

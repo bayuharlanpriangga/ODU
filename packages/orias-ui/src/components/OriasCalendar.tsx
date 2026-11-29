@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import {
   ORIAS_MONTH_NAMES_ID,
   ORIAS_MONTH_SHORT_ID,
@@ -44,6 +44,35 @@ export interface OriasCalendarProps {
 }
 
 type CalendarViewMode = 'days' | 'months' | 'years';
+
+interface CalendarStarParticle {
+  id: number;
+  leftPct: number;
+  topPct: number;
+  dxMag: number;
+  dy: number;
+  rot: number;
+  size: number;
+  delayMs: number;
+  color: string;
+  stroke: string;
+  shape: 'star' | 'orb';
+}
+
+const CALENDAR_SLIDE_PARTICLES: readonly CalendarStarParticle[] = [
+  { id: 1, leftPct: 16, topPct: 18, dxMag: 28, dy: -16, rot: 85, size: 13, delayMs: 0, color: '#FFD426', stroke: '#E5B800', shape: 'star' },
+  { id: 2, leftPct: 30, topPct: 42, dxMag: 34, dy: -12, rot: -75, size: 10, delayMs: 28, color: '#49A6F2', stroke: '#0A549E', shape: 'star' },
+  { id: 3, leftPct: 44, topPct: 24, dxMag: 26, dy: -20, rot: 95, size: 14, delayMs: 16, color: '#FFD426', stroke: '#E5B800', shape: 'star' },
+  { id: 4, leftPct: 58, topPct: 62, dxMag: 32, dy: -14, rot: -88, size: 12, delayMs: 42, color: '#7C5AF0', stroke: '#5227CC', shape: 'star' },
+  { id: 5, leftPct: 72, topPct: 32, dxMag: 30, dy: -18, rot: 110, size: 11, delayMs: 22, color: '#93D2FF', stroke: '#49A6F2', shape: 'star' },
+  { id: 6, leftPct: 84, topPct: 54, dxMag: 28, dy: -15, rot: -92, size: 13, delayMs: 56, color: '#FFD426', stroke: '#E5B800', shape: 'star' },
+  { id: 7, leftPct: 24, topPct: 74, dxMag: 30, dy: -10, rot: 72, size: 11, delayMs: 64, color: '#49A6F2', stroke: '#0A549E', shape: 'star' },
+  { id: 8, leftPct: 50, topPct: 80, dxMag: 26, dy: -14, rot: -68, size: 12, delayMs: 78, color: '#FFD426', stroke: '#E5B800', shape: 'star' },
+  { id: 9, leftPct: 68, topPct: 76, dxMag: 32, dy: -16, rot: 82, size: 10, delayMs: 48, color: '#7C5AF0', stroke: '#5227CC', shape: 'star' },
+  { id: 10, leftPct: 36, topPct: 14, dxMag: 24, dy: -10, rot: 45, size: 6, delayMs: 36, color: '#93D2FF', stroke: '#49A6F2', shape: 'orb' },
+  { id: 11, leftPct: 62, topPct: 44, dxMag: 28, dy: -8, rot: -45, size: 6, delayMs: 84, color: '#FFD426', stroke: '#E5B800', shape: 'orb' },
+  { id: 12, leftPct: 78, topPct: 20, dxMag: 24, dy: -12, rot: 60, size: 5, delayMs: 96, color: '#7C5AF0', stroke: '#5227CC', shape: 'orb' },
+];
 
 function eventToIsoKey(date: Date | string): string {
   if (typeof date === 'string') return date.slice(0, 10);
@@ -158,8 +187,14 @@ export function OriasCalendar({
 
   const handleJumpToday = () => {
     const today = normalizeCalendarDate(new Date());
+    const targetMonth = createCalendarDate(today.getFullYear(), today.getMonth(), 1);
+    const cmp = compareCalendarDays(targetMonth, viewMonth);
+    if (cmp !== 0) {
+      setSlideDir(cmp > 0 ? 'next' : 'prev');
+      setSlideTick((n) => n + 1);
+    }
     setViewMode('days');
-    setViewMonth(createCalendarDate(today.getFullYear(), today.getMonth(), 1));
+    setViewMonth(targetMonth);
     if (!isDateDisabled(today, minDate, maxDate)) {
       if (mode === 'single') {
         onChange?.(today);
@@ -290,6 +325,68 @@ export function OriasCalendar({
         </button>
       </div>
 
+      {/* Calendar Body Stage with Magical Slide Starlight Particles */}
+      <div className="relative overflow-hidden">
+        {slideTick > 0 && slideDir && (
+          <div
+            key={`cal-magic-${slideTick}`}
+            aria-hidden="true"
+            data-testid={`${testId}-slide-particles`}
+            className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+          >
+            {/* Flowing Translucent 4-Color Prism Wind Sweep */}
+            <div
+              className={`absolute inset-y-0 w-1/2 ${
+                slideDir === 'next'
+                  ? 'right-0 orias-cal-prism-sweep-next'
+                  : 'left-0 orias-cal-prism-sweep-prev'
+              }`}
+            />
+
+            {/* Floating Magical 4-Point Crystal Stars & Orbs */}
+            {CALENDAR_SLIDE_PARTICLES.map((p) => {
+              const signedDx = slideDir === 'next' ? -p.dxMag : p.dxMag;
+              const signedRot = slideDir === 'next' ? -p.rot : p.rot;
+              return (
+                <span
+                  key={p.id}
+                  className="orias-cal-star-particle absolute inline-flex items-center justify-center"
+                  style={
+                    {
+                      left: `${p.leftPct}%`,
+                      top: `${p.topPct}%`,
+                      animationDelay: `${p.delayMs}ms`,
+                      '--cal-dx': `${signedDx}px`,
+                      '--cal-dy': `${p.dy}px`,
+                      '--cal-rot': `${signedRot}deg`,
+                    } as CSSProperties
+                  }
+                >
+                  {p.shape === 'star' ? (
+                    <svg width={p.size} height={p.size} viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M8 0.5L9.95 6.05L15.5 8L9.95 9.95L8 15.5L6.05 9.95L0.5 8L6.05 6.05L8 0.5Z"
+                        fill={p.color}
+                        stroke={p.stroke}
+                        strokeWidth="0.7"
+                      />
+                    </svg>
+                  ) : (
+                    <span
+                      className="rounded-full shadow-[0_0_6px_rgba(255,212,38,0.65)]"
+                      style={{
+                        width: p.size,
+                        height: p.size,
+                        backgroundColor: p.color,
+                      }}
+                    />
+                  )}
+                </span>
+              );
+            })}
+          </div>
+        )}
+
       {/* View 1: Days Matrix (6 x 7) */}
       {viewMode === 'days' && (
         <div
@@ -311,7 +408,8 @@ export function OriasCalendar({
 
           {/* 42-Day Grid */}
           <div className="grid grid-cols-7 gap-y-1">
-            {gridCells.map((cell) => {
+            {gridCells.map((cell, cellIdx) => {
+              const col = cellIdx % 7;
               const disabled = isDateDisabled(cell.date, minDate, maxDate);
               const dayEvents = eventMap.get(cell.isoKey) ?? [];
 
@@ -335,7 +433,7 @@ export function OriasCalendar({
                 effectiveRangeEnd !== null &&
                 isSameCalendarDay(rangeValue.start, effectiveRangeEnd);
 
-              // Determine visual ordering for continuous ice ribbon endpoints
+              // Determine visual ordering for continuous 4-color gradient ribbon endpoints
               const orderedStart =
                 rangeValue.start && effectiveRangeEnd
                   ? compareCalendarDays(rangeValue.start, effectiveRangeEnd) <= 0
@@ -355,19 +453,45 @@ export function OriasCalendar({
                 inRange && !rangeIsSingleDay && isSameCalendarDay(cell.date, orderedEnd);
               const isMidRange = inRange && !isEndpoint;
 
+              // Row-synchronized gradient position so the 4-color Orias gradient flows seamlessly across Mon -> Sun
+              const rangeBgPos = `${(col / 6) * 100}% 0%`;
+              const roundMidLeft = isMidRange && col === 0 ? 'rounded-l-[10px]' : '';
+              const roundMidRight = isMidRange && col === 6 ? 'rounded-r-[10px]' : '';
+
               return (
                 <div
                   key={cell.isoKey}
-                  className={`relative flex items-center justify-center h-10 ${
-                    isMidRange
-                      ? 'bg-[#E5F4FF]'
-                      : isLeftCap
-                      ? 'bg-gradient-to-r from-transparent via-[#E5F4FF] to-[#E5F4FF] rounded-l-[10px]'
-                      : isRightCap
-                      ? 'bg-gradient-to-l from-transparent via-[#E5F4FF] to-[#E5F4FF] rounded-r-[10px]'
-                      : ''
-                  }`}
+                  className="relative flex items-center justify-center h-10"
                 >
+                  {/* Continuous 4-Color Orias Gradient Range Highlight Layer */}
+                  {isMidRange && (
+                    <span
+                      aria-hidden="true"
+                      className={`orias-calendar-range-band pointer-events-none absolute inset-y-0 inset-x-0 ${roundMidLeft} ${roundMidRight}`}
+                      style={{ backgroundPosition: rangeBgPos }}
+                    />
+                  )}
+                  {isLeftCap && col < 6 && (
+                    <span
+                      aria-hidden="true"
+                      className="orias-calendar-range-band pointer-events-none absolute inset-0"
+                      style={{
+                        backgroundPosition: rangeBgPos,
+                        clipPath: 'inset(0 0 0 50%)',
+                      }}
+                    />
+                  )}
+                  {isRightCap && col > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="orias-calendar-range-band pointer-events-none absolute inset-0"
+                      style={{
+                        backgroundPosition: rangeBgPos,
+                        clipPath: 'inset(0 50% 0 0)',
+                      }}
+                    />
+                  )}
+
                   <button
                     type="button"
                     disabled={disabled}
@@ -387,7 +511,7 @@ export function OriasCalendar({
                         : isEndpoint
                         ? 'orias-calendar-day-selected font-bold cursor-pointer z-10'
                         : isMidRange
-                        ? 'text-[#0A549E] font-semibold hover:bg-[#93D2FF]/45 cursor-pointer'
+                        ? 'text-[#2B1B63] font-semibold hover:bg-white/45 cursor-pointer z-[1]'
                         : cell.isToday
                         ? 'bg-[#E5F4FF]/80 border border-[#49A6F2] text-[#0A549E] font-bold hover:bg-[#E5F4FF] cursor-pointer'
                         : cell.isCurrentMonth
@@ -458,6 +582,10 @@ export function OriasCalendar({
                 type="button"
                 data-testid={`${testId}-month-${mIdx}`}
                 onClick={() => {
+                  if (mIdx !== month) {
+                    setSlideDir(mIdx > month ? 'next' : 'prev');
+                    setSlideTick((n) => n + 1);
+                  }
                   setViewMonth(createCalendarDate(year, mIdx, 1));
                   setViewMode('days');
                 }}
@@ -488,6 +616,10 @@ export function OriasCalendar({
                 type="button"
                 data-testid={`${testId}-year-${yr}`}
                 onClick={() => {
+                  if (yr !== year) {
+                    setSlideDir(yr > year ? 'next' : 'prev');
+                    setSlideTick((n) => n + 1);
+                  }
                   setViewMonth(createCalendarDate(yr, month, 1));
                   setViewMode('months');
                 }}
@@ -503,6 +635,7 @@ export function OriasCalendar({
           })}
         </div>
       )}
+      </div>
 
       {/* Quick Action Footer */}
       {(showTodayButton || (clearable && hasSelection)) && (

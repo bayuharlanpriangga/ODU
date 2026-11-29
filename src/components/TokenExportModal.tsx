@@ -4,10 +4,12 @@ import {
   OriasModal,
   OriasTabPanel,
   OriasTabs,
+} from '@orias/ui';
+import {
   generateCssVariables,
   generateJsonTokens,
   generateTailwindTheme,
-} from '@orias/ui';
+} from '../data/docShowcase';
 
 type ExportFormat = 'css' | 'tailwind' | 'json';
 

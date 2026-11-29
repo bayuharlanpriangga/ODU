@@ -1,4 +1,5 @@
-import { OriasMobileDock, type DocPageId, type DocPageMeta } from '@orias/ui';
+import { OriasMobileDock } from '@orias/ui';
+import type { DocPageId, DocPageMeta } from '../../data/docPages';
 
 interface MobileNavigationButtonsProps {
   currentMeta: DocPageMeta;

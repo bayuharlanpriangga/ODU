@@ -1,9 +1,9 @@
 # Orias UI (`@bayuharlanpriangga/orias-ui`)
 
-Library komponen UI React + TypeScript berbasis sistem desain **Orias** — palet 4 warna kristal (**Putih Perak**, **Biru Ice**, **Ungu Royal**, dan **Kuning Cerah**) dengan animasi interaktif khas, navigasi desktop & mobile lengkap, portal dropdown, modal, notifikasi, loading overlay, dan token warna siap pakai.
+Library komponen UI React + TypeScript berbasis sistem desain **Orias** bergaya magis & playful — lengkap dengan komponen tombol, kontrol formulir, kartu KPI & produk e-commerce, navigasi desktop & mobile, paginasi, tab magis, portal dropdown, modal, notifikasi, loading halaman & progress aksi, visualisasi chart, kalender, ikon kinetik, serta token desain siap pakai.
 
 - **React**: `>= 18.0.0` (mendukung React 18 & 19)
-- **TypeScript**: tipe `.d.ts` bawaan lengkap
+- **TypeScript**: deklarasi tipe `.d.ts` bawaan lengkap
 - **CSS**: tersedia bundle mandiri (`styles.css`) maupun tema composable untuk Tailwind CSS v4 (`theme.css`)
 
 ---
@@ -126,7 +126,7 @@ export function App() {
         />
 
         <div className="flex gap-3">
-          <OriasButton variant="primary" onClick={() => setModalOpen(true)}>
+          <OriasButton variant="primary" iconId="spark-prism" onClick={() => setModalOpen(true)}>
             Buka Dialog
           </OriasButton>
           <OriasButton variant="ice">Pelajari</OriasButton>
@@ -167,7 +167,7 @@ import '@bayuharlanpriangga/orias-ui/styles.css';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Beranda', iconId: 'grid' },
-  { id: 'analytics', label: 'Analitik', iconId: 'layers' },
+  { id: 'analytics', label: 'Analitik', iconId: 'chart-bar' },
   { id: 'settings', label: 'Pengaturan', iconId: 'sliders' },
 ];
 
@@ -217,6 +217,48 @@ export function DashboardLayout() {
 }
 ```
 
+### Contoh 3 — Progress Aksi & Visualisasi Chart
+
+```tsx
+import {
+  OriasAreaChart,
+  OriasProgress,
+  OriasProgressRing,
+} from '@bayuharlanpriangga/orias-ui';
+
+export function AnalyticsStatus({ progress }: { progress: number }) {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-5">
+        <OriasProgressRing value={progress} label="Ekspor" />
+        <OriasProgress
+          value={progress}
+          label="Menyinkronkan Laporan Bulanan"
+          tone="prism"
+          size="lg"
+          milestones={[
+            { value: 25, label: 'Validasi' },
+            { value: 55, label: 'Kompilasi' },
+            { value: 85, label: 'Unggah' },
+            { value: 100, label: 'Selesai' },
+          ]}
+        />
+      </div>
+
+      <OriasAreaChart
+        labels={['Sen', 'Sel', 'Rab', 'Kam', 'Jum']}
+        valuePrefix="Rp "
+        valueSuffix="jt"
+        series={[
+          { id: 'rev', label: 'Pendapatan', tone: 'amethyst', data: [42, 56, 51, 74, 88] },
+          { id: 'usr', label: 'Pengguna', tone: 'ice', data: [28, 36, 41, 49, 62] },
+        ]}
+      />
+    </div>
+  );
+}
+```
+
 ---
 
 ## Daftar Komponen & Hook
@@ -224,34 +266,75 @@ export function DashboardLayout() {
 ### Navigasi & Transisi Halaman
 | Export | Kegunaan |
 | :--- | :--- |
-| `OriasSideNavigation` | Sidebar desktop collapsible (`256px ↔ 68px`) dengan *Comet Ribbon Glide* highlight, ikon *zero-jump*, panah lipat 180°, serta drawer mobile *Diagonal Corner Unfold/Fold* (tutup via klik luar / Escape). |
-| `OriasMobileDock` | Bar navigasi bawah melayang untuk perangkat mobile. |
+| `OriasSideNavigation` | Sidebar desktop collapsible (`256px ↔ 68px`) dengan *Comet Ribbon Glide*, ikon *zero-jump*, serta drawer mobile *Diagonal Corner Unfold/Fold*. |
+| `OriasMobileDock` | Bar navigasi bawah melayang untuk perangkat mobile (`< 1024px`). |
 | `OriasSwitchMenu` | Tombol switcher header (`h-9`) dengan panel kristal melayang. |
 | `OriasLiveSection` | Pelacak bagian halaman aktif saat scroll dengan popover lompat bagian. |
 | `OriasReadingProgressBar` | Bar progres baca 4 warna berbasis `transform: scaleX`. |
 | `useOriasSectionSpy` | Hook pendeteksi heading halaman & progres scroll otomatis. |
 | `OriasPageStage` & `useOriasScrollReveal` | Sapuan cahaya *Prism Portal Sweep* & animasi *Crystal Levitation* saat konten masuk layar. |
+| `OriasHomeStage`, `OriasMagicWandOverlay`, `OriasStickerWord`, `OriasChaosCard`, `OriasHomeHero`, `OriasBentoGrid`, `OriasBentoTile` | Template halaman utama Dunia Fantasi & Meja Sihir Orias: latar parallax scroll (awan kristal, astrolabe berputar, pulau melayang, bulan sabit, & konstelasi bintang), tongkat sihir interaktif di pojok (`showMagicWand`) yang memancarkan energi prisma 4 warna dan mengikis hanya bagian objek/teks yang tersentuh lalu pulih kembali, stiker kata 3D klik-goyang, kartu miring *draggable*, serta bento asimetris. |
+| `OriasPagination` | Paginasi kristal dengan ellipsis otomatis dan status halaman opsional. |
 
-### Komponen UI & Utilitas
+### Tombol, Kontrol & Input
 | Export | Kegunaan |
 | :--- | :--- |
-| `OriasButton` | Tombol taktil 3D (5 varian: `primary`, `secondary`, `ice`, `sunny`, `ghost`) dengan bintang *Arcane Pop*. |
-| `OriasCard` | Kartu prisma kristal dengan bingkai gradien halus & bintang sudut. |
+| `OriasButton` | Tombol kristal kenyal 3D — 4 varian (`primary`, `ice`, `citrine`, `outline`) dan 4 ukuran (`sm`, `md`, `lg`, `icon`) dengan percikan bintang saat diklik, `loading`, dan `disabled`. |
+| `OriasToggle` | Sakelar bintang prisma dengan animasi *squish-stretch*, bintang Sitrin aktif, dan cincin halo. |
+| `OriasRadio` & `OriasRadioGroup` | Tombol radio kristal (`variant: 'card' | 'inline'`) dengan pop bintang Sitrin dan cincin halo Biru Ice. |
+| `OriasInput` | Input fokus border gradien 4 warna + bintang sudut aktif. |
 | `OriasDropDown` | Dropdown kristal berportal (`document.body`), auto-flip atas/bawah, kaskade opsi, swatch warna & ikon. |
 | `OriasActionMenu` | Menu aksi konteks berportal dengan ikon, deskripsi, dan kaskade opsi. |
-| `OriasTabs` & `OriasMagicTabs` | Tab dengan fisika *Slingshot Bridge* meluncur & tombol tongkat sihir. |
+
+### Kartu, Tab & Dialog
+| Export | Kegunaan |
+| :--- | :--- |
+| `OriasCard` | Kartu prisma kristal dengan bingkai gradien halus & bintang sudut (`as="div" | "button"`, `selected`, `interactive`). |
+| `OriasPlaygroundCard` | Wadah ruang uji ber-grid arsitektural (`stageTone: 'silver' | 'ice' | 'ink'`), responsif vertikal di mobile dan horizontal di desktop. |
+| `OriasProductCard` | Kartu produk e-commerce dengan swatch warna, diskon otomatis, rating, CTA, dan mode kanvas upload foto. |
+| `OriasTabs`, `OriasMagicTabs`, `OriasTabPanel` | Tab fisika *Slingshot Bridge*, tab tongkat sihir (default tertutup, *stardust vanish*), dan transisi panel searah. |
 | `OriasModal` | Dialog kristal bertepi gradien 4 warna dengan bintang sudut & penutupan Escape/backdrop. |
+| `OriasGuideBookModal` | Modal buku panduan bergaya *Grimoire* 2 halaman yang mekar 3D dengan aura & partikel bintang idle, gestur geser/slide, serta animasi membalik kertas 3D. |
+
+### Notifikasi & Loading
+| Export | Kegunaan |
+| :--- | :--- |
 | `OriasToastViewport`, `OriasBanner`, `useOriasToasts` | Sistem notifikasi toast melayang & banner 4 status (`info`, `success`, `warning`, `error`). |
-| `OriasLoadingOverlay` & `OriasSpinner` | Overlay loading layar penuh tanpa kartu (*Astral Prism Orbit* + *4-Edge Screen Aurora Veil*). |
-| `OriasInput`, `OriasRadio`, `OriasRadioGroup`, `OriasToggle` | Input fokus gradien 4 warna + bintang sudut, tombol radio kristal ber-halo, & sakelar toggle bintang. |
-| `OriasAnimatedIcon`, `OriasIcon`, `useIconBursts` | 24 ikon vektor kustom dengan animasi kinetik saat diklik. |
+| `OriasLoadingOverlay` & `OriasSpinner` | Loading halaman layar penuh/wadah tanpa kartu (*Astral Prism Orbit* + *4-Edge Screen Aurora Veil*). |
+| `OriasProgress` & `OriasProgressRing` | Loading progress aksi (*Komet Prisma* `0–100%` & `indeterminate`, 4 `tone`, 3 `size`, `milestones`, dan cincin bintang mengorbit). |
+
+### Visualisasi Data, Kalender, Ikon & Kode
+| Export | Kegunaan |
+| :--- | :--- |
+| `OriasAreaChart` | Diagram area & garis kurva Bezier multi-seri dengan animasi garis bergerak, sapuan gradien area, crosshair, dan tooltip prisma. |
+| `OriasBarChart` | Diagram batang kristal (`mode: 'grouped' | 'stacked'`) dengan animasi naik bertahap & tooltip. |
+| `OriasDonutChart` | Diagram donat distribusi interaktif dengan pembacaan persentase di pusat cincin. |
+| `OriasSparkline` | Kurva tren mini untuk baris metrik KPI & tabel analitik. |
+| `OriasCalendar` & `OriasDatePicker` | Kalender & pemilih tanggal kristal (pilihan tunggal, rentang pita Biru Ice, penanda agenda, pintasan cepat). |
+| `OriasAnimatedIcon`, `OriasIcon`, `useIconBursts` | 24+ ikon vektor *Astral Crystal Offset* dengan 5 profil animasi kinetik saat diklik. |
 | `OriasCodeBlock` | Panel blok kode murni berkanvas Perak-Ice cerah dengan pita prisma 4 warna, nomor baris, & tombol salin kinetik. |
 
 ---
 
-## Token Warna Orias
+## Referensi `iconId` Bawaan
 
-Seluruh warna tersedia sebagai CSS Custom Properties maupun token TypeScript (`COLOR_FAMILIES`, `ALL_COLOR_TOKENS`, `calculateContrastRatio`, `getWcagRating`):
+`iconId` yang tersedia untuk `OriasButton`, `OriasAnimatedIcon`, `OriasSideNavigation`, `OriasDropDown`, dan komponen lain:
+
+- **Navigasi**: `grid`, `layers`, `compass`, `sidebar`, `arrow-chamfer`, `command`, `menu`, `chevron-left`, `chevron-right`, `chevron-down`
+- **Aksi**: `plus-chamfer`, `sliders`, `copy`, `download`, `search`, `spark-prism`, `spark-magic`, `play`, `reset`, `swap`, `close`
+- **Data & SaaS**: `chart-bar`, `database`, `users`, `billing`, `shield`, `terminal`, `calendar`, `table-grid`, `sort`
+- **Status**: `check-bezel`, `alert-chamfer`, `info-prism`, `clock`, `bell`, `lock`
+
+---
+
+## Token Desain & Utilitas
+
+Seluruh token inti tersedia sebagai CSS Custom Properties maupun ekspor TypeScript dari `@bayuharlanpriangga/orias-ui`:
+
+- **Warna & Kontras WCAG**: `COLOR_FAMILIES`, `ALL_COLOR_TOKENS`, `hexToRgb`, `calculateRelativeLuminance`, `calculateContrastRatio`, `getWcagRating`
+- **Tipografi & Motion**: `TYPE_SCALE`, `MOTION_TOKENS`, `getMotionTokenCss`
+- **Ikon**: `ICON_CATALOG`, `filterIcons`, `ICON_KINETIC_PROFILES`, `getIconKineticProfile`
+- **Utilitas Komponen**: `calendarUtils`, `chartUtils`, `navigationUtils`, `paginationUtils`, `productCardUtils`, `scrollReveal`, `tabPhysics`
 
 | Keluarga Warna | Variabel CSS Utama | Kode Hex |
 | :--- | :--- | :--- |

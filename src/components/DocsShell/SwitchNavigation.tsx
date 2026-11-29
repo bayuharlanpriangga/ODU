@@ -1,11 +1,13 @@
 import {
-  DOC_PAGES,
-  DOC_PAGE_ICON_MAP,
   OriasSwitchMenu,
-  type DocPageId,
-  type DocPageMeta,
   type OriasSwitchMenuItem,
 } from '@orias/ui';
+import {
+  DOC_PAGES,
+  DOC_PAGE_ICON_MAP,
+  type DocPageId,
+  type DocPageMeta,
+} from '../../data/docPages';
 
 export type SwitchPopoverKind = 'page' | 'section' | null;
 

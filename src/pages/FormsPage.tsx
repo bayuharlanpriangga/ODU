@@ -5,9 +5,8 @@ import {
   OriasButton,
   OriasDropDown,
   useIconBursts,
-  validateDemoForm,
-  type DemoFormErrors,
 } from '@orias/ui';
+import { validateDemoForm, type DemoFormErrors } from '../data/docShowcase';
 
 const FORM_CODE_TABS = [
   {

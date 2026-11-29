@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { CodeBlock } from '../components/CodeBlock';
+import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
   OriasInput,
   OriasModal,
+  OriasPlaygroundCard,
 } from '@orias/ui';
 
-interface ModalPageProps {
+interface BiasaModalProps {
   onOpenExport: () => void;
 }
 
@@ -62,7 +63,7 @@ const MODAL_CODE_TABS = [
     label: 'Komponen Modal',
     title: 'ExampleModal.tsx — Pemakaian OriasModal React',
     code: `import { useState } from 'react';
-import { OriasButton, OriasModal } from '@orias/ui';
+import { OriasButton, OriasModal } from '@bayuharlanpriangga/orias-ui';
 
 export function ExampleModal() {
   const [open, setOpen] = useState(false);
@@ -106,7 +107,7 @@ const TIER_OPTIONS = [
   { value: 'commerce', label: 'Orias Store · Niaga' },
 ] as const;
 
-export function ModalPage({ onOpenExport }: ModalPageProps) {
+export function Biasa({ onOpenExport }: BiasaModalProps) {
   const [formOpen, setFormOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -127,18 +128,16 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
   };
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-10 pb-12" data-testid="modals-subpage-biasa">
       {/* 01. Interactive Dialog & Modal Triggers */}
-      <section className="space-y-4">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            01. Variasi Dialog &amp; Modal Interaktif
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Klik masing-masing kartu di bawah untuk menguji langsung animasi pop-in, tombol tutup, klik area luar, dan tombol Escape.
-          </p>
-        </div>
-
+      <OriasPlaygroundCard
+        eyebrow="MODAL BIASA · 3 SKALA UKURAN"
+        title="01. Variasi Dialog & Modal Interaktif"
+        description="Klik masing-masing kartu di bawah untuk menguji langsung animasi pop-in, tombol tutup, klik area luar, dan tombol Escape."
+        testId="modals-biasa-playground"
+        padding="lg"
+        footer="Semua variasi dialog memakai OriasModal dengan penutupan Escape, klik backdrop, dan bingkai prisma 4 warna."
+      >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Card 1: Form Dialog */}
           <div className="bg-white border border-[#D4DBE6] rounded-[16px] p-5 flex flex-col justify-between gap-4 shadow-[0_2px_0_rgba(212,219,230,0.55)]">
@@ -164,7 +163,7 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
             <OriasButton
               variant="primary"
               size="sm"
-              iconId="plus-spark"
+              iconId="plus-chamfer"
               data-testid="open-form-modal"
               onClick={() => setFormOpen(true)}
             >
@@ -231,7 +230,7 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
             </OriasButton>
           </div>
         </div>
-      </section>
+      </OriasPlaygroundCard>
 
       {/* 02. Anatomy & Scale Specs */}
       <section className="bg-white border border-[#D4DBE6] rounded-[16px] p-5 sm:p-6 space-y-4">
@@ -278,7 +277,7 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
       <section className="space-y-3">
         <div>
           <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            03. Cuplikan Kode Modal
+            03. Spesifikasi Kode Modal Biasa
           </h2>
           <p className="text-xs text-[#545A6E] mt-0.5">
             Pilih kategori di dropdown untuk menyalin style bingkai, keyframe animasi, atau contoh komponen React.

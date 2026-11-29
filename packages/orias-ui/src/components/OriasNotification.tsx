@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from './OriasIcon';
 
 export type NotificationTone = 'info' | 'success' | 'warning' | 'danger';
@@ -149,7 +150,7 @@ interface OriasToastViewportProps {
 export function OriasToastViewport({ toasts, onDismiss }: OriasToastViewportProps) {
   if (toasts.length === 0) return null;
 
-  return (
+  const viewportNode = (
     <div
       aria-live="polite"
       data-testid="orias-toast-viewport"
@@ -211,6 +212,8 @@ export function OriasToastViewport({ toasts, onDismiss }: OriasToastViewportProp
       })}
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(viewportNode, document.body) : viewportNode;
 }
 
 export interface UseOriasToastsOptions {

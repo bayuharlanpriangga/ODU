@@ -237,7 +237,7 @@ export function OriasDropDown({
   return (
     <div
       ref={wrapRef}
-      className={`orias-input-wrap relative ${open ? 'orias-input-wrap-open z-40' : ''} ${className}`}
+      className={`orias-input-wrap relative w-full min-w-0 ${open ? 'orias-input-wrap-open z-40' : ''} ${className}`}
     >
       <button
         ref={triggerRef}
@@ -252,7 +252,7 @@ export function OriasDropDown({
           setOpen((prev) => !prev);
         }}
         onKeyDown={handleKeyDown}
-        className={`orias-input-prism w-full ${sizeClass} text-left text-[#1A1429] flex items-center justify-between gap-2 cursor-pointer ${
+        className={`orias-input-prism w-full min-w-0 ${sizeClass} text-left text-[#1A1429] flex items-center justify-between gap-2 cursor-pointer ${
           open ? 'orias-input-prism-open' : ''
         }`}
       >

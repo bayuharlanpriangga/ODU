@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  DOC_PAGES,
   OriasAnimatedIcon,
   OriasButton,
   OriasCard,
   OriasPageStage,
   useIconBursts,
   useOriasSectionSpy,
-  type DocPageId,
-  type DocPageMeta,
 } from '@orias/ui';
+import { DOC_PAGES, type DocPageId, type DocPageMeta } from '../../data/docPages';
 import { LiveSection, ReadingProgressBar } from './LiveSection';
 import { MobileNavigationButtons } from './MobileNavigationButtons';
 import { SideNavigation } from './SideNavigation';
@@ -17,6 +15,7 @@ import { SwitchNavigation, type SwitchPopoverKind } from './SwitchNavigation';
 
 interface DocsShellProps {
   activePage: DocPageId;
+  fullBleed?: boolean;
   onSelectPage: (id: DocPageId) => void;
   onOpenExport: () => void;
   children: ReactNode;
@@ -24,6 +23,7 @@ interface DocsShellProps {
 
 export function DocsShell({
   activePage,
+  fullBleed = false,
   onSelectPage,
   onOpenExport,
   children,
@@ -169,7 +169,11 @@ export function DocsShell({
         >
           <main
             ref={mainRef}
-            className="relative w-full max-w-[1080px] mx-auto px-5 sm:px-8 lg:px-10 pt-6 lg:pt-8 pb-24 lg:pb-10"
+            className={
+              fullBleed
+                ? 'relative w-full min-h-full'
+                : 'relative w-full max-w-[1080px] mx-auto px-5 sm:px-8 lg:px-10 pt-6 lg:pt-8 pb-24 lg:pb-10'
+            }
           >
             <OriasPageStage
               pageKey={activePage}
@@ -183,7 +187,11 @@ export function DocsShell({
             <nav
               ref={paginationRef}
               aria-label="Navigasi antar halaman dokumentasi"
-              className="mt-12 pt-6 border-t border-[#D4DBE6] grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className={`${
+                fullBleed
+                  ? 'max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-10 pb-24 lg:pb-10 pt-6 border-t border-[#D4DBE6]'
+                  : 'mt-12 pt-6 border-t border-[#D4DBE6]'
+              } grid grid-cols-1 sm:grid-cols-2 gap-4`}
             >
               {prevPage ? (
                 <OriasCard

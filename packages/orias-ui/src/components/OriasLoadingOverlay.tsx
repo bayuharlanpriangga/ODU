@@ -1,4 +1,5 @@
 import { useEffect, useId } from 'react';
+import { createPortal } from 'react-dom';
 
 export type OriasSpinnerSize = 'sm' | 'md' | 'lg';
 
@@ -172,7 +173,7 @@ export function OriasLoadingOverlay({
 
   if (!open) return null;
 
-  return (
+  const overlayNode = (
     <div
       role="status"
       aria-live="assertive"
@@ -233,4 +234,9 @@ export function OriasLoadingOverlay({
       </div>
     </div>
   );
+
+  if (!contained && typeof document !== 'undefined') {
+    return createPortal(overlayNode, document.body);
+  }
+  return overlayNode;
 }
