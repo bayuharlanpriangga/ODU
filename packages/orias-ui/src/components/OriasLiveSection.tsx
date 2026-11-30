@@ -19,9 +19,25 @@ export interface OriasLiveSectionProps {
   className?: string;
 }
 
+export type OriasReadingProgressVariant = 'comet' | 'constellation';
+export type OriasReadingProgressPlacement = 'bottom' | 'top' | 'inline';
+export type OriasReadingProgressSize = 'sm' | 'md' | 'lg';
+
 export interface OriasReadingProgressBarProps {
+  /** Normalized scroll reading progress between 0 and 1 */
   scrollProgress: number;
+  /** Visual style: 'comet' (riding starlight comet) or 'constellation' (with glowing milestone stars) */
+  variant?: OriasReadingProgressVariant;
+  /** Positioning mode: 'bottom'/'top' for sticky bars, or 'inline' inside article cards */
+  placement?: OriasReadingProgressPlacement;
+  /** Track thickness preset (default 'sm' for headers, 'md'/'lg' for article showcases) */
+  size?: OriasReadingProgressSize;
+  /** Show live percentage crystal pill badge (default false) */
+  showBadge?: boolean;
+  /** Optional reading title displayed beside the badge in inline mode */
+  label?: string;
   className?: string;
+  testId?: string;
 }
 
 export interface UseOriasSectionSpyOptions {
@@ -270,27 +286,193 @@ export function OriasLiveSection({
   );
 }
 
+const READING_HEIGHT_CLASS: Record<OriasReadingProgressSize, string> = {
+  sm: 'h-[4px]',
+  md: 'h-[7px]',
+  lg: 'h-[10px]',
+};
+
+const READING_COMET_SIZE: Record<OriasReadingProgressSize, number> = {
+  sm: 13,
+  md: 17,
+  lg: 21,
+};
+
+const CONSTELLATION_NODES = [25, 50, 75, 100] as const;
+
 /**
- * OriasReadingProgressBar — Compositor-only 4-color gradient reading progress rail
+ * OriasReadingProgressBar — Playful Magical Starlight Comet Reading Rail
+ * Replaces plain flat scroll bars with a living 4-color crystal prism beam,
+ * flowing starlight shimmer wave, riding spinning Citrine comet star at the leading tip,
+ * optional constellation checkpoints, and celebratory 100% completion glow!
  */
 export function OriasReadingProgressBar({
   scrollProgress,
+  variant = 'comet',
+  placement = 'bottom',
+  size = 'sm',
+  showBadge = false,
+  label,
   className = '',
+  testId = 'reading-progress-rail',
 }: OriasReadingProgressBarProps) {
+  const clamped = Number.isFinite(scrollProgress)
+    ? Math.min(1, Math.max(0, scrollProgress))
+    : 0;
+  const pct = clamped * 100;
+  const roundedPct = Math.round(pct);
+  const isComplete = roundedPct >= 99;
+  const isReading = clamped > 0.01;
+  const starSize = READING_COMET_SIZE[size];
+
+  const placementClass =
+    placement === 'inline'
+      ? 'relative w-full'
+      : placement === 'top'
+        ? 'pointer-events-none absolute left-0 right-0 top-0 z-20'
+        : 'pointer-events-none absolute left-0 right-0 bottom-0 z-20';
+
   return (
     <div
-      aria-hidden="true"
-      data-testid="reading-progress-rail"
-      data-progress={scrollProgress.toFixed(2)}
-      className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#E9ECF2]/70 overflow-hidden ${className}`}
+      aria-hidden={placement !== 'inline'}
+      role={placement === 'inline' ? 'progressbar' : undefined}
+      aria-valuenow={placement === 'inline' ? roundedPct : undefined}
+      aria-valuemin={placement === 'inline' ? 0 : undefined}
+      aria-valuemax={placement === 'inline' ? 100 : undefined}
+      aria-label={placement === 'inline' ? label ?? 'Progres membaca' : undefined}
+      data-testid={testId}
+      data-variant={variant}
+      data-progress={clamped.toFixed(2)}
+      className={`${placementClass} ${className}`}
     >
+      {/* Optional Header Row for Inline Reading Cards */}
+      {placement === 'inline' && (showBadge || label) && (
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold text-[#1A1429] truncate">
+            <span className="text-[#FFD426] drop-shadow-[0_1px_1px_#1A1429]">✦</span>
+            <span>{label ?? 'Progres Membaca'}</span>
+          </span>
+          {showBadge && (
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-extrabold tabular-nums transition-colors ${
+                isComplete
+                  ? 'border-[#FFD426] bg-[#FFF9DB] text-[#5227CC] shadow-[0_0_12px_rgba(255,212,38,0.45)]'
+                  : 'border-[#D4C5FC] bg-[#EFEAFE] text-[#5227CC]'
+              }`}
+            >
+              <span>{isComplete ? '✦ Selesai 100%' : `${roundedPct}%`}</span>
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Main Sculpted Crystal Rail + Riding Starlight Comet */}
       <div
-        className="h-full w-full origin-left will-change-transform"
-        style={{
-          background: 'var(--orias-scrollbar-gradient-x)',
-          transform: `scaleX(${scrollProgress})`,
-        }}
-      />
+        className={`relative w-full ${READING_HEIGHT_CLASS[size]} ${
+          placement === 'inline'
+            ? 'rounded-full border border-[#D4DFEE] bg-gradient-to-b from-[#E5ECF7] to-[#F4F7FC] shadow-[inset_0_1px_3px_rgba(26,20,41,0.1)]'
+            : 'bg-[#E9ECF2]/75'
+        } overflow-visible`}
+      >
+        {/* Glowing Clipped Fill Track */}
+        <div
+          className={`absolute inset-0 overflow-hidden ${
+            placement === 'inline' ? 'rounded-full' : ''
+          }`}
+        >
+          <div
+            className="relative h-full w-full origin-left will-change-transform"
+            style={{
+              background:
+                'linear-gradient(90deg, #5227CC 0%, #6D44EA 28%, #49A6F2 62%, #93D2FF 82%, #FFD426 100%)',
+              transform: `scaleX(${clamped})`,
+              boxShadow: isReading
+                ? '0 0 12px rgba(73, 166, 242, 0.55)'
+                : 'none',
+            }}
+          >
+            {/* Flowing Starlight Energy Shimmer Wave */}
+            {isReading && (
+              <div className="orias-slider-shimmer absolute inset-0 opacity-75" />
+            )}
+          </div>
+        </div>
+
+        {/* Constellation Milestone Stars (variant === 'constellation') */}
+        {variant === 'constellation' &&
+          CONSTELLATION_NODES.map((nodePct) => {
+            const lit = pct >= nodePct - 0.5;
+            return (
+              <span
+                key={nodePct}
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center rounded-full border transition-all duration-300 ${
+                  lit
+                    ? 'w-3.5 h-3.5 bg-[#FFD426] border-[#1A1429] scale-110 shadow-[0_0_10px_rgba(255,212,38,0.85)]'
+                    : 'w-2.5 h-2.5 bg-white border-[#B9C7E0]'
+                }`}
+                style={{ left: `${nodePct}%` }}
+              >
+                {lit && (
+                  <span className="text-[7px] leading-none text-[#5227CC] font-bold">
+                    ✦
+                  </span>
+                )}
+              </span>
+            );
+          })}
+
+        {/* Riding Starlight Comet Tip (Glides Right at Leading Edge of Beam!) */}
+        {isReading && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center"
+            style={{ left: `${pct}%` }}
+          >
+            {/* Glowing Golden Trail Halo */}
+            <span
+              className={`absolute rounded-full blur-[3px] ${
+                isComplete
+                  ? 'w-6 h-6 bg-[#FFD426]/80 orias-comet-pulse'
+                  : 'w-4 h-4 bg-[#FFD426]/65'
+              }`}
+            />
+            {/* Spinning Playful 4-Point Crystal Star */}
+            <svg
+              width={starSize}
+              height={starSize}
+              viewBox="0 0 16 16"
+              fill="none"
+              className={isComplete ? 'orias-portal-spin-fast relative' : 'orias-comet-pulse relative'}
+            >
+              <path
+                d="M8 0.5L10 6L15.5 8L10 10L8 15.5L6 10L0.5 8L6 6L8 0.5Z"
+                fill="#FFD426"
+                stroke="#1A1429"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <circle cx="8" cy="8" r="2" fill="#FFFFFF" />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      {/* Optional Floating Corner Badge when used in Sticky Top/Bottom Header Mode */}
+      {placement !== 'inline' && showBadge && isReading && (
+        <div className="pointer-events-none absolute right-3 top-2.5 z-30">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[9px] font-extrabold tabular-nums shadow-sm ${
+              isComplete
+                ? 'border-[#FFD426] bg-[#FFF9DB] text-[#5227CC]'
+                : 'border-[#D4C5FC] bg-white/95 text-[#5227CC]'
+            }`}
+          >
+            <span className="text-[#FFD426]">✦</span>
+            <span>{isComplete ? 'Selesai!' : `${roundedPct}%`}</span>
+          </span>
+        </div>
+      )}
     </div>
   );
 }

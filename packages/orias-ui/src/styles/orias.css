@@ -3705,6 +3705,1338 @@
   animation: orias-pin-key-spark 340ms ease-out forwards;
 }
 
+/* ============================================================================
+ * Orias Login Portal — Mascot Trio, Astrolabe Seal & Playful Chaos Motion
+ * ============================================================================ */
+
+@keyframes orias-mascot-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes orias-mascot-breathe {
+  0%, 100% {
+    transform: scaleY(1) translateY(0px);
+  }
+  50% {
+    transform: scaleY(1.02) translateY(-1.5px);
+  }
+}
+
+@keyframes orias-mascot-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes orias-mascot-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes orias-mascot-tail-wag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(9deg);
+  }
+  70% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes orias-mascot-squish {
+  0% {
+    transform: scale(1, 1);
+  }
+  28% {
+    transform: scale(1.14, 0.86) translateY(3px);
+  }
+  62% {
+    transform: scale(0.94, 1.08) translateY(-6px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+@keyframes orias-mascot-cheer {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+@keyframes orias-mascot-boop-sparks {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22) translateY(-8px);
+  }
+}
+
+@keyframes orias-portal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orias-portal-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orias-login-wobble {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px) rotate(-0.8deg);
+  }
+  36% {
+    transform: translateX(7px) rotate(0.7deg);
+  }
+  54% {
+    transform: translateX(-5px) rotate(-0.4deg);
+  }
+  72% {
+    transform: translateX(3px) rotate(0.2deg);
+  }
+}
+
+@keyframes orias-stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes orias-confetti-star {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(8px) rotate(-20deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-8px) rotate(12deg);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1) translateY(-3px) rotate(0deg);
+  }
+}
+
+.orias-mascot-float-slow {
+  animation: orias-mascot-float 3.6s ease-in-out infinite;
+}
+
+.orias-mascot-breathe {
+  animation: orias-mascot-breathe 3.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.orias-mascot-bob {
+  animation: orias-mascot-bob 2.6s ease-in-out infinite;
+}
+
+.orias-mascot-blink {
+  animation: orias-mascot-blink 4.6s ease-in-out infinite;
+}
+
+.orias-mascot-tail {
+  animation: orias-mascot-tail-wag 2.8s ease-in-out infinite;
+}
+
+.orias-mascot-squish {
+  animation: orias-mascot-squish 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-mascot-cheer {
+  animation: orias-mascot-cheer 780ms cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+
+.orias-mascot-spin-fast {
+  animation: orias-portal-spin 1.1s linear infinite;
+}
+
+.orias-mascot-boop-sparks {
+  animation: orias-mascot-boop-sparks 720ms ease-out forwards;
+  transform-origin: center center;
+}
+
+.orias-mascot-accessory {
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 220ms ease;
+}
+
+.orias-portal-spin-slow {
+  animation: orias-portal-spin 28s linear infinite;
+}
+
+.orias-portal-spin-mid {
+  animation: orias-portal-spin 12s linear infinite;
+}
+
+.orias-portal-spin-fast {
+  animation: orias-portal-spin 2.2s linear infinite;
+}
+
+.orias-portal-spin-reverse {
+  animation: orias-portal-spin-reverse 20s linear infinite;
+}
+
+.orias-portal-spin-reverse-fast {
+  animation: orias-portal-spin-reverse 3s linear infinite;
+}
+
+.orias-login-wobble {
+  animation: orias-login-wobble 480ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.orias-stamp-slam {
+  animation: orias-stamp-slam 420ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.orias-confetti-star {
+  animation: orias-confetti-star 640ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+@keyframes orias-gate-mote {
+  0%, 100% {
+    transform: translateY(0px) scale(0.9) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.18) rotate(24deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes orias-key-turn {
+  0% {
+    transform: translateY(-22px) rotate(0deg) scale(1);
+  }
+  45% {
+    transform: translateY(-28px) rotate(-18deg) scale(1.05);
+  }
+  100% {
+    transform: translateY(-28px) rotate(125deg) scale(0.96);
+  }
+}
+
+.orias-gate-mote {
+  animation: orias-gate-mote 7.5s ease-in-out infinite;
+}
+
+.orias-key-glide {
+  transition:
+    transform 460ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    opacity 320ms ease;
+}
+
+.orias-key-turn {
+  animation: orias-key-turn 760ms cubic-bezier(0.34, 1.45, 0.64, 1) infinite alternate;
+}
+
+.orias-key-unlocked {
+  transition:
+    transform 440ms cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 300ms ease;
+}
+
+@keyframes orias-mascot-bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orias-depart-spark {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1) translate(22px, -16px) rotate(90deg);
+  }
+}
+
+@keyframes orias-gate-levitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orias-summoner-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(-110px, -18px) scale(0.55) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(8px, -4px) scale(1.06) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes orias-key-materialize {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translateY(16px) rotate(-32deg);
+    filter: brightness(2.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12) translateY(-3px) rotate(6deg);
+    filter: brightness(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes orias-summon-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.5);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.6);
+  }
+}
+
+@keyframes orias-suck-into-portal {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+  35% {
+    opacity: 0.96;
+    transform: translate(42px, -6px) scale(0.92) rotate(4deg);
+    filter: blur(0.4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(260px, -12px) scale(0.06) rotate(28deg);
+    filter: blur(6px);
+  }
+}
+
+@keyframes orias-portal-vortex-expand {
+  0% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes orias-portal-flash {
+  0% {
+    opacity: 0;
+    background: radial-gradient(circle at 68% 50%, rgba(255, 212, 38, 0.2), rgba(73, 166, 242, 0.15), transparent 60%);
+  }
+  65% {
+    opacity: 0.92;
+    background: radial-gradient(circle at 64% 50%, #FFFFFF 0%, #FFF8D4 28%, #93D2FF 62%, #5227CC 100%);
+  }
+  100% {
+    opacity: 1;
+    background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F4F5F8 58%, #E5F4FF 100%);
+  }
+}
+
+.orias-mascot-bubble-pop {
+  animation: orias-mascot-bubble-pop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-depart-spark {
+  animation: orias-depart-spark 560ms ease-out forwards;
+}
+
+.orias-gate-levitate {
+  animation: orias-gate-levitate 4.4s ease-in-out infinite;
+}
+
+.orias-summoner-arrive {
+  animation: orias-summoner-arrive 540ms cubic-bezier(0.22, 1.32, 0.36, 1) both;
+}
+
+.orias-summon-circle {
+  animation: orias-portal-spin 4.2s linear infinite;
+}
+
+.orias-summon-spark {
+  animation: orias-summon-spark 1.5s ease-out infinite;
+}
+
+.orias-key-materialize {
+  animation: orias-key-materialize 620ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.orias-suck-into-portal {
+  animation: orias-suck-into-portal 780ms cubic-bezier(0.55, 0.05, 0.68, 0.19) forwards;
+  pointer-events: none;
+}
+
+.orias-portal-vortex-expand {
+  animation: orias-portal-vortex-expand 840ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.orias-portal-flash {
+  animation: orias-portal-flash 840ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+/* ============================================================================
+ * Orias Statistical Charts — Crystal Pillar Rise, Outlier Pulse & Star Pop
+ * ============================================================================ */
+
+@keyframes orias-stat-bar-rise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  70% {
+    opacity: 1;
+    transform: scaleY(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes orias-stat-outlier-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.16) rotate(16deg);
+  }
+}
+
+@keyframes orias-stat-star-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-45deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-stat-bar-rise {
+  animation: orias-stat-bar-rise 520ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.orias-stat-outlier-pulse {
+  animation: orias-stat-outlier-pulse 3s ease-in-out infinite;
+}
+
+.orias-stat-star-pop {
+  animation: orias-stat-star-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================================
+ * Orias Timer Suite — Hourglass Flip, 3D Split-Flap, Elixir Waves & Candle Flame
+ * ============================================================================ */
+
+@keyframes orias-timer-flip-180 {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    transform: rotate(100deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(180deg) scale(1);
+  }
+}
+
+@keyframes orias-sand-stream {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes orias-sand-grain {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes orias-flip-flap {
+  0% {
+    transform: rotateX(-55deg) scale(0.96);
+    filter: brightness(1.18);
+  }
+  65% {
+    transform: rotateX(8deg) scale(1.01);
+    filter: brightness(1.03);
+  }
+  100% {
+    transform: rotateX(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes orias-colon-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes orias-potion-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+@keyframes orias-potion-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.15);
+  }
+}
+
+@keyframes orias-candle-flame {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  33% {
+    transform: scale(0.94, 1.07) rotate(2.5deg);
+  }
+  66% {
+    transform: scale(1.05, 0.96) rotate(-1.5deg);
+  }
+}
+
+@keyframes orias-zen-breathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.78;
+  }
+}
+
+.orias-timer-flip-180 {
+  animation: orias-timer-flip-180 560ms cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+.orias-sand-stream {
+  animation: orias-sand-stream 680ms linear infinite;
+}
+
+.orias-sand-grain {
+  animation: orias-sand-grain 820ms ease-in infinite;
+}
+
+.orias-flip-flap {
+  animation: orias-flip-flap 340ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+.orias-colon-pulse {
+  animation: orias-colon-pulse 1s ease-in-out infinite;
+}
+
+.orias-potion-wave {
+  animation: orias-potion-wave 2.4s linear infinite;
+}
+
+.orias-potion-wave-slow {
+  animation: orias-potion-wave 3.8s linear infinite reverse;
+}
+
+.orias-potion-bubble {
+  animation: orias-potion-bubble 1.8s ease-out infinite;
+}
+
+.orias-candle-flame {
+  animation: orias-candle-flame 1.4s ease-in-out infinite;
+}
+
+.orias-zen-breathe {
+  animation: orias-zen-breathe 4.4s ease-in-out infinite;
+}
+
+/* ============================================================================
+ * Orias Spinner / Undian Suite — Peg Flick, Gacha Chaos, Card Shuffle & Bursts
+ * ============================================================================ */
+
+@keyframes orias-winner-shockwave {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@keyframes orias-winner-star-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.25) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(calc(var(--bx) * 0.45), calc(var(--by) * 0.45)) scale(1.25) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--bx), var(--by)) scale(0.45) rotate(260deg);
+  }
+}
+
+@keyframes orias-wheel-pointer-flick {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-24deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orias-gacha-chaos {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(16px, -22px) rotate(110deg);
+  }
+  50% {
+    transform: translate(-18px, -10px) rotate(220deg);
+  }
+  75% {
+    transform: translate(10px, 14px) rotate(310deg);
+  }
+}
+
+@keyframes orias-gacha-crank {
+  0% {
+    transform: rotate(0deg);
+  }
+  55% {
+    transform: rotate(390deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orias-gacha-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px) scale(0.5) rotate(-35deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.06) rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes orias-capsule-top {
+  0% {
+    transform: translateY(14px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-4px) rotate(-14deg);
+  }
+}
+
+@keyframes orias-capsule-bot {
+  0% {
+    transform: translateY(-14px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(4px) rotate(10deg);
+  }
+}
+
+@keyframes orias-card-shuffle {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg) scale(0.96);
+  }
+  25% {
+    transform: translateX(-86px) translateY(-18px) rotate(-18deg) scale(1.02);
+  }
+  50% {
+    transform: translateX(0px) translateY(16px) rotate(4deg) scale(0.92);
+  }
+  75% {
+    transform: translateX(86px) translateY(-16px) rotate(18deg) scale(1.02);
+  }
+}
+
+@keyframes orias-vortex-ascend {
+  0% {
+    opacity: 0;
+    transform: translateY(72px) scale(0.2) rotate(-120deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1.12) rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes orias-coin-toss {
+  0% {
+    transform: translateY(0px) rotateX(0deg) scale(1);
+  }
+  42% {
+    transform: translateY(-110px) rotateX(720deg) scale(1.16);
+  }
+  82% {
+    transform: translateY(8px) rotateX(1420deg) scale(0.95);
+  }
+  100% {
+    transform: translateY(0px) rotateX(1440deg) scale(1);
+  }
+}
+
+.orias-winner-shockwave {
+  animation: orias-winner-shockwave 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-winner-star-burst {
+  animation: orias-winner-star-burst 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-wheel-pointer-flick {
+  animation: orias-wheel-pointer-flick 160ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.orias-gacha-chaos {
+  animation: orias-gacha-chaos 520ms ease-in-out infinite;
+}
+
+.orias-gacha-crank {
+  animation: orias-gacha-crank 920ms cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+.orias-gacha-drop {
+  animation: orias-gacha-drop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.orias-capsule-top {
+  animation: orias-capsule-top 420ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.orias-capsule-bot {
+  animation: orias-capsule-bot 420ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.orias-card-shuffle {
+  animation: orias-card-shuffle 620ms ease-in-out infinite;
+}
+
+.orias-vortex-ascend {
+  animation: orias-vortex-ascend 680ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.orias-coin-toss {
+  animation: orias-coin-toss 1700ms cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes orias-tarot-energy-wisp {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate3d(0, 8px, 0) scale(0.82) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(10px, -16px, 0) scale(1.3) rotate(24deg);
+  }
+  70% {
+    opacity: 0.82;
+    transform: translate3d(-10px, -28px, 0) scale(1.08) rotate(-18deg);
+  }
+}
+
+.orias-tarot-energy-wisp {
+  animation: orias-tarot-energy-wisp 1.35s ease-in-out infinite;
+}
+
+.orias-duration-slider {
+  background: linear-gradient(90deg, #93D2FF 0%, #5227CC 55%, #FFD426 100%);
+}
+
+.orias-duration-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFD426;
+  border: 2.5px solid #1A1429;
+  box-shadow: 0 2px 6px rgba(82, 39, 204, 0.38);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.orias-duration-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.orias-duration-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFD426;
+  border: 2.5px solid #1A1429;
+  box-shadow: 0 2px 6px rgba(82, 39, 204, 0.38);
+  cursor: pointer;
+}
+
+/* ============================================================================
+ * Orias Slider, Reading Progress Comet & Floating Crystal Tooltip Animations
+ * ============================================================================ */
+
+@keyframes orias-slider-shimmer-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.orias-slider-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.65) 45%,
+    rgba(255, 248, 204, 0.72) 52%,
+    transparent 76%
+  );
+  background-size: 200% 100%;
+  animation: orias-slider-shimmer-flow 2.4s linear infinite;
+}
+
+@keyframes orias-comet-pulse {
+  0%, 100% {
+    transform: scale(0.95) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.16) rotate(22deg);
+  }
+}
+
+.orias-comet-pulse {
+  animation: orias-comet-pulse 1.8s ease-in-out infinite;
+}
+
+.orias-tooltip-prism {
+  border: 1.5px solid transparent;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(239, 234, 254, 0.78) 0%, rgba(239, 234, 254, 0) 48%),
+    radial-gradient(circle at 96% 10%, rgba(255, 248, 212, 0.78) 0%, rgba(255, 248, 212, 0) 42%),
+    linear-gradient(165deg, #FFFFFF 0%, #FAF9FF 55%, #EFF6FF 100%),
+    linear-gradient(135deg, #5227CC 0%, #49A6F2 48%, #93D2FF 74%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 5px 0 0 rgba(147, 210, 255, 0.52),
+    0 20px 38px -14px rgba(82, 39, 204, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+@keyframes orias-tooltip-pop-top {
+  0% {
+    opacity: 0;
+    transform: translateY(7px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orias-tooltip-pop-bottom {
+  0% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orias-tooltip-pop-left {
+  0% {
+    opacity: 0;
+    transform: translateX(7px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes orias-tooltip-pop-right {
+  0% {
+    opacity: 0;
+    transform: translateX(-7px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.orias-tooltip-pop-top {
+  animation: orias-tooltip-pop-top 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-tooltip-pop-bottom {
+  animation: orias-tooltip-pop-bottom 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-tooltip-pop-left {
+  animation: orias-tooltip-pop-left 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-tooltip-pop-right {
+  animation: orias-tooltip-pop-right 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes orias-tooltip-glint {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(32deg);
+  }
+}
+
+.orias-tooltip-glint {
+  animation: orias-tooltip-glint 1.8s ease-in-out infinite;
+}
+
+@keyframes orias-atelier-wiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  45% {
+    transform: rotate(10deg) scale(1.14);
+  }
+  70% {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+.orias-atelier-wiggle {
+  animation: orias-atelier-wiggle 680ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Dramatic Portal Summon & Vanish Animations for OriasAtelierPanel Modal */
+@keyframes orias-atelier-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes orias-atelier-backdrop-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes orias-atelier-portal-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1300px) translateY(46px) rotateX(18deg) scale(0.74);
+    filter: blur(6px);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(1300px) translateY(-6px) rotateX(-2.2deg) scale(1.028);
+    filter: blur(0px);
+  }
+  82% {
+    transform: perspective(1300px) translateY(2px) rotateX(0.6deg) scale(0.994);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1300px) translateY(0px) rotateX(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes orias-atelier-portal-out {
+  0% {
+    opacity: 1;
+    transform: perspective(1300px) translateY(0px) rotateX(0deg) scale(1);
+    filter: blur(0px);
+  }
+  26% {
+    opacity: 1;
+    transform: perspective(1300px) translateY(-7px) rotateX(3deg) scale(1.03);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1300px) translateY(40px) rotateX(-16deg) scale(0.7);
+    filter: blur(6px);
+  }
+}
+
+@keyframes orias-atelier-portal-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.38) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48) rotate(65deg);
+  }
+}
+
+.orias-atelier-backdrop-in {
+  animation: orias-atelier-backdrop-in 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.orias-atelier-backdrop-out {
+  animation: orias-atelier-backdrop-out 340ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.orias-atelier-portal-in {
+  animation: orias-atelier-portal-in 520ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.orias-atelier-portal-out {
+  animation: orias-atelier-portal-out 360ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.orias-atelier-portal-ring {
+  animation: orias-atelier-portal-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================================================
+ * Orias Background Suite — Aurora, Starlight Drift, Facets, Waves, Meteors & Bokeh
+ * ============================================================================ */
+
+@keyframes orias-bg-aurora-a {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(36px, 24px) scale(1.1);
+  }
+}
+
+@keyframes orias-bg-aurora-b {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1.04);
+  }
+  50% {
+    transform: translate(-34px, 28px) scale(0.95);
+  }
+}
+
+@keyframes orias-bg-star-drift {
+  0%, 100% {
+    transform: translateY(0px) scale(0.86) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.18) rotate(28deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orias-bg-caustics-a {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(22px, -16px) scale(1.06);
+  }
+}
+
+@keyframes orias-bg-caustics-b {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1.04);
+  }
+  50% {
+    transform: translate(-24px, 18px) scale(0.96);
+  }
+}
+
+@keyframes orias-bg-rune-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(50vh) translateX(var(--rune-sway, 18px)) rotate(140deg);
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateY(112vh) translateX(0px) rotate(280deg);
+    opacity: 0;
+  }
+}
+
+@keyframes orias-bg-shard-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+
+@keyframes orias-bg-firefly {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.8);
+    opacity: 0.32;
+  }
+  35% {
+    transform: translate(16px, -22px) scale(1.25);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-12px, -36px) scale(0.95);
+    opacity: 0.75;
+  }
+}
+
+@keyframes orias-bg-mandala-breathe {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.orias-bg-caustics-a {
+  animation: orias-bg-caustics-a 10s ease-in-out infinite;
+}
+
+.orias-bg-caustics-b {
+  animation: orias-bg-caustics-b 12.5s ease-in-out infinite;
+}
+
+.orias-bg-rune-fall {
+  animation: orias-bg-rune-fall 13s linear infinite;
+}
+
+.orias-bg-shard-float {
+  animation: orias-bg-shard-float 6.2s ease-in-out infinite;
+}
+
+.orias-bg-firefly {
+  animation: orias-bg-firefly 5.6s ease-in-out infinite;
+}
+
+.orias-bg-mandala-breathe {
+  animation: orias-bg-mandala-breathe 9s ease-in-out infinite;
+}
+
+@keyframes orias-bg-meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(-34deg) translateX(120px);
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-34deg) translateX(-420px);
+  }
+}
+
+@keyframes orias-bg-bokeh-float {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(16px, -22px) scale(1.05);
+  }
+  66% {
+    transform: translate(-14px, -10px) scale(0.96);
+  }
+}
+
+.orias-bg-aurora-a {
+  animation: orias-bg-aurora-a 11s ease-in-out infinite;
+}
+
+.orias-bg-aurora-b {
+  animation: orias-bg-aurora-b 13s ease-in-out infinite;
+}
+
+.orias-bg-star-drift {
+  animation: orias-bg-star-drift 6.5s ease-in-out infinite;
+}
+
+.orias-bg-meteor {
+  animation: orias-bg-meteor 3.8s linear infinite;
+}
+
+.orias-bg-bokeh-float {
+  animation: orias-bg-bokeh-float 9.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

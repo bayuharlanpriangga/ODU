@@ -2,27 +2,33 @@ import { formatNavIndex, type PageSectionItem } from '@orias/ui';
 
 export type DocPageId =
   | 'overview'
+  | 'templates'
   | 'colors'
   | 'typography'
   | 'icons'
+  | 'backgrounds'
+  | 'efek'
   | 'buttons'
   | 'cards'
   | 'navigation'
   | 'tabs'
   | 'dropdown'
   | 'forms'
+  | 'bars'
   | 'modal'
   | 'notifications'
   | 'loading'
   | 'charts'
   | 'calendar'
+  | 'timer'
+  | 'undian'
   | 'table'
   | 'security-scan'
   | 'metafisika';
 
 export interface DocPageMeta {
   id: DocPageId;
-  group: 'Pengantar' | 'Fondasi' | 'Komponen';
+  group: 'Pengantar' | 'Template' | 'Fondasi' | 'Komponen';
   title: string;
   shortTitle: string;
   description: string;
@@ -50,6 +56,15 @@ export const DOC_PAGES: DocPageMeta[] = [
     keywords: ['home', 'beranda', 'ringkasan', 'instalasi', 'panduan', 'saas', 'mulai'],
   },
   {
+    id: 'templates',
+    group: 'Template',
+    title: 'Halaman Template',
+    shortTitle: 'Template',
+    description:
+      'Kumpulan template halaman penuh siap pakai khas Orias — dimulai dari Crystal Gatehouse Login dengan trio maskot hidup (Lumi, Noctis, Mochi), gerbang lengkung, dan kunci kristal melayang.',
+    keywords: ['template', 'halaman template', 'login', 'masuk', 'daftar', 'auth', 'autentikasi', 'maskot', 'portal', 'kunci', 'gerbang'],
+  },
+  {
     id: 'colors',
     group: 'Fondasi',
     title: 'Sistem Warna',
@@ -75,6 +90,24 @@ export const DOC_PAGES: DocPageMeta[] = [
     description:
       'Pustaka ikon Astral Crystal Offset & 27 ikon Astrologi (Planet, North/South Node, Chiron, Lilith, Fortune, serta 12 Tanda Zodiak berwarna elemen).',
     keywords: ['ikon', 'icon', 'svg', 'duotone', 'astral', 'simbol', 'grafis', 'animasi', 'astrologi', 'planet', 'zodiak', 'aries', 'leo', 'mercury', 'chiron', 'lilith', 'fortune', 'north node'],
+  },
+  {
+    id: 'backgrounds',
+    group: 'Fondasi',
+    title: 'Background',
+    shortTitle: 'Background',
+    description:
+      'Koleksi 12 style latar belakang kristal Orias (`OriasBackground`) siap pakai: Aurora Prism, Constellation Grid, Starlight Drift, Meteor Shower, Astrolabe Rings, Prism Bokeh, Crystal Caustics, Arcane Rune Snow, Gravity Star Web, Levitation Shards, Firefly Cloudscape, dan Prism Mandala.',
+    keywords: ['background', 'latar', 'latar belakang', 'canvas', 'aurora', 'grid', 'constellation', 'starlight', 'meteor', 'astrolabe', 'bokeh', 'caustics', 'rune', 'snow', 'gravity', 'web', 'shards', 'levitation', 'firefly', 'cloudscape', 'mandala', 'twilight', 'wallpaper'],
+  },
+  {
+    id: 'efek',
+    group: 'Fondasi',
+    title: 'Efek',
+    shortTitle: 'Efek',
+    description:
+      'Koleksi efek interaksi 60fps & audio sintetis Orias: Click (6 style partikel + 4 suara klik), Cursor (6 style trail kursor), dan Ketik (4 style percikan pengetikan + 3 suara tuts).',
+    keywords: ['efek', 'click', 'klik', 'suara', 'sound', 'audio', 'cursor', 'kursor', 'trail', 'ketik', 'typing', 'keyboard', 'partikel', 'starlight', 'ripple', 'rune', 'shards', 'comet', 'aurora', 'orbit', 'caret'],
   },
   {
     id: 'buttons',
@@ -131,13 +164,22 @@ export const DOC_PAGES: DocPageMeta[] = [
     keywords: ['form', 'formulir', 'input', 'validasi'],
   },
   {
+    id: 'bars',
+    group: 'Komponen',
+    title: 'Bar',
+    shortTitle: 'Bar',
+    description:
+      'Koleksi komponen bar & track magis Orias: Range Slider kristal berputar (`OriasSlider` & `OriasRangeSlider`), Scroll Bar prisma melayang (`OriasScrollArea`), dan Reading Progress Bar komet bintang (`OriasReadingProgressBar`).',
+    keywords: ['bar', 'slider', 'range', 'range slider', 'scrollbar', 'scroll bar', 'scroll area', 'reading progress', 'progress baca', 'komet', 'konstelasi', 'track'],
+  },
+  {
     id: 'modal',
     group: 'Komponen',
     title: 'Modal & Dialog',
     shortTitle: 'Modal',
     description:
-      'Dialog kristal melayang bergaya magis & playful dengan tepi gradien 4 warna, animasi pegas masuk, dialog konfirmasi, dan modal ekspor.',
-    keywords: ['modal', 'dialog', 'popup', 'konfirmasi', 'ekspor', 'overlay', 'tutup'],
+      'Dialog kristal melayang bergaya magis & playful (Modal Biasa, Buku Panduan 3D Grimoire), gelembung petunjuk Tooltip kristal (`OriasTooltip`), serta Panel Kustomisasi terpadu (`OriasAtelierPanel`) untuk mengganti Background & Efek Klik langsung di antarmuka.',
+    keywords: ['modal', 'dialog', 'popup', 'konfirmasi', 'ekspor', 'overlay', 'tutup', 'tooltip', 'hint', 'petunjuk', 'popover', 'grimoire', 'panel', 'kustomisasi', 'atelier', 'picker', 'suasana', 'tema'],
   },
   {
     id: 'notifications',
@@ -163,8 +205,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Chart & Diagram',
     shortTitle: 'Chart',
     description:
-      'Komponen visualisasi data bergaya kristal 4 warna Orias untuk dashboard & analitik: diagram area, batang grup/tumpuk, donat distribusi, sparkline, dan birth chart astrologi.',
-    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline', 'astrology', 'astrologi', 'birthchart', 'birth chart', 'natal', 'zodiak'],
+      'Komponen visualisasi data & statistik bergaya kristal 4 warna Orias: diagram area, batang, donat, sparkline, birth chart astrologi, histogram + kurva normal, box plot + outlier, scatter regresi, correlation heatmap, dan Q-Q plot normalitas.',
+    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'statistik', 'spss', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline', 'astrology', 'astrologi', 'birthchart', 'histogram', 'normal', 'boxplot', 'box plot', 'outlier', 'scatter', 'regresi', 'heatmap', 'korelasi', 'qqplot', 'qq plot', 'normalitas'],
   },
   {
     id: 'calendar',
@@ -174,6 +216,24 @@ export const DOC_PAGES: DocPageMeta[] = [
     description:
       'Komponen kalender kristal 4 warna Orias, DatePicker mengambang, serta pemilih waktu bergaya Celestial Chrono-Dial (OriasTimeDial & OriasTimePicker) dengan fase langit hidup.',
     keywords: ['kalender', 'calendar', 'tanggal', 'date', 'datepicker', 'rentang', 'range', 'jadwal', 'agenda', 'waktu', 'time', 'timepicker', 'jam', 'menit', 'chrono', 'dial'],
+  },
+  {
+    id: 'timer',
+    group: 'Komponen',
+    title: 'Timer & Pomodoro',
+    shortTitle: 'Timer',
+    description:
+      'Model timer & Pomodoro serbaguna (`useOriasTimer` & `OriasTimer`) untuk web timer maupun habit tracker dengan 8 style magis ikonik: Jam Pasir, Flip Clock 3D, Irisan Waktu, Orbit Komet, Tabung Ramuan, Lilin Sihir, Zen Digital, dan Matriks Bintang.',
+    keywords: ['timer', 'pomodoro', 'countdown', 'stopwatch', 'habit', 'fokus', 'jam pasir', 'hourglass', 'flip clock', 'irisan waktu', 'time timer', 'orbit', 'ramuan', 'potion', 'lilin', 'candle', 'zen', 'matrix'],
+  },
+  {
+    id: 'undian',
+    group: 'Komponen',
+    title: 'Undian',
+    shortTitle: 'Undian',
+    description:
+      'Komponen pengacak pilihan & spinner interaktif Orias (`useOriasUndian` & `OriasUndian`) dengan 6 style animasi penuh partikel energi: Crystal Wheel, Arcane Gachapon, Mystic Card Draw, Lucky Reel, Crystal Vortex Draw, dan Oracle Coin & Cube.',
+    keywords: ['undian', 'spinner', 'wheel', 'roda', 'acak', 'random', 'picker', 'gacha', 'gachapon', 'kartu', 'slot', 'reel', 'vortex', 'dadu', 'koin', 'coin', 'cube', 'arisan', 'doorprize'],
   },
   {
     id: 'table',
@@ -204,28 +264,35 @@ export const DOC_PAGES: DocPageMeta[] = [
   },
 ];
 
-export const DOC_GROUPS: ('Pengantar' | 'Fondasi' | 'Komponen')[] = [
+export const DOC_GROUPS: ('Pengantar' | 'Template' | 'Fondasi' | 'Komponen')[] = [
   'Pengantar',
+  'Template',
   'Fondasi',
   'Komponen',
 ];
 
 export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   overview: 'grid',
+  templates: 'wand',
   colors: 'palette-prism',
   typography: 'type-glyph',
   icons: 'spark-prism',
+  backgrounds: 'layers',
+  efek: 'spark-magic',
   buttons: 'cursor-click',
   cards: 'layers',
   navigation: 'sidebar',
   tabs: 'tabs-prism',
   dropdown: 'dropdown-prism',
   forms: 'form-input',
+  bars: 'sliders',
   modal: 'modal-prism',
   notifications: 'bell',
   loading: 'loader',
   charts: 'chart-bar',
   calendar: 'calendar',
+  timer: 'clock',
+  undian: 'compass',
   table: 'table-grid',
   'security-scan': 'shield',
   metafisika: 'spark-magic',

@@ -5,6 +5,7 @@ import {
   OriasCard,
   OriasPageStage,
   useIconBursts,
+  useOriasExperience,
   useOriasSectionSpy,
 } from '@orias/ui';
 import { DOC_PAGES, type DocPageId, type DocPageMeta } from '../../data/docPages';
@@ -97,8 +98,15 @@ export function DocsShell({
       ? DOC_PAGES[currentIdx + 1]
       : null;
 
+  const exp = useOriasExperience();
+  const hasActiveBg = Boolean(exp && exp.effectiveBackground.variant !== 'none');
+
   return (
-    <div className="h-screen overflow-hidden bg-[#F4F5F8] text-[#1A1429] flex">
+    <div
+      className={`h-screen overflow-hidden text-[#1A1429] flex ${
+        hasActiveBg ? 'bg-transparent' : 'bg-[#F4F5F8]'
+      }`}
+    >
       {/* Side Navigation (Desktop Rail + Mobile Slide-Over) */}
       <SideNavigation
         activePage={activePage}

@@ -1,21 +1,28 @@
 import { useEffect, useState } from 'react';
+import { OriasExperienceProvider } from '@orias/ui';
 import { DocsShell } from './components/DocsShell/DocsShell';
 import { TokenExportModal } from './components/TokenExportModal';
 import { OverviewPage } from './pages/OverviewPage';
+import { TemplatePages } from './pages/TemplatePages/Page';
 import { ColorPage } from './pages/ColorPage';
 import { TypographyPage } from './pages/TypographyPage';
 import { IconsPage } from './pages/IconsPage';
+import { BackgroundsPage } from './pages/Backgrounds/Page';
+import { EfekPage } from './pages/Efek/Page';
 import { ButtonsPage } from './pages/Buttons/Page';
 import { CardsPage } from './pages/Cards/Page';
 import { NavigationPage } from './pages/Navigations/Page';
 import { TabsPage } from './pages/Tabs/Page';
 import { DropdownPage } from './pages/DropdownPage';
 import { FormsPage } from './pages/FormsPage';
+import { BarsPage } from './pages/Bars/Page';
 import { ModalPage } from './pages/Modals/Page';
 import { NotificationsPage } from './pages/Notifications/Page';
 import { LoadingPage } from './pages/Loading/Page';
 import { ChartsPage } from './pages/Charts/Page';
 import { DateTimePage } from './pages/DateTime/Page';
+import { TimerPage } from './pages/Timer/Page';
+import { UndianPage } from './pages/Undian/Page';
 import { TablePage } from './pages/TablePage';
 import { SecurityScanPage } from './pages/SecurityScan/Page';
 import { MetafisikaPage } from './pages/Metafisika/Page';
@@ -55,12 +62,22 @@ export default function App() {
             onOpenExport={() => setExportModalOpen(true)}
           />
         );
+      case 'templates':
+        return (
+          <TemplatePages
+            onEnterApp={() => handleSelectPage('overview')}
+          />
+        );
       case 'colors':
         return <ColorPage />;
       case 'typography':
         return <TypographyPage />;
       case 'icons':
         return <IconsPage />;
+      case 'backgrounds':
+        return <BackgroundsPage />;
+      case 'efek':
+        return <EfekPage />;
       case 'buttons':
         return <ButtonsPage />;
       case 'cards':
@@ -73,6 +90,8 @@ export default function App() {
         return <DropdownPage />;
       case 'forms':
         return <FormsPage />;
+      case 'bars':
+        return <BarsPage />;
       case 'modal':
         return <ModalPage onOpenExport={() => setExportModalOpen(true)} />;
       case 'notifications':
@@ -83,6 +102,10 @@ export default function App() {
         return <ChartsPage />;
       case 'calendar':
         return <DateTimePage />;
+      case 'timer':
+        return <TimerPage />;
+      case 'undian':
+        return <UndianPage />;
       case 'table':
         return <TablePage />;
       case 'security-scan':
@@ -99,11 +122,18 @@ export default function App() {
     }
   };
 
+  const currentPageMeta = DOC_PAGES.find((p) => p.id === activePage) ?? DOC_PAGES[0];
+
   return (
-    <>
+    <OriasExperienceProvider
+      pageKey={activePage}
+      pageLabel={currentPageMeta.title}
+      persistKey="orias-docs-atelier"
+      showFloatingTrigger
+    >
       <DocsShell
         activePage={activePage}
-        fullBleed={activePage === 'overview'}
+        fullBleed={activePage === 'overview' || activePage === 'templates'}
         onSelectPage={handleSelectPage}
         onOpenExport={() => setExportModalOpen(true)}
       >
@@ -114,6 +144,6 @@ export default function App() {
         open={exportModalOpen}
         onClose={() => setExportModalOpen(false)}
       />
-    </>
+    </OriasExperienceProvider>
   );
 }

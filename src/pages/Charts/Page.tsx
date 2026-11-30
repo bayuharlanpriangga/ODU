@@ -5,8 +5,23 @@ import { Batang } from './Batang';
 import { Donut } from './Donut';
 import { Sparkline } from './Sparkline';
 import { Astrology } from './Astrology';
+import { Histogram } from './Histogram';
+import { BoxPlot } from './BoxPlot';
+import { Scatter } from './Scatter';
+import { Heatmap } from './Heatmap';
+import { QQPlot } from './QQPlot';
 
-type ChartSubPage = 'diagram' | 'batang' | 'donut' | 'sparkline' | 'astrology';
+type ChartSubPage =
+  | 'diagram'
+  | 'batang'
+  | 'donut'
+  | 'sparkline'
+  | 'astrology'
+  | 'histogram'
+  | 'boxplot'
+  | 'scatter'
+  | 'heatmap'
+  | 'qqplot';
 
 const CHART_SUBPAGE_TABS: readonly { id: ChartSubPage; label: string }[] = [
   { id: 'diagram', label: 'Diagram' },
@@ -14,11 +29,41 @@ const CHART_SUBPAGE_TABS: readonly { id: ChartSubPage; label: string }[] = [
   { id: 'donut', label: 'Donut' },
   { id: 'sparkline', label: 'Sparkline' },
   { id: 'astrology', label: 'Astrology' },
+  { id: 'histogram', label: 'Histogram' },
+  { id: 'boxplot', label: 'Box Plot' },
+  { id: 'scatter', label: 'Scatter' },
+  { id: 'heatmap', label: 'Heatmap' },
+  { id: 'qqplot', label: 'Q-Q Plot' },
 ];
 
 export function ChartsPage() {
   const [activeSubPage, setActiveSubPage] = useState<ChartSubPage>('diagram');
   const [direction, setDirection] = useState<1 | -1>(1);
+
+  const renderActiveChart = () => {
+    switch (activeSubPage) {
+      case 'diagram':
+        return <Diagram />;
+      case 'batang':
+        return <Batang />;
+      case 'donut':
+        return <Donut />;
+      case 'sparkline':
+        return <Sparkline />;
+      case 'astrology':
+        return <Astrology />;
+      case 'histogram':
+        return <Histogram />;
+      case 'boxplot':
+        return <BoxPlot />;
+      case 'scatter':
+        return <Scatter />;
+      case 'heatmap':
+        return <Heatmap />;
+      case 'qqplot':
+        return <QQPlot />;
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -45,17 +90,7 @@ export function ChartsPage() {
 
       {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
-        {activeSubPage === 'diagram' ? (
-          <Diagram />
-        ) : activeSubPage === 'batang' ? (
-          <Batang />
-        ) : activeSubPage === 'donut' ? (
-          <Donut />
-        ) : activeSubPage === 'sparkline' ? (
-          <Sparkline />
-        ) : (
-          <Astrology />
-        )}
+        {renderActiveChart()}
       </OriasTabPanel>
     </div>
   );
