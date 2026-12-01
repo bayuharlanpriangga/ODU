@@ -123,7 +123,11 @@ export function DocsShell({
       <div className="flex-1 min-w-0 h-screen flex flex-col overflow-hidden">
         <header
           ref={headerRef}
-          className="relative shrink-0 z-30 h-16 bg-[#F4F5F8]/95 backdrop-blur-md border-b border-[#D4DBE6] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3"
+          className={`relative shrink-0 z-30 h-16 backdrop-blur-md border-b px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 transition-colors ${
+            hasActiveBg
+              ? 'bg-white/72 border-[#D4DBE6]/80'
+              : 'bg-[#F4F5F8]/95 border-[#D4DBE6]'
+          }`}
         >
           {/* Left: SwitchNavigation + LiveSection (all symmetrical h-9) */}
           <div className="flex items-center gap-2 min-w-0">

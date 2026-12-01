@@ -4857,6 +4857,37 @@
   animation: orias-atelier-portal-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Orias Personality Test Question Slide */
+@keyframes orias-personality-slide-next {
+  0% {
+    opacity: 0;
+    transform: translateX(26px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes orias-personality-slide-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(-26px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.orias-personality-slide-next {
+  animation: orias-personality-slide-next 300ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.orias-personality-slide-prev {
+  animation: orias-personality-slide-prev 300ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
 /* ============================================================================
  * Orias Background Suite — Aurora, Starlight Drift, Facets, Waves, Meteors & Bokeh
  * ============================================================================ */

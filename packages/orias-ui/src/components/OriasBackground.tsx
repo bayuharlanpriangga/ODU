@@ -347,6 +347,36 @@ export function OriasBackground({
   const shards = useMemo(() => generateLevitationShards(4421), []);
   const fireflies = useMemo(() => generateFireflies(20, 6302), []);
 
+  // Track window pointer/clicks when rendered as a fixed viewport background so interactive styles still react!
+  useEffect(() => {
+    if (!fixed || !interactive || typeof window === 'undefined') return;
+    const onMove = (e: PointerEvent) => {
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      const x = (e.clientX / w) * 100;
+      const y = (e.clientY / h) * 100;
+      pointerRef.current = { x, y, active: true };
+      if (variant === 'levitation-shards' || variant !== 'gravity-star-web') {
+        setPointer({ x, y, active: true });
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      if (variant !== 'gravity-star-web') return;
+      rippleQueueRef.current.push({
+        x: e.clientX,
+        y: e.clientY,
+        r: 8,
+        alpha: 1,
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [fixed, interactive, variant]);
+
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!interactive || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -378,7 +408,7 @@ export function OriasBackground({
     : 'bg-[#F4F5F8] text-[#1A1429]';
 
   const wrapperPositionClass = fixed
-    ? 'fixed inset-0 -z-10 overflow-hidden pointer-events-none'
+    ? 'fixed inset-0 z-0 overflow-hidden pointer-events-none'
     : 'relative overflow-hidden';
 
   const parallaxX = interactive && pointer.active ? (pointer.x - 50) * 0.22 : 0;
@@ -882,7 +912,7 @@ export function OriasBackground({
         )}
 
         {/* Interactive Cursor Prism Spotlight (Skip on gravity-star-web which has its own canvas pull) */}
-        {interactive && !fixed && variant !== 'gravity-star-web' && (
+        {interactive && variant !== 'gravity-star-web' && (
           <div
             className="absolute inset-0 transition-opacity duration-300"
             style={{

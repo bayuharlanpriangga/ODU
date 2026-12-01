@@ -61,8 +61,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Halaman Template',
     shortTitle: 'Template',
     description:
-      'Kumpulan template halaman penuh siap pakai khas Orias — dimulai dari Crystal Gatehouse Login dengan trio maskot hidup (Lumi, Noctis, Mochi), gerbang lengkung, dan kunci kristal melayang.',
-    keywords: ['template', 'halaman template', 'login', 'masuk', 'daftar', 'auth', 'autentikasi', 'maskot', 'portal', 'kunci', 'gerbang'],
+      'Kumpulan template halaman & interaksi siap pakai khas Orias — Crystal Gatehouse Login (trio maskot Lumi, Noctis, Mochi) serta Input & Transisi Tes Kepribadian (`OriasPersonalityTest`) dengan 3 gaya input unik (Neraca Kristal, Kompas Astral, Ramuan Sihir) dan transisi selesai 60fps.',
+    keywords: ['template', 'halaman template', 'login', 'masuk', 'daftar', 'auth', 'autentikasi', 'maskot', 'portal', 'kunci', 'gerbang', 'mbti', 'tes kepribadian', 'personality', 'kuis', 'quiz', 'likert', 'neraca', 'kompas', 'ramuan'],
   },
   {
     id: 'colors',
