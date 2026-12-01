@@ -34,7 +34,6 @@ export function IrisanWaktu() {
     <div className="space-y-10" data-testid="timer-subpage-wedge">
       <OriasPlaygroundCard
         title="01. Irisan Waktu (Astral Time Timer)"
-        description="Dial jam produktivitas dengan 60 tanda menit, sektor irisan gradien prisma yang perlahan menyusut, dan jarum bintang Citrine — sisa waktu langsung terlihat dalam sekejap mata."
         testId="timer-wedge-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

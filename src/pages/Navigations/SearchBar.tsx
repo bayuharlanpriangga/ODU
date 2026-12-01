@@ -93,12 +93,9 @@ export function SearchBar() {
     <div className="space-y-10 pb-12" data-testid="navigations-subpage-search-bar">
       {/* 01. Interactive Expanding Search Bar in Live Toolbar */}
       <OriasPlaygroundCard
-        eyebrow="SIGNATURE SEARCH BAR · COLLAPSED ICON → EXPANDING PRISM INPUT"
         title="01. Search Bar Mengembang Orias (OriasSearchBar)"
-        description="Secara default tampil ringkas sebagai tombol ikon kaca pembesar kristal. Saat diklik, tombol mengembang halus menjadi kolom input berbingkai prisma 4 warna dan langsung fokus — tekan Escape, klik ×, atau keluar saat kosong untuk melipat kembali."
         testId="navigation-searchbar-playground"
         padding="lg"
-        footer="Pola ini dipakai seragam di seluruh ekosistem Orias UI (termasuk halaman Ikonografi dan toolbar OriasTable)."
       >
         <div className="rounded-[18px] bg-white border border-[#D4DBE6] shadow-[0_12px_28px_-18px_rgba(82,39,204,0.22)] overflow-hidden">
           {/* Simulated Header Toolbar */}
@@ -157,22 +154,15 @@ export function SearchBar() {
 
       {/* 02. Direction, Size & Disabled Variations */}
       <OriasPlaygroundCard
-        eyebrow="ARAH EXPAND & UKURAN"
         title="02. Variasi Arah Mengembang & Skala"
-        description="Mendukung arah mengembang ke kiri (sisi kanan navbar) maupun ke kanan (sisi kiri toolbar/tabel), ukuran standar 40px (md) dan ringkas 36px (sm), serta state nonaktif."
         testId="navigation-searchbar-variants"
         padding="lg"
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-[15px] bg-white border border-[#D4DBE6] p-4 space-y-3">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase text-[#5227CC]">
-                expandDirection=&quot;right&quot; · md
-              </p>
-              <p className="text-xs text-[#545A6E] mt-0.5">
-                Mengembang ke kanan dari sisi kiri panel.
-              </p>
-            </div>
+            <p className="font-mono text-[10px] font-bold uppercase text-[#5227CC]">
+              expandDirection=&quot;right&quot; · md
+            </p>
             <OriasSearchBar
               value={rightQuery}
               onChange={setRightQuery}
@@ -186,14 +176,9 @@ export function SearchBar() {
           </div>
 
           <div className="rounded-[15px] bg-white border border-[#D4DBE6] p-4 space-y-3">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase text-[#0A549E]">
-                size=&quot;sm&quot; (36px) · Toolbar
-              </p>
-              <p className="text-xs text-[#545A6E] mt-0.5">
-                Ukuran ringkas untuk header tabel &amp; sub-bar.
-              </p>
-            </div>
+            <p className="font-mono text-[10px] font-bold uppercase text-[#0A549E]">
+              size=&quot;sm&quot; (36px) · Toolbar
+            </p>
             <OriasSearchBar
               value={smQuery}
               onChange={setSmQuery}
@@ -207,14 +192,9 @@ export function SearchBar() {
           </div>
 
           <div className="rounded-[15px] bg-white border border-[#D4DBE6] p-4 space-y-3">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
-                disabled
-              </p>
-              <p className="text-xs text-[#545A6E] mt-0.5">
-                Keadaan nonaktif tetap rapi dalam bentuk ikon.
-              </p>
-            </div>
+            <p className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
+              disabled
+            </p>
             <OriasSearchBar
               disabled
               expandDirection="right"

@@ -31,7 +31,6 @@ export function PrismTriangles() {
     <div className="space-y-10" data-testid="efek-cursor-prism-triangles">
       <OriasPlaygroundCard
         title="01. Prism Triangles (Serpihan Prisma Melayang)"
-        description="Pecahan segitiga kristal geometris dengan tepi kilau putih yang berputar lembut dan menyebar ringan sepanjang lintasan kursor."
         testId="efek-cursor-prism-triangles-playground"
       >
         <div className="space-y-4">

@@ -131,12 +131,9 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
     <div className="space-y-10 pb-12" data-testid="modals-subpage-biasa">
       {/* 01. Interactive Dialog & Modal Triggers */}
       <OriasPlaygroundCard
-        eyebrow="MODAL BIASA · 3 SKALA UKURAN"
         title="01. Variasi Dialog & Modal Interaktif"
-        description="Klik masing-masing kartu di bawah untuk menguji langsung animasi pop-in, tombol tutup, klik area luar, dan tombol Escape."
         testId="modals-biasa-playground"
         padding="lg"
-        footer="Semua variasi dialog memakai OriasModal dengan penutupan Escape, klik backdrop, dan bingkai prisma 4 warna."
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Card 1: Form Dialog */}
@@ -151,9 +148,6 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
               <h3 className="font-display text-base font-bold text-[#1A1429]">
                 Dialog Formulir
               </h3>
-              <p className="text-xs text-[#545A6E] leading-relaxed">
-                Untuk input ringkas, pemilihan kategori, dan aksi simpan tanpa meninggalkan halaman aktif.
-              </p>
               {lastSavedNote && (
                 <p className="text-[11px] font-medium text-[#5227CC] bg-[#F5F0FF] rounded-[10px] px-3 py-2 border border-[#DCD2FA]">
                   {lastSavedNote}
@@ -183,9 +177,6 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
               <h3 className="font-display text-base font-bold text-[#1A1429]">
                 Dialog Konfirmasi
               </h3>
-              <p className="text-xs text-[#545A6E] leading-relaxed">
-                Dialog ringkas berfokus tinggi sebelum mempublikasikan perubahan ke seluruh proyek SaaS.
-              </p>
               {lastConfirmNote && (
                 <p className="text-[11px] font-medium text-[#0A549E] bg-[#E5F4FF] rounded-[10px] px-3 py-2 border border-[#BCE2FF]">
                   {lastConfirmNote}
@@ -215,9 +206,6 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
               <h3 className="font-display text-base font-bold text-[#1A1429]">
                 Modal Ekspor Token
               </h3>
-              <p className="text-xs text-[#545A6E] leading-relaxed">
-                Modal lebar dengan tab format CSS/Tailwind/JSON dan pratinjau kode terang Putih Perak–Ice.
-              </p>
             </div>
             <OriasButton
               variant="ice"
@@ -232,57 +220,11 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
         </div>
       </OriasPlaygroundCard>
 
-      {/* 02. Anatomy & Scale Specs */}
-      <section className="bg-white border border-[#D4DBE6] rounded-[16px] p-5 sm:p-6 space-y-4">
-        <div>
-          <h2 className="font-display text-base font-bold text-[#1A1429]">
-            02. Skala Ukuran &amp; Aturan Konsistensi
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Semua dialog memakai satu komponen <span className="font-mono text-[#5227CC]">OriasModal</span> agar radius, garis gradien, dan ritme pegas identik di seluruh proyek.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          {[
-            {
-              size: 'sm · max-w-md (448px)',
-              role: 'Konfirmasi & Peringatan',
-              detail: 'Satu keputusan utama dengan 2 tombol aksi sejajar.',
-            },
-            {
-              size: 'md · max-w-lg (512px)',
-              role: 'Dialog Formulir Standar',
-              detail: '2–5 kolom input, dropdown Orias, dan validasi cepat.',
-            },
-            {
-              size: 'lg · max-w-2xl (672px)',
-              role: 'Pratinjau & Ekspor Token',
-              detail: 'Tab berpindah + area kode terang yang dapat digulir.',
-            },
-          ].map((spec) => (
-            <div
-              key={spec.size}
-              className="rounded-[13px] bg-[#F7F9FD] border border-[#E2E8F2] p-4 space-y-1"
-            >
-              <p className="font-mono text-[11px] font-semibold text-[#5227CC]">{spec.size}</p>
-              <p className="text-sm font-bold text-[#1A1429]">{spec.role}</p>
-              <p className="text-xs text-[#545A6E] leading-relaxed">{spec.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* CodeBlock */}
       <section className="space-y-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            03. Spesifikasi Kode Modal Biasa
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Pilih kategori di dropdown untuk menyalin style bingkai, keyframe animasi, atau contoh komponen React.
-          </p>
-        </div>
+        <h2 className="font-display text-lg font-bold text-[#1A1429]">
+          02. Spesifikasi Kode Modal Biasa
+        </h2>
         <CodeBlock tabs={MODAL_CODE_TABS} />
       </section>
 

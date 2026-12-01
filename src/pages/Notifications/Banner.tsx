@@ -88,7 +88,6 @@ export function Banner() {
     <div className="space-y-10 pb-12" data-testid="notifications-subpage-banner">
       <OriasPlaygroundCard
         title="01. Banner Status & Pengumuman"
-        description="Ditempatkan di bagian atas halaman atau kontainer untuk menyampaikan status sistem secara jelas. Uji tombol aksi maupun tombol tutup pada tiap banner."
         testId="notifications-banner-playground"
         padding="lg"
         headerAction={

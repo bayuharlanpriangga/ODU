@@ -57,7 +57,6 @@ export function Heatmap() {
     <div className="space-y-10" data-testid="charts-subpage-heatmap">
       <OriasPlaygroundCard
         title="01. Correlation Heatmap (Ubin Permata 4 Warna)"
-        description="Matriks korelasi Pearson dengan skala divergen Biru Ice (negatif) ↔ Putih Perak (netral) ↔ Ungu Royal (positif), kilau bintang Citrine untuk korelasi kuat, serta mode segitiga bawah khas SPSS."
         testId="charts-heatmap-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">

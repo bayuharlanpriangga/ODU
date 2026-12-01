@@ -72,7 +72,6 @@ export function ReadingProgressBar() {
     <div className="space-y-10" data-testid="bars-subpage-reading-progress-bar">
       <OriasPlaygroundCard
         title="01. OriasReadingProgressBar (Rel Komet Bintang & Konstelasi)"
-        description="Dirancang ulang agar tidak flat seperti scrollbar biasa: pita prisma 4 warna dengan shimmer cahaya mengalir, bintang komet Citrine yang meluncur di ujung progres, mode pos bintang Konstelasi, dan selebrasi saat mencapai 100%!"
         testId="bars-reading-progress-playground"
       >
         <div className="space-y-6">

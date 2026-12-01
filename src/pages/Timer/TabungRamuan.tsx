@@ -33,7 +33,6 @@ export function TabungRamuan() {
     <div className="space-y-10" data-testid="timer-subpage-potion">
       <OriasPlaygroundCard
         title="01. Tabung Ramuan Cair (Alchemist Potion Vial)"
-        description="Botol alkemis kristal dengan tutup permata Citrine, dua lapisan gelombang cairan Ungu Royal & Biru Ice yang hidup saat timer berjalan, serta gelembung bintang naik!"
         testId="timer-potion-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

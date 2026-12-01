@@ -37,7 +37,6 @@ export function ArcaneGachapon() {
     <div className="space-y-10" data-testid="undian-subpage-arcane-gachapon">
       <OriasPlaygroundCard
         title="01. Arcane Gachapon (Mesin Kapsul Sihir)"
-        description="Putar tuas bintang emas untuk mengocok kapsul 4 warna secara kacau di dalam kubah kaca kristal — lalu lihat 1 kapsul jatuh keluar dan terbelah dua memancarkan sinar pemenang!"
         testId="undian-arcane-gachapon-playground"
       >
         <OriasUndian

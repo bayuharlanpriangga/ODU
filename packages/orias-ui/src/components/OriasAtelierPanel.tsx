@@ -1453,8 +1453,8 @@ export function OriasExperienceProvider({
           onClick={() => setPanelOpen(true)}
           aria-label="Buka Orias Atelier Panel Kustomisasi Suasana & Efek"
           data-testid="orias-atelier-floating-trigger"
-          className={`fixed bottom-5 ${
-            floatingPosition === 'bottom-left' ? 'left-5' : 'right-5'
+          className={`fixed bottom-[76px] lg:bottom-5 ${
+            floatingPosition === 'bottom-left' ? 'left-3.5 lg:left-5' : 'right-3.5 lg:right-5'
           } z-[45] group inline-flex items-center gap-2 rounded-full border-2 border-[#1A1429] bg-gradient-to-br from-[#FFFFFF] via-[#F7F3FF] to-[#E5F4FF] pl-2 pr-3.5 py-1.5 shadow-[0_5px_0_#5227CC,0_14px_28px_-10px_rgba(82,39,204,0.52)] hover:-translate-y-1 active:translate-y-0.5 transition-all cursor-pointer`}
         >
           <LumiAtelierCharm size={30} />

@@ -38,7 +38,6 @@ export function CrystalVortexDraw() {
     <div className="space-y-10" data-testid="undian-subpage-crystal-vortex-draw">
       <OriasPlaygroundCard
         title="01. Crystal Vortex Draw (Pusaran Gravitasi Nebula 60fps)"
-        description="Tiga pita spiral logaritmik bercahaya, 74 partikel komet stardust, dan bola kristal peserta mengorbit fleksibel dalam ruang 3D yang bergelombang, tertarik masuk ke singularitas gravitasi sebelum memancarkan supernova pemenang!"
         testId="undian-crystal-vortex-draw-playground"
       >
         <OriasUndian

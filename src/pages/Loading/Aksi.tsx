@@ -159,7 +159,6 @@ export function Aksi() {
       {/* 01. Interactive Action Progress Playground */}
       <OriasPlaygroundCard
         title="01. Ruang Uji Loading Progress Aksi (Komet Prisma)"
-        description="Simulasikan aksi berjalan dari 0% hingga 100% untuk melihat bintang komet Sitrin meluncur dengan ekor percikan cahaya, titik tahap menyala, dan ledakan halo saat selesai."
         testId="loading-aksi-playground"
         padding="lg"
         headerAction={
@@ -254,7 +253,6 @@ export function Aksi() {
       {/* 02. Color Tones & Size Scales */}
       <OriasPlaygroundCard
         title="02. Varian Warna & Ukuran Progress Aksi"
-        description="Empat palet kristal Orias (Prisma 4 Warna, Ungu Royal, Biru Ice, Kuning Cerah) serta tiga ketebalan lintasan untuk kartu aksi maupun baris tabel."
         testId="loading-aksi-variants"
         padding="lg"
       >
@@ -312,15 +310,9 @@ export function Aksi() {
 
       {/* 03. CodeBlock */}
       <section className="space-y-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            03. Spesifikasi Kode Loading Aksi
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Gunakan <span className="font-mono text-[#5227CC]">OriasProgress</span> dan{' '}
-            <span className="font-mono text-[#5227CC]">OriasProgressRing</span> untuk menampilkan progres aksi secara interaktif.
-          </p>
-        </div>
+        <h2 className="font-display text-lg font-bold text-[#1A1429]">
+          03. Spesifikasi Kode Loading Aksi
+        </h2>
         <CodeBlock tabs={AKSI_CODE_TABS} />
       </section>
     </div>

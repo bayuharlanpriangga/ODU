@@ -44,9 +44,6 @@ export function RuneSnowBackdrop() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Arcane Rune Snow
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Simbol bintang, bulan sabit, dan glif astronomi yang turun pelan bagai salju cahaya.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function RuneSnowBackdrop() {
 
       <OriasPlaygroundCard
         title="01. Arcane Rune Snow"
-        description="Hujan salju cahaya berisi simbol astronomi & rune kristal (✦ ✧ ☾ ☉ ◈ ❖) yang berayun turun super pelan — penuh nuansa magis tanpa terasa ramai."
         testId="bg-arcane-rune-snow-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function RuneSnowBackdrop() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Salju Glif Astronomi
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Alternatif magis yang lembut untuk menggantikan hujan kode klise di halaman berkarakter.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

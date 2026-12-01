@@ -43,7 +43,6 @@ export function MysticCardDraw() {
     <div className="space-y-10" data-testid="undian-subpage-mystic-card-draw">
       <OriasPlaygroundCard
         title="01. Mystic Card Draw (Ritual Tarot & Gacha 1–5 Kartu)"
-        description="Pilih jumlah penarikan 1 hingga 5 kartu dan atur durasi kocoknya. Kartu menari dalam lintasan orbit mistis bertabur energi bintang, lalu masuk ke step memilih kartu dari kipas tertutup dan step mengetuk kartu untuk membaliknya dalam 3D!"
         testId="undian-mystic-card-draw-playground"
       >
         <OriasUndian

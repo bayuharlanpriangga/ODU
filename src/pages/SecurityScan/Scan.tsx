@@ -182,7 +182,6 @@ export function Scan() {
       {/* 01. Interactive POS Cashier Scanner Playground */}
       <OriasPlaygroundCard
         title="01. Simulator Scan Kasir (OriasScanFrame)"
-        description="Bingkai pemindai Barcode & QRIS bergaya kristal Orias dengan lensa bintang berlaser 4 warna, tombol 3D Flash/Kamera/Manual, input SKU prisma, serta slot children untuk stream kamera asli."
         padding="lg"
         testId="security-scan-playground"
       >

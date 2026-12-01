@@ -37,7 +37,6 @@ export function LuckyReel() {
     <div className="space-y-10" data-testid="undian-subpage-lucky-reel">
       <OriasPlaygroundCard
         title="01. Lucky Reel (Gulungan Slot Prisma)"
-        description="Gulungan slot kristal bercahaya dengan lampu indikator berdenyut, garis laser Citrine di tengah, dan pengereman elastis dramatis tepat pada pemenang."
         testId="undian-lucky-reel-playground"
       >
         <OriasUndian

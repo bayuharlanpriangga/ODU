@@ -122,7 +122,6 @@ export function Kpi() {
     <div className="space-y-10" data-testid="cards-subpage-kpi">
       <OriasPlaygroundCard
         title="01. Kartu Prisma Orias — Metrik KPI & Paket"
-        description="Kartu metrik, modul, dan paket memakai komponen OriasCard yang sama di atas panggung ruang uji ber-grid."
         stageTone={backdrop}
         padding="lg"
         testId="cards-kpi-playground"

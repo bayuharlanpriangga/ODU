@@ -44,9 +44,6 @@ export function HeroSection() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Aurora Prism
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Pita cahaya aurora 4 warna yang mengalir lembut di belakang konten webmu.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function HeroSection() {
 
       <OriasPlaygroundCard
         title="01. Aurora Prism"
-        description="Pita cahaya aurora 4 warna Orias (Ungu Royal, Biru Ice, Kuning Cerah) yang mengalir lembut — sangat pas untuk hero landing page dan aplikasi SaaS."
         testId="bg-aurora-prism-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function HeroSection() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Atmosfer Aurora Kristal
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Gerakkan kursor di atas kanvas untuk melihat sorotan cahaya prisma lembut mengikuti gerakmu.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

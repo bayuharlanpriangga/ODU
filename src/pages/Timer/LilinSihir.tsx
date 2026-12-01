@@ -34,7 +34,6 @@ export function LilinSihir() {
     <div className="space-y-10" data-testid="timer-subpage-candle">
       <OriasPlaygroundCard
         title="01. Lilin Sihir (Arcane Melting Candle)"
-        description="Lilin kristal di atas piringan emas Citrine yang perlahan meleleh memendek seiring waktu berjalan, lengkap dengan api menari lembut dan asap tipis saat dijeda."
         testId="timer-candle-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

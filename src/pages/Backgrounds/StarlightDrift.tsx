@@ -44,9 +44,6 @@ export function FocusPageBackdrop() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Starlight Drift
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Hamparan bintang 4-sudut dan butiran debu kristal yang melayang tenang.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function FocusPageBackdrop() {
 
       <OriasPlaygroundCard
         title="01. Starlight Drift"
-        description="Partikel bintang 4-sudut & butiran cahaya 4 warna yang melayang pelan dengan ritme tenang — sangat cocok untuk web Timer, Pomodoro, dan Habit Tracker."
         testId="bg-starlight-drift-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function FocusPageBackdrop() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Debu Bintang Melayang
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Posisi bintang dibangkitkan secara deterministik (aman untuk SSR) dan beranimasi halus.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

@@ -181,7 +181,6 @@ export function Pin() {
       {/* 01. Interactive Finance PIN Encryption Vault */}
       <OriasPlaygroundCard
         title="01. Brankas Enkripsi PIN Keuangan (OriasPinPad)"
-        description={`Masukkan PIN demo ${expectedPin} lewat numpad kristal 3D atau keyboard fisik untuk membuka saldo brankas. Mendukung 4/6 digit, acak keypad anti-intip, dan mode layar penuh.`}
         padding="lg"
         testId="security-pin-playground"
         headerAction={

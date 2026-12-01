@@ -66,7 +66,6 @@ export function ScrollBar() {
     <div className="space-y-10" data-testid="bars-subpage-scroll-bar">
       <OriasPlaygroundCard
         title="01. Orias Floating Prism Scrollbar & OriasScrollArea"
-        description="Scrollbar melayang tanpa rel (trackless floating pill) bergradien 4 warna Orias. Otomatis aktif secara global saat mengimpor stylesheet, serta dibungkus komponen OriasScrollArea dengan efek edge-fade kristal."
         testId="bars-scroll-bar-playground"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

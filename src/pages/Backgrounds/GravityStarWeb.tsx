@@ -45,9 +45,6 @@ export function InteractiveHero() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Gravity Star Web
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Gerakkan kursor untuk menarik benang bintang &amp; klik di mana saja untuk melepaskan riak gelombang prisma!
-              </p>
               <OriasButton
                 variant="primary"
                 size="md"
@@ -66,7 +63,6 @@ export function InteractiveHero() {
 
       <OriasPlaygroundCard
         title="01. Gravity Star Web (Interaktif Canvas)"
-        description="Simulasi fisika jaring bintang 60fps: gerakkan kursor untuk menarik bintang dengan benang cahaya Biru Ice, dan klik area kanvas untuk memancarkan riak gelombang prisma yang mendorong bintang!"
         testId="bg-gravity-star-web-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -108,9 +104,6 @@ export function InteractiveHero() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Jaring Gravitasi Bintang
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Coba gerakkan kursor &amp; klik di mana saja pada kanvas ini untuk memicu riak cahaya prisma!
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

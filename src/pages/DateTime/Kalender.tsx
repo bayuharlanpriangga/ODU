@@ -186,7 +186,6 @@ export function Kalender() {
       {/* 01. Interactive Orias Crystal Calendar */}
       <OriasPlaygroundCard
         title="01. Kalender Kristal Interaktif (Tunggal & Rentang)"
-        description="Tanggal aktif bersinar Ungu Royal dengan bintang sitrin di sudutnya, rentang dihubungkan pita gradien prisma, serta klik nama bulan/tahun untuk melompat cepat."
         testId="calendar-main-playground"
         headerAction={
           <>
@@ -290,7 +289,6 @@ export function Kalender() {
       {/* 02. Floating DatePicker Inputs */}
       <OriasPlaygroundCard
         title="02. Input Pemilih Tanggal (OriasDatePicker)"
-        description="Pemicu kristal mengambang yang membuka kalender melalui portal aman di atas layar, lengkap dengan pintasan rentang cepat untuk filter dashboard."
         testId="calendar-datepicker-playground"
         bodyClassName="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"
       >

@@ -226,9 +226,7 @@ export function BukuPanduan() {
   return (
     <div className="space-y-10 pb-12" data-testid="modals-subpage-guidebook">
       <OriasPlaygroundCard
-        eyebrow="GRIMOIRE MODAL · 3D PAGE FLIP"
         title="01. Modal Buku Panduan Magis (Grimoire)"
-        description="Modal buku terbuka 2 halaman yang mekar 3D dengan aura & partikel bintang idle. Saat terbuka, halaman bisa digeser (slide/swipe) atau diklik untuk membalik kertas layaknya buku asli."
         testId="modals-guidebook-playground"
         padding="lg"
         headerAction={

@@ -41,7 +41,6 @@ export function AuroraBloom() {
     <div className="space-y-10" data-testid="efek-click-aurora-bloom">
       <OriasPlaygroundCard
         title="01. Aurora Bloom (Mekar Aura Kunang-Kunang)"
-        description="Letupan aura pastel lembut berwarna Ungu, Biru Ice, dan Citrine yang mekar menenangkan bersama 13 kunang-kunang cahaya yang berkelip mengambang."
         testId="efek-click-aurora-bloom-playground"
       >
         <div className="space-y-4">

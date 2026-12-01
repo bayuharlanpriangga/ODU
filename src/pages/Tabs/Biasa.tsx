@@ -122,7 +122,6 @@ export function Biasa() {
       {/* 1. Chromatic Prism Slingshot Tabs + Animation Playground */}
       <OriasPlaygroundCard
         title="01. Chromatic Prism Slingshot & Transisi Panel Searah"
-        description="Indikator kapsul prisma 4 warna meluncur elastis dengan bias 3 kanal (Ungu · Biru Ice · Kuning) dan bintang sitrin di sudut kanan atas."
         testId="tabs-slingshot-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -191,7 +190,6 @@ export function Biasa() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <OriasPlaygroundCard
           title="02. Varian Ringkas (xs) untuk Filter Cepat"
-          description="Cocok untuk pengalih rentang waktu di atas grafik atau bilah alat."
           bodyClassName="flex flex-col items-start justify-center gap-3"
           testId="tabs-xs-playground"
         >
@@ -214,7 +212,6 @@ export function Biasa() {
 
         <OriasPlaygroundCard
           title="03. Varian Lebar Penuh (md · fullWidth)"
-          description="Membagi kolom sama rata di dalam kartu pengaturan atau dialog modal."
           bodyClassName="flex flex-col justify-center gap-3"
           testId="tabs-full-playground"
         >

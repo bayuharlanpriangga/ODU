@@ -216,9 +216,7 @@ export function Astrology() {
   return (
     <div className="space-y-10 pb-12" data-testid="charts-subpage-astrology">
       <OriasPlaygroundCard
-        eyebrow="BIRTH CHART ASTROLOGI · 12 ZODIAK · 12 RUMAH · JARING ASPEK"
         title="01. Diagram Birth Chart Bulat Interaktif"
-        description="Simulasi peta kelahiran astrologi bergaya kristal Orias menggunakan ikon Planet, North Node, Chiron, Lilith, Fortune, dan 12 Tanda Zodiak berwarna elemen. Klik planet di lingkaran atau di daftar kanan untuk menyorot aspeknya."
         testId="charts-astrology-playground"
         padding="lg"
         headerAction={

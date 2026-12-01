@@ -45,9 +45,6 @@ export function DashboardBackdrop() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Constellation Grid
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Grid arsitektur dengan simpul bintang berkilau dan sorotan kursor interaktif.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -58,7 +55,6 @@ export function DashboardBackdrop() {
 
       <OriasPlaygroundCard
         title="01. Constellation Grid"
-        description="Grid arsitektur halus yang tersambung benang konstelasi bintang dan menyala lembut mengikuti kursor — ideal untuk dashboard analitik, dokumentasi, dan web statistik."
         testId="bg-constellation-grid-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -100,9 +96,6 @@ export function DashboardBackdrop() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Presisi Grid Konstelasi
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Tetap bersih untuk teks, tabel, maupun chart statistik tanpa mengorbankan karakter magis Orias.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

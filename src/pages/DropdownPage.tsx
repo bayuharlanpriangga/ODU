@@ -174,7 +174,6 @@ export function DropdownPage() {
       {/* 1. Core OriasDropDown Styles */}
       <OriasPlaygroundCard
         title="01. Gaya Dropdown Kristal"
-        description="Menggantikan dropdown bawaan sistem dengan panel kristal melayang bertepi gradien 4 warna, bintang sitrin aktif, dan putaran panah halus."
         overflowVisible
         bodyClassName="grid grid-cols-1 md:grid-cols-3 gap-6"
         testId="dropdown-styles-playground"
@@ -216,9 +215,6 @@ export function DropdownPage() {
             options={SWATCH_OPTIONS}
             size="sm"
           />
-          <p className="text-[11px] text-[#545A6E]">
-            Cocok untuk pemilih tema, status, atau kategori berwarna.
-          </p>
         </div>
 
         {/* Action / Context Menu Dropdown */}
@@ -232,16 +228,12 @@ export function DropdownPage() {
             onSelect={setSelectedAction}
             triggerAriaLabel="Menu aksi konteks komponen"
           />
-          <p className="text-[11px] text-[#545A6E]">
-            Klik untuk melihat daftar ikon berurutan dalam panel kristal.
-          </p>
         </div>
       </OriasPlaygroundCard>
 
       {/* 2. Interactive Dropdown Animation Playground */}
       <OriasPlaygroundCard
         title="02. Ruang Uji Animasi Dropdown"
-        description="Bandingkan gerakan masuk panel kristal (Spring Pop & Kaskade Bertahap) dengan mode normal maupun lambat."
         testId="dropdown-anim-playground"
         headerAction={
           <>
@@ -279,10 +271,10 @@ export function DropdownPage() {
             </OriasButton>
           </>
         }
-        bodyClassName="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+        bodyClassName="flex justify-center"
       >
           {/* Live Stage Preview */}
-          <div className="lg:col-span-7 flex flex-col items-center justify-start py-4 min-h-[300px]">
+          <div className="w-full flex flex-col items-center justify-start py-4 min-h-[260px]">
             <div className="w-full max-w-sm">
               <div className={`orias-input-wrap relative ${stageOpen ? 'orias-input-wrap-open' : ''}`}>
                 <button
@@ -390,50 +382,6 @@ export function DropdownPage() {
             </div>
           </div>
 
-          {/* Animation Specs */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="bg-white border border-[#D4DBE6] rounded-[14px] p-4 space-y-2">
-              <p className="font-mono text-[11px] font-semibold text-[#5227CC]">
-                KURVA &amp; DURASI
-              </p>
-              <h3 className="font-display text-sm font-bold text-[#1A1429]">
-                {animMode === 'spring'
-                  ? 'Prism Spring Pop (260ms)'
-                  : 'Kaskade Pilihan Bertahap (55ms / item)'}
-              </h3>
-              <p className="text-xs text-[#545A6E] leading-relaxed">
-                {animMode === 'spring'
-                  ? 'Panel melayang muncul dari titik trigger dengan kurva pegas lembut cubic-bezier(0.34, 1.36, 0.64, 1), disertai putaran ikon chevron 180° dan kilau bintang sitrin.'
-                  : 'Panel membuka lembut lalu setiap opsi meluncur naik secara berurutan dengan jeda 55ms, memberi kesan ringan dan hidup tanpa memperlambat pemilihan.'}
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#D4DBE6] rounded-[14px] p-4 space-y-1.5">
-              <p className="font-mono text-[11px] font-semibold text-[#0A549E]">
-                AKSESIBILITAS &amp; KEYBOARD
-              </p>
-              <ul className="text-xs text-[#545A6E] space-y-1">
-                <li>
-                  <code className="font-mono text-[11px] bg-[#E9ECF2] px-1.5 py-0.5 rounded text-[#1A1429]">
-                    ↑ / ↓
-                  </code>{' '}
-                  Berpindah pilihan dengan cepat
-                </li>
-                <li>
-                  <code className="font-mono text-[11px] bg-[#E9ECF2] px-1.5 py-0.5 rounded text-[#1A1429]">
-                    Enter / Spasi
-                  </code>{' '}
-                  Membuka atau memilih item aktif
-                </li>
-                <li>
-                  <code className="font-mono text-[11px] bg-[#E9ECF2] px-1.5 py-0.5 rounded text-[#1A1429]">
-                    Esc
-                  </code>{' '}
-                  Menutup panel &amp; mengembalikan fokus ke tombol
-                </li>
-              </ul>
-            </div>
-          </div>
       </OriasPlaygroundCard>
 
       {/* 3. Code Block */}

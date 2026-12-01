@@ -37,7 +37,6 @@ export function Donut() {
     <div className="space-y-10" data-testid="charts-subpage-donut">
       <OriasPlaygroundCard
         title="01. Diagram Donat Distribusi"
-        description="Arahkan atau klik segmen cincin maupun baris legenda untuk membaca porsi persentase dan nilai detail di pusat cincin."
         testId="charts-donut-playground"
         padding="lg"
       >

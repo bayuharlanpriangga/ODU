@@ -45,9 +45,6 @@ export function CrystalFramedPage() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Levitation Shards
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Pecahan kristal 3D melayang di sisi kiri dan kanan dengan efek paralaks kursor.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -58,7 +55,6 @@ export function CrystalFramedPage() {
 
       <OriasPlaygroundCard
         title="01. Levitation Shards"
-        description="Bongkahan kristal 3D berfaset dalam 3 warna (Amethyst, Ice, Citrine) yang melayang bebas di pinggiran kiri-kanan dengan paralaks kursor, menyisakan area tengah yang bersih untuk konten."
         testId="bg-levitation-shards-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -100,9 +96,6 @@ export function CrystalFramedPage() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Pecahan Kristal Melayang
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Gerakkan kursor untuk merasakan paralaks kedalaman kristal 3D di kedua sisi layar.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

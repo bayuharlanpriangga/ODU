@@ -360,9 +360,7 @@ export function TablePage() {
     <div className="space-y-10 pb-12" data-testid="table-page">
       {/* 01. Full-Featured Fantasy Crystal Table */}
       <OriasPlaygroundCard
-        eyebrow="FANTASY CRYSTAL LEDGER · SORT · SEARCH · SELECT · PAGINATE"
         title="01. Tabel Kristal Fantasi Interaktif (OriasTable)"
-        description="Bingkai prisma 4 warna, mahkota pelangi atas, header kristal buram sticky, sorotan baris bercahaya saat hover/dipilih, checkbox bintang, sorting kolom, pencarian, kepadatan baris, dan paginasi bawaan."
         testId="table-main-playground"
         padding="lg"
         footer={
@@ -396,9 +394,7 @@ export function TablePage() {
 
       {/* 02. Table States Preview (Normal / Loading Shimmer / Empty) */}
       <OriasPlaygroundCard
-        eyebrow="STATE TABEL · SHIMMER PRISMA & KOSONG"
         title="02. Variasi State Loading & Data Kosong"
-        description="Ganti tab di kanan atas untuk melihat animasi skeleton shimmer 4 warna saat memuat data dan tampilan ramah saat tabel kosong."
         testId="table-states-playground"
         padding="lg"
         headerAction={

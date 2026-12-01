@@ -92,7 +92,6 @@ export function Radio() {
     <div className="space-y-10" data-testid="buttons-subpage-radio">
       <OriasPlaygroundCard
         title="01. Ruang Uji Tombol Radio Kristal"
-        description="Klik tiap opsi radio di bawah untuk menguji animasi orb bintang Sitrin, cincin halo Biru Ice, dan kartu pilihan gradien."
         stageTone={backdrop}
         padding="lg"
         testId="buttons-radio-playground"

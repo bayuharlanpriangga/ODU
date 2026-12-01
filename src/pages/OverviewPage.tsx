@@ -311,9 +311,7 @@ export function OverviewPage({ onSelectPage, onOpenExport }: OverviewPageProps) 
           span="wide"
           featured
           tilt="left"
-          eyebrow="KEPULAUAN KOMPONEN"
           title="Jelajahi Seluruh Pustaka Orias"
-          description="Setiap pulau komponen punya ruang uji interaktif dan tab magis tersendiri."
           iconId="layers"
         >
           <div className="flex flex-wrap gap-2">
@@ -343,9 +341,7 @@ export function OverviewPage({ onSelectPage, onOpenExport }: OverviewPageProps) 
         <OriasBentoTile
           span="narrow"
           tilt="right"
-          eyebrow="PARALLAX DUNIA FANTASI"
           title="3 Lapisan Langit Saat Di-Scroll"
-          description="Perhatikan lencana di pojok kiri atas dan latar belakang yang ikut bergerak saat halaman digulir."
           iconId="compass"
         >
           <div className="space-y-2 text-xs">

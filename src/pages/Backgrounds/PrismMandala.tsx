@@ -44,9 +44,6 @@ export function MandalaSection() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Prism Mandala
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Kaleidoskop bunga kristal simetris 12-kelopak yang mekar dan berputar pelan.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function MandalaSection() {
 
       <OriasPlaygroundCard
         title="01. Prism Mandala"
-        description="Simetri kaleidoskop 12-kelopak bunga kristal dan filigri berlian Citrine yang berputar berlawanan arah sambil bernapas pelan — ikonik, sakral, dan tidak ada duanya."
         testId="bg-prism-mandala-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function MandalaSection() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Kaleidoskop Bunga Kristal
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Geometri presisi yang memancarkan ketenangan di belakang kartu, hero, atau halaman ritual.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

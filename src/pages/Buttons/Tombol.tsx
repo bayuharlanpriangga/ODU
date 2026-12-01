@@ -86,7 +86,6 @@ export function Tombol() {
     <div className="space-y-10" data-testid="buttons-subpage-tombol">
       <OriasPlaygroundCard
         title="01. Ruang Uji Tombol Kristal Kenyal"
-        description="Klik langsung setiap tombol di bawah untuk menguji pantulan kenyal 3D, kilau kristal saat hover, dan percikan bintang."
         stageTone={backdrop}
         padding="lg"
         testId="buttons-tombol-playground"

@@ -120,9 +120,7 @@ export function TarotMinor() {
         return (
           <OriasPlaygroundCard
             key={suit}
-            eyebrow={`ELEMEN ${meta.element.toUpperCase()} · ${meta.labelId.toUpperCase()} · 14 KARTU`}
             title={`${sectionNo}. ${meta.label} (${meta.element})`}
-            description={meta.description}
             testId={`tarot-minor-suit-${suit}`}
             padding="lg"
             headerAction={
@@ -142,7 +140,6 @@ export function TarotMinor() {
                 <span>Ace – 10 · Page · Knight · Queen · King</span>
               </span>
             }
-            footer={`14 kartu ${meta.label} (${meta.element}) — klik kartu mana saja untuk melihat detail makna & menyalin JSX.`}
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 justify-items-center">
               {cards.map((card) => (
@@ -163,14 +160,9 @@ export function TarotMinor() {
       })}
 
       <section className="space-y-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            Pemakaian Aset Tarot Minor per Elemen
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Ambil seluruh 56 kartu Minor atau pisahkan berdasarkan elemen (<code className="font-mono text-[#5227CC]">pentacles</code>, <code className="font-mono text-[#5227CC]">swords</code>, <code className="font-mono text-[#5227CC]">cups</code>, <code className="font-mono text-[#5227CC]">wands</code>).
-          </p>
-        </div>
+        <h2 className="font-display text-lg font-bold text-[#1A1429]">
+          Pemakaian Aset Tarot Minor per Elemen
+        </h2>
         <CodeBlock tabs={MINOR_CODE_TABS} />
       </section>
 

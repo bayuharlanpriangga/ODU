@@ -33,7 +33,6 @@ export function MatriksBintang() {
     <div className="space-y-10" data-testid="timer-subpage-matrix">
       <OriasPlaygroundCard
         title="01. Matriks Bintang (Starlight 5×7 LED)"
-        description="Papan dot-matrix 5×7 retro-futuristik dengan titik cahaya kristal Biru Ice, Ungu Royal, dan Kuning Cerah yang menyala tajam untuk mode Pomodoro, Countdown, maupun Stopwatch."
         testId="timer-matrix-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

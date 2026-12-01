@@ -33,7 +33,6 @@ export function OrbitKomet() {
     <div className="space-y-10" data-testid="timer-subpage-orbit">
       <OriasPlaygroundCard
         title="01. Orbit Komet (Orbital Prism Ring)"
-        description="Cincin progres prisma 4 warna yang dipimpin bintang komet Citrine mengorbit 360° di dalam lintasan konstelasi berputar, lengkap dengan label fase di pusat dial."
         testId="timer-orbit-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

@@ -79,7 +79,6 @@ export function Tahapan() {
     <div className="space-y-10" data-testid="navigations-subpage-tahapan">
       <OriasPlaygroundCard
         title="01. Tahapan Alur Kerja (Stepper)"
-        description="Klik tiap kartu tahapan untuk menguji status selesai (Biru Ice), aktif (gradien prisma Orias), dan belum dimulai."
         testId="nav-stepper-playground"
         padding="lg"
         headerAction={

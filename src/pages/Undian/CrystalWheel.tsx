@@ -39,7 +39,6 @@ export function CrystalWheel() {
     <div className="space-y-10" data-testid="undian-subpage-crystal-wheel">
       <OriasPlaygroundCard
         title="01. Crystal Wheel (Roda Takdir Kristal)"
-        description="Roda undian berbingkai astrolabe bercahaya dengan fisika putaran nyata, pasak permata di tiap batas irisan, jarum bintang Citrine yang memantul setiap melewati pasak, serta ledakan konfeti bintang."
         testId="undian-crystal-wheel-playground"
       >
         <OriasUndian

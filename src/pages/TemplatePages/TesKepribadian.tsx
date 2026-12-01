@@ -65,7 +65,6 @@ export function TesKepribadian() {
     >
       <OriasPlaygroundCard
         title="01. Gaya Input Tes Kepribadian (OriasPersonalityTest)"
-        description="Fokus pada arena input soal tes dengan 3 mekanik unik (Neraca Kristal, Kompas Astral, Ramuan Sihir) yang dipilih lewat OriasDropDown, dipadukan dengan OriasProgress dan transisi 60fps saat tes selesai sebelum diteruskan ke halaman hasil aplikasimu."
         testId="template-tes-kepribadian-playground"
       >
         <div className="space-y-4">
@@ -89,7 +88,6 @@ export function TesKepribadian() {
 
       <OriasPlaygroundCard
         title="02. Transisi Saat Tes Selesai (OriasSoulRevealTransition)"
-        description="Animasi kanvas 60fps mandiri yang diputar tepat ketika semua soal selesai dijawab sebelum membuka halaman hasil buatanmu."
         testId="template-tes-kepribadian-transition-playground"
       >
         <div className="rounded-[24px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFFFF] via-[#FAF8FF] to-[#F1F7FF] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[260px]">

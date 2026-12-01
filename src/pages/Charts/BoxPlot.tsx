@@ -65,7 +65,6 @@ export function BoxPlot() {
     <div className="space-y-10" data-testid="charts-subpage-boxplot">
       <OriasPlaygroundCard
         title="01. Box Plot Lentera Kuartil & Bintang Outlier"
-        description="Ringkasan 5-angka Tukey (Min, Q1, Median, Q3, Max) berbentuk lentera kristal 3D lengkap dengan berlian Mean, titik observasi, serta bintang Citrine berkilau untuk setiap outlier."
         testId="charts-boxplot-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-3 text-xs">

@@ -31,7 +31,6 @@ export function ConstellationThread() {
     <div className="space-y-10" data-testid="efek-cursor-constellation-thread">
       <OriasPlaygroundCard
         title="01. Constellation Thread (Benang Rasi Bintang Tipis)"
-        description="Titik bintang mungil terhubung benang cahaya prisma super tipis yang hanya tertinggal di belakang lintasan gerak kursor lalu memudar bersih — ringan, tajam, dan magis!"
         testId="efek-cursor-constellation-thread-playground"
       >
         <div className="space-y-4">

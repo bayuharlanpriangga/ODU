@@ -40,7 +40,6 @@ export function OracleCoinCube() {
     <div className="space-y-10" data-testid="undian-subpage-oracle-coin-cube">
       <OriasPlaygroundCard
         title="01. Oracle Coin & Cube (Dadu Kristal & Koin 3D)"
-        description="Pengambil keputusan kilat dalam 2 mode 3D nyata: Dadu Kristal 6-sisi (`preserve-3d`) yang berguling ke sisi pemenang, atau Koin Takdir Emas yang melambung tinggi di udara!"
         testId="undian-oracle-coin-cube-playground"
       >
         <OriasUndian

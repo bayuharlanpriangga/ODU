@@ -85,9 +85,7 @@ export function TzolkinCastle() {
   return (
     <div className="space-y-10 pb-12" data-testid="metafisika-subpage-tzolkin-castle">
       <OriasPlaygroundCard
-        eyebrow="5 TZOLKIN CASTLES · SIKLUS 260 KIN (5 × 52 HARI)"
         title="01. Koleksi 5 Istana Warna Tzolk'in (Red · White · Blue · Yellow · Green)"
-        description="Setiap Castle memiliki arsitektur fantasi magis-playful tersendiri dan warna yang menyesuaikan kelompoknya — mulai dari Red Castle (Timur), White Castle (Utara), Blue Castle (Barat), Yellow Castle (Selatan), hingga Green Castle (Tengah)."
         testId="tzolkin-castle-gallery"
         padding="lg"
         toolbar={
@@ -101,7 +99,6 @@ export function TzolkinCastle() {
             />
           </div>
         }
-        footer="Klik istana mana saja untuk melihat pratinjau besar, rentang Kin, tema pelataran, dan menyalin kode JSX-nya."
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center">
           {visibleCastles.map((castle) => (
@@ -120,14 +117,9 @@ export function TzolkinCastle() {
 
       {/* Code Block */}
       <section className="space-y-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            02. Pemakaian Aset Tzolkin Castle di Library
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Gunakan <code className="font-mono text-[#5227CC]">OriasTzolkinCastleCard</code> atau <code className="font-mono text-[#5227CC]">OriasTzolkinCastleArtwork</code> langsung dari <code className="font-mono text-[#5227CC]">@bayuharlanpriangga/orias-ui</code>.
-          </p>
-        </div>
+        <h2 className="font-display text-lg font-bold text-[#1A1429]">
+          02. Pemakaian Aset Tzolkin Castle di Library
+        </h2>
         <CodeBlock tabs={CASTLE_CODE_TABS} />
       </section>
 

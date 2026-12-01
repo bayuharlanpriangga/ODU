@@ -40,7 +40,6 @@ export function SparkleCaret() {
     <div className="space-y-10" data-testid="efek-ketik-sparkle-caret">
       <OriasPlaygroundCard
         title="01. Sparkle Caret (Percikan Bintang di Posisi Kursor Ketik)"
-        description="Setiap tombol yang ditekan memancarkan bintang kristal 4-sudut tepat di posisi karakter baru pada input maupun textarea, ditemani suara tuts kristal opsional!"
         testId="efek-ketik-sparkle-caret-playground"
       >
         <div className="space-y-4">

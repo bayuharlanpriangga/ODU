@@ -167,7 +167,6 @@ export function Product() {
     <div className="space-y-10" data-testid="cards-subpage-product">
       <OriasPlaygroundCard
         title="01. Kartu Produk E-Commerce — Kanvas Uji Foto"
-        description="Desain kartu produk magis & playful untuk web e-commerce. Klik atau seret foto produk Anda sendiri langsung ke kanvas kosong pada tiap kartu."
         stageTone={backdrop}
         padding="lg"
         testId="cards-product-playground"

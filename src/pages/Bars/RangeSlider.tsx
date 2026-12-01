@@ -96,7 +96,6 @@ export function RangeSlider() {
       {/* 01. Interactive Magical Single Slider Playground */}
       <OriasPlaygroundCard
         title="01. OriasSlider (Penggeser Bintang Kristal)"
-        description="Thumb bintang 4-sudut berputar mengikuti pergeseran nilai, rel gradien prisma berkilau dengan shimmer gelombang cahaya, ledakan partikel saat menyentuh milestone, dan gelembung nilai melayang!"
         testId="bars-range-slider-playground"
       >
         <div className="space-y-6">
@@ -207,7 +206,6 @@ export function RangeSlider() {
       {/* 02. Dual-Thumb Range Slider Showcase */}
       <OriasPlaygroundCard
         title="02. OriasRangeSlider (Dual-Thumb Rentang Nilai)"
-        description="Dua thumb bintang kristal dengan jarak minimum (minGap) otomatis, cocok untuk filter harga e-commerce, rentang skor statistik, atau jendela waktu fokus."
         testId="bars-dual-range-slider-playground"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">

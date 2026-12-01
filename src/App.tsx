@@ -26,6 +26,7 @@ import { UndianPage } from './pages/Undian/Page';
 import { TablePage } from './pages/TablePage';
 import { SecurityScanPage } from './pages/SecurityScan/Page';
 import { MetafisikaPage } from './pages/Metafisika/Page';
+import { TipologiPage } from './pages/Tipologi/Page';
 import { DOC_PAGES, type DocPageId } from './data/docPages';
 
 function readHashPage(): DocPageId {
@@ -112,6 +113,8 @@ export default function App() {
         return <SecurityScanPage />;
       case 'metafisika':
         return <MetafisikaPage />;
+      case 'tipologi':
+        return <TipologiPage />;
       default:
         return (
           <OverviewPage

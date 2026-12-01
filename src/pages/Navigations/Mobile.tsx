@@ -76,9 +76,7 @@ export function Mobile() {
   return (
     <div className="space-y-10" data-testid="navigations-subpage-mobile">
       <OriasPlaygroundCard
-        eyebrow="VERSI MOBILE · < 1024px"
         title="01. Navigasi Mobile — Dock Melayang & Laci Samping"
-        description="Klik tombol Menu atau tombol ‹ / › langsung pada pratinjau ponsel untuk menguji dock ibu jari dan laci kristal."
         testId="nav-mobile-section"
         padding="md"
         headerAction={
@@ -92,10 +90,10 @@ export function Mobile() {
             <span>{mobileDrawerOpen ? 'Tutup Laci Mobile' : 'Buka Laci Mobile'}</span>
           </OriasButton>
         }
-        bodyClassName="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+        bodyClassName="flex justify-center"
       >
         {/* Interactive Mobile Device Preview */}
-        <div className="lg:col-span-6 flex justify-center">
+        <div className="w-full flex justify-center">
           <div
             data-testid="mobile-nav-mockup"
             className="relative w-full max-w-[332px] h-[440px] rounded-[28px] bg-[#F4F5F8] border-[3px] border-[#CBD4E6] shadow-[0_18px_36px_-18px_rgba(82,39,204,0.3)] overflow-hidden flex flex-col"
@@ -267,38 +265,6 @@ export function Mobile() {
           </div>
         </div>
 
-        {/* Mobile Responsive Notes */}
-        <div className="lg:col-span-6 space-y-3.5">
-          <div className="bg-white border border-[#D4DBE6] rounded-[14px] p-4 space-y-1.5">
-            <p className="font-mono text-[11px] font-semibold text-[#5227CC]">
-              DOCK BAWAH MELAYANG (IBU JARI)
-            </p>
-            <h3 className="font-display text-sm font-bold text-[#1A1429]">
-              Jangkauan Satu Tangan di Layar Kecil
-            </h3>
-            <p className="text-xs text-[#545A6E] leading-relaxed">
-              Pada layar &lt; 1024px, sidebar disembunyikan dan diganti dock melayang di bawah layar: tombol menu kristal di kiri, judul halaman aktif di tengah, dan tombol mundur/maju di kanan.
-            </p>
-          </div>
-
-          <div className="bg-white border border-[#D4DBE6] rounded-[14px] p-4 space-y-1.5">
-            <p className="font-mono text-[11px] font-semibold text-[#0A549E]">
-              LACI SAMPING KRISTAL (SLIDE-OVER DRAWER)
-            </p>
-            <h3 className="font-display text-sm font-bold text-[#1A1429]">
-              Daftar Menu Tanpa Pemisah Kaku
-            </h3>
-            <p className="text-xs text-[#545A6E] leading-relaxed">
-              Menekan tombol menu membuka laci melayang bertepi gradien 4 warna dengan sorotan aktif identik versi desktop. Cukup klik area luar laci untuk kembali ke konten.
-            </p>
-          </div>
-
-          <div className="bg-white border border-[#D4DBE6] rounded-[14px] p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-[#545A6E]">
-              Coba langsung klik tombol <strong>Menu</strong> atau <strong>‹ / ›</strong> di pratinjau ponsel sebelah kiri.
-            </span>
-          </div>
-        </div>
       </OriasPlaygroundCard>
 
       <section className="space-y-3">

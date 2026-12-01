@@ -120,7 +120,6 @@ export function Diagram() {
     <div className="space-y-10" data-testid="charts-subpage-diagram">
       <OriasPlaygroundCard
         title="01. Diagram Area & Garis Prisma"
-        description="Kurva Bezier monoton 4 warna Orias dengan gradien tembus cahaya, garis bidik interaktif, dan tooltip prisma mengambang. Klik legenda untuk menyaring seri data."
         testId="charts-area-playground"
         headerAction={
           <>

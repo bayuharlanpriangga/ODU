@@ -54,7 +54,6 @@ export function Batang() {
     <div className="space-y-10" data-testid="charts-subpage-batang">
       <OriasPlaygroundCard
         title="01. Diagram Batang Kristal (Grup & Tumpuk)"
-        description="Batang berkepala kristal dengan kilau tepi atas, animasi naik bertahap, serta sorotan kolom saat diarahkan kursor."
         testId="charts-bar-playground"
         headerAction={
           <OriasTabs<'grouped' | 'stacked'>

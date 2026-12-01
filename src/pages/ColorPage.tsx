@@ -102,16 +102,13 @@ export function ColorPage() {
       <section className="space-y-9">
         {COLOR_FAMILIES.map((family) => (
           <div key={family.id} className="space-y-3.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2.5">
-                <h2 className="font-display text-xl font-bold text-[#1A1429]">
-                  {family.title}
-                </h2>
-                <span className="text-xs font-medium text-[#545A6E]">
-                  · {family.allocation}
-                </span>
-              </div>
-              <p className="text-xs text-[#545A6E] max-w-xl">{family.description}</p>
+            <div className="flex items-baseline gap-2.5">
+              <h2 className="font-display text-xl font-bold text-[#1A1429]">
+                {family.title}
+              </h2>
+              <span className="text-xs font-medium text-[#545A6E]">
+                · {family.allocation}
+              </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -227,10 +224,7 @@ export function ColorPage() {
       <section className="orias-card-prism p-6 sm:p-7 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
           <div className="lg:col-span-7 min-w-0">
-            <p className="text-xs font-semibold text-[#5227CC]">
-              Alat Uji Kontras WCAG 2.1
-            </p>
-            <h2 className="mt-1 font-display text-xl font-bold text-[#1A1429]">
+            <h2 className="font-display text-xl font-bold text-[#1A1429]">
               Simulasi Pasangan Teks &amp; Latar
             </h2>
 
@@ -381,14 +375,9 @@ export function ColorPage() {
       {/* Gradient Scrollbar Specimen */}
       <section className="bg-white border border-[#D4DBE6] p-6 sm:p-7 orias-bezel space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold text-[#5227CC]">
-              Aksen Navigasi Gulir
-            </p>
-            <h2 className="mt-1 font-display text-xl font-bold text-[#1A1429]">
-              Gaya Scrollbar Gradien Palet
-            </h2>
-          </div>
+          <h2 className="font-display text-xl font-bold text-[#1A1429]">
+            Gaya Scrollbar Gradien Palet
+          </h2>
           <span className="font-mono text-xs text-[#545A6E]">
             #5227CC → #49A6F2 → #93D2FF → #FFD426 · Rel #E9ECF2
           </span>

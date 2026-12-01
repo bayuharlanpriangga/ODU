@@ -77,7 +77,6 @@ export function Sihir() {
     <div className="space-y-10" data-testid="tabs-subpage-sihir">
       <OriasPlaygroundCard
         title="01. Tab Tongkat Sihir (Tanpa Jalur Pembungkus + Slingshot)"
-        description="Tab melayang bebas tanpa jalur pembungkus luar dengan animasi Slingshot 3-kanal. Saat kategori melebihi lebar ke kanan, tab dapat digeser secara horizontal, dan saat ditutup label kategori aktif selain Semua berpindah ke tombol tongkat sihir."
         testId="tabs-magic-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">

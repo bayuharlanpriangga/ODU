@@ -41,7 +41,6 @@ export function CometSparks() {
     <div className="space-y-10" data-testid="efek-click-comet-sparks">
       <OriasPlaygroundCard
         title="01. Comet Sparks (Percikan Komet Berekor)"
-        description="Sembilan komet mikro berputar melengkung cepat keluar dari titik klik sambil meninggalkan pita ekor cahaya 4 warna dan kepala bintang Citrine!"
         testId="efek-click-comet-sparks-playground"
       >
         <div className="space-y-4">

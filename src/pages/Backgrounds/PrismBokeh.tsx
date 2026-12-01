@@ -44,9 +44,6 @@ export function WellnessBackdrop() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Prism Bokeh
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Gelembung cahaya bokeh glassmorphism yang melayang lembut menenangkan.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function WellnessBackdrop() {
 
       <OriasPlaygroundCard
         title="01. Prism Bokeh"
-        description="Bola-bola cahaya bokeh berkilau tepi kaca yang melayang lembut bergaya dreamy glassmorphism — cocok untuk Habit Tracker, jurnal harian, dan aplikasi santai."
         testId="bg-prism-bokeh-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function WellnessBackdrop() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Gelembung Bokeh Prisma
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Nuansa lembut dan hangat untuk ruang pribadi, catatan harian, hingga pelacak kebiasaan.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

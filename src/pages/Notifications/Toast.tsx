@@ -117,7 +117,6 @@ export function Toast() {
     <div className="space-y-10 pb-12" data-testid="notifications-subpage-toast">
       <OriasPlaygroundCard
         title="01. Toast Mengambang Interaktif"
-        description="Klik tombol di bawah untuk memunculkan toast di sudut kanan bawah dengan bilah hitung mundur otomatis."
         testId="notifications-toast-playground"
         padding="lg"
         headerAction={

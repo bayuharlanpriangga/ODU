@@ -125,9 +125,7 @@ export function TzolkinNawal() {
         return (
           <OriasPlaygroundCard
             key={colorKey}
-            eyebrow={`KELOMPOK ${meta.label.toUpperCase()} · ${meta.direction.toUpperCase()} · ${meta.role.toUpperCase()}`}
             title={`${secNo}. ${meta.label} Nawals (${meta.labelId})`}
-            description={meta.description}
             testId={`tzolkin-nawal-group-${colorKey}`}
             padding="lg"
             headerAction={
@@ -147,7 +145,6 @@ export function TzolkinNawal() {
                 <span>5 Solar Seals</span>
               </span>
             }
-            footer={`Klik aset Nawal ${meta.label} mana saja untuk melihat detail kekuatan, esensi, dan menyalin JSX-nya.`}
           >
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 justify-items-center">
               {nawals.map((nawal) => (
@@ -168,14 +165,9 @@ export function TzolkinNawal() {
 
       {/* Code Block */}
       <section className="space-y-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            Pemakaian Aset Tzolkin Nawal di Library
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Impor langsung <code className="font-mono text-[#5227CC]">OriasTzolkinNawalCard</code> atau <code className="font-mono text-[#5227CC]">OriasTzolkinNawalArtwork</code> dari paket <code className="font-mono text-[#5227CC]">@bayuharlanpriangga/orias-ui</code>.
-          </p>
-        </div>
+        <h2 className="font-display text-lg font-bold text-[#1A1429]">
+          Pemakaian Aset Tzolkin Nawal di Library
+        </h2>
         <CodeBlock tabs={NAWAL_CODE_TABS} />
       </section>
 

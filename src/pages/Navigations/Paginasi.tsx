@@ -50,7 +50,6 @@ export function Paginasi() {
     <div className="space-y-10" data-testid="navigations-subpage-paginasi">
       <OriasPlaygroundCard
         title="01. Paginasi Kristal"
-        description="Klik nomor halaman atau tombol panah untuk menguji transisi halaman aktif dan ellipsis otomatis pada jumlah halaman besar."
         testId="nav-pagination-playground"
         padding="lg"
         headerAction={

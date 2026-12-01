@@ -76,7 +76,6 @@ export function Histogram() {
     <div className="space-y-10" data-testid="charts-subpage-histogram">
       <OriasPlaygroundCard
         title="01. Histogram Kristal & Kurva Normal Gaussian"
-        description="Pilar frekuensi berkilau kristal dengan kurva lonceng komet Citrine, pita aurora ±1σ, dan telemetri Mean, Standar Deviasi, serta Skewness secara live."
         testId="charts-histogram-playground"
         headerAction={
           <OriasTabs<DistPreset>

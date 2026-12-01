@@ -44,9 +44,6 @@ export function CausticsHero() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Crystal Caustics
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Jaring bias cahaya organik seperti pantulan matahari di dasar kolam kristal.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function CausticsHero() {
 
       <OriasPlaygroundCard
         title="01. Crystal Caustics"
-        description="Dua lapis jaring pembiasan cahaya (caustics) Biru Ice, Ungu Royal, dan kilau Citrine yang saling bersilangan pelan — memberi nuansa kolam kristal jernih yang sangat unik."
         testId="bg-crystal-caustics-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function CausticsHero() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Bias Cahaya Kolam Kristal
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Efek refraksi cahaya organik yang jernih dan menenangkan di belakang konten antarmuka.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

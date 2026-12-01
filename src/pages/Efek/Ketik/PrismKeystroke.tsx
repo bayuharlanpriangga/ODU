@@ -38,7 +38,6 @@ export function PrismKeystroke() {
     <div className="space-y-10" data-testid="efek-ketik-prism-keystroke">
       <OriasPlaygroundCard
         title="01. Prism Keystroke (Gelombang Riak Prisma Ketik)"
-        description="Tiga cincin riak mikro warna Ungu, Biru Ice, dan Citrine berpendar lembut di posisi ketikan — elegan, rapi, dan pas untuk formulir kerja maupun editor teks."
         testId="efek-ketik-prism-keystroke-playground"
       >
         <div className="space-y-4">

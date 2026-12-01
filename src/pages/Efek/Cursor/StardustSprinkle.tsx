@@ -31,7 +31,6 @@ export function StardustSprinkle() {
     <div className="space-y-10" data-testid="efek-cursor-stardust-sprinkle">
       <OriasPlaygroundCard
         title="01. Stardust Sprinkle (Taburan Debu Bintang)"
-        description="Bintang 4-sudut mungil berkilauan yang berjatuhan ringan dan memudar seperti debu tongkat peri sepanjang jejak kursor."
         testId="efek-cursor-stardust-sprinkle-playground"
       >
         <div className="space-y-4">

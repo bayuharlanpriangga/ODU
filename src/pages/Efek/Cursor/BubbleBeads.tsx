@@ -31,7 +31,6 @@ export function BubbleBeads() {
     <div className="space-y-10" data-testid="efek-cursor-bubble-beads">
       <OriasPlaygroundCard
         title="01. Bubble Beads (Gelembung Kristal Mengambang)"
-        description="Gelembung kristal transparan dengan kilau putih yang hanya tertinggal saat kursor digerakkan, mengambang naik ringan lalu menghilang halus — tidak menggantung berat di pointer!"
         testId="efek-cursor-bubble-beads-playground"
       >
         <div className="space-y-4">

@@ -103,7 +103,6 @@ export function Toggle() {
     <div className="space-y-10" data-testid="buttons-subpage-toggle">
       <OriasPlaygroundCard
         title="01. Ruang Uji Sakelar Bintang Prisma (Toggle)"
-        description="Klik langsung sakelar di bawah untuk menguji animasi luncur kenyal, orb bintang Sitrin, kelip cahaya di dalam trek, serta cincin halo."
         stageTone={backdrop}
         padding="lg"
         testId="buttons-toggle-playground"

@@ -37,7 +37,6 @@ export function JamPasir() {
     <div className="space-y-10" data-testid="timer-subpage-hourglass">
       <OriasPlaygroundCard
         title="01. Jam Pasir Kristal (Crystal Hourglass)"
-        description="Pasir bintang Citrine–Amethyst mengalir turun dari kaca atas ke piramida bawah. Klik Reset atau Fase Berikutnya untuk melihat animasi balik 180° — coba preset 15 dtk untuk simulasi cepat!"
         testId="timer-hourglass-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

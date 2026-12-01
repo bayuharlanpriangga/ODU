@@ -71,7 +71,6 @@ export function Tooltip() {
       {/* 01. Interactive Placement & Tone Playground */}
       <OriasPlaygroundCard
         title="01. OriasTooltip (Gelembung Kristal Bintang Melayang)"
-        description="Arahkan kursor atau fokuskan keyboard ke tombol di bawah. Tooltip Orias muncul dengan pegas elastis sesuai arah, tepi gradien prisma 4 warna, kilau bintang sudut animatif, serta dukungan lencana pintasan keyboard."
         testId="modals-tooltip-playground"
       >
         <div className="space-y-6">
@@ -134,7 +133,6 @@ export function Tooltip() {
       {/* 02. All 4 Iconic Tones + Rich Shortcut + Click Mode */}
       <OriasPlaygroundCard
         title="02. Variasi 4 Permukaan, Pintasan Keyboard & Mode Klik"
-        description="Empat gaya visual siap pakai (Prism, Astral Night, Citrine Gold, dan Frost Ice) lengkap dengan badge shortcut keyboard dan mode trigger klik yang ramah layar sentuh."
         testId="modals-tooltip-variants-playground"
       >
         <div className="rounded-[22px] border border-[#DCE6F7] bg-white/95 px-6 py-12 flex flex-wrap items-center justify-center gap-5">

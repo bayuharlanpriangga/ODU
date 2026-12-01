@@ -52,7 +52,6 @@ export function PanelKustomisasi() {
     <div className="space-y-10" data-testid="modals-subpage-panel-kustomisasi">
       <OriasPlaygroundCard
         title="01. Orias Atelier Studio (Panel Dropdown Kustomisasi Lengkap)"
-        description="Satu panel terpadu dengan pemilih OriasDropDown yang merangkum 5 kategori: Background (12 style + modal cakupan Halaman Ini vs Semua Halaman), Efek Klik (6 style), Suara Klik (4 style + volume), Trail Kursor (6 style), dan Efek Ketik (4 style + 3 suara tuts)!"
         testId="modals-panel-kustomisasi-playground"
       >
         <div className="space-y-5">

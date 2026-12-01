@@ -92,9 +92,7 @@ export function Desktop() {
   return (
     <div className="space-y-10" data-testid="navigations-subpage-desktop">
       <OriasPlaygroundCard
-        eyebrow="VERSI DESKTOP · ≥ 1024px"
         title="01. Navigasi Desktop — Sidebar Komet & Bilah Konteks"
-        description="Klik menu sidebar atau ringkas sidebar menjadi rel ikon 72px untuk menguji tata letak navigasi desktop."
         testId="nav-desktop-section"
         padding="md"
         headerAction={
@@ -208,15 +206,12 @@ export function Desktop() {
             </div>
 
             <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-              <div className="rounded-[14px] bg-white border border-[#D4DBE6] p-4 space-y-1.5">
+              <div className="rounded-[14px] bg-white border border-[#D4DBE6] p-4 space-y-1">
                 <p className="font-mono text-[10px] font-semibold text-[#5227CC]">
                   HALAMAN AKTIF DESKTOP
                 </p>
                 <p className="font-display text-base font-bold text-[#1A1429]">
                   {activeDesktopMeta.label}
-                </p>
-                <p className="text-xs text-[#545A6E] leading-relaxed">
-                  Sidebar desktop tetap menempel di kiri, bisa diringkas menjadi rel ikon 72px, dan tersinkronisasi dengan bilah konteks serta progres baca di atas.
                 </p>
               </div>
 

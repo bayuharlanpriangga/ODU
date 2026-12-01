@@ -74,7 +74,6 @@ export function Scatter() {
     <div className="space-y-10" data-testid="charts-subpage-scatter">
       <OriasPlaygroundCard
         title="01. Scatter Plot Konstelasi & Garis Regresi OLS"
-        description="Klik di mana saja pada kanvas untuk memunculkan bintang observasi baru — sinar komet regresi, pita Confidence Interval 95%, Pearson r, dan R² otomatis dihitung ulang secara live!"
         testId="charts-scatter-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-3 text-xs">

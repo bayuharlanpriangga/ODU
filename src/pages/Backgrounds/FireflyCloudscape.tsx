@@ -44,9 +44,6 @@ export function CozyCloudBackdrop() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Firefly Cloudscape
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Gumpalan awan lembut di cakrawala bawah dengan kunang-kunang cahaya yang menari bebas.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function CozyCloudBackdrop() {
 
       <OriasPlaygroundCard
         title="01. Firefly Cloudscape"
-        description="Lapisan awan lembut Putih Perak–Biru Ice di dasar layar berpadu dengan 20 kunang-kunang Citrine & Amethyst yang berkelap-kelip organik — hangat, imut, dan menenangkan."
         testId="bg-firefly-cloudscape-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function CozyCloudBackdrop() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Awan Kristal &amp; Kunang-Kunang
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Cocok untuk mode malam Twilight maupun nuansa pagi yang lembut di aplikasi fokus dan jurnal.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

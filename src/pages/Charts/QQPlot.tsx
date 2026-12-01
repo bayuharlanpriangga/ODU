@@ -52,7 +52,6 @@ export function QQPlot() {
     <div className="space-y-10" data-testid="charts-subpage-qqplot">
       <OriasPlaygroundCard
         title="01. Normal Q-Q Plot (Diagnostik Normalitas Prisma)"
-        description="Membandingkan kuantil teoritis distribusi normal (Blom, standar SPSS) melawan data observasi di atas sinar diagonal prisma — penyimpangan ekor langsung menyala menjadi bintang Citrine."
         testId="charts-qqplot-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-3 text-xs">

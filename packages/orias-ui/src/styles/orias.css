@@ -5068,6 +5068,178 @@
   animation: orias-bg-bokeh-float 9.5s ease-in-out infinite;
 }
 
+/* ============================================================================
+ * ORIAS MBTI CRYSTAL STORYBOOK VECTOR CHARACTERS
+ * Subtle Idle Levitation, Starlight Twinkle & Elastic Click Emote
+ * ============================================================================ */
+@keyframes orias-mbti-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes orias-mbti-twinkle {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes orias-mbti-emote-pop {
+  0% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  22% {
+    transform: translateY(4px) scale(1.05, 0.94);
+  }
+  52% {
+    transform: translateY(-14px) scale(0.97, 1.05);
+  }
+  78% {
+    transform: translateY(2px) scale(1.02, 0.98);
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+}
+
+@keyframes orias-mbti-spark-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.25) rotate(0deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(calc(var(--mdx, 40px) * 0.45), calc(var(--mdy, -40px) * 0.45), 0)
+      scale(1.18) rotate(calc(var(--mrot, 36deg) * 0.45));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--mdx, 40px), var(--mdy, -40px), 0) scale(0.15)
+      rotate(var(--mrot, 36deg));
+  }
+}
+
+.orias-mbti-float {
+  animation: orias-mbti-float 3.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orias-mbti-twinkle {
+  animation: orias-mbti-twinkle 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orias-mbti-emote-pop {
+  animation: orias-mbti-emote-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-mbti-spark-burst {
+  animation: orias-mbti-spark-burst 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================================================
+ * ORIAS MBTI FLUID SKELETAL RIGGING (Unified 60fps Continuous Bone System)
+ * Every bone is driven smoothly by CSS variables from the rAF Fluid Rig Solver:
+ * zero conflicting keyframes, zero snap-back, zero twitching ("kedut-kedut").
+ * ============================================================================ */
+
+.orias-bone-torso {
+  transform: translate3d(var(--bone-torso-x, 0px), var(--bone-torso-y, 0px), 0)
+    rotate(var(--bone-torso-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-head {
+  transform: translate3d(var(--bone-head-x, 0px), var(--bone-head-y, 0px), 0)
+    rotate(var(--bone-head-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-hair {
+  transform: translate3d(var(--bone-hair-x, 0px), 0px, 0)
+    rotate(var(--bone-hair-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-eyes {
+  transform: translate3d(var(--bone-eye-x, 0px), var(--bone-eye-y, 0px), 0);
+  will-change: transform;
+}
+
+.orias-bone-blink {
+  transform: scaleY(var(--bone-blink-y, 1));
+  will-change: transform;
+}
+
+.orias-bone-brows {
+  transform: translate3d(0px, var(--bone-brow-y, 0px), 0)
+    rotate(var(--bone-brow-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-mouth {
+  transform: scale(1, var(--bone-mouth-sy, 1));
+  will-change: transform;
+}
+
+.orias-bone-eyes-open {
+  opacity: var(--bone-open-op, 1);
+}
+
+.orias-bone-eyes-happy {
+  opacity: var(--bone-happy-op, 0);
+}
+
+.orias-bone-arm-r {
+  transform: translate3d(0px, var(--bone-arm-r-y, 0px), 0)
+    rotate(var(--bone-arm-r-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-arm-l {
+  transform: translate3d(0px, var(--bone-arm-l-y, 0px), 0)
+    rotate(var(--bone-arm-l-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-prop {
+  transform: translate3d(var(--bone-prop-x, 0px), var(--bone-prop-y, 0px), 0)
+    rotate(var(--bone-prop-rot, 0deg));
+  will-change: transform;
+}
+
+.orias-bone-sub {
+  transform: translate3d(var(--bone-sub-x, 0px), var(--bone-sub-y, 0px), 0)
+    rotate(var(--bone-sub-rot, 0deg))
+    scale(var(--bone-sub-scale, 1));
+  will-change: transform;
+}
+
+.orias-bone-glint {
+  transform: translate3d(var(--bone-glint-x, 0px), 0px, 0);
+  will-change: transform;
+}
+
+.orias-bone-glow {
+  transform: scale(var(--bone-glow-scale, 1));
+  will-change: transform;
+}
+
+.orias-bone-shadow {
+  transform: scaleX(var(--bone-shadow-sx, 1));
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

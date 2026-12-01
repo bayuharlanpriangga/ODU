@@ -41,7 +41,6 @@ export function PrismRipple() {
     <div className="space-y-10" data-testid="efek-click-prism-ripple">
       <OriasPlaygroundCard
         title="01. Prism Ripple (Riak Gelombang Prisma)"
-        description="Empat cincin gelombang kristal berlapis warna Ungu Royal, Biru Ice, dan Citrine memekar lembut lengkap dengan kilau lengkung cahaya dan percikan tetes kristal."
         testId="efek-click-prism-ripple-playground"
       >
         <div className="space-y-4">

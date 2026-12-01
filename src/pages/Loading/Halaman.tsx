@@ -116,14 +116,9 @@ export function Halaman() {
       {/* 01. Live Fullscreen Launcher + Contained Mini-Viewport Preview */}
       <section className="space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#1A1429]">
-              01. Paket Loading Layar Penuh (Tanpa Kartu)
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Uji langsung pada layar penuh atau amati pratinjau langsung di jendela simulasi bawah ini.
-            </p>
-          </div>
+          <h2 className="font-display text-lg font-bold text-[#1A1429]">
+            01. Paket Loading Layar Penuh (Tanpa Kartu)
+          </h2>
 
           <div className="flex flex-wrap items-center gap-3">
             <OriasTabs<OverlayMode>
@@ -179,84 +174,33 @@ export function Halaman() {
         </div>
       </section>
 
-      {/* 02. Cardless Spinner Scale & Iconic Package Breakdown */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 rounded-[16px] border border-[#D4DBE6] bg-gradient-to-br from-[#F7F8FC] via-[#F2F8FF] to-[#FFFDF4] p-6 flex flex-col justify-between gap-6">
-          <div>
-            <h2 className="font-display text-base font-bold text-[#1A1429]">
-              02. Skala Spinner Astral Prism Orbit
-            </h2>
-            <p className="text-xs text-[#545A6E] mt-0.5">
-              Spinner melayang bebas langsung di atas kanvas tanpa dibungkus kotak/kartu.
-            </p>
-          </div>
+      {/* 02. Cardless Spinner Scale */}
+      <section className="rounded-[16px] border border-[#D4DBE6] bg-gradient-to-br from-[#F7F8FC] via-[#F2F8FF] to-[#FFFDF4] p-6 space-y-6">
+        <h2 className="font-display text-base font-bold text-[#1A1429]">
+          02. Skala Spinner Astral Prism Orbit
+        </h2>
 
-          <div className="flex flex-wrap items-end justify-around gap-8 py-4">
-            <div className="flex flex-col items-center gap-3">
-              <OriasSpinner size="sm" />
-              <span className="font-mono text-[11px] font-semibold text-[#545A6E]">sm · 36px</span>
-            </div>
-            <div className="flex flex-col items-center gap-3">
-              <OriasSpinner size="md" />
-              <span className="font-mono text-[11px] font-semibold text-[#0A549E]">md · 56px</span>
-            </div>
-            <div className="flex flex-col items-center gap-3">
-              <OriasSpinner size="lg" />
-              <span className="font-mono text-[11px] font-semibold text-[#5227CC]">lg · 78px</span>
-            </div>
+        <div className="flex flex-wrap items-end justify-around gap-8 py-4">
+          <div className="flex flex-col items-center gap-3">
+            <OriasSpinner size="sm" />
+            <span className="font-mono text-[11px] font-semibold text-[#545A6E]">sm · 36px</span>
           </div>
-        </div>
-
-        <div className="lg:col-span-6 bg-white border border-[#D4DBE6] rounded-[16px] p-6 space-y-4">
-          <h2 className="font-display text-base font-bold text-[#1A1429]">
-            Anatomi Satu Paket Visual
-          </h2>
-          <div className="space-y-3">
-            {[
-              {
-                tag: 'TENGAH LAYAR · TANPA KARTU',
-                color: 'text-[#5227CC]',
-                title: 'Astrolabe 3 Lapis (Astral Prism Orbit)',
-                desc: 'Busur luar gradien 4 warna berputar searah jarum jam, orbit bintang putus-putus berputar berlawanan membawa dua bola energi, dan bintang 4 sudut Kuning Cerah berdenyut lembut di pusat.',
-              },
-              {
-                tag: '4 SISI LAYAR · AURORA VEIL',
-                color: 'text-[#0A549E]',
-                title: 'Pendar Aurora + Berkas Prisma Tepi',
-                desc: 'Keempat sisi viewport bernapas dengan pendar Ungu Royal, Biru Ice, dan Kuning Cerah, dilengkapi 4 berkas energi tipis yang meluncur menyusuri tepi layar.',
-              },
-              {
-                tag: '4 SUDUT LAYAR · JANGKAR BINTANG',
-                color: 'text-[#8F6E00]',
-                title: 'Bintang Sudut Berkedip Bergantian',
-                desc: 'Empat bintang kecil di setiap sudut layar mengikat komposisi tepi sehingga spinner tengah dan bingkai layar terasa menyatu utuh.',
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-[12px] bg-[#F7F9FD] border border-[#E2E8F2] p-3.5 space-y-1"
-              >
-                <p className={`font-mono text-[10px] font-bold tracking-wider ${item.color}`}>
-                  {item.tag}
-                </p>
-                <p className="text-xs font-bold text-[#1A1429]">{item.title}</p>
-                <p className="text-xs text-[#545A6E] leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+          <div className="flex flex-col items-center gap-3">
+            <OriasSpinner size="md" />
+            <span className="font-mono text-[11px] font-semibold text-[#0A549E]">md · 56px</span>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <OriasSpinner size="lg" />
+            <span className="font-mono text-[11px] font-semibold text-[#5227CC]">lg · 78px</span>
           </div>
         </div>
       </section>
 
       {/* 03. CodeBlock */}
       <section className="space-y-3">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            03. Spesifikasi Kode Loading Halaman
-          </h2>
-          <p className="text-xs text-[#545A6E] mt-0.5">
-            Gunakan satu komponen <span className="font-mono text-[#5227CC]">OriasLoadingOverlay</span> untuk seluruh transisi pemuatan halaman.
-          </p>
-        </div>
+        <h2 className="font-display text-lg font-bold text-[#1A1429]">
+          03. Spesifikasi Kode Loading Halaman
+        </h2>
         <CodeBlock tabs={HALAMAN_LOADING_CODE_TABS} />
       </section>
 

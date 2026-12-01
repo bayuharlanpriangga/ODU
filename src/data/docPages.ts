@@ -24,7 +24,8 @@ export type DocPageId =
   | 'undian'
   | 'table'
   | 'security-scan'
-  | 'metafisika';
+  | 'metafisika'
+  | 'tipologi';
 
 export interface DocPageMeta {
   id: DocPageId;
@@ -262,6 +263,15 @@ export const DOC_PAGES: DocPageMeta[] = [
       'Pustaka lengkap aset metafisika bergaya magis-playful Orias: 78 kartu Tarot (Tarot Mayor & Tarot Minor) serta 20 Tzolkin Nawal (4 warna) dan 5 Tzolkin Castle (5 warna).',
     keywords: ['metafisika', 'tarot', 'mayor', 'minor', 'arcana', 'pentacles', 'swords', 'cups', 'wands', 'tzolkin', 'nawal', 'castle', 'red', 'white', 'blue', 'yellow', 'green', 'eagle', 'serpent', 'maya'],
   },
+  {
+    id: 'tipologi',
+    group: 'Komponen',
+    title: 'Tipologi',
+    shortTitle: 'Tipologi',
+    description:
+      'Pustaka lengkap 16 karakter vektor interaktif MBTI (`OriasMbtiStage` & `OriasMbtiArtwork`) dengan animasi skeletal halus 60fps, ekspresi khas, serta kostum terkelompok 4 warna (Ungu Analyst, Hijau Diplomat, Biru Sentinel, Kuning Explorer).',
+    keywords: ['tipologi', 'mbti', 'karakter', 'character', 'vektor', 'svg', 'animasi', 'analyst', 'diplomat', 'sentinel', 'explorer', 'intj', 'intp', 'entj', 'entp', 'infj', 'infp', 'enfj', 'enfp', 'istj', 'isfj', 'estj', 'esfj', 'istp', 'isfp', 'estp', 'esfp', 'kepribadian'],
+  },
 ];
 
 export const DOC_GROUPS: ('Pengantar' | 'Template' | 'Fondasi' | 'Komponen')[] = [
@@ -296,6 +306,7 @@ export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   table: 'table-grid',
   'security-scan': 'shield',
   metafisika: 'spark-magic',
+  tipologi: 'spark-prism',
 };
 
 export function searchDocPages(query: string): DocPageMeta[] {

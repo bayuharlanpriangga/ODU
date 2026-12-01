@@ -41,7 +41,6 @@ export function CrystalShards() {
     <div className="space-y-10" data-testid="efek-click-crystal-shards">
       <OriasPlaygroundCard
         title="01. Crystal Shards (Serpihan Berlian Gravitasi)"
-        description="Belasan pecahan berlian kristal berfaset melesat ke udara dengan pantulan kilau putih, berputar dinamis, lalu jatuh melengkung mengikuti fisika gravitasi playful!"
         testId="efek-click-crystal-shards-playground"
       >
         <div className="space-y-4">

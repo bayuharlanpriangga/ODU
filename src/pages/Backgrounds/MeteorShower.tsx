@@ -44,9 +44,6 @@ export function LaunchHero() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Meteor Shower
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Kilatan hujan komet kristal diagonal yang melintas berkala di langit.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function LaunchHero() {
 
       <OriasPlaygroundCard
         title="01. Meteor Shower"
-        description="Hujan komet kristal Biru Ice, Ungu Royal, dan Kuning Citrine dengan ekor cahaya meruncing yang melintas diagonal berkala — dramatis di permukaan Twilight maupun Terang."
         testId="bg-meteor-shower-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function LaunchHero() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Hujan Komet Kristal
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Cocok untuk halaman peluncuran produk, event spesial, maupun hero bertema kosmik.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

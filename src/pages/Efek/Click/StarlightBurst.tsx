@@ -42,7 +42,6 @@ export function StarlightBurst() {
     <div className="space-y-10" data-testid="efek-click-starlight-burst">
       <OriasPlaygroundCard
         title="01. Starlight Burst (Ledakan Bintang 4-Sudut + Suara Klik)"
-        description="Setiap klik meledakkan 12 bintang kristal 4-sudut warna Citrine, Biru Ice, dan Ungu Royal yang berputar memencar dengan cincin kejut emas & efek suara klik kristal opsional!"
         testId="efek-click-starlight-burst-playground"
       >
         <div className="space-y-4">

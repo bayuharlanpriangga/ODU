@@ -82,7 +82,6 @@ export function Sparkline() {
     <div className="space-y-10" data-testid="charts-subpage-sparkline">
       <OriasPlaygroundCard
         title="01. Sparkline Metrik Dashboard"
-        description="Kurva tren mini bebas gangguan untuk baris ringkasan KPI dan tabel analitik berkepadatan tinggi."
         testId="charts-sparkline-playground"
         padding="lg"
       >

@@ -31,7 +31,6 @@ export function CometRibbon() {
     <div className="space-y-10" data-testid="efek-cursor-comet-ribbon">
       <OriasPlaygroundCard
         title="01. Comet Ribbon (Pita Ekor Komet 4 Warna)"
-        description="Pita cahaya komet mulus bergradien Ungu Royal → Biru Ice → Kuning Citrine yang meluncur elastis di belakang kursor lengkap dengan kepala bintang kecil!"
         testId="efek-cursor-comet-ribbon-playground"
       >
         <div className="space-y-4">

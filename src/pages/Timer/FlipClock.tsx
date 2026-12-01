@@ -34,7 +34,6 @@ export function FlipClock() {
     <div className="space-y-10" data-testid="timer-subpage-flip">
       <OriasPlaygroundCard
         title="01. Flip Clock 3D (Split-Flap Kristal)"
-        description="Kartu angka mekanis ala jam meja retro dengan pin engsel Citrine dan lipatan 3D lembut setiap detik berganti — favorit untuk mode belajar dan Pomodoro."
         testId="timer-flip-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

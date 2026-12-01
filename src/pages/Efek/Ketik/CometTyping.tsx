@@ -38,7 +38,6 @@ export function CometTyping() {
     <div className="space-y-10" data-testid="efek-ketik-comet-typing">
       <OriasPlaygroundCard
         title="01. Comet Typing (Komet Mikro Tiap Karakter)"
-        description="Empat komet berekor cahaya melesat cepat ke atas setiap kali karakter ditekan — semakin cepat Anda mengetik, semakin meriah hujan kometnya!"
         testId="efek-ketik-comet-typing-playground"
       >
         <div className="space-y-4">

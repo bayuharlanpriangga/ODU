@@ -44,9 +44,6 @@ export function AstralSection() {
               <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
                 Astrolabe Rings
               </h2>
-              <p className={`text-sm ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-                Cincin astrolabe raksasa berputar berlawanan arah dengan simpul planet kristal.
-              </p>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
@@ -57,7 +54,6 @@ export function AstralSection() {
 
       <OriasPlaygroundCard
         title="01. Astrolabe Rings"
-        description="Tiga cincin astrolabe raksasa berputar super pelan berlawanan arah bersama simpul planet Citrine & Biru Ice — sangat serasi dengan aplikasi astrologi, metafisika, dan analitik."
         testId="bg-astrolabe-rings-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -99,9 +95,6 @@ export function AstralSection() {
             <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
               Mekanika Cincin Astrolabe
             </h3>
-            <p className={`text-sm leading-relaxed ${isTwilight ? 'text-[#C8D9F4]' : 'text-[#545A6E]'}`}>
-              Garis orbit geometris tipis yang berotasi halus tanpa mengganggu keterbacaan konten.
-            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>

@@ -38,7 +38,6 @@ export function FloatingEcho() {
     <div className="space-y-10" data-testid="efek-ketik-floating-echo">
       <OriasPlaygroundCard
         title="01. Floating Echo (Gema Huruf & Bintang Melayang)"
-        description="Bayangan karakter yang baru Anda ketik melayang naik membesar lembut disertai bintang mikro — super playful dan cocok dipadukan dengan suara Harp Whisper!"
         testId="efek-ketik-floating-echo-playground"
       >
         <div className="space-y-4">

@@ -41,7 +41,6 @@ export function ArcaneRune() {
     <div className="space-y-10" data-testid="efek-click-arcane-rune">
       <OriasPlaygroundCard
         title="01. Arcane Rune (Segel Rune Sihir)"
-        description="Lingkaran mantra mini menyala dan berputar tepat di titik klik, sementara simbol rune mistis (✦ ☾ ✧ ◈ ☉) melayang naik mengayun lembut — sangat pas untuk web Tarot & fantasi!"
         testId="efek-click-arcane-rune-playground"
       >
         <div className="space-y-4">

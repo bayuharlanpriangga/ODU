@@ -34,7 +34,6 @@ export function ZenDigital() {
     <div className="space-y-10" data-testid="timer-subpage-zen">
       <OriasPlaygroundCard
         title="01. Zen Digital Minimalis (Breathing Sanctuary)"
-        description="Tipografi raksasa super bersih tanpa distraksi di atas aura 4 warna yang bernapas pelan bersama benang progres prisma — ideal untuk sesi deep work berdurasi panjang."
         testId="timer-zen-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>

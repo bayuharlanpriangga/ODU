@@ -116,7 +116,6 @@ export function CheckBox() {
     <div className="space-y-10 pb-12" data-testid="buttons-subpage-checkbox">
       <OriasPlaygroundCard
         title="01. Ruang Uji CheckBox Kristal (Inline, Indeterminate & Kartu)"
-        description="Memakai gaya checkbox kristal yang sama persis dengan OriasTable — dilengkapi animasi membal saat dicentang, state indeterminate (pilih sebagian), dan varian kartu multi-pilih."
         stageTone={backdrop}
         padding="lg"
         testId="buttons-checkbox-playground"
