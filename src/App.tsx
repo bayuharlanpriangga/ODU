@@ -1,20 +1,22 @@
 import { useEffect, useState } from 'react';
 import { OriasExperienceProvider } from '@orias/ui';
-import { DocsShell } from './components/DocsShell/DocsShell';
+import { DocsShell } from './components/DocsShell';
 import { TokenExportModal } from './components/TokenExportModal';
-import { OverviewPage } from './pages/OverviewPage';
+import { OverviewPage } from './pages/Home/Page';
 import { TemplatePages } from './pages/TemplatePages/Page';
-import { ColorPage } from './pages/ColorPage';
-import { TypographyPage } from './pages/TypographyPage';
-import { IconsPage } from './pages/IconsPage';
+import { ColorPage } from './pages/Colors/Page';
+import { TypographyPage } from './pages/Typography/Page';
+import { IconsPage } from './pages/Icons/Page';
 import { BackgroundsPage } from './pages/Backgrounds/Page';
 import { EfekPage } from './pages/Efek/Page';
 import { ButtonsPage } from './pages/Buttons/Page';
 import { CardsPage } from './pages/Cards/Page';
+import { AvatarTagPage } from './pages/AvatarTag/Page';
+import { SkinsPage } from './pages/Skins/Page';
 import { NavigationPage } from './pages/Navigations/Page';
 import { TabsPage } from './pages/Tabs/Page';
-import { DropdownPage } from './pages/DropdownPage';
-import { FormsPage } from './pages/FormsPage';
+import { DropdownPage } from './pages/Dropdown/Page';
+import { FormsPage } from './pages/Forms/Page';
 import { BarsPage } from './pages/Bars/Page';
 import { ModalPage } from './pages/Modals/Page';
 import { NotificationsPage } from './pages/Notifications/Page';
@@ -23,7 +25,7 @@ import { ChartsPage } from './pages/Charts/Page';
 import { DateTimePage } from './pages/DateTime/Page';
 import { TimerPage } from './pages/Timer/Page';
 import { UndianPage } from './pages/Undian/Page';
-import { TablePage } from './pages/TablePage';
+import { TablePage } from './pages/Table/Page';
 import { SecurityScanPage } from './pages/SecurityScan/Page';
 import { MetafisikaPage } from './pages/Metafisika/Page';
 import { TipologiPage } from './pages/Tipologi/Page';
@@ -83,6 +85,10 @@ export default function App() {
         return <ButtonsPage />;
       case 'cards':
         return <CardsPage />;
+      case 'avatar-tag':
+        return <AvatarTagPage />;
+      case 'skins':
+        return <SkinsPage />;
       case 'navigation':
         return <NavigationPage />;
       case 'tabs':
@@ -138,7 +144,6 @@ export default function App() {
         activePage={activePage}
         fullBleed={activePage === 'overview' || activePage === 'templates'}
         onSelectPage={handleSelectPage}
-        onOpenExport={() => setExportModalOpen(true)}
       >
         {renderPage()}
       </DocsShell>

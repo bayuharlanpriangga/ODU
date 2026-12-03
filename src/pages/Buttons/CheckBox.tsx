@@ -4,10 +4,8 @@ import {
   OriasCheckbox,
   OriasCheckboxGroup,
   OriasPlaygroundCard,
-  OriasTabs,
 } from '@orias/ui';
 
-type SurfaceBackdrop = 'silver' | 'ice' | 'ink';
 type ModuleChoice = 'tarot' | 'astrology' | 'tzolkin';
 type NotifyChoice = 'email' | 'push' | 'digest';
 
@@ -15,7 +13,7 @@ const CHECKBOX_CODE_TABS = [
   {
     id: 'style',
     label: 'Style CheckBox',
-    title: 'OriasCheckbox.css — Kotak Kristal Kenyal & Status Tercentang',
+    title: 'OriasCheckbox.css — Gaya Checkbox',
     code: `/* Kotak CheckBox Kristal Orias (Seragam dengan OriasTable) */
 .orias-table-checkbox {
   width: 18px;
@@ -88,12 +86,11 @@ export function ModuleSelector() {
 const ALL_NOTIFY: readonly NotifyChoice[] = ['email', 'push', 'digest'];
 
 export function CheckBox() {
-  const [backdrop, setBackdrop] = useState<SurfaceBackdrop>('silver');
   const [selectedModules, setSelectedModules] = useState<ModuleChoice[]>(['tarot', 'astrology']);
   const [notifyItems, setNotifyItems] = useState<NotifyChoice[]>(['email', 'digest']);
   const [clickCount, setClickCount] = useState(0);
 
-  const isInk = backdrop === 'ink';
+  const isInk = false;
   const labelToneClass = isInk ? 'text-[#D4DBE6]' : 'text-[#545A6E]';
   const dividerToneClass = isInk ? 'border-white/15' : 'border-[#D4DBE6]/80';
 
@@ -115,23 +112,9 @@ export function CheckBox() {
   return (
     <div className="space-y-10 pb-12" data-testid="buttons-subpage-checkbox">
       <OriasPlaygroundCard
-        title="01. Ruang Uji CheckBox Kristal (Inline, Indeterminate & Kartu)"
-        stageTone={backdrop}
+        title="01. Checkbox"
         padding="lg"
         testId="buttons-checkbox-playground"
-        headerAction={
-          <OriasTabs
-            ariaLabel="Uji latar permukaan checkbox"
-            value={backdrop}
-            onChange={(next) => setBackdrop(next)}
-            size="xs"
-            tabs={[
-              { id: 'silver', label: 'Kanvas Perak' },
-              { id: 'ice', label: 'Embun Biru Ice' },
-              { id: 'ink', label: 'Tinta Ungu' },
-            ]}
-          />
-        }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>
@@ -245,7 +228,7 @@ export function CheckBox() {
       {/* Code Block */}
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          02. Spesifikasi Kode OriasCheckbox
+          Spesifikasi Kode Checkbox
         </h2>
         <CodeBlock tabs={CHECKBOX_CODE_TABS} />
       </section>

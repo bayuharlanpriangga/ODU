@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ComponentType } from 'react';
+import { useMemo, useState } from 'react';
 import {
   MBTI_GROUP_META,
   MBTI_GROUP_ORDER,
@@ -12,47 +12,8 @@ import {
   type OriasTypologyCategory,
 } from '@orias/ui';
 import { CodeBlock } from '../../components/CodeBlock';
-import type { MbtiTypeComponentProps } from './MbtiCharacterSpotlight';
-
-// Dedicated 16 MBTI Character Files (1 type = 1 file under Tipologi/MBTI/)
-import { Intj } from './MBTI/Intj';
-import { Intp } from './MBTI/Intp';
-import { Entj } from './MBTI/Entj';
-import { Entp } from './MBTI/Entp';
-import { Infj } from './MBTI/Infj';
-import { Infp } from './MBTI/Infp';
-import { Enfj } from './MBTI/Enfj';
-import { Enfp } from './MBTI/Enfp';
-import { Istj } from './MBTI/Istj';
-import { Isfj } from './MBTI/Isfj';
-import { Estj } from './MBTI/Estj';
-import { Esfj } from './MBTI/Esfj';
-import { Istp } from './MBTI/Istp';
-import { Isfp } from './MBTI/Isfp';
-import { Estp } from './MBTI/Estp';
-import { Esfp } from './MBTI/Esfp';
-
-const MBTI_COMPONENT_REGISTRY: Record<
-  OriasMbtiCode,
-  ComponentType<MbtiTypeComponentProps>
-> = {
-  INTJ: Intj,
-  INTP: Intp,
-  ENTJ: Entj,
-  ENTP: Entp,
-  INFJ: Infj,
-  INFP: Infp,
-  ENFJ: Enfj,
-  ENFP: Enfp,
-  ISTJ: Istj,
-  ISFJ: Isfj,
-  ESTJ: Estj,
-  ESFJ: Esfj,
-  ISTP: Istp,
-  ISFP: Isfp,
-  ESTP: Estp,
-  ESFP: Esfp,
-};
+import { MbtiSpotlightModal } from './MbtiCharacterSpotlight';
+import { MBTI_COMPONENT_REGISTRY } from './Mbti';
 
 type MbtiGroupFilter = 'all' | OriasMbtiGroupId;
 
@@ -125,11 +86,10 @@ export function TipologiPage() {
   const [activeCategory, setActiveCategory] =
     useState<OriasTypologyCategory>('mbti');
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [selectedCode, setSelectedCode] = useState<OriasMbtiCode>('ESTP');
+  const [selectedCode, setSelectedCode] = useState<OriasMbtiCode | null>(null);
   const [activeGroup, setActiveGroup] = useState<MbtiGroupFilter>('all');
   const [groupDirection, setGroupDirection] = useState<1 | -1>(1);
   const [searchQuery, setSearchQuery] = useState('');
-  const spotlightRef = useRef<HTMLDivElement>(null);
 
   const filteredCharacters = useMemo(
     () =>
@@ -140,14 +100,8 @@ export function TipologiPage() {
     [activeGroup, searchQuery]
   );
 
-  const SelectedMbtiComponent = MBTI_COMPONENT_REGISTRY[selectedCode];
-
   const handleSelectCharacter = (code: OriasMbtiCode) => {
     setSelectedCode(code);
-    spotlightRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-    });
   };
 
   return (
@@ -176,16 +130,7 @@ export function TipologiPage() {
 
       <OriasTabPanel panelKey={activeCategory} direction={direction}>
         <div className="space-y-8" data-testid="tipologi-category-mbti">
-          {/* Section 1: Interactive Orias Vector Spotlight */}
-          <section
-            id="tipologi-mbti-studio"
-            data-section-label="Studio Karakter MBTI"
-            ref={spotlightRef}
-          >
-            <SelectedMbtiComponent view="spotlight" />
-          </section>
-
-          {/* Section 2: Full 16-Character Gallery using Official OriasTabs */}
+          {/* Section 1: Full 16-Character Gallery using Official OriasTabs */}
           <section
             id="tipologi-mbti-galeri"
             data-section-label="Galeri 16 Tipe MBTI"
@@ -247,7 +192,7 @@ export function TipologiPage() {
             </OriasTabPanel>
           </section>
 
-          {/* Section 3: Library Code Usage */}
+          {/* Section 2: Library Code Usage */}
           <section
             id="tipologi-mbti-kode"
             data-section-label="Cara Penggunaan"
@@ -260,6 +205,11 @@ export function TipologiPage() {
           </section>
         </div>
       </OriasTabPanel>
+
+      <MbtiSpotlightModal
+        code={selectedCode}
+        onClose={() => setSelectedCode(null)}
+      />
     </div>
   );
 }

@@ -303,61 +303,17 @@ export const TYPE_SCALE: TypeScaleToken[] = [
 
 /* ---------------- ICONOGRAPHY CATALOG & KINETICS ---------------- */
 
-export type IconCategory = 'all' | 'navigasi' | 'aksi' | 'saas' | 'status';
-
-export interface OriasIconMeta {
-  id: string;
-  name: string;
-  label: string;
-  category: Exclude<IconCategory, 'all'>;
-  categoryLabel: string;
-  usage: string;
-}
-
-export const ICON_CATALOG: OriasIconMeta[] = [
-  { id: 'grid', name: 'OriasGrid', label: 'Dasbor Grid', category: 'navigasi', categoryLabel: 'Navigasi', usage: 'Halaman ringkasan utama & tata letak modul' },
-  { id: 'layers', name: 'OriasLayers', label: 'Lapisan Token', category: 'navigasi', categoryLabel: 'Navigasi', usage: 'Fondasi sistem, lapisan elevasi, hirarki' },
-  { id: 'compass', name: 'OriasCompass', label: 'Eksplorasi', category: 'navigasi', categoryLabel: 'Navigasi', usage: 'Navigasi lintas modul & panduan awal' },
-  { id: 'sidebar', name: 'OriasSidebar', label: 'Bilah Sisi', category: 'navigasi', categoryLabel: 'Navigasi', usage: 'Kontrol buka/tutup navigasi samping' },
-  { id: 'arrow-chamfer', name: 'OriasArrowUpRight', label: 'Tautan Aksi', category: 'navigasi', categoryLabel: 'Navigasi', usage: 'Membuka detail halaman atau tautan keluar' },
-  { id: 'command', name: 'OriasCommand', label: 'Palet Perintah', category: 'navigasi', categoryLabel: 'Navigasi', usage: 'Pencarian cepat & pintasan keyboard' },
-  { id: 'plus-chamfer', name: 'OriasPlus', label: 'Tambah Baru', category: 'aksi', categoryLabel: 'Aksi', usage: 'Membuat data, entitas, atau proyek baru' },
-  { id: 'sliders', name: 'OriasSliders', label: 'Filter Presisi', category: 'aksi', categoryLabel: 'Aksi', usage: 'Pengaturan parameter & filter tabel' },
-  { id: 'copy', name: 'OriasCopy', label: 'Salin Kode', category: 'aksi', categoryLabel: 'Aksi', usage: 'Menyalin token, cuplikan, atau ID entitas' },
-  { id: 'download', name: 'OriasExport', label: 'Ekspor Berkas', category: 'aksi', categoryLabel: 'Aksi', usage: 'Unduh laporan CSV, token CSS, atau arsip' },
-  { id: 'search', name: 'OriasSearch', label: 'Pencarian', category: 'aksi', categoryLabel: 'Aksi', usage: 'Kolom pencarian global & filter daftar' },
-  { id: 'spark-prism', name: 'OriasPrism', label: 'Refraksi Gaya', category: 'aksi', categoryLabel: 'Aksi', usage: 'Tema, pratinjau tampilan, dan preset visual' },
-  { id: 'chart-bar', name: 'OriasAnalytics', label: 'Analitik Batang', category: 'saas', categoryLabel: 'Data & SaaS', usage: 'Kartu metrik KPI & tren performa berkala' },
-  { id: 'database', name: 'OriasVault', label: 'Penyimpanan Data', category: 'saas', categoryLabel: 'Data & SaaS', usage: 'Skema basis data, sinkronisasi, cadangan' },
-  { id: 'users', name: 'OriasTeam', label: 'Anggota Tim', category: 'saas', categoryLabel: 'Data & SaaS', usage: 'Manajemen peran, kolaborator, akses SaaS' },
-  { id: 'billing', name: 'OriasInvoice', label: 'Tagihan & Paket', category: 'saas', categoryLabel: 'Data & SaaS', usage: 'Langganan, faktur, dan batas kuota akun' },
-  { id: 'shield', name: 'OriasShield', label: 'Keamanan Akses', category: 'saas', categoryLabel: 'Data & SaaS', usage: 'Otentikasi, audit izin, dan proteksi sesi' },
-  { id: 'terminal', name: 'OriasApi', label: 'Integrasi API', category: 'saas', categoryLabel: 'Data & SaaS', usage: 'Webhook, kunci layanan, dokumentasi dev' },
-  { id: 'check-bezel', name: 'OriasVerified', label: 'Terverifikasi', category: 'status', categoryLabel: 'Status', usage: 'Status berhasil, kontras lulus, tugas selesai' },
-  { id: 'alert-chamfer', name: 'OriasWarning', label: 'Peringatan', category: 'status', categoryLabel: 'Status', usage: 'Perhatian kuota, validasi, atau risiko ringan' },
-  { id: 'info-prism', name: 'OriasInfo', label: 'Informasi', category: 'status', categoryLabel: 'Status', usage: 'Catatan dokumentasi, panduan kontekstual' },
-  { id: 'clock', name: 'OriasLatency', label: 'Durasi & Jadwal', category: 'status', categoryLabel: 'Status', usage: 'Jadwal tugas, riwayat aktivitas, metrik waktu' },
-  { id: 'bell', name: 'OriasInbox', label: 'Aktivitas Masuk', category: 'status', categoryLabel: 'Status', usage: 'Notifikasi sistem yang dapat ditindaklanjuti' },
-  { id: 'lock', name: 'OriasLock', label: 'Terkunci', category: 'status', categoryLabel: 'Status', usage: 'Akses terbatas, kolom baca-saja, enkripsi' },
-];
-
-export function filterIcons(
-  icons: OriasIconMeta[],
-  category: IconCategory,
-  query: string
-): OriasIconMeta[] {
-  const normalized = query.trim().toLowerCase();
-  return icons.filter((icon) => {
-    const matchesCategory = category === 'all' || icon.category === category;
-    if (!matchesCategory) return false;
-    if (!normalized) return true;
-    return (
-      icon.label.toLowerCase().includes(normalized) ||
-      icon.name.toLowerCase().includes(normalized) ||
-      icon.usage.toLowerCase().includes(normalized)
-    );
-  });
-}
+export {
+  ICON_CATALOG,
+  ICON_DOMAIN_CATEGORIES,
+  filterIcons,
+  getIconMetaById,
+  getIconsByCategory,
+  type IconCategory,
+  type IconDomainCategory,
+  type OriasIconCategoryMeta,
+  type OriasIconMeta,
+} from './iconCatalog';
 
 export type IconKineticType =
   | 'prism-snap'
@@ -459,6 +415,13 @@ const ICON_KINETIC_MAP: Record<string, IconKineticType> = {
   lock: 'seal-confirm',
   'modal-prism': 'prism-snap',
   close: 'seal-confirm',
+  home: 'prism-snap',
+  flame: 'telemetry-surge',
+  wallet: 'seal-confirm',
+  'book-open': 'dial-sweep',
+  'message-circle': 'vector-launch',
+  heart: 'seal-confirm',
+  crown: 'prism-snap',
 };
 
 export function getIconKineticProfile(iconId: string): IconKineticProfile {

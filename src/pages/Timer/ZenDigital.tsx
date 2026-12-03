@@ -33,7 +33,7 @@ export function ZenDigital() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-zen">
       <OriasPlaygroundCard
-        title="01. Zen Digital Minimalis (Breathing Sanctuary)"
+        title="01. Zen Digital"
         testId="timer-zen-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -55,6 +55,7 @@ export function ZenDigital() {
             initialMode="pomodoro"
             size={size}
             title="Sesi Menulis Bebas Gangguan"
+            frameless
             testId="demo-timer-zen"
           />
         </div>

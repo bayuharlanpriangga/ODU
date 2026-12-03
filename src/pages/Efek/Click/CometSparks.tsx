@@ -40,7 +40,7 @@ export function CometSparks() {
   return (
     <div className="space-y-10" data-testid="efek-click-comet-sparks">
       <OriasPlaygroundCard
-        title="01. Comet Sparks (Percikan Komet Berekor)"
+        title="01. Comet Sparks"
         testId="efek-click-comet-sparks-playground"
       >
         <div className="space-y-4">

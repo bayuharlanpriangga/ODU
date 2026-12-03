@@ -97,3 +97,66 @@ test('every one of the 16 MBTI characters has a unique Indonesian action label a
     assert.ok(Number(vars['--bone-happy-op']) > 0.75, `${warmType} should crossfade to warm crescents`);
   }
 });
+
+test('INTJ 4-phase Skakmat choreography runs ascent -> slam -> shockwave & knockback -> clean reset', () => {
+  const state = createRigState();
+  triggerRigAction(state);
+
+  let minKingY = 0;
+  let maxShockOp = 0;
+  let maxEnemyX = 0;
+  let maxSnapOp = 0;
+
+  for (let frame = 0; frame < 160; frame++) {
+    advanceRigState(state, { hovered: true, targetX: 0.2, targetY: -0.1, dt: 1 / 60 });
+    const vars = evaluateFluidRigVars('INTJ', state);
+    const kingY = Number(vars['--bone-hero-y'].replace('px', ''));
+    const shockOp = Number(vars['--bone-shock-op']);
+    const enemyX = Number(vars['--bone-target-x'].replace('px', ''));
+    const snapOp = Number(vars['--bone-snap-op']);
+
+    if (kingY < minKingY) minKingY = kingY;
+    if (shockOp > maxShockOp) maxShockOp = shockOp;
+    if (enemyX > maxEnemyX) maxEnemyX = enemyX;
+    if (snapOp > maxSnapOp) maxSnapOp = snapOp;
+  }
+
+  assert.ok(minKingY < -40, `Crystal King should ascend high during charge, got minY=${minKingY}`);
+  assert.ok(maxSnapOp > 0.8, `Finger-snap burst should fire before slam, got maxSnapOp=${maxSnapOp}`);
+  assert.ok(maxShockOp > 0.7, `Checkmate slam should emit shockwave, got maxShockOp=${maxShockOp}`);
+  assert.ok(maxEnemyX > 45, `Opposing pawn should be knocked off board, got maxEnemyX=${maxEnemyX}`);
+
+  const settled = evaluateFluidRigVars('INTJ', state);
+  assert.equal(settled['--bone-target-op'], '1', 'Opposing pawn should respawn cleanly after sequence');
+  assert.equal(settled['--bone-shock-op'], '0', 'Shockwave should settle cleanly to 0');
+});
+
+test('All 16 MBTI Porcelain Doll characters run bespoke multi-phase V2 choreography and reset cleanly', () => {
+  for (const type of ORIAS_MBTI_VECTOR_CODES) {
+    const state = createRigState();
+    triggerRigAction(state);
+
+    let maxShock = 0;
+    let maxSnap = 0;
+    let maxFlash = 0;
+    let maxSmirk = 0;
+
+    for (let frame = 0; frame < 160; frame++) {
+      advanceRigState(state, { hovered: true, targetX: 0.25, targetY: -0.15, dt: 1 / 60 });
+      const vars = evaluateFluidRigVars(type, state);
+      maxShock = Math.max(maxShock, Number(vars['--bone-shock-op']));
+      maxSnap = Math.max(maxSnap, Number(vars['--bone-snap-op']));
+      maxFlash = Math.max(maxFlash, Number(vars['--bone-flash-op']));
+      maxSmirk = Math.max(maxSmirk, Number(vars['--bone-smirk-op']));
+    }
+
+    assert.ok(maxShock > 0.7, `${type} should trigger climax shockwave VFX, got ${maxShock}`);
+    assert.ok(maxSnap > 0.7, `${type} should trigger snap/burst VFX, got ${maxSnap}`);
+    assert.ok(maxFlash > 0.7, `${type} should trigger impact/climax flash, got ${maxFlash}`);
+    assert.ok(maxSmirk > 0.7, `${type} should transition to triumphant expression, got ${maxSmirk}`);
+
+    const settled = evaluateFluidRigVars(type, state);
+    assert.equal(settled['--bone-shock-op'], '0', `${type} shockwave must reset cleanly`);
+    assert.equal(settled['--bone-snap-op'], '0', `${type} snap VFX must reset cleanly`);
+  }
+});

@@ -181,7 +181,7 @@ export function Scan() {
     <div className="space-y-10 pb-12" data-testid="security-subpage-scan">
       {/* 01. Interactive POS Cashier Scanner Playground */}
       <OriasPlaygroundCard
-        title="01. Simulator Scan Kasir (OriasScanFrame)"
+        title="01. Scan"
         padding="lg"
         testId="security-scan-playground"
       >

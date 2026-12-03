@@ -10,8 +10,6 @@ import {
   useIconBursts,
 } from '@orias/ui';
 
-type SurfaceBackdrop = 'silver' | 'ice' | 'ink';
-
 const KPI_TIMEFRAMES = {
   '7h': { mrr: 'Rp 48,2 jt', growth: '+12,4%', activeUsers: '1.842', progress: '64%' },
   '30h': { mrr: 'Rp 194,6 jt', growth: '+26,8%', activeUsers: '6.410', progress: '82%' },
@@ -109,7 +107,6 @@ const KPI_CARD_CODE_TABS = [
 ] as const;
 
 export function Kpi() {
-  const [backdrop, setBackdrop] = useState<SurfaceBackdrop>('silver');
   const [timeframe, setTimeframe] = useState<'7h' | '30h' | '1t'>('30h');
   const [kpiDir, setKpiDir] = useState<1 | -1>(1);
   const [selectedPlan, setSelectedPlan] = useState<string>('scale');
@@ -121,23 +118,9 @@ export function Kpi() {
   return (
     <div className="space-y-10" data-testid="cards-subpage-kpi">
       <OriasPlaygroundCard
-        title="01. Kartu Prisma Orias — Metrik KPI & Paket"
-        stageTone={backdrop}
+        title="01. Kartu KPI"
         padding="lg"
         testId="cards-kpi-playground"
-        headerAction={
-          <OriasTabs
-            ariaLabel="Uji latar permukaan kartu KPI"
-            value={backdrop}
-            onChange={(next) => setBackdrop(next)}
-            size="xs"
-            tabs={[
-              { id: 'silver', label: 'Kanvas Perak' },
-              { id: 'ice', label: 'Embun Biru Ice' },
-              { id: 'ink', label: 'Tinta Ungu' },
-            ]}
-          />
-        }
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Interactive KPI Metric Card */}
@@ -299,7 +282,7 @@ export function Kpi() {
       {/* Code Reference for KPI & Prism Cards */}
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Kartu KPI &amp; Prisma
+          Spesifikasi Kode Kartu KPI
         </h2>
         <CodeBlock tabs={KPI_CARD_CODE_TABS} />
       </section>

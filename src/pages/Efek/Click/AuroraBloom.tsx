@@ -40,7 +40,7 @@ export function AuroraBloom() {
   return (
     <div className="space-y-10" data-testid="efek-click-aurora-bloom">
       <OriasPlaygroundCard
-        title="01. Aurora Bloom (Mekar Aura Kunang-Kunang)"
+        title="01. Aurora Bloom"
         testId="efek-click-aurora-bloom-playground"
       >
         <div className="space-y-4">

@@ -5,7 +5,6 @@ import {
   OriasRangeSlider,
   OriasSlider,
   type OriasSliderSize,
-  type OriasSliderTone,
 } from '@orias/ui';
 
 const DURATION_MARKS = [
@@ -27,7 +26,7 @@ const CODE_TABS = [
   {
     id: 'single-slider',
     label: 'OriasSlider (Tunggal)',
-    title: 'OriasSlider — Penggeser Nilai Bintang Kristal dengan Milestone',
+    title: 'OriasSlider — Penggeser Nilai Tunggal dengan Milestone',
     code: `import { useState } from 'react';
 import { OriasSlider } from '@bayuharlanpriangga/orias-ui';
 
@@ -36,17 +35,16 @@ export function EnergySliderDemo() {
 
   return (
     <OriasSlider
-      label="Intensitas Cahaya Kristal"
+      label="Intensitas Cahaya"
       value={power}
       min={0}
       max={100}
       step={5}
-      tone="prism"
       showTooltip="auto"
       marks={[
         { value: 0, label: '0%' },
         { value: 50, label: '50%' },
-        { value: 100, label: 'Max ✦' },
+        { value: 100, label: 'Max' },
       ]}
       formatValue={(v) => \`\${v}%\`}
       onChange={setPower}
@@ -57,7 +55,7 @@ export function EnergySliderDemo() {
   {
     id: 'range-slider',
     label: 'OriasRangeSlider (Rentang)',
-    title: 'OriasRangeSlider — Dual-Thumb Filter Harga & Rentang Nilai',
+    title: 'OriasRangeSlider — Filter Harga & Rentang Nilai',
     code: `import { useState } from 'react';
 import { OriasRangeSlider } from '@bayuharlanpriangga/orias-ui';
 
@@ -72,7 +70,6 @@ export function BudgetFilterDemo() {
       max={1000}
       step={25}
       minGap={100}
-      tone="royal"
       showMinMax
       formatValue={(v) => \`Rp \${v}rb\`}
       onChange={setBudget}
@@ -83,7 +80,6 @@ export function BudgetFilterDemo() {
 ] as const;
 
 export function RangeSlider() {
-  const [tone, setTone] = useState<OriasSliderTone>('prism');
   const [size, setSize] = useState<OriasSliderSize>('md');
   const [tooltipMode, setTooltipMode] = useState<'auto' | 'always' | 'never'>('auto');
   const [energy, setEnergy] = useState(65);
@@ -93,34 +89,14 @@ export function RangeSlider() {
 
   return (
     <div className="space-y-10" data-testid="bars-subpage-range-slider">
-      {/* 01. Interactive Magical Single Slider Playground */}
+      {/* 01. Single Slider Playground */}
       <OriasPlaygroundCard
-        title="01. OriasSlider (Penggeser Bintang Kristal)"
+        title="01. Slider"
         testId="bars-range-slider-playground"
       >
         <div className="space-y-6">
-          {/* Tone, Size & Tooltip Controls */}
+          {/* Size & Tooltip Controls */}
           <div className="flex flex-wrap items-center gap-3 pb-4 border-b border-[#E9ECF2]">
-            <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
-                Tone:
-              </span>
-              {(['prism', 'royal', 'ice', 'citrine'] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setTone(t)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-bold capitalize transition-all cursor-pointer ${
-                    tone === t
-                      ? 'bg-[#5227CC] text-white shadow-xs'
-                      : 'bg-[#F4F6FB] text-[#545A6E] hover:text-[#1A1429]'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-
             <div className="flex items-center gap-1.5">
               <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
                 Ukuran:
@@ -163,15 +139,14 @@ export function RangeSlider() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
-            <div className="rounded-[20px] border border-[#DCE6F7] bg-white/90 p-5">
+            <div>
               <OriasSlider
-                label="Intensitas Energi Kristal"
-                description="Geser atau klik titik berlian milestone untuk melompat cepat."
+                label="Intensitas Cahaya"
+                description="Geser atau klik titik milestone untuk melompat cepat."
                 value={energy}
                 min={0}
                 max={100}
                 step={5}
-                tone={tone}
                 size={size}
                 showTooltip={tooltipMode}
                 marks={POWER_MARKS}
@@ -181,15 +156,14 @@ export function RangeSlider() {
               />
             </div>
 
-            <div className="rounded-[20px] border border-[#DCE6F7] bg-white/90 p-5">
+            <div>
               <OriasSlider
-                label="Durasi Putaran Gacha / Timer"
+                label="Durasi Timer"
                 description="Mendukung step desimal (0.5 detik) dan label batas min/maks."
                 value={duration}
                 min={1}
                 max={15}
                 step={0.5}
-                tone={tone}
                 size={size}
                 showTooltip={tooltipMode}
                 showMinMax
@@ -205,11 +179,11 @@ export function RangeSlider() {
 
       {/* 02. Dual-Thumb Range Slider Showcase */}
       <OriasPlaygroundCard
-        title="02. OriasRangeSlider (Dual-Thumb Rentang Nilai)"
+        title="02. Range Slider"
         testId="bars-dual-range-slider-playground"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
-          <div className="rounded-[20px] border border-[#DCE6F7] bg-white/90 p-5">
+          <div>
             <OriasRangeSlider
               label="Filter Harga Katalog"
               description="Jarak minimum antar batas diatur Rp 100rb."
@@ -218,7 +192,6 @@ export function RangeSlider() {
               max={1000}
               step={25}
               minGap={100}
-              tone="prism"
               showMinMax
               formatValue={(v) => `Rp ${v}rb`}
               onChange={setPriceRange}
@@ -226,7 +199,7 @@ export function RangeSlider() {
             />
           </div>
 
-          <div className="rounded-[20px] border border-[#DCE6F7] bg-white/90 p-5">
+          <div>
             <OriasRangeSlider
               label="Target Menit Fokus Harian"
               description="Rentang sesi Pomodoro yang direkomendasikan."
@@ -235,7 +208,6 @@ export function RangeSlider() {
               max={90}
               step={5}
               minGap={10}
-              tone="ice"
               showMinMax
               showTooltip="always"
               formatValue={(v) => `${v} mnt`}

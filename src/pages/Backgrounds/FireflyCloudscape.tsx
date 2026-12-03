@@ -6,15 +6,13 @@ import {
   OriasPlaygroundCard,
   OriasTabs,
   type OriasBackgroundIntensity,
-  type OriasBackgroundSurface,
 } from '@orias/ui';
 
 export function FireflyCloudscape() {
   const [intensity, setIntensity] = useState<OriasBackgroundIntensity>('medium');
-  const [surface, setSurface] = useState<OriasBackgroundSurface>('light');
+  const [animated, setAnimated] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
 
-  const isTwilight = surface === 'twilight';
   const snippet = `import { OriasBackground } from '@bayuharlanpriangga/orias-ui';
 
 export function CozyCloudBackdrop() {
@@ -22,7 +20,7 @@ export function CozyCloudBackdrop() {
     <OriasBackground
       variant="firefly-cloudscape"
       intensity="${intensity}"
-      surface="${surface}"
+      animated={${animated}}
       className="min-h-screen"
     >
       {/* Web timer santai, jurnal, atau habit tracker */}
@@ -37,11 +35,11 @@ export function CozyCloudBackdrop() {
           <OriasBackground
             variant="firefly-cloudscape"
             intensity={intensity}
-            surface={surface}
+            animated={animated}
             className="w-full h-full flex items-center justify-center p-6"
           >
             <div className="text-center space-y-4 max-w-md">
-              <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
+              <h2 className="font-display text-3xl font-bold text-[#1A1429]">
                 Firefly Cloudscape
               </h2>
               <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
@@ -54,6 +52,7 @@ export function CozyCloudBackdrop() {
 
       <OriasPlaygroundCard
         title="01. Firefly Cloudscape"
+        padding="none"
         testId="bg-firefly-cloudscape-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -68,14 +67,14 @@ export function CozyCloudBackdrop() {
                 { id: 'vivid', label: 'Kuat' },
               ]}
             />
-            <OriasTabs<OriasBackgroundSurface>
-              ariaLabel="Permukaan background"
-              value={surface}
-              onChange={(next) => setSurface(next)}
+            <OriasTabs<'animated' | 'static'>
+              ariaLabel="Mode animasi background"
+              value={animated ? 'animated' : 'static'}
+              onChange={(next) => setAnimated(next === 'animated')}
               size="xs"
               tabs={[
-                { id: 'light', label: 'Terang' },
-                { id: 'twilight', label: 'Twilight' },
+                { id: 'animated', label: 'Beranimasi' },
+                { id: 'static', label: 'Statis' },
               ]}
             />
             <OriasButton variant="ice" size="sm" iconId="spark-prism" onClick={() => setFullscreen(true)}>
@@ -87,12 +86,12 @@ export function CozyCloudBackdrop() {
         <OriasBackground
           variant="firefly-cloudscape"
           intensity={intensity}
-          surface={surface}
-          className="rounded-[20px] border border-[#D4DBE6] min-h-[340px] flex items-center justify-center p-6 sm:p-10"
+          animated={animated}
+          className="min-h-[340px] flex items-center justify-center p-6 sm:p-10"
           testId="demo-bg-firefly-cloudscape"
         >
           <div className="text-center max-w-md space-y-3">
-            <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1429]">
               Awan Kristal &amp; Kunang-Kunang
             </h3>
           </div>

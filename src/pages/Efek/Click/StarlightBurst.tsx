@@ -41,7 +41,7 @@ export function StarlightBurst() {
   return (
     <div className="space-y-10" data-testid="efek-click-starlight-burst">
       <OriasPlaygroundCard
-        title="01. Starlight Burst (Ledakan Bintang 4-Sudut + Suara Klik)"
+        title="01. Starlight Burst"
         testId="efek-click-starlight-burst-playground"
       >
         <div className="space-y-4">

@@ -36,12 +36,13 @@ export function LuckyReel() {
   return (
     <div className="space-y-10" data-testid="undian-subpage-lucky-reel">
       <OriasPlaygroundCard
-        title="01. Lucky Reel (Gulungan Slot Prisma)"
+        title="01. Lucky Reel"
         testId="undian-lucky-reel-playground"
       >
         <OriasUndian
           variant="lucky-reel"
           initialEntries={ENTRIES}
+          frameless
           testId="demo-spinner-lucky-reel"
         />
       </OriasPlaygroundCard>

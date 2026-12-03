@@ -75,7 +75,7 @@ export function Histogram() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-histogram">
       <OriasPlaygroundCard
-        title="01. Histogram Kristal & Kurva Normal Gaussian"
+        title="01. Histogram"
         testId="charts-histogram-playground"
         headerAction={
           <OriasTabs<DistPreset>
@@ -135,7 +135,7 @@ export function Histogram() {
             </div>
           </div>
 
-          <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+          <div>
             <OriasHistogramChart
               key={`${preset}-${binCount}`}
               data={sample.data}

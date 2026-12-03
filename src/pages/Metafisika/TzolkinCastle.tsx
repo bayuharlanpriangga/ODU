@@ -85,7 +85,7 @@ export function TzolkinCastle() {
   return (
     <div className="space-y-10 pb-12" data-testid="metafisika-subpage-tzolkin-castle">
       <OriasPlaygroundCard
-        title="01. Koleksi 5 Istana Warna Tzolk'in (Red · White · Blue · Yellow · Green)"
+        title="01. Tzolk'in Castle"
         testId="tzolkin-castle-gallery"
         padding="lg"
         toolbar={

@@ -185,7 +185,7 @@ export function Kalender() {
     <div className="space-y-10 pb-12" data-testid="datetime-subpage-kalender">
       {/* 01. Interactive Orias Crystal Calendar */}
       <OriasPlaygroundCard
-        title="01. Kalender Kristal Interaktif (Tunggal & Rentang)"
+        title="01. Kalender"
         testId="calendar-main-playground"
         headerAction={
           <>
@@ -288,7 +288,7 @@ export function Kalender() {
 
       {/* 02. Floating DatePicker Inputs */}
       <OriasPlaygroundCard
-        title="02. Input Pemilih Tanggal (OriasDatePicker)"
+        title="02. Pemilih Tanggal"
         testId="calendar-datepicker-playground"
         bodyClassName="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"
       >

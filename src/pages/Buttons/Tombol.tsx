@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
-import { OriasButton, OriasPlaygroundCard, OriasTabs } from '@orias/ui';
-
-type SurfaceBackdrop = 'silver' | 'ice' | 'ink';
+import { OriasButton, OriasPlaygroundCard } from '@orias/ui';
 
 const BUTTON_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Tombol',
-    title: 'OriasButton.css — Tombol Kristal Kenyal 3D',
+    title: 'OriasButton.css — Gaya Tombol',
     code: `/* Tombol Kristal Kenyal 3D — Varian Utama Orias */
 .orias-btn-primary {
   border-radius: 14px;
@@ -74,34 +72,19 @@ const BUTTON_CODE_TABS = [
 ] as const;
 
 export function Tombol() {
-  const [backdrop, setBackdrop] = useState<SurfaceBackdrop>('silver');
   const [clickCount, setClickCount] = useState(0);
 
   const registerClick = () => setClickCount((c) => c + 1);
 
-  const labelToneClass = backdrop === 'ink' ? 'text-[#D4DBE6]' : 'text-[#545A6E]';
-  const dividerToneClass = backdrop === 'ink' ? 'border-white/15' : 'border-[#D4DBE6]/80';
+  const labelToneClass = 'text-[#545A6E]';
+  const dividerToneClass = 'border-[#D4DBE6]/80';
 
   return (
     <div className="space-y-10" data-testid="buttons-subpage-tombol">
       <OriasPlaygroundCard
-        title="01. Ruang Uji Tombol Kristal Kenyal"
-        stageTone={backdrop}
+        title="01. Tombol"
         padding="lg"
         testId="buttons-tombol-playground"
-        headerAction={
-          <OriasTabs
-            ariaLabel="Uji latar permukaan tombol"
-            value={backdrop}
-            onChange={(next) => setBackdrop(next)}
-            size="xs"
-            tabs={[
-              { id: 'silver', label: 'Kanvas Perak' },
-              { id: 'ice', label: 'Embun Biru Ice' },
-              { id: 'ink', label: 'Tinta Ungu' },
-            ]}
-          />
-        }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>

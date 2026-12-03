@@ -76,7 +76,7 @@ export function Mobile() {
   return (
     <div className="space-y-10" data-testid="navigations-subpage-mobile">
       <OriasPlaygroundCard
-        title="01. Navigasi Mobile — Dock Melayang & Laci Samping"
+        title="01. Navigasi Mobile"
         testId="nav-mobile-section"
         padding="md"
         headerAction={

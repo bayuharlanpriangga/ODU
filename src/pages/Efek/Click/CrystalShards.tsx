@@ -40,7 +40,7 @@ export function CrystalShards() {
   return (
     <div className="space-y-10" data-testid="efek-click-crystal-shards">
       <OriasPlaygroundCard
-        title="01. Crystal Shards (Serpihan Berlian Gravitasi)"
+        title="01. Crystal Shards"
         testId="efek-click-crystal-shards-playground"
       >
         <div className="space-y-4">

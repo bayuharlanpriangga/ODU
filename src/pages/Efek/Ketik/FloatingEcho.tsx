@@ -37,7 +37,7 @@ export function FloatingEcho() {
   return (
     <div className="space-y-10" data-testid="efek-ketik-floating-echo">
       <OriasPlaygroundCard
-        title="01. Floating Echo (Gema Huruf & Bintang Melayang)"
+        title="01. Floating Echo"
         testId="efek-ketik-floating-echo-playground"
       >
         <div className="space-y-4">
@@ -89,7 +89,7 @@ export function FloatingEcho() {
             variant="floating-echo"
             sound={sound}
             onKeystroke={() => setKeys((k) => k + 1)}
-            className="rounded-[22px] border border-[#DCE6F7] bg-gradient-to-br from-[#FBF8FF] via-[#FFFFFF] to-[#FFFDF2] p-6 space-y-3"
+            className="space-y-3"
             testId="demo-typing-floating-echo"
           >
             <label className="block font-display text-xs font-bold text-[#1A1429]">

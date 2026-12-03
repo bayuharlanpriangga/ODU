@@ -30,7 +30,7 @@ export function PrismTriangles() {
   return (
     <div className="space-y-10" data-testid="efek-cursor-prism-triangles">
       <OriasPlaygroundCard
-        title="01. Prism Triangles (Serpihan Prisma Melayang)"
+        title="01. Prism Triangles"
         testId="efek-cursor-prism-triangles-playground"
       >
         <div className="space-y-4">

@@ -32,7 +32,7 @@ export function MatriksBintang() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-matrix">
       <OriasPlaygroundCard
-        title="01. Matriks Bintang (Starlight 5×7 LED)"
+        title="01. Matriks Bintang"
         testId="timer-matrix-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -54,6 +54,7 @@ export function MatriksBintang() {
             initialMode="pomodoro"
             size={size}
             title="Sesi Latihan Konsistensi"
+            frameless
             testId="demo-timer-matrix"
           />
         </div>

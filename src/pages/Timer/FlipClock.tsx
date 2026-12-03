@@ -33,7 +33,7 @@ export function FlipClock() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-flip">
       <OriasPlaygroundCard
-        title="01. Flip Clock 3D (Split-Flap Kristal)"
+        title="01. Flip Clock 3D"
         testId="timer-flip-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -55,6 +55,7 @@ export function FlipClock() {
             initialMode="pomodoro"
             size={size}
             title="Sesi Belajar Malam"
+            frameless
             testId="demo-timer-flip"
           />
         </div>

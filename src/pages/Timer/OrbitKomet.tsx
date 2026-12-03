@@ -32,7 +32,7 @@ export function OrbitKomet() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-orbit">
       <OriasPlaygroundCard
-        title="01. Orbit Komet (Orbital Prism Ring)"
+        title="01. Orbit Komet"
         testId="timer-orbit-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -54,6 +54,7 @@ export function OrbitKomet() {
             initialMode="pomodoro"
             size={size}
             title="Habit Coding 25 Menit"
+            frameless
             testId="demo-timer-orbit"
           />
         </div>

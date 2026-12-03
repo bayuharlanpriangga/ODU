@@ -49,7 +49,7 @@ export function Paginasi() {
   return (
     <div className="space-y-10" data-testid="navigations-subpage-paginasi">
       <OriasPlaygroundCard
-        title="01. Paginasi Kristal"
+        title="01. Paginasi"
         testId="nav-pagination-playground"
         padding="lg"
         headerAction={

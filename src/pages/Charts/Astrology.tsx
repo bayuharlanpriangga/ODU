@@ -181,7 +181,7 @@ export function Astrology() {
   } | null>(null);
   const [showAspects, setShowAspects] = useState(true);
   const [showHouses, setShowHouses] = useState(true);
-  const [selectedPlanetId, setSelectedPlanetId] = useState<OriasAstrologyPlanetId | null>('sun');
+  const [selectedPlanetId, setSelectedPlanetId] = useState<OriasAstrologyPlanetId | null>(null);
 
   const activePreset = BIRTH_CHART_PRESETS[presetId];
   const ascendant = customChart ? customChart.ascendant : activePreset.ascendant;
@@ -193,7 +193,7 @@ export function Astrology() {
   const handleSelectPreset = (next: BirthChartPresetId) => {
     setPresetId(next);
     setCustomChart(null);
-    setSelectedPlanetId('sun');
+    setSelectedPlanetId(null);
   };
 
   const handleRandomizeChart = () => {
@@ -210,13 +210,13 @@ export function Astrology() {
       midheaven: Math.round(nextMc * 10) / 10,
       placements: nextPlacements,
     });
-    setSelectedPlanetId('sun');
+    setSelectedPlanetId(null);
   };
 
   return (
     <div className="space-y-10 pb-12" data-testid="charts-subpage-astrology">
       <OriasPlaygroundCard
-        title="01. Diagram Birth Chart Bulat Interaktif"
+        title="01. Birth Chart"
         testId="charts-astrology-playground"
         padding="lg"
         headerAction={
@@ -271,7 +271,7 @@ export function Astrology() {
       >
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* Left: Circular OriasBirthChart Wheel */}
-          <div className="xl:col-span-7 rounded-[18px] bg-white border border-[#D4DBE6] p-4 sm:p-6 shadow-[0_10px_28px_-18px_rgba(82,39,204,0.2)] flex justify-center">
+          <div className="xl:col-span-7 flex justify-center">
             <OriasBirthChart
               placements={placements}
               ascendant={ascendant}
@@ -287,7 +287,7 @@ export function Astrology() {
           </div>
 
           {/* Right: Interactive Placement List (Synced with Circular Wheel!) */}
-          <div className="xl:col-span-5 rounded-[18px] bg-white border border-[#D4DBE6] p-4 sm:p-5 shadow-[0_10px_28px_-18px_rgba(82,39,204,0.16)] space-y-3">
+          <div className="xl:col-span-5 space-y-3">
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E8EEF7]">
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5227CC]">
@@ -369,7 +369,7 @@ export function Astrology() {
       {/* Code Block */}
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          02. Spesifikasi Kode Birth Chart Astrologi
+          Spesifikasi Kode Birth Chart
         </h2>
         <CodeBlock tabs={ASTROLOGY_CHART_CODE_TABS} />
       </section>

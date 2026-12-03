@@ -56,7 +56,7 @@ export function Heatmap() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-heatmap">
       <OriasPlaygroundCard
-        title="01. Correlation Heatmap (Ubin Permata 4 Warna)"
+        title="01. Correlation Heatmap"
         testId="charts-heatmap-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -83,7 +83,7 @@ export function Heatmap() {
           </div>
         }
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+        <div>
           <OriasHeatmapChart
             variables={VARIABLES}
             matrix={CORRELATION_MATRIX}

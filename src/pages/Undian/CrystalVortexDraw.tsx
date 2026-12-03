@@ -37,12 +37,13 @@ export function CrystalVortexDraw() {
   return (
     <div className="space-y-10" data-testid="undian-subpage-crystal-vortex-draw">
       <OriasPlaygroundCard
-        title="01. Crystal Vortex Draw (Pusaran Gravitasi Nebula 60fps)"
+        title="01. Crystal Vortex Draw"
         testId="undian-crystal-vortex-draw-playground"
       >
         <OriasUndian
           variant="crystal-vortex-draw"
           initialEntries={ENTRIES}
+          frameless
           testId="demo-spinner-crystal-vortex-draw"
         />
       </OriasPlaygroundCard>

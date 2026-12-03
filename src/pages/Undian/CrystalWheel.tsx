@@ -38,12 +38,13 @@ export function CrystalWheel() {
   return (
     <div className="space-y-10" data-testid="undian-subpage-crystal-wheel">
       <OriasPlaygroundCard
-        title="01. Crystal Wheel (Roda Takdir Kristal)"
+        title="01. Crystal Wheel"
         testId="undian-crystal-wheel-playground"
       >
         <OriasUndian
           variant="crystal-wheel"
           initialEntries={ENTRIES}
+          frameless
           testId="demo-spinner-crystal-wheel"
         />
       </OriasPlaygroundCard>

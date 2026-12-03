@@ -180,7 +180,7 @@ export function Pin() {
     <div className="space-y-10 pb-12" data-testid="security-subpage-pin">
       {/* 01. Interactive Finance PIN Encryption Vault */}
       <OriasPlaygroundCard
-        title="01. Brankas Enkripsi PIN Keuangan (OriasPinPad)"
+        title="01. PIN"
         padding="lg"
         testId="security-pin-playground"
         headerAction={

@@ -39,12 +39,13 @@ export function OracleCoinCube() {
   return (
     <div className="space-y-10" data-testid="undian-subpage-oracle-coin-cube">
       <OriasPlaygroundCard
-        title="01. Oracle Coin & Cube (Dadu Kristal & Koin 3D)"
+        title="01. Oracle Coin & Cube"
         testId="undian-oracle-coin-cube-playground"
       >
         <OriasUndian
           variant="oracle-coin-cube"
           initialEntries={ENTRIES}
+          frameless
           testId="demo-spinner-oracle-coin-cube"
         />
       </OriasPlaygroundCard>

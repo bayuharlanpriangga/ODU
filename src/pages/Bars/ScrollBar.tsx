@@ -26,13 +26,13 @@ const CODE_TABS = [
   {
     id: 'scroll-area',
     label: 'OriasScrollArea',
-    title: 'OriasScrollArea — Wadah Scrollbar Prisma Melayang (Terang, Gelap & Horizontal)',
+    title: 'OriasScrollArea — Scrollbar Vertikal & Horizontal',
     code: `import { OriasScrollArea } from '@bayuharlanpriangga/orias-ui';
 
 export function TokenLedgerScroll() {
   return (
     <OriasScrollArea
-      surface="light" // 'light' | 'dark' | 'inset'
+      surface="light" // 'light' | 'inset'
       orientation="vertical" // 'vertical' | 'horizontal' | 'both'
       maxHeight={240}
       showEdgeFade
@@ -48,14 +48,9 @@ export function TokenLedgerScroll() {
   {
     id: 'css-class',
     label: 'Kelas CSS Global',
-    title: 'Penggunaan Otomatis & Kelas Dark Surface dari styles.css',
+    title: 'Penggunaan Scrollbar Global dari styles.css',
     code: `/* Aktif otomatis secara global begitu mengimpor styles.css */
-import '@bayuharlanpriangga/orias-ui/styles.css';
-
-/* Tambahkan kelas .orias-scrollbar-dark pada kontainer gelap */
-<div className="orias-scrollbar-dark max-h-64 overflow-y-auto bg-[#161229]">
-  ...
-</div>`,
+import '@bayuharlanpriangga/orias-ui/styles.css';`,
   },
 ] as const;
 
@@ -65,15 +60,15 @@ export function ScrollBar() {
   return (
     <div className="space-y-10" data-testid="bars-subpage-scroll-bar">
       <OriasPlaygroundCard
-        title="01. Orias Floating Prism Scrollbar & OriasScrollArea"
+        title="01. Scroll Bar"
         testId="bars-scroll-bar-playground"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Light Surface Vertical ScrollArea */}
+        <div className="space-y-6">
+          {/* Vertical ScrollArea */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-sm font-bold text-[#1A1429]">
-                Permukaan Terang (Vertikal)
+                Scroll Vertikal
               </h3>
               <span className="rounded-full bg-[#EFEAFE] border border-[#D4C5FC] px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-[#5227CC] tabular-nums">
                 Scroll: {Math.round(lightPct * 100)}%
@@ -108,67 +103,35 @@ export function ScrollBar() {
             </OriasScrollArea>
           </div>
 
-          {/* Dark Surface Vertical ScrollArea */}
+          {/* Horizontal ScrollArea */}
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-sm font-bold text-[#1A1429]">
-                Permukaan Gelap (.orias-scrollbar-dark)
-              </h3>
-              <span className="rounded-full bg-[#1C1436] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FFD426]">
-                Astral Dark
-              </span>
-            </div>
+            <h3 className="font-display text-sm font-bold text-[#1A1429]">
+              Scroll Horizontal
+            </h3>
             <OriasScrollArea
-              surface="dark"
-              maxHeight={240}
-              testId="demo-scroll-area-dark"
+              surface="light"
+              orientation="horizontal"
+              showEdgeFade={false}
+              testId="demo-scroll-area-horizontal"
             >
-              <div className="p-4 font-mono text-xs space-y-2.5 text-[#DCE6FF]">
-                <p className="text-[#FFD426] font-bold">✦ orias-tokens.css — Live Log</p>
-                {LIGHT_ITEMS.map((item, idx) => (
+              <div className="flex items-stretch gap-3 p-4 w-max">
+                {HORIZONTAL_CARDS.map((card) => (
                   <div
-                    key={item.code}
-                    className="rounded-[12px] border border-white/10 bg-white/5 px-3 py-2 flex items-center justify-between gap-2"
+                    key={card.title}
+                    className={`w-[200px] rounded-[16px] bg-gradient-to-br ${card.color} p-4 text-white shadow-sm`}
                   >
-                    <span className="text-[#93D2FF]">
-                      [{String(idx + 1).padStart(2, '0')}] {item.name}
-                    </span>
-                    <span className="text-[10px] text-[#FFD426] shrink-0">ACTIVE</span>
+                    <span className="text-lg">✦</span>
+                    <p className="font-display text-sm font-extrabold mt-2">
+                      {card.title}
+                    </p>
+                    <p className="text-[11px] text-white/85 mt-0.5">
+                      Geser ke kanan untuk mencoba scrollbar horizontal.
+                    </p>
                   </div>
                 ))}
               </div>
             </OriasScrollArea>
           </div>
-        </div>
-
-        {/* Horizontal ScrollArea */}
-        <div className="mt-6 space-y-2.5">
-          <h3 className="font-display text-sm font-bold text-[#1A1429]">
-            Scroll Horizontal (Gradien Prisma Mendatar)
-          </h3>
-          <OriasScrollArea
-            surface="light"
-            orientation="horizontal"
-            showEdgeFade={false}
-            testId="demo-scroll-area-horizontal"
-          >
-            <div className="flex items-stretch gap-3 p-4 w-max">
-              {HORIZONTAL_CARDS.map((card) => (
-                <div
-                  key={card.title}
-                  className={`w-[200px] rounded-[16px] bg-gradient-to-br ${card.color} p-4 text-white shadow-sm`}
-                >
-                  <span className="text-lg">✦</span>
-                  <p className="font-display text-sm font-extrabold mt-2">
-                    {card.title}
-                  </p>
-                  <p className="text-[11px] text-white/85 mt-0.5">
-                    Geser ke kanan untuk mencoba scrollbar horizontal Orias.
-                  </p>
-                </div>
-              ))}
-            </div>
-          </OriasScrollArea>
         </div>
       </OriasPlaygroundCard>
 

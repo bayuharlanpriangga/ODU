@@ -73,7 +73,7 @@ export function Scatter() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-scatter">
       <OriasPlaygroundCard
-        title="01. Scatter Plot Konstelasi & Garis Regresi OLS"
+        title="01. Scatter Plot"
         testId="charts-scatter-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -107,7 +107,7 @@ export function Scatter() {
         }
       >
         <div className="space-y-3">
-          <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+          <div>
             <OriasScatterChart
               data={points}
               xLabel="Jam Belajar / Minggu"

@@ -93,7 +93,7 @@ export function SearchBar() {
     <div className="space-y-10 pb-12" data-testid="navigations-subpage-search-bar">
       {/* 01. Interactive Expanding Search Bar in Live Toolbar */}
       <OriasPlaygroundCard
-        title="01. Search Bar Mengembang Orias (OriasSearchBar)"
+        title="01. Search Bar"
         testId="navigation-searchbar-playground"
         padding="lg"
       >
@@ -154,12 +154,12 @@ export function SearchBar() {
 
       {/* 02. Direction, Size & Disabled Variations */}
       <OriasPlaygroundCard
-        title="02. Variasi Arah Mengembang & Skala"
+        title="02. Arah & Ukuran"
         testId="navigation-searchbar-variants"
         padding="lg"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-[15px] bg-white border border-[#D4DBE6] p-4 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-3">
             <p className="font-mono text-[10px] font-bold uppercase text-[#5227CC]">
               expandDirection=&quot;right&quot; · md
             </p>
@@ -175,7 +175,7 @@ export function SearchBar() {
             />
           </div>
 
-          <div className="rounded-[15px] bg-white border border-[#D4DBE6] p-4 space-y-3">
+          <div className="space-y-3">
             <p className="font-mono text-[10px] font-bold uppercase text-[#0A549E]">
               size=&quot;sm&quot; (36px) · Toolbar
             </p>
@@ -191,7 +191,7 @@ export function SearchBar() {
             />
           </div>
 
-          <div className="rounded-[15px] bg-white border border-[#D4DBE6] p-4 space-y-3">
+          <div className="space-y-3">
             <p className="font-mono text-[10px] font-bold uppercase text-[#64748B]">
               disabled
             </p>
@@ -208,7 +208,7 @@ export function SearchBar() {
       {/* 03. Code Specifications */}
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          03. Spesifikasi Kode OriasSearchBar
+          Spesifikasi Kode Search Bar
         </h2>
         <CodeBlock tabs={SEARCH_BAR_CODE_TABS} />
       </section>

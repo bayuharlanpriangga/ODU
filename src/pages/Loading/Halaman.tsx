@@ -13,7 +13,7 @@ const HALAMAN_LOADING_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Loading',
-    title: 'OriasLoadingOverlay.css — Aurora 4 Sisi Layar (Tanpa Kartu Tengah)',
+    title: 'OriasLoadingOverlay.css — Loading Layar Penuh',
     code: `/* Pendar Aurora Halus di Keempat Sisi Layar */
 .orias-loading-edge-aurora {
   background:
@@ -51,7 +51,7 @@ const HALAMAN_LOADING_CODE_TABS = [
   {
     id: 'komponen',
     label: 'Komponen Loading',
-    title: 'ExampleLoading.tsx — Satu Paket Spinner Tanpa Kartu + Aurora Tepi',
+    title: 'ExampleLoading.tsx — Contoh Loading Halaman',
     code: `import { useState } from 'react';
 import { OriasButton, OriasLoadingOverlay } from '@bayuharlanpriangga/orias-ui';
 
@@ -117,7 +117,7 @@ export function Halaman() {
       <section className="space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <h2 className="font-display text-lg font-bold text-[#1A1429]">
-            01. Paket Loading Layar Penuh (Tanpa Kartu)
+            01. Loading Halaman
           </h2>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -177,7 +177,7 @@ export function Halaman() {
       {/* 02. Cardless Spinner Scale */}
       <section className="rounded-[16px] border border-[#D4DBE6] bg-gradient-to-br from-[#F7F8FC] via-[#F2F8FF] to-[#FFFDF4] p-6 space-y-6">
         <h2 className="font-display text-base font-bold text-[#1A1429]">
-          02. Skala Spinner Astral Prism Orbit
+          02. Ukuran Spinner
         </h2>
 
         <div className="flex flex-wrap items-end justify-around gap-8 py-4">
@@ -199,7 +199,7 @@ export function Halaman() {
       {/* 03. CodeBlock */}
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-[#1A1429]">
-          03. Spesifikasi Kode Loading Halaman
+          Spesifikasi Kode Loading Halaman
         </h2>
         <CodeBlock tabs={HALAMAN_LOADING_CODE_TABS} />
       </section>

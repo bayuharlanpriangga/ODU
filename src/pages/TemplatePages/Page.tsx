@@ -6,12 +6,16 @@ import {
 } from '@orias/ui';
 import { Login } from './Login';
 import { TesKepribadian } from './TesKepribadian';
+import { Profil } from './Profil';
+import { Dashboard } from './Dashboard';
 
-type TemplateSubPage = 'login' | 'tes-kepribadian';
+type TemplateSubPage = 'login' | 'tes-kepribadian' | 'profil' | 'dashboard';
 
 const TEMPLATE_TABS: readonly { id: TemplateSubPage; label: string }[] = [
   { id: 'login', label: 'Login Portal' },
   { id: 'tes-kepribadian', label: 'Tes Kepribadian' },
+  { id: 'profil', label: 'Profil' },
+  { id: 'dashboard', label: 'Dashboard' },
 ];
 
 interface TemplatePagesProps {
@@ -24,8 +28,8 @@ export function TemplatePages({ onEnterApp }: TemplatePagesProps) {
 
   return (
     <div className="w-full" data-testid="template-pages-root">
-      {/* Compact Magic Wand Sub-Page Switcher Bar */}
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-0 flex flex-wrap items-center justify-between gap-3">
+      {/* Compact Magic Wand Sub-Page Switcher Bar (clears floating header cleanly) */}
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 lg:pt-22 pb-2 flex flex-wrap items-center justify-between gap-3">
         <OriasMagicTabs
           tabs={TEMPLATE_TABS}
           value={activeSubPage}
@@ -46,8 +50,12 @@ export function TemplatePages({ onEnterApp }: TemplatePagesProps) {
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
         {activeSubPage === 'login' ? (
           <Login onEnterApp={onEnterApp} />
-        ) : (
+        ) : activeSubPage === 'tes-kepribadian' ? (
           <TesKepribadian />
+        ) : activeSubPage === 'profil' ? (
+          <Profil />
+        ) : (
+          <Dashboard />
         )}
       </OriasTabPanel>
     </div>

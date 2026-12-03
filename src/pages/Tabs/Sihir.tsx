@@ -76,7 +76,7 @@ export function Sihir() {
   return (
     <div className="space-y-10" data-testid="tabs-subpage-sihir">
       <OriasPlaygroundCard
-        title="01. Tab Tongkat Sihir (Tanpa Jalur Pembungkus + Slingshot)"
+        title="01. Tab Sihir"
         testId="tabs-magic-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">

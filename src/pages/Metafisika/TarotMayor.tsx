@@ -111,7 +111,6 @@ export function TarotMayor() {
       {spread && (
         <OriasPlaygroundCard
           title="Ramalan Singkat Tarot Mayor"
-          stageTone="ice"
           testId="tarot-major-spread-playground"
           headerAction={
             <div className="flex flex-wrap items-center gap-2">
@@ -180,7 +179,7 @@ export function TarotMayor() {
       )}
 
       <OriasPlaygroundCard
-        title="01. Koleksi Lengkap 22 Kartu Tarot Mayor"
+        title="01. Tarot Mayor"
         testId="tarot-major-gallery"
         padding="lg"
         headerAction={

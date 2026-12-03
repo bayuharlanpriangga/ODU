@@ -40,7 +40,7 @@ export function PrismRipple() {
   return (
     <div className="space-y-10" data-testid="efek-click-prism-ripple">
       <OriasPlaygroundCard
-        title="01. Prism Ripple (Riak Gelombang Prisma)"
+        title="01. Prism Ripple"
         testId="efek-click-prism-ripple-playground"
       >
         <div className="space-y-4">

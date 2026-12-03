@@ -1,88 +1,161 @@
 // ============================================================================
-// @bayuharlanpriangga/orias-ui — Official Orias UI Design System (v1.2.0)
+// @bayuharlanpriangga/orias-ui — Official Orias UI Design System (v1.7.0)
 // Single source of truth for components, hooks, design tokens & motion physics.
+// Component folder structure mirrors `src/pages/` 1:1 by UI domain.
 // ============================================================================
 
-// Core UI Components & Hooks
-export * from './components/OriasActionMenu';
-export * from './components/OriasAreaChart';
-export * from './components/OriasAstrologyIcon';
-export * from './components/OriasAtelierPanel';
-export * from './components/OriasBackground';
-export * from './components/OriasBarChart';
-export * from './components/OriasBirthChart';
-export * from './components/OriasBoxPlotChart';
-export * from './components/OriasButton';
-export * from './components/OriasCalendar';
-export * from './components/OriasCard';
-export * from './components/OriasCheckbox';
-export * from './components/OriasClickEffect';
-export * from './components/OriasCodeBlock';
-export * from './components/OriasCursorTrail';
-export * from './components/OriasDatePicker';
-export * from './components/OriasDonutChart';
-export * from './components/OriasDropDown';
-export * from './components/OriasGuideBookModal';
-export * from './components/OriasHeatmapChart';
-export * from './components/OriasHistogramChart';
-export * from './components/OriasHomeLayout';
-export * from './components/OriasIcon';
-export * from './components/OriasInput';
-export * from './components/OriasLiveSection';
-export * from './components/OriasLoadingOverlay';
-export * from './components/OriasLoginLayout';
-export * from './components/OriasLoginMascots';
-export * from './components/OriasMagicTabs';
-export * from './components/OriasMagicWand';
-export * from './components/OriasMbtiArtwork';
-export * from './components/OriasMobileDock';
-export * from './components/OriasModal';
-export * from './components/OriasNotification';
-export * from './components/OriasPageStage';
-export * from './components/OriasPagination';
-export * from './components/OriasPersonalityControls';
-export * from './components/OriasPersonalityTest';
-export * from './components/OriasPinPad';
-export * from './components/OriasPlaygroundCard';
-export * from './components/OriasProductCard';
-export * from './components/OriasProgress';
-export * from './components/OriasQQPlotChart';
-export * from './components/OriasRadio';
-export * from './components/OriasScanFrame';
-export * from './components/OriasScatterChart';
-export * from './components/OriasScrollArea';
-export * from './components/OriasSearchBar';
-export * from './components/OriasSideNavigation';
-export * from './components/OriasSlider';
-export * from './components/OriasSparkline';
-export * from './components/OriasSpinner';
-export * from './components/OriasSpinnerStages';
-export * from './components/OriasSwitchMenu';
-export * from './components/OriasTable';
-export * from './components/OriasTabs';
-export * from './components/OriasTarotArtwork';
-export * from './components/OriasTarotCard';
-export * from './components/OriasTimePicker';
-export * from './components/OriasTimer';
-export * from './components/OriasTimerFaces';
-export * from './components/OriasToggle';
-export * from './components/OriasTooltip';
-export * from './components/OriasTypingEffect';
-export * from './components/OriasTzolkinArtwork';
-export * from './components/OriasTzolkinCard';
+// AvatarTag
+export * from './components/AvatarTag/OriasAvatar';
+export * from './components/AvatarTag/OriasBadge';
+export * from './components/AvatarTag/OriasTag';
+
+// Backgrounds
+export * from './components/Backgrounds/OriasBackground';
+
+// Bars
+export * from './components/Bars/OriasScrollArea';
+export * from './components/Bars/OriasSlider';
+
+// Buttons
+export * from './components/Buttons/OriasButton';
+export * from './components/Buttons/OriasCheckbox';
+export * from './components/Buttons/OriasRadio';
+export * from './components/Buttons/OriasToggle';
+
+// Cards
+export * from './components/Cards/OriasAccordion';
+export * from './components/Cards/OriasArticleCard';
+export * from './components/Cards/OriasCard';
+export * from './components/Cards/OriasCodeBlock';
+export * from './components/Cards/OriasPlaygroundCard';
+export * from './components/Cards/OriasProductCard';
+
+// Charts
+export * from './components/Charts/OriasAreaChart';
+export * from './components/Charts/OriasBarChart';
+export * from './components/Charts/OriasBirthChart';
+export * from './components/Charts/OriasBoxPlotChart';
+export * from './components/Charts/OriasDonutChart';
+export * from './components/Charts/OriasHeatmapChart';
+export * from './components/Charts/OriasHistogramChart';
+export * from './components/Charts/OriasHumanDesignChart';
+export * from './components/Charts/OriasQQPlotChart';
+export * from './components/Charts/OriasScatterChart';
+export * from './components/Charts/OriasSparkline';
+
+// DateTime
+export * from './components/DateTime/OriasCalendar';
+export * from './components/DateTime/OriasDatePicker';
+export * from './components/DateTime/OriasTimePicker';
+
+// Dropdown
+export * from './components/Dropdown/OriasActionMenu';
+export * from './components/Dropdown/OriasDropDown';
+
+// Efek
+export * from './components/Efek/Click/OriasClickEffect';
+export * from './components/Efek/Cursor/OriasCursorTrail';
+export * from './components/Efek/Ketik/OriasTypingEffect';
+
+// Forms
+export * from './components/Forms/OriasInput';
+
+// Home
+export * from './components/Home/OriasHomeLayout';
+export * from './components/Home/OriasMagicWand';
+export * from './components/Home/OriasPageStage';
+
+// Icons
+export * from './components/Icons/IkonUI/OriasIcon';
+export * from './components/Icons/Astrology/OriasAstrologyIcon';
+
+// Loading
+export * from './components/Loading/OriasLoadingOverlay';
+export * from './components/Loading/OriasProgress';
+export * from './components/Loading/OriasSkeleton';
+
+// Metafisika
+export * from './components/Metafisika/OriasTarotArtwork';
+export * from './components/Metafisika/OriasTarotCard';
+export * from './components/Metafisika/OriasTzolkinArtwork';
+export * from './components/Metafisika/OriasTzolkinCard';
+
+// Modals
+export * from './components/Modals/OriasAiChatBubble';
+export * from './components/Modals/OriasAtelierPanel';
+export * from './components/Modals/OriasDrawer';
+export * from './components/Modals/OriasGuideBookModal';
+export * from './components/Modals/OriasModal';
+export * from './components/Modals/OriasPopover';
+export * from './components/Modals/OriasTooltip';
+
+// Navigations
+export * from './components/Navigations/OriasFloatingHeader';
+export * from './components/Navigations/OriasLiveSection';
+export * from './components/Navigations/OriasMobileDock';
+export * from './components/Navigations/OriasPagination';
+export * from './components/Navigations/OriasSearchBar';
+export * from './components/Navigations/OriasSideNavigation';
+export * from './components/Navigations/OriasSwitchMenu';
+
+// Notifications
+export * from './components/Notifications/OriasEmptyState';
+export * from './components/Notifications/OriasNotification';
+
+// SecurityScan
+export * from './components/SecurityScan/OriasPinPad';
+export * from './components/SecurityScan/OriasScanFrame';
+
+// Skins
+export * from './components/Skins/BorderAvatar/OriasAvatarFrame';
+export * from './components/Skins/BubbleChat/OriasChatBubbleSkin';
+export * from './components/Skins/SkinNama/OriasNameSkin';
+export * from './components/Skins/BannerProfil/OriasProfileBanner';
+export * from './components/Skins/TransisiProfil/OriasProfileEffect';
+
+// Table
+export * from './components/Table/OriasTable';
+
+// Tabs
+export * from './components/Tabs/OriasMagicTabs';
+export * from './components/Tabs/OriasTabs';
+
+// TemplatePages
+export * from './components/TemplatePages/OriasDashboardLayout';
+export * from './components/TemplatePages/OriasLoginLayout';
+export * from './components/TemplatePages/OriasLoginMascots';
+export * from './components/TemplatePages/OriasPersonalityControls';
+export * from './components/TemplatePages/OriasPersonalityTest';
+export * from './components/TemplatePages/OriasProfileLayout';
+
+// Timer
+export * from './components/Timer/OriasTimer';
+export * from './components/Timer/OriasTimerFaces';
+
+// Tipologi
+export * from './components/Tipologi/MBTI/OriasMbtiArtwork';
+
+// Undian
+export * from './components/Undian/OriasSpinner';
+export * from './components/Undian/OriasSpinnerStages';
 
 // Design Tokens, Color Contrast, Motion Physics, Chart/Calendar/Pagination/Product Math & Scroll Utilities
+export * from './tokens/aiChatUtils';
+export * from './tokens/articleCardUtils';
 export * from './tokens/astrologyIcons';
+export * from './tokens/avatarFrames';
 export * from './tokens/backgroundUtils';
 export * from './tokens/birthChartUtils';
 export * from './tokens/calendarUtils';
 export * from './tokens/chartUtils';
 export * from './tokens/clickEffectUtils';
 export * from './tokens/designTokens';
+export * from './tokens/humanDesignUtils';
 export * from './tokens/loginPortalUtils';
 export * from './tokens/paginationUtils';
 export * from './tokens/personalityTestUtils';
 export * from './tokens/productCardUtils';
+export * from './tokens/profileEcosystemUtils';
 export * from './tokens/securityScanUtils';
 export * from './tokens/sliderUtils';
 export * from './tokens/soundUtils';

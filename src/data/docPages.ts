@@ -10,6 +10,8 @@ export type DocPageId =
   | 'efek'
   | 'buttons'
   | 'cards'
+  | 'avatar-tag'
+  | 'skins'
   | 'navigation'
   | 'tabs'
   | 'dropdown'
@@ -62,8 +64,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Halaman Template',
     shortTitle: 'Template',
     description:
-      'Kumpulan template halaman & interaksi siap pakai khas Orias — Crystal Gatehouse Login (trio maskot Lumi, Noctis, Mochi) serta Input & Transisi Tes Kepribadian (`OriasPersonalityTest`) dengan 3 gaya input unik (Neraca Kristal, Kompas Astral, Ramuan Sihir) dan transisi selesai 60fps.',
-    keywords: ['template', 'halaman template', 'login', 'masuk', 'daftar', 'auth', 'autentikasi', 'maskot', 'portal', 'kunci', 'gerbang', 'mbti', 'tes kepribadian', 'personality', 'kuis', 'quiz', 'likert', 'neraca', 'kompas', 'ramuan'],
+      'Kumpulan template halaman siap pakai khas Orias — Crystal Gatehouse Login (`OriasLoginLayout`), Tes Kepribadian (`OriasPersonalityTest`), Halaman Profil Lintas Ekosistem (`OriasProfileLayout`), serta Dashboard Astral Command Deck (`OriasDashboardLayout`).',
+    keywords: ['template', 'halaman template', 'login', 'masuk', 'daftar', 'auth', 'autentikasi', 'maskot', 'portal', 'kunci', 'gerbang', 'mbti', 'tes kepribadian', 'personality', 'kuis', 'quiz', 'likert', 'neraca', 'kompas', 'ramuan', 'profil', 'profile', 'banner', 'skin', 'cover', 'bio', 'dashboard', 'analitik', 'command', 'kpi', 'akuntansi', 'habit'],
   },
   {
     id: 'colors',
@@ -125,8 +127,26 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Kartu',
     shortTitle: 'Kartu',
     description:
-      'Arsitektur kartu prisma melayang, kartu metrik KPI tabular, kartu paket SaaS, dan kartu produk e-commerce dengan kanvas upload.',
-    keywords: ['kartu', 'card', 'surface', 'permukaan', 'kpi', 'produk', 'pricing', 'prisma'],
+      'Arsitektur kartu prisma melayang, kartu metrik KPI tabular, kartu produk e-commerce, kartu artikel panjang & ensiklopedia Grimoire (`OriasArticleCard`), serta Accordion & panel lipat kristal (`OriasAccordion`).',
+    keywords: ['kartu', 'card', 'surface', 'permukaan', 'kpi', 'produk', 'pricing', 'prisma', 'artikel', 'wiki', 'ensiklopedia', 'accordion', 'collapsible', 'lipat', 'faq', 'referensi'],
+  },
+  {
+    id: 'avatar-tag',
+    group: 'Komponen',
+    title: 'Avatar, Tag & Badge',
+    shortTitle: 'Avatar & Badge',
+    description:
+      'Komponen profil OriasAvatar & OriasAvatarGroup, chip filter interaktif OriasTag, serta lencana unik OriasBadge (bentuk Awan, Kristal, Pita, Tiket, Kapsul) & OriasCounterBadge notifikasi.',
+    keywords: ['avatar', 'profil', 'profile', 'user', 'group', 'status', 'online', 'tag', 'chip', 'badge', 'awan', 'cloud', 'ribbon', 'crystal', 'ticket', 'counter', 'notifikasi', 'label', 'filter'],
+  },
+  {
+    id: 'skins',
+    group: 'Komponen',
+    title: 'Skin',
+    shortTitle: 'Skin',
+    description:
+      'Koleksi kosmetik 1 paket bergaya magis-playful Orias: 20 Border Avatar (`OriasAvatarFrame`), 20 Banner Profil (`OriasProfileBanner`), 20 Transisi Profil (`OriasProfileEffect`), 20 Skin Nama (`OriasNameSkin`), dan 20 Skin Bubble Chat (`OriasChatBubbleSkin`).',
+    keywords: ['skin', 'border avatar', 'banner', 'transisi', 'efek profil', 'skin nama', 'nama', 'bubble chat', 'chat skin', 'frame', 'bingkai', 'decoration', 'orbit', 'astrolabe', 'grimoire', 'solstice', 'eclipse', 'monarch', 'glacier', 'champion', 'vanguard', 'geode', 'sylvan', 'sakura', 'ignis', 'tide', 'volt', 'neko', 'seraph', 'nimbus', 'imp', 'arcade'],
   },
   {
     id: 'navigation',
@@ -179,8 +199,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Modal & Dialog',
     shortTitle: 'Modal',
     description:
-      'Dialog kristal melayang bergaya magis & playful (Modal Biasa, Buku Panduan 3D Grimoire), gelembung petunjuk Tooltip kristal (`OriasTooltip`), serta Panel Kustomisasi terpadu (`OriasAtelierPanel`) untuk mengganti Background & Efek Klik langsung di antarmuka.',
-    keywords: ['modal', 'dialog', 'popup', 'konfirmasi', 'ekspor', 'overlay', 'tutup', 'tooltip', 'hint', 'petunjuk', 'popover', 'grimoire', 'panel', 'kustomisasi', 'atelier', 'picker', 'suasana', 'tema'],
+      'Dialog kristal melayang bergaya magis & playful (Modal Biasa, Buku Panduan 3D Grimoire), panel geser Drawer / Bottom Sheet (`OriasDrawer`), Tooltip (`OriasTooltip`), Popover (`OriasPopover`), Panel Kustomisasi (`OriasAtelierPanel`), serta Floating AI Chat Bubble BYOK (`OriasAiChatBubble`).',
+    keywords: ['modal', 'dialog', 'drawer', 'sheet', 'side sheet', 'bottom sheet', 'panel geser', 'popup', 'konfirmasi', 'ekspor', 'overlay', 'tutup', 'tooltip', 'hint', 'petunjuk', 'popover', 'grimoire', 'panel', 'kustomisasi', 'atelier', 'picker', 'suasana', 'tema', 'ai', 'chat', 'bubble', 'floating', 'byok', 'api key', 'gemini', 'openai', 'claude', 'anthropic', 'groq', 'deepseek', 'openrouter', 'provider'],
   },
   {
     id: 'notifications',
@@ -188,8 +208,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Notifikasi',
     shortTitle: 'Notifikasi',
     description:
-      'Komponen umpan balik Toast mengambang dengan progres prisma dan Banner status 4 varian untuk komunikasi sistem yang jernih.',
-    keywords: ['notifikasi', 'toast', 'banner', 'alert', 'peringatan', 'sukses', 'info', 'status'],
+      'Komponen umpan balik Toast mengambang dengan progres prisma, Banner status 4 varian, serta Empty State berilustrasi kristal (`OriasEmptyState`) untuk kondisi data kosong, pencarian nihil, offline, atau galat.',
+    keywords: ['notifikasi', 'toast', 'banner', 'alert', 'peringatan', 'sukses', 'info', 'status', 'empty', 'empty state', 'kosong', 'offline', 'error', 'galat', 'inbox'],
   },
   {
     id: 'loading',
@@ -197,8 +217,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Loading',
     shortTitle: 'Loading',
     description:
-      'Paket loading halaman layar penuh (Astral Prism Orbit + aurora tepi) serta loading progress aksi Komet Prisma & cincin interaktif.',
-    keywords: ['loading', 'spinner', 'progress', 'muat', 'proses', 'overlay', 'aurora', 'animasi'],
+      'Paket loading halaman layar penuh (Astral Prism Orbit + aurora tepi), loading progress aksi Komet Prisma & cincin interaktif, serta placeholder shimmer Skeleton (`OriasSkeleton` & `OriasSkeletonCard`).',
+    keywords: ['loading', 'spinner', 'progress', 'skeleton', 'shimmer', 'placeholder', 'muat', 'proses', 'overlay', 'aurora', 'animasi'],
   },
   {
     id: 'charts',
@@ -206,8 +226,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Chart & Diagram',
     shortTitle: 'Chart',
     description:
-      'Komponen visualisasi data & statistik bergaya kristal 4 warna Orias: diagram area, batang, donat, sparkline, birth chart astrologi, histogram + kurva normal, box plot + outlier, scatter regresi, correlation heatmap, dan Q-Q plot normalitas.',
-    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'statistik', 'spss', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline', 'astrology', 'astrologi', 'birthchart', 'histogram', 'normal', 'boxplot', 'box plot', 'outlier', 'scatter', 'regresi', 'heatmap', 'korelasi', 'qqplot', 'qq plot', 'normalitas'],
+      'Komponen visualisasi data & statistik bergaya kristal 4 warna Orias: diagram area, batang, donat, sparkline, birth chart astrologi, bodygraph human design, histogram + kurva normal, box plot + outlier, scatter regresi, correlation heatmap, dan Q-Q plot normalitas.',
+    keywords: ['chart', 'diagram', 'grafik', 'dashboard', 'analitik', 'statistik', 'spss', 'area', 'bar', 'batang', 'donat', 'donut', 'sparkline', 'astrology', 'astrologi', 'birthchart', 'human design', 'bodygraph', 'gate', 'channel', 'center', 'generator', 'projector', 'manifestor', 'reflector', 'histogram', 'normal', 'boxplot', 'box plot', 'outlier', 'scatter', 'regresi', 'heatmap', 'korelasi', 'qqplot', 'qq plot', 'normalitas'],
   },
   {
     id: 'calendar',
@@ -282,15 +302,17 @@ export const DOC_GROUPS: ('Pengantar' | 'Template' | 'Fondasi' | 'Komponen')[] =
 ];
 
 export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
-  overview: 'grid',
-  templates: 'wand',
-  colors: 'palette-prism',
+  overview: 'home',
+  templates: 'layout-template',
+  colors: 'palette',
   typography: 'type-glyph',
-  icons: 'spark-prism',
-  backgrounds: 'layers',
-  efek: 'spark-magic',
+  icons: 'shapes',
+  backgrounds: 'wallpaper',
+  efek: 'wand',
   buttons: 'cursor-click',
-  cards: 'layers',
+  cards: 'cards-stack',
+  'avatar-tag': 'badge-user',
+  skins: 'crown',
   navigation: 'sidebar',
   tabs: 'tabs-prism',
   dropdown: 'dropdown-prism',
@@ -301,12 +323,12 @@ export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   loading: 'loader',
   charts: 'chart-bar',
   calendar: 'calendar',
-  timer: 'clock',
-  undian: 'compass',
+  timer: 'timer',
+  undian: 'lucky-wheel',
   table: 'table-grid',
   'security-scan': 'shield',
-  metafisika: 'spark-magic',
-  tipologi: 'spark-prism',
+  metafisika: 'magic-orb',
+  tipologi: 'persona-masks',
 };
 
 export function searchDocPages(query: string): DocPageMeta[] {

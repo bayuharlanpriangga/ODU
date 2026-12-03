@@ -30,7 +30,7 @@ export function BubbleBeads() {
   return (
     <div className="space-y-10" data-testid="efek-cursor-bubble-beads">
       <OriasPlaygroundCard
-        title="01. Bubble Beads (Gelembung Kristal Mengambang)"
+        title="01. Bubble Beads"
         testId="efek-cursor-bubble-beads-playground"
       >
         <div className="space-y-4">

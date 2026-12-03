@@ -6,15 +6,13 @@ import {
   OriasPlaygroundCard,
   OriasTabs,
   type OriasBackgroundIntensity,
-  type OriasBackgroundSurface,
 } from '@orias/ui';
 
 export function GravityStarWeb() {
   const [intensity, setIntensity] = useState<OriasBackgroundIntensity>('medium');
-  const [surface, setSurface] = useState<OriasBackgroundSurface>('light');
+  const [animated, setAnimated] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
 
-  const isTwilight = surface === 'twilight';
   const snippet = `import { OriasBackground } from '@bayuharlanpriangga/orias-ui';
 
 export function InteractiveHero() {
@@ -22,7 +20,7 @@ export function InteractiveHero() {
     <OriasBackground
       variant="gravity-star-web"
       intensity="${intensity}"
-      surface="${surface}"
+      animated={${animated}}
       interactive
       className="min-h-screen"
     >
@@ -38,11 +36,11 @@ export function InteractiveHero() {
           <OriasBackground
             variant="gravity-star-web"
             intensity={intensity}
-            surface={surface}
+            animated={animated}
             className="w-full h-full flex items-center justify-center p-6 cursor-pointer"
           >
             <div className="text-center space-y-4 max-w-md pointer-events-auto">
-              <h2 className={`font-display text-3xl font-bold ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
+              <h2 className="font-display text-3xl font-bold text-[#1A1429]">
                 Gravity Star Web
               </h2>
               <OriasButton
@@ -62,7 +60,8 @@ export function InteractiveHero() {
       )}
 
       <OriasPlaygroundCard
-        title="01. Gravity Star Web (Interaktif Canvas)"
+        title="01. Gravity Star Web"
+        padding="none"
         testId="bg-gravity-star-web-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -77,14 +76,14 @@ export function InteractiveHero() {
                 { id: 'vivid', label: 'Kuat' },
               ]}
             />
-            <OriasTabs<OriasBackgroundSurface>
-              ariaLabel="Permukaan background"
-              value={surface}
-              onChange={(next) => setSurface(next)}
+            <OriasTabs<'animated' | 'static'>
+              ariaLabel="Mode animasi background"
+              value={animated ? 'animated' : 'static'}
+              onChange={(next) => setAnimated(next === 'animated')}
               size="xs"
               tabs={[
-                { id: 'light', label: 'Terang' },
-                { id: 'twilight', label: 'Twilight' },
+                { id: 'animated', label: 'Beranimasi' },
+                { id: 'static', label: 'Statis' },
               ]}
             />
             <OriasButton variant="ice" size="sm" iconId="spark-prism" onClick={() => setFullscreen(true)}>
@@ -96,12 +95,12 @@ export function InteractiveHero() {
         <OriasBackground
           variant="gravity-star-web"
           intensity={intensity}
-          surface={surface}
-          className="rounded-[20px] border border-[#D4DBE6] min-h-[340px] flex items-center justify-center p-6 sm:p-10 cursor-pointer"
+          animated={animated}
+          className="min-h-[340px] flex items-center justify-center p-6 sm:p-10 cursor-pointer"
           testId="demo-bg-gravity-star-web"
         >
           <div className="text-center max-w-md space-y-3 pointer-events-none select-none">
-            <h3 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${isTwilight ? 'text-white' : 'text-[#1A1429]'}`}>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1429]">
               Jaring Gravitasi Bintang
             </h3>
           </div>

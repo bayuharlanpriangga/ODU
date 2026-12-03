@@ -1,18 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   MBTI_EMOTE_LABELS,
   MBTI_GROUP_META,
   ORIAS_MBTI_BY_CODE,
   OriasButton,
   OriasMbtiStage,
-  OriasTabs,
+  OriasModal,
   getMbtiArtworkJsxSnippet,
   type OriasMbtiCode,
-  type OriasMbtiStageSurface,
 } from '@orias/ui';
 
 export interface MbtiTypeComponentProps {
-  /** Render full interactive studio view or compact gallery card */
+  /** Render compact gallery card or interactive spotlight */
   view?: 'spotlight' | 'card';
   /** Whether this card is currently selected in the gallery */
   selected?: boolean;
@@ -20,10 +19,86 @@ export interface MbtiTypeComponentProps {
   onSelect?: (code: OriasMbtiCode) => void;
 }
 
-const SURFACE_OPTIONS: readonly { id: OriasMbtiStageSurface; label: string }[] = [
-  { id: 'light', label: 'Terang' },
-  { id: 'prism', label: 'Prisma' },
-];
+export interface MbtiSpotlightModalProps {
+  code: OriasMbtiCode | null;
+  onClose: () => void;
+}
+
+export function MbtiSpotlightModal({ code, onClose }: MbtiSpotlightModalProps) {
+  const [copied, setCopied] = useState(false);
+  const [emoteTrigger, setEmoteTrigger] = useState(0);
+
+  useEffect(() => {
+    setCopied(false);
+    setEmoteTrigger(0);
+  }, [code]);
+
+  if (!code) return null;
+
+  const char = ORIAS_MBTI_BY_CODE[code];
+  const jsxSnippet = getMbtiArtworkJsxSnippet(code, { surface: 'light' });
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(jsxSnippet);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <OriasModal
+      open={Boolean(code)}
+      onClose={onClose}
+      size="lg"
+      title={`${char.code} — ${char.titleId}`}
+      testId={`mbti-spotlight-modal-${code.toLowerCase()}`}
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-2.5 w-full">
+          <code className="text-[11px] font-mono text-[#5227CC] bg-[#F4F0FF] border border-[#DFD4FC] rounded-[9px] px-2.5 py-1.5 truncate max-w-full sm:max-w-[420px]">
+            {jsxSnippet}
+          </code>
+          <OriasButton
+            variant="ice"
+            size="sm"
+            iconId={copied ? 'check-bezel' : 'copy'}
+            onClick={handleCopy}
+          >
+            <span>{copied ? 'Tersalin!' : 'Salin JSX'}</span>
+          </OriasButton>
+        </div>
+      }
+    >
+      <div
+        data-testid={`mbti-spotlight-${code.toLowerCase()}`}
+        className="space-y-4"
+      >
+        <OriasMbtiStage
+          type={code}
+          surface="light"
+          interactive
+          height={410}
+          emoteTrigger={emoteTrigger}
+          testId={`mbti-live-vector-${code.toLowerCase()}`}
+        />
+
+        <div className="flex justify-end">
+          <OriasButton
+            variant="citrine"
+            size="sm"
+            onClick={() => {
+              setEmoteTrigger((t) => t + 1);
+            }}
+          >
+            <span>Aksi: {MBTI_EMOTE_LABELS[code]}</span>
+          </OriasButton>
+        </div>
+      </div>
+    </OriasModal>
+  );
+}
 
 export function MbtiCharacterView({
   code,
@@ -34,7 +109,6 @@ export function MbtiCharacterView({
   const char = ORIAS_MBTI_BY_CODE[code];
   const groupMeta = MBTI_GROUP_META[char.group];
 
-  const [surface, setSurface] = useState<OriasMbtiStageSurface>('light');
   const [copied, setCopied] = useState(false);
   const [emoteTrigger, setEmoteTrigger] = useState(0);
 
@@ -80,7 +154,7 @@ export function MbtiCharacterView({
     );
   }
 
-  const jsxSnippet = getMbtiArtworkJsxSnippet(code, { surface });
+  const jsxSnippet = getMbtiArtworkJsxSnippet(code, { surface: 'light' });
 
   const handleCopy = async () => {
     try {
@@ -121,25 +195,14 @@ export function MbtiCharacterView({
       {/* Live Interactive Vector Stage */}
       <OriasMbtiStage
         type={code}
-        surface={surface}
+        surface="light"
         interactive
         height={410}
         emoteTrigger={emoteTrigger}
         testId={`mbti-live-vector-${code.toLowerCase()}`}
       />
 
-      {/* Compact Official OriasTabs Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="max-w-full overflow-x-auto">
-          <OriasTabs<OriasMbtiStageSurface>
-            ariaLabel={`Mode latar panggung ${char.code}`}
-            tabs={SURFACE_OPTIONS}
-            value={surface}
-            size="xs"
-            onChange={(next) => setSurface(next)}
-          />
-        </div>
-
+      <div className="flex justify-end">
         <OriasButton
           variant="citrine"
           size="sm"

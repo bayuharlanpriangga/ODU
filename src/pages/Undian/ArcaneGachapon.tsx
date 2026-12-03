@@ -36,12 +36,13 @@ export function ArcaneGachapon() {
   return (
     <div className="space-y-10" data-testid="undian-subpage-arcane-gachapon">
       <OriasPlaygroundCard
-        title="01. Arcane Gachapon (Mesin Kapsul Sihir)"
+        title="01. Arcane Gachapon"
         testId="undian-arcane-gachapon-playground"
       >
         <OriasUndian
           variant="arcane-gachapon"
           initialEntries={ENTRIES}
+          frameless
           testId="demo-spinner-arcane-gachapon"
         />
       </OriasPlaygroundCard>

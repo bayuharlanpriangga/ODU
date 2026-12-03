@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasAtelierPanel,
-  OriasButton,
+  OriasAtelierTrigger,
   OriasPlaygroundCard,
   useOriasExperience,
 } from '@orias/ui';
@@ -28,18 +29,27 @@ export function App({ currentRoute, routeTitle }: { currentRoute: string; routeT
   },
   {
     id: 'inline-panel',
-    label: 'OriasAtelierPanel (Inline / Modal)',
-    title: 'OriasAtelierPanel — Panel Dropdown untuk Background, Efek Klik, Suara, Trail Kursor & Efek Ketik',
-    code: `import { OriasAtelierPanel } from '@bayuharlanpriangga/orias-ui';
+    label: 'OriasAtelierPanel + Trigger',
+    title: 'OriasAtelierPanel & OriasAtelierTrigger — Buka & Tutup Panel Kustomisasi',
+    code: `import { useState } from 'react';
+import { OriasAtelierPanel, OriasAtelierTrigger } from '@bayuharlanpriangga/orias-ui';
 
 export function SettingsThemeTab() {
+  const [open, setOpen] = useState(true);
+
   return (
-    <OriasAtelierPanel
-      mode="inline"
-      pageKey="settings"
-      pageLabel="Pengaturan"
-      defaultCategory="background"
-    />
+    <div className="flex flex-col items-center gap-4">
+      {open && (
+        <OriasAtelierPanel
+          mode="inline"
+          onClose={() => setOpen(false)}
+          pageKey="settings"
+          pageLabel="Pengaturan"
+          defaultCategory="background"
+        />
+      )}
+      <OriasAtelierTrigger open={open} onClick={() => setOpen((o) => !o)} />
+    </div>
   );
 }`,
   },
@@ -47,38 +57,42 @@ export function SettingsThemeTab() {
 
 export function PanelKustomisasi() {
   const exp = useOriasExperience();
+  const [inlineOpen, setInlineOpen] = useState(true);
+
+  const hasCustomActive = Boolean(
+    exp &&
+      (exp.effectiveBackground.variant !== 'none' ||
+        exp.state.clickEffect !== 'none' ||
+        exp.state.clickSound !== 'none' ||
+        exp.state.cursorTrail !== 'none' ||
+        exp.state.typingEffect !== 'none' ||
+        exp.state.typingSound !== 'none')
+  );
 
   return (
     <div className="space-y-10" data-testid="modals-subpage-panel-kustomisasi">
       <OriasPlaygroundCard
-        title="01. Orias Atelier Studio (Panel Dropdown Kustomisasi Lengkap)"
+        title="01. Panel Kustomisasi"
+        padding="lg"
         testId="modals-panel-kustomisasi-playground"
       >
-        <div className="space-y-5">
-          {exp && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#DCE6F7] bg-[#F8FAFF] px-4 py-3">
-              <div className="text-xs text-[#4A5168]">
-                <strong className="text-[#1A1429]">Panel ini terhubung live dengan seluruh web!</strong>{' '}
-                Coba pilih background dan tekan <em>Halaman Ini Saja</em> atau <em>Semua Halaman</em>, lalu pindah halaman di sidebar untuk melihat perbedaannya.
-              </div>
-              <OriasButton
-                variant="primary"
-                size="sm"
-                iconId="wand"
-                onClick={() => exp.setPanelOpen(true)}
-              >
-                <span>Buka Versi Modal Melayang</span>
-              </OriasButton>
+        <div className="flex flex-col items-center justify-center gap-5 py-2">
+          {inlineOpen && (
+            <div className="w-full max-w-[580px] orias-ai-panel-in">
+              <OriasAtelierPanel
+                mode="inline"
+                onClose={() => setInlineOpen(false)}
+                testId="demo-atelier-panel-inline"
+              />
             </div>
           )}
 
-          {/* Embedded Live Interactive OriasAtelierPanel */}
-          <div className="max-w-[580px] mx-auto">
-            <OriasAtelierPanel
-              mode="inline"
-              testId="demo-atelier-panel-inline"
-            />
-          </div>
+          <OriasAtelierTrigger
+            active={hasCustomActive}
+            open={inlineOpen}
+            onClick={() => setInlineOpen((o) => !o)}
+            testId="demo-atelier-inline-trigger"
+          />
         </div>
       </OriasPlaygroundCard>
 

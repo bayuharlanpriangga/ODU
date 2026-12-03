@@ -79,7 +79,7 @@ export function Waktu() {
     <div className="space-y-10 pb-12" data-testid="datetime-subpage-waktu">
       {/* 01. Standalone Celestial Chrono-Dial */}
       <OriasPlaygroundCard
-        title="01. Jam Dial Astrolabe Interaktif (OriasTimeDial)"
+        title="01. Jam Dial"
         testId="time-dial-playground"
         padding="lg"
         headerAction={
@@ -142,13 +142,13 @@ export function Waktu() {
 
       {/* 02. Floating OriasTimePicker + Astrology Birth Form Simulation */}
       <OriasPlaygroundCard
-        title="02. Input Pemilih Waktu (OriasTimePicker)"
+        title="02. Pemilih Waktu"
         testId="time-picker-playground"
         padding="lg"
         bodyClassName="space-y-6"
       >
         {/* Row 1: Birth Chart Date + Time Pair */}
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5 space-y-4">
+        <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-bold text-[#1A1429]">
               Pasangan Input Tanggal Lahir &amp; Jam Lahir
@@ -178,7 +178,7 @@ export function Waktu() {
         </div>
 
         {/* Row 2: 12-Hour AM/PM Mode */}
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div className="pt-5 border-t border-[#DCE4F2] grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <OriasTimePicker
             label="Jadwal Konsultasi (Format 12 Jam AM/PM)"
             value={sessionTime12}

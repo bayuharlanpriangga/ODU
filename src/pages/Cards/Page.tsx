@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
 import { Kpi } from './Kpi';
 import { Product } from './Product';
+import { Article } from './Article';
+import { Accordion } from './Accordion';
 
-type CardSubPage = 'kpi' | 'produk';
+type CardSubPage = 'kpi' | 'produk' | 'artikel' | 'accordion';
 
 const CARD_SUBPAGE_TABS: readonly { id: CardSubPage; label: string }[] = [
   { id: 'kpi', label: 'KPI' },
   { id: 'produk', label: 'Produk' },
+  { id: 'artikel', label: 'Artikel & Wiki' },
+  { id: 'accordion', label: 'Accordion' },
 ];
 
 export function CardsPage() {
@@ -39,7 +43,15 @@ export function CardsPage() {
 
       {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
-        {activeSubPage === 'kpi' ? <Kpi /> : <Product />}
+        {activeSubPage === 'kpi' ? (
+          <Kpi />
+        ) : activeSubPage === 'produk' ? (
+          <Product />
+        ) : activeSubPage === 'artikel' ? (
+          <Article />
+        ) : (
+          <Accordion />
+        )}
       </OriasTabPanel>
     </div>
   );

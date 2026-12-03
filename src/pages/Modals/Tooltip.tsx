@@ -5,24 +5,22 @@ import {
   OriasPlaygroundCard,
   OriasTooltip,
   type OriasTooltipPlacement,
-  type OriasTooltipTone,
 } from '@orias/ui';
 
 const CODE_TABS = [
   {
     id: 'tooltip-basic',
     label: 'OriasTooltip (Dasar & Arah)',
-    title: 'OriasTooltip — Petunjuk Kristal Melayang dengan Animasi Pegas & Kilau Bintang',
+    title: 'OriasTooltip — Tooltip Dasar & Pintasan Keyboard',
     code: `import { OriasButton, OriasTooltip } from '@bayuharlanpriangga/orias-ui';
 
 export function TooltipDemo() {
   return (
     <OriasTooltip
-      title="Simpan Mantra Cepat"
+      title="Simpan Pengaturan"
       content="Menyimpan konfigurasi warna & tipografi aktif ke clipboard."
       shortcut="⌘S"
       placement="top" // 'top' | 'bottom' | 'left' | 'right'
-      tone="prism"    // 'prism' | 'astral' | 'citrine' | 'ice'
     >
       <OriasButton variant="primary" iconId="spark-prism">
         Simpan Token
@@ -33,15 +31,14 @@ export function TooltipDemo() {
   },
   {
     id: 'tooltip-click',
-    label: 'Mode Klik & Variasi Warna',
-    title: 'OriasTooltip — Mode Klik untuk Perangkat Sentuh & 4 Permukaan Kristal',
+    label: 'Mode Klik',
+    title: 'OriasTooltip — Mode Klik untuk Perangkat Sentuh',
     code: `import { OriasButton, OriasTooltip } from '@bayuharlanpriangga/orias-ui';
 
 export function ClickTooltipDemo() {
   return (
     <OriasTooltip
       trigger="click"
-      tone="astral"
       placement="right"
       title="Info Enkripsi"
       content="Semua token diverifikasi secara lokal di peramban Anda."
@@ -56,123 +53,85 @@ export function ClickTooltipDemo() {
 ] as const;
 
 export function Tooltip() {
-  const [tone, setTone] = useState<OriasTooltipTone>('prism');
   const [sparkles, setSparkles] = useState(true);
 
   const placements: readonly { id: OriasTooltipPlacement; label: string; hint: string }[] = [
-    { id: 'top', label: 'Atas (Top)', hint: 'Muncul memegas lembut dari atas tombol!' },
-    { id: 'bottom', label: 'Bawah (Bottom)', hint: 'Meluncur jatuh dengan paruh kristal terarah.' },
+    { id: 'top', label: 'Atas (Top)', hint: 'Muncul lembut dari atas tombol.' },
+    { id: 'bottom', label: 'Bawah (Bottom)', hint: 'Muncul dari bawah tombol secara terarah.' },
     { id: 'left', label: 'Kiri (Left)', hint: 'Hadir dari sisi kiri tanpa menggeser tata letak.' },
-    { id: 'right', label: 'Kanan (Right)', hint: 'Cocok untuk tombol aksi di bilah navigasi kiri.' },
+    { id: 'right', label: 'Kanan (Right)', hint: 'Cocok untuk tombol aksi di navigasi samping.' },
   ];
 
   return (
     <div className="space-y-10" data-testid="modals-subpage-tooltip">
-      {/* 01. Interactive Placement & Tone Playground */}
+      {/* 01. Interactive Placement Playground */}
       <OriasPlaygroundCard
-        title="01. OriasTooltip (Gelembung Kristal Bintang Melayang)"
+        title="01. Tooltip"
+        padding="lg"
+        overflowVisible
         testId="modals-tooltip-playground"
+        headerAction={
+          <button
+            type="button"
+            onClick={() => setSparkles((s) => !s)}
+            className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              sparkles
+                ? 'bg-[#FFD426] text-[#1A1429] shadow-xs'
+                : 'bg-[#F4F6FB] text-[#545A6E]'
+            }`}
+          >
+            Kilau Bintang: {sparkles ? 'Aktif ✦' : 'Off'}
+          </button>
+        }
       >
-        <div className="space-y-6">
-          {/* Tone & Sparkles Controls */}
-          <div className="flex flex-wrap items-center gap-3 pb-4 border-b border-[#E9ECF2]">
-            <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
-                Permukaan:
-              </span>
-              {(['prism', 'astral', 'citrine', 'ice'] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setTone(t)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition-all cursor-pointer ${
-                    tone === t
-                      ? 'bg-[#5227CC] text-white shadow-xs'
-                      : 'bg-[#F4F6FB] text-[#545A6E] hover:text-[#1A1429]'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSparkles((s) => !s)}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                sparkles
-                  ? 'bg-[#FFD426] text-[#1A1429] shadow-xs'
-                  : 'bg-[#F4F6FB] text-[#545A6E]'
-              }`}
+        {/* 4-Direction Interactive Showcase Stage */}
+        <div className="py-12 flex flex-wrap items-center justify-center gap-6">
+          {placements.map((item) => (
+            <OriasTooltip
+              key={item.id}
+              placement={item.id}
+              showSparkles={sparkles}
+              title={`Posisi ${item.label}`}
+              content={item.hint}
+              testId={`demo-tooltip-${item.id}`}
             >
-              Kilau Bintang: {sparkles ? 'Aktif ✦' : 'Off'}
-            </button>
-          </div>
-
-          {/* 4-Direction Interactive Showcase Stage */}
-          <div className="rounded-[22px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFFFF] via-[#FBFBFF] to-[#F3F8FF] px-6 py-14 flex flex-wrap items-center justify-center gap-6">
-            {placements.map((item) => (
-              <OriasTooltip
-                key={item.id}
-                placement={item.id}
-                tone={tone}
-                showSparkles={sparkles}
-                title={`Posisi ${item.label}`}
-                content={item.hint}
-                testId={`demo-tooltip-${item.id}`}
-              >
-                <OriasButton variant="outline" size="md" iconId="spark-prism">
-                  <span>{item.label}</span>
-                </OriasButton>
-              </OriasTooltip>
-            ))}
-          </div>
+              <OriasButton variant="outline" size="md" iconId="spark-prism">
+                <span>{item.label}</span>
+              </OriasButton>
+            </OriasTooltip>
+          ))}
         </div>
       </OriasPlaygroundCard>
 
-      {/* 02. All 4 Iconic Tones + Rich Shortcut + Click Mode */}
+      {/* 02. Shortcut + Compact + Click Mode */}
       <OriasPlaygroundCard
-        title="02. Variasi 4 Permukaan, Pintasan Keyboard & Mode Klik"
+        title="02. Pintasan Keyboard & Mode Klik"
+        padding="lg"
+        overflowVisible
         testId="modals-tooltip-variants-playground"
       >
-        <div className="rounded-[22px] border border-[#DCE6F7] bg-white/95 px-6 py-12 flex flex-wrap items-center justify-center gap-5">
+        <div className="py-10 flex flex-wrap items-center justify-center gap-5">
           <OriasTooltip
-            tone="prism"
             title="Cari Cepat"
             shortcut="⌘K"
             content="Buka palet perintah untuk melompat ke komponen apa pun."
             testId="demo-tooltip-tone-prism"
           >
             <OriasButton variant="primary" size="md" iconId="search">
-              Prism + Shortcut
+              Hover + Shortcut
             </OriasButton>
           </OriasTooltip>
 
           <OriasTooltip
-            tone="astral"
-            title="Mode Astral"
-            shortcut="Alt+D"
-            content="Kontras tinggi bernuansa langit malam dengan bintang emas Citrine."
-            testId="demo-tooltip-tone-astral"
+            content="Tooltip ringkas tanpa judul."
+            testId="demo-tooltip-compact"
           >
             <OriasButton variant="ice" size="md" iconId="spark-magic">
-              Astral Night
+              Tooltip Ringkas
             </OriasButton>
           </OriasTooltip>
 
           <OriasTooltip
-            tone="citrine"
-            title="Tips Playful"
-            content="Tekan & tahan untuk efek energi ekstra pada tombol kristal!"
-            testId="demo-tooltip-tone-citrine"
-          >
-            <OriasButton variant="citrine" size="md" iconId="wand">
-              Citrine Gold
-            </OriasButton>
-          </OriasTooltip>
-
-          <OriasTooltip
-            tone="ice"
             trigger="click"
             placement="bottom"
             title="Trigger Klik Aktif"
@@ -180,7 +139,7 @@ export function Tooltip() {
             testId="demo-tooltip-click"
           >
             <OriasButton variant="outline" size="md" iconId="shield">
-              Klik Saya (Ice)
+              Mode Klik
             </OriasButton>
           </OriasTooltip>
         </div>

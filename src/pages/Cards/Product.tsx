@@ -3,11 +3,8 @@ import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasPlaygroundCard,
   OriasProductCard,
-  OriasTabs,
   type OriasProductSwatch,
 } from '@orias/ui';
-
-type SurfaceBackdrop = 'silver' | 'ice' | 'ink';
 
 interface PlaygroundProductSlot {
   id: string;
@@ -145,7 +142,6 @@ export function ProductCanvasPreview() {
 ] as const;
 
 export function Product() {
-  const [backdrop, setBackdrop] = useState<SurfaceBackdrop>('silver');
   const [uploadedPhotos, setUploadedPhotos] = useState<Record<string, string | null>>({});
   const [cartCount, setCartCount] = useState<number>(0);
 
@@ -166,23 +162,9 @@ export function Product() {
   return (
     <div className="space-y-10" data-testid="cards-subpage-product">
       <OriasPlaygroundCard
-        title="01. Kartu Produk E-Commerce — Kanvas Uji Foto"
-        stageTone={backdrop}
+        title="01. Kartu Produk"
         padding="lg"
         testId="cards-product-playground"
-        headerAction={
-          <OriasTabs
-            ariaLabel="Uji latar permukaan kartu produk"
-            value={backdrop}
-            onChange={(next) => setBackdrop(next)}
-            size="xs"
-            tabs={[
-              { id: 'silver', label: 'Kanvas Perak' },
-              { id: 'ice', label: 'Embun Biru Ice' },
-              { id: 'ink', label: 'Tinta Ungu' },
-            ]}
-          />
-        }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>

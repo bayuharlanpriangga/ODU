@@ -36,11 +36,11 @@ export function Donut() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-donut">
       <OriasPlaygroundCard
-        title="01. Diagram Donat Distribusi"
+        title="01. Diagram Donat"
         testId="charts-donut-playground"
         padding="lg"
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-6 max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <OriasDonutChart
             slices={DONUT_SLICES}
             centerLabel="Total Sesi"

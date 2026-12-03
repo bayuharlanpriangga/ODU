@@ -39,7 +39,7 @@ export function SparkleCaret() {
   return (
     <div className="space-y-10" data-testid="efek-ketik-sparkle-caret">
       <OriasPlaygroundCard
-        title="01. Sparkle Caret (Percikan Bintang di Posisi Kursor Ketik)"
+        title="01. Sparkle Caret"
         testId="efek-ketik-sparkle-caret-playground"
       >
         <div className="space-y-4">
@@ -91,7 +91,7 @@ export function SparkleCaret() {
             variant="sparkle-caret"
             sound={sound}
             onKeystroke={() => setKeys((k) => k + 1)}
-            className="rounded-[22px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFFFF] via-[#FAF8FF] to-[#EFF7FF] p-5 space-y-4"
+            className="space-y-4"
             testId="demo-typing-sparkle-caret"
           >
             <div className="space-y-1.5">

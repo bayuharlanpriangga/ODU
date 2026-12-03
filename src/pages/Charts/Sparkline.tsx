@@ -81,11 +81,11 @@ export function Sparkline() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-sparkline">
       <OriasPlaygroundCard
-        title="01. Sparkline Metrik Dashboard"
+        title="01. Sparkline"
         testId="charts-sparkline-playground"
         padding="lg"
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] px-6 py-2 divide-y divide-[#E9ECF2] max-w-2xl mx-auto">
+        <div className="divide-y divide-[#DCE4F2] max-w-2xl mx-auto">
           {KPI_SPARKLINES.map((item) => (
             <div
               key={item.id}

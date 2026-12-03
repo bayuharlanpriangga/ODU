@@ -226,7 +226,7 @@ export function BukuPanduan() {
   return (
     <div className="space-y-10 pb-12" data-testid="modals-subpage-guidebook">
       <OriasPlaygroundCard
-        title="01. Modal Buku Panduan Magis (Grimoire)"
+        title="01. Buku Panduan"
         testId="modals-guidebook-playground"
         padding="lg"
         headerAction={
@@ -254,7 +254,7 @@ export function BukuPanduan() {
         }
       >
         {/* Interactive Grimoire Launch Deck */}
-        <div className="rounded-[18px] bg-white/95 border border-[#D4DBE6] p-6 shadow-[0_14px_30px_-18px_rgba(82,39,204,0.24)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Miniature Decorative Grimoire Cover */}
           <div className="lg:col-span-5 flex justify-center">
             <button

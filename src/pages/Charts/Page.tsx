@@ -5,6 +5,7 @@ import { Batang } from './Batang';
 import { Donut } from './Donut';
 import { Sparkline } from './Sparkline';
 import { Astrology } from './Astrology';
+import { HumanDesign } from './HumanDesign';
 import { Histogram } from './Histogram';
 import { BoxPlot } from './BoxPlot';
 import { Scatter } from './Scatter';
@@ -17,6 +18,7 @@ type ChartSubPage =
   | 'donut'
   | 'sparkline'
   | 'astrology'
+  | 'human-design'
   | 'histogram'
   | 'boxplot'
   | 'scatter'
@@ -29,6 +31,7 @@ const CHART_SUBPAGE_TABS: readonly { id: ChartSubPage; label: string }[] = [
   { id: 'donut', label: 'Donut' },
   { id: 'sparkline', label: 'Sparkline' },
   { id: 'astrology', label: 'Astrology' },
+  { id: 'human-design', label: 'Human Design' },
   { id: 'histogram', label: 'Histogram' },
   { id: 'boxplot', label: 'Box Plot' },
   { id: 'scatter', label: 'Scatter' },
@@ -52,6 +55,8 @@ export function ChartsPage() {
         return <Sparkline />;
       case 'astrology':
         return <Astrology />;
+      case 'human-design':
+        return <HumanDesign />;
       case 'histogram':
         return <Histogram />;
       case 'boxplot':

@@ -33,7 +33,7 @@ export function LilinSihir() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-candle">
       <OriasPlaygroundCard
-        title="01. Lilin Sihir (Arcane Melting Candle)"
+        title="01. Lilin Sihir"
         testId="timer-candle-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -56,6 +56,7 @@ export function LilinSihir() {
             initialDurationSeconds={15 * 60}
             size={size}
             title="Ritual Tenang Sebelum Tidur"
+            frameless
             testId="demo-timer-candle"
           />
         </div>

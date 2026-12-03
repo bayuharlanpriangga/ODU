@@ -3,6 +3,7 @@ import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasAnimatedIcon,
   OriasButton,
+  OriasFloatingHeader,
   OriasPlaygroundCard,
   useIconBursts,
 } from '@orias/ui';
@@ -49,22 +50,29 @@ const glide = calculateVerticalCometGlide(prevRect, nextRect);
   },
   {
     id: 'desktop',
-    label: 'Navigasi Desktop',
-    title: 'DocsShell.tsx — Adaptive Context Bar + Progres Gradien',
-    code: `<header className="sticky top-0 h-16 bg-[#F4F5F8]/95 border-b border-[#D4DBE6] relative flex items-center justify-between px-6">
-  <nav aria-label="Switch Navigation" className="flex items-center gap-2">
-    <button className="orias-dropdown-trigger px-3 py-1.5 text-xs font-bold">
-      Navigasi ▾
-    </button>
-    <button className="orias-dropdown-trigger px-3 py-1.5 text-xs font-semibold">
-      01. Navigasi Desktop ▾
-    </button>
-  </nav>
-  <div
-    className="absolute inset-x-0 bottom-0 h-[2.5px] origin-left"
-    style={{ background: "var(--orias-scrollbar-gradient-x)", transform: "scaleX(0.64)" }}
-  />
-</header>`,
+    label: 'OriasFloatingHeader',
+    title: 'OriasFloatingHeader — Header Melayang Tanpa Pembatas + Grimoire 3D',
+    code: `import { OriasFloatingHeader } from '@bayuharlanpriangga/orias-ui';
+
+export function AppHeader({ scrollProgress }: { scrollProgress: number }) {
+  return (
+    <OriasFloatingHeader
+      position="fixed"       // 'absolute' | 'fixed' | 'sticky'
+      scrollProgress={scrollProgress} // opsional: pakai showGrimoireProgress utk auto window scroll
+      onGrimoireClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      left={
+        <>
+          <button className="orias-dropdown-trigger px-3 py-1.5 text-xs font-bold">
+            Navigasi ▾
+          </button>
+          <button className="orias-dropdown-trigger px-3 py-1.5 text-xs font-semibold">
+            01. Navigasi Desktop ▾
+          </button>
+        </>
+      }
+    />
+  );
+}`,
   },
 ] as const;
 
@@ -92,7 +100,7 @@ export function Desktop() {
   return (
     <div className="space-y-10" data-testid="navigations-subpage-desktop">
       <OriasPlaygroundCard
-        title="01. Navigasi Desktop — Sidebar Komet & Bilah Konteks"
+        title="01. Navigasi Desktop"
         testId="nav-desktop-section"
         padding="md"
         headerAction={
@@ -170,42 +178,32 @@ export function Desktop() {
             })}
           </aside>
 
-          {/* Desktop Header + Content Area */}
-          <div className="flex-1 min-w-0 flex flex-col bg-[#F4F5F8]/60">
-            <div className="relative h-14 px-5 bg-white/95 border-b border-[#E2E8F2] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="orias-dropdown-trigger px-3 py-1.5 rounded-[11px] text-xs font-bold text-[#1A1429] inline-flex items-center gap-1.5 truncate">
-                  <OriasAnimatedIcon
-                    iconId={activeDesktopMeta.iconId}
-                    size={14}
-                    variant="duotone-purple"
-                    compact
-                  />
-                  <span className="truncate">{activeDesktopMeta.label}</span>
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[11px] bg-[#F4F7FF] border border-[#D4E3FA] text-[11px] font-semibold text-[#0A549E]">
-                  <span>Bagian Aktif</span>
-                  <span className="font-mono text-[10px]">64%</span>
-                </span>
-              </div>
+          {/* Desktop Floating Header + Content Area (Borderless) */}
+          <div className="relative flex-1 min-w-0 flex flex-col bg-[#F4F5F8]/60">
+            <OriasFloatingHeader
+              position="absolute"
+              scrollProgress={0.64}
+              className="!px-4"
+              testId="desktop-demo-floating-header"
+              left={
+                <>
+                  <span className="orias-dropdown-trigger px-3 py-1.5 rounded-[11px] text-xs font-bold text-[#1A1429] inline-flex items-center gap-1.5 truncate">
+                    <OriasAnimatedIcon
+                      iconId={activeDesktopMeta.iconId}
+                      size={14}
+                      variant="duotone-purple"
+                      compact
+                    />
+                    <span className="truncate">{activeDesktopMeta.label}</span>
+                  </span>
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[11px] bg-white/95 border border-[#D4E3FA] text-[11px] font-semibold text-[#0A549E] shadow-xs">
+                    <span>Bagian Aktif</span>
+                  </span>
+                </>
+              }
+            />
 
-              <span className="px-3 py-1.5 rounded-[10px] bg-[#5227CC] text-white text-[11px] font-semibold shadow-[0_2px_0_#31128A] shrink-0">
-                Ekspor Token
-              </span>
-
-              {/* Gradient reading progress line */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2.5px] bg-[#E9ECF2]"
-              >
-                <div
-                  className="h-full w-[64%]"
-                  style={{ background: 'var(--orias-scrollbar-gradient-x)' }}
-                />
-              </div>
-            </div>
-
-            <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div className="p-5 pt-18 flex-1 flex flex-col justify-between gap-4">
               <div className="rounded-[14px] bg-white border border-[#D4DBE6] p-4 space-y-1">
                 <p className="font-mono text-[10px] font-semibold text-[#5227CC]">
                   HALAMAN AKTIF DESKTOP
@@ -223,7 +221,7 @@ export function Desktop() {
                   </strong>
                 </span>
                 <span className="px-2.5 py-1 rounded-[9px] bg-white border border-[#D4DBE6]">
-                  Highlight: <strong className="text-[#5227CC]">Komet Vertikal + Bintang</strong>
+                  Header: <strong className="text-[#5227CC]">OriasFloatingHeader</strong>
                 </span>
               </div>
             </div>

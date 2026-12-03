@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
 import { Toast } from './Toast';
 import { Banner } from './Banner';
+import { EmptyState } from './EmptyState';
 
-type NotificationSubPage = 'toast' | 'banner';
+type NotificationSubPage = 'toast' | 'banner' | 'empty-state';
 
 const NOTIFICATION_SUBPAGE_TABS: readonly { id: NotificationSubPage; label: string }[] = [
   { id: 'toast', label: 'Toast' },
   { id: 'banner', label: 'Banner' },
+  { id: 'empty-state', label: 'Empty State' },
 ];
 
 export function NotificationsPage() {
@@ -39,7 +41,13 @@ export function NotificationsPage() {
 
       {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
-        {activeSubPage === 'toast' ? <Toast /> : <Banner />}
+        {activeSubPage === 'toast' ? (
+          <Toast />
+        ) : activeSubPage === 'banner' ? (
+          <Banner />
+        ) : (
+          <EmptyState />
+        )}
       </OriasTabPanel>
     </div>
   );

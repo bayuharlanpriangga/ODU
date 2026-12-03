@@ -158,7 +158,7 @@ export function Aksi() {
     <div className="space-y-10 pb-12" data-testid="loading-subpage-aksi">
       {/* 01. Interactive Action Progress Playground */}
       <OriasPlaygroundCard
-        title="01. Ruang Uji Loading Progress Aksi (Komet Prisma)"
+        title="01. Loading Aksi"
         testId="loading-aksi-playground"
         padding="lg"
         headerAction={
@@ -224,7 +224,7 @@ export function Aksi() {
           </div>
         }
       >
-        <div className="rounded-[16px] bg-white/95 border border-[#D4DBE6] p-6 shadow-[0_8px_24px_-16px_rgba(82,39,204,0.2)] flex flex-col md:flex-row items-center gap-6">
+        <div className="flex flex-col md:flex-row items-center gap-6">
           <OriasProgressRing
             value={progress}
             indeterminate={isIndeterminate}
@@ -250,59 +250,28 @@ export function Aksi() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* 02. Color Tones & Size Scales */}
+      {/* 02. Size Scales */}
       <OriasPlaygroundCard
-        title="02. Varian Warna & Ukuran Progress Aksi"
+        title="02. Ukuran Progress"
         testId="loading-aksi-variants"
         padding="lg"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* 4 Color Tones */}
-          <div className="lg:col-span-7 rounded-[16px] bg-white/95 border border-[#D4DBE6] p-5 space-y-5">
-            <p className="text-xs font-bold text-[#1A1429]">Varian Palet Warna</p>
-            <OriasProgress
-              value={82}
-              label="Prisma 4 Warna (Default)"
-              tone="prism"
-              size="md"
-              testId="progress-tone-prism"
-            />
-            <OriasProgress
-              value={66}
-              label="Ungu Royal (Aksi Utama)"
-              tone="royal"
-              size="md"
-              testId="progress-tone-royal"
-            />
-            <OriasProgress
-              value={48}
-              label="Biru Ice (Sinkronisasi Data)"
-              tone="ice"
-              size="md"
-              testId="progress-tone-ice"
-            />
-            <OriasProgress
-              value={100}
-              label="Kuning Cerah (Tuntas 100%)"
-              tone="citrine"
-              size="md"
-              testId="progress-tone-citrine"
-            />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Bar Sizes */}
+          <div className="lg:col-span-7 space-y-5">
+            <p className="text-xs font-bold text-[#1A1429]">Ukuran Progress Bar (sm · md · lg)</p>
+            <OriasProgress value={42} label="Kecil (sm)" size="sm" testId="progress-size-sm" />
+            <OriasProgress value={68} label="Sedang (md)" size="md" testId="progress-size-md" />
+            <OriasProgress value={90} label="Besar (lg)" size="lg" testId="progress-size-lg" />
           </div>
 
-          {/* Sizes & Ring Showcase */}
-          <div className="lg:col-span-5 rounded-[16px] bg-white/95 border border-[#D4DBE6] p-5 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <p className="text-xs font-bold text-[#1A1429]">Ukuran Lintasan (sm · md · lg)</p>
-              <OriasProgress value={42} label="Kecil (sm)" size="sm" tone="ice" />
-              <OriasProgress value={68} label="Sedang (md)" size="md" tone="prism" />
-              <OriasProgress value={90} label="Besar (lg)" size="lg" tone="prism" />
-            </div>
-
-            <div className="pt-4 border-t border-[#E9ECF2] flex items-center justify-around gap-3">
-              <OriasProgressRing value={38} size={78} strokeWidth={6} tone="ice" label="Unduh" />
-              <OriasProgressRing value={76} size={78} strokeWidth={6} tone="prism" label="Ekspor" />
-              <OriasProgressRing value={100} size={78} strokeWidth={6} tone="citrine" label="Siap" />
+          {/* Ring Sizes */}
+          <div className="lg:col-span-5 space-y-4">
+            <p className="text-xs font-bold text-[#1A1429]">Progress Ring</p>
+            <div className="flex items-center justify-around gap-3">
+              <OriasProgressRing value={38} size={72} strokeWidth={6} label="Unduh" />
+              <OriasProgressRing value={76} size={84} strokeWidth={7} label="Ekspor" />
+              <OriasProgressRing value={100} size={96} strokeWidth={8} label="Siap" />
             </div>
           </div>
         </div>
@@ -311,7 +280,7 @@ export function Aksi() {
       {/* 03. CodeBlock */}
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-[#1A1429]">
-          03. Spesifikasi Kode Loading Aksi
+          Spesifikasi Kode Loading Aksi
         </h2>
         <CodeBlock tabs={AKSI_CODE_TABS} />
       </section>

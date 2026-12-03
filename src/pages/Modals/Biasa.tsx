@@ -131,7 +131,7 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
     <div className="space-y-10 pb-12" data-testid="modals-subpage-biasa">
       {/* 01. Interactive Dialog & Modal Triggers */}
       <OriasPlaygroundCard
-        title="01. Variasi Dialog & Modal Interaktif"
+        title="01. Modal"
         testId="modals-biasa-playground"
         padding="lg"
       >
@@ -223,7 +223,7 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
       {/* CodeBlock */}
       <section className="space-y-3">
         <h2 className="font-display text-lg font-bold text-[#1A1429]">
-          02. Spesifikasi Kode Modal Biasa
+          Spesifikasi Kode Modal
         </h2>
         <CodeBlock tabs={MODAL_CODE_TABS} />
       </section>

@@ -64,7 +64,7 @@ export function BoxPlot() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-boxplot">
       <OriasPlaygroundCard
-        title="01. Box Plot Lentera Kuartil & Bintang Outlier"
+        title="01. Box Plot"
         testId="charts-boxplot-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -87,7 +87,7 @@ export function BoxPlot() {
           </div>
         }
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+        <div>
           <OriasBoxPlotChart
             groups={BOXPLOT_GROUPS}
             showRawPoints={showRawPoints}

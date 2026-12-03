@@ -37,7 +37,7 @@ export function CometTyping() {
   return (
     <div className="space-y-10" data-testid="efek-ketik-comet-typing">
       <OriasPlaygroundCard
-        title="01. Comet Typing (Komet Mikro Tiap Karakter)"
+        title="01. Comet Typing"
         testId="efek-ketik-comet-typing-playground"
       >
         <div className="space-y-4">
@@ -89,7 +89,7 @@ export function CometTyping() {
             variant="comet-typing"
             sound={sound}
             onKeystroke={() => setKeys((k) => k + 1)}
-            className="rounded-[22px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFDF2] via-[#FFFFFF] to-[#F3F5FF] p-6 space-y-3"
+            className="space-y-3"
             testId="demo-typing-comet-typing"
           >
             <label className="block font-display text-xs font-bold text-[#1A1429]">

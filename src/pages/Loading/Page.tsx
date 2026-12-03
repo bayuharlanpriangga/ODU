@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
 import { Halaman } from './Halaman';
 import { Aksi } from './Aksi';
+import { Skeleton } from './Skeleton';
 
-type LoadingSubPage = 'halaman' | 'aksi';
+type LoadingSubPage = 'halaman' | 'aksi' | 'skeleton';
 
 const LOADING_SUBPAGE_TABS: readonly { id: LoadingSubPage; label: string }[] = [
   { id: 'halaman', label: 'Halaman' },
   { id: 'aksi', label: 'Aksi' },
+  { id: 'skeleton', label: 'Skeleton' },
 ];
 
 export function LoadingPage() {
@@ -39,7 +41,13 @@ export function LoadingPage() {
 
       {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
-        {activeSubPage === 'halaman' ? <Halaman /> : <Aksi />}
+        {activeSubPage === 'halaman' ? (
+          <Halaman />
+        ) : activeSubPage === 'aksi' ? (
+          <Aksi />
+        ) : (
+          <Skeleton />
+        )}
       </OriasTabPanel>
     </div>
   );

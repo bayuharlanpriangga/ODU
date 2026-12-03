@@ -30,7 +30,7 @@ export function ArcaneRunesTrail() {
   return (
     <div className="space-y-10" data-testid="efek-cursor-arcane-runes-trail">
       <OriasPlaygroundCard
-        title="01. Arcane Runes Trail (Jejak Simbol Rune Melayang)"
+        title="01. Arcane Runes Trail"
         testId="efek-cursor-arcane-runes-trail-playground"
       >
         <div className="space-y-4">

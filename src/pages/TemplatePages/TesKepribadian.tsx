@@ -64,7 +64,7 @@ export function TesKepribadian() {
       data-testid="template-subpage-tes-kepribadian"
     >
       <OriasPlaygroundCard
-        title="01. Gaya Input Tes Kepribadian (OriasPersonalityTest)"
+        title="01. Tes Kepribadian"
         testId="template-tes-kepribadian-playground"
       >
         <div className="space-y-4">
@@ -80,6 +80,7 @@ export function TesKepribadian() {
           <OriasPersonalityTest
             allowStyleSwitch
             autoAdvance
+            frameless
             onComplete={(res) => setLastCompletedCode(res.typeCode)}
             testId="demo-personality-test"
           />
@@ -87,10 +88,10 @@ export function TesKepribadian() {
       </OriasPlaygroundCard>
 
       <OriasPlaygroundCard
-        title="02. Transisi Saat Tes Selesai (OriasSoulRevealTransition)"
+        title="02. Transisi Hasil"
         testId="template-tes-kepribadian-transition-playground"
       >
-        <div className="rounded-[24px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFFFF] via-[#FAF8FF] to-[#F1F7FF] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[260px]">
+        <div className="py-6 flex flex-col items-center justify-center min-h-[260px]">
           {previewingTransition ? (
             <OriasSoulRevealTransition
               durationMs={2250}

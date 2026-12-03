@@ -53,7 +53,7 @@ export function Batang() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-batang">
       <OriasPlaygroundCard
-        title="01. Diagram Batang Kristal (Grup & Tumpuk)"
+        title="01. Diagram Batang"
         testId="charts-bar-playground"
         headerAction={
           <OriasTabs<'grouped' | 'stacked'>
@@ -68,17 +68,15 @@ export function Batang() {
           />
         }
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
-          <OriasBarChart
-            key={barMode}
-            mode={barMode}
-            labels={BAR_LABELS}
-            series={BAR_SERIES}
-            valueSuffix="rb"
-            ariaLabel="Perbandingan trafik kanal per kuartal"
-            testId="demo-bar-chart"
-          />
-        </div>
+        <OriasBarChart
+          key={barMode}
+          mode={barMode}
+          labels={BAR_LABELS}
+          series={BAR_SERIES}
+          valueSuffix="rb"
+          ariaLabel="Perbandingan trafik kanal per kuartal"
+          testId="demo-bar-chart"
+        />
       </OriasPlaygroundCard>
 
       <section className="space-y-3">

@@ -210,7 +210,8 @@ export const ORIAS_TYPING_EFFECT_CATALOG: readonly OriasTypingEffectMeta[] = [
 
 export interface OriasBackgroundSetting {
   variant: OriasBackgroundStyle | 'none';
-  surface: OriasBackgroundSurface;
+  /** @deprecated Surface mode customization is removed; kept optional for legacy compatibility */
+  surface?: OriasBackgroundSurface;
   intensity: OriasBackgroundIntensity;
   animated: boolean;
 }
@@ -230,7 +231,6 @@ export interface OriasExperienceState {
 
 export const DEFAULT_ORIAS_BACKGROUND_SETTING: OriasBackgroundSetting = {
   variant: 'none',
-  surface: 'light',
   intensity: 'medium',
   animated: true,
 };

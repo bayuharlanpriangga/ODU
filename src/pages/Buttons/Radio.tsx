@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
-import { OriasPlaygroundCard, OriasRadioGroup, OriasTabs } from '@orias/ui';
-
-type SurfaceBackdrop = 'silver' | 'ice' | 'ink';
+import { OriasPlaygroundCard, OriasRadioGroup } from '@orias/ui';
 type RegionChoice = 'id' | 'sg' | 'eu';
 type SpeedChoice = 'standar' | 'cepat' | 'hemat' | 'arsip';
 
@@ -80,34 +78,19 @@ export function ExampleRadio() {
 ] as const;
 
 export function Radio() {
-  const [backdrop, setBackdrop] = useState<SurfaceBackdrop>('silver');
   const [region, setRegion] = useState<RegionChoice>('id');
   const [speed, setSpeed] = useState<SpeedChoice>('standar');
   const [clickCount, setClickCount] = useState(0);
 
-  const labelToneClass = backdrop === 'ink' ? 'text-[#D4DBE6]' : 'text-[#545A6E]';
-  const dividerToneClass = backdrop === 'ink' ? 'border-white/15' : 'border-[#D4DBE6]/80';
+  const labelToneClass = 'text-[#545A6E]';
+  const dividerToneClass = 'border-[#D4DBE6]/80';
 
   return (
     <div className="space-y-10" data-testid="buttons-subpage-radio">
       <OriasPlaygroundCard
-        title="01. Ruang Uji Tombol Radio Kristal"
-        stageTone={backdrop}
+        title="01. Radio"
         padding="lg"
         testId="buttons-radio-playground"
-        headerAction={
-          <OriasTabs
-            ariaLabel="Uji latar permukaan tombol radio"
-            value={backdrop}
-            onChange={(next) => setBackdrop(next)}
-            size="xs"
-            tabs={[
-              { id: 'silver', label: 'Kanvas Perak' },
-              { id: 'ice', label: 'Embun Biru Ice' },
-              { id: 'ink', label: 'Tinta Ungu' },
-            ]}
-          />
-        }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>

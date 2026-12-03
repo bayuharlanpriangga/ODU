@@ -42,13 +42,14 @@ export function MysticCardDraw() {
   return (
     <div className="space-y-10" data-testid="undian-subpage-mystic-card-draw">
       <OriasPlaygroundCard
-        title="01. Mystic Card Draw (Ritual Tarot & Gacha 1–5 Kartu)"
+        title="01. Mystic Card Draw"
         testId="undian-mystic-card-draw-playground"
       >
         <OriasUndian
           variant="mystic-card-draw"
           drawCount={3}
           initialEntries={ENTRIES}
+          frameless
           testId="demo-spinner-mystic-card-draw"
         />
       </OriasPlaygroundCard>

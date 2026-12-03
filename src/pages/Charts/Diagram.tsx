@@ -119,7 +119,7 @@ export function Diagram() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-diagram">
       <OriasPlaygroundCard
-        title="01. Diagram Area & Garis Prisma"
+        title="01. Diagram Area & Garis"
         testId="charts-area-playground"
         headerAction={
           <>
@@ -168,7 +168,7 @@ export function Diagram() {
           </div>
         </div>
 
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+        <div>
           <OriasAreaChart
             key={`${range}-${areaState}`}
             labels={areaState === 'empty' ? [] : currentArea.labels}

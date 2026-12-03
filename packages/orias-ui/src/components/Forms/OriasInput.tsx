@@ -1,0 +1,155 @@
+import {
+  useId,
+  type InputHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from 'react';
+
+export interface OriasInputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  helperText?: string;
+  error?: string;
+  containerClassName?: string;
+}
+
+export interface OriasTextareaProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string;
+  helperText?: string;
+  error?: string;
+  containerClassName?: string;
+}
+
+function InputFocusStar({ size = 12 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M8 0.6L9.95 6.05L15.4 8L9.95 9.95L8 15.4L6.05 9.95L0.6 8L6.05 6.05L8 0.6Z"
+        fill="#FFD426"
+        stroke="#E5B800"
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * OriasInput — Reusable Magical Crystal Text Input
+ * Features 4-color gradient focus frame, popping Citrine corner star,
+ * optional label, helper text, and accessible inline error state.
+ */
+export function OriasInput({
+  id,
+  label,
+  helperText,
+  error,
+  containerClassName = '',
+  className = '',
+  ...rest
+}: OriasInputProps) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  const descId = error || helperText ? `${inputId}-desc` : undefined;
+
+  return (
+    <div className={`space-y-1.5 ${containerClassName}`}>
+      {label && (
+        <label
+          htmlFor={inputId}
+          className="block text-xs font-semibold text-[#1A1429]"
+        >
+          {label}
+        </label>
+      )}
+
+      <div className="orias-input-wrap relative">
+        <input
+          id={inputId}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={descId}
+          className={`orias-input-prism w-full h-11 px-3.5 text-sm text-[#1A1429] placeholder:text-[#8A94AC] ${
+            error ? 'border-[#FB7185] focus:border-[#E11D48]' : ''
+          } ${className}`}
+          {...rest}
+        />
+        <span
+          aria-hidden="true"
+          className="orias-input-focus-star pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.5)]"
+        >
+          <InputFocusStar size={12} />
+        </span>
+      </div>
+
+      {error ? (
+        <p id={descId} role="alert" className="text-[11px] font-medium text-[#BE123C]">
+          {error}
+        </p>
+      ) : helperText ? (
+        <p id={descId} className="text-[11px] text-[#545A6E]">
+          {helperText}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * OriasTextarea — Reusable Magical Crystal Multi-Line Text Input
+ * Shares the exact 4-color Orias Prism focus frame and popping Citrine corner star with OriasInput.
+ */
+export function OriasTextarea({
+  id,
+  label,
+  helperText,
+  error,
+  containerClassName = '',
+  className = '',
+  rows = 3,
+  ...rest
+}: OriasTextareaProps) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  const descId = error || helperText ? `${inputId}-desc` : undefined;
+
+  return (
+    <div className={`space-y-1.5 ${containerClassName}`}>
+      {label && (
+        <label
+          htmlFor={inputId}
+          className="block text-xs font-semibold text-[#1A1429]"
+        >
+          {label}
+        </label>
+      )}
+
+      <div className="orias-input-wrap relative">
+        <textarea
+          id={inputId}
+          rows={rows}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={descId}
+          className={`orias-input-prism w-full px-3.5 py-2.5 text-sm text-[#1A1429] placeholder:text-[#8A94AC] resize-none ${
+            error ? 'border-[#FB7185] focus:border-[#E11D48]' : ''
+          } ${className}`}
+          {...rest}
+        />
+        <span
+          aria-hidden="true"
+          className="orias-input-focus-star pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.5)]"
+        >
+          <InputFocusStar size={12} />
+        </span>
+      </div>
+
+      {error ? (
+        <p id={descId} role="alert" className="text-[11px] font-medium text-[#BE123C]">
+          {error}
+        </p>
+      ) : helperText ? (
+        <p id={descId} className="text-[11px] text-[#545A6E]">
+          {helperText}
+        </p>
+      ) : null}
+    </div>
+  );
+}

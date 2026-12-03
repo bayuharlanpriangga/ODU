@@ -40,7 +40,7 @@ export function ArcaneRune() {
   return (
     <div className="space-y-10" data-testid="efek-click-arcane-rune">
       <OriasPlaygroundCard
-        title="01. Arcane Rune (Segel Rune Sihir)"
+        title="01. Arcane Rune"
         testId="efek-click-arcane-rune-playground"
       >
         <div className="space-y-4">

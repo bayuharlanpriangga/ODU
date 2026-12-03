@@ -32,7 +32,7 @@ export function TabungRamuan() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-potion">
       <OriasPlaygroundCard
-        title="01. Tabung Ramuan Cair (Alchemist Potion Vial)"
+        title="01. Tabung Ramuan"
         testId="timer-potion-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -54,6 +54,7 @@ export function TabungRamuan() {
             initialMode="pomodoro"
             size={size}
             title="Ramuan Fokus Alkemis"
+            frameless
             testId="demo-timer-potion"
           />
         </div>

@@ -33,7 +33,7 @@ export function IrisanWaktu() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-wedge">
       <OriasPlaygroundCard
-        title="01. Irisan Waktu (Astral Time Timer)"
+        title="01. Irisan Waktu"
         testId="timer-wedge-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -56,6 +56,7 @@ export function IrisanWaktu() {
             initialDurationSeconds={25 * 60}
             size={size}
             title="Time-Blocking Sprint"
+            frameless
             testId="demo-timer-wedge"
           />
         </div>

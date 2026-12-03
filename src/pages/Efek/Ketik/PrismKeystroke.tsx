@@ -37,7 +37,7 @@ export function PrismKeystroke() {
   return (
     <div className="space-y-10" data-testid="efek-ketik-prism-keystroke">
       <OriasPlaygroundCard
-        title="01. Prism Keystroke (Gelombang Riak Prisma Ketik)"
+        title="01. Prism Keystroke"
         testId="efek-ketik-prism-keystroke-playground"
       >
         <div className="space-y-4">
@@ -89,7 +89,7 @@ export function PrismKeystroke() {
             variant="prism-keystroke"
             sound={sound}
             onKeystroke={() => setKeys((k) => k + 1)}
-            className="rounded-[22px] border border-[#DCE6F7] bg-gradient-to-br from-[#F2FAFF] via-[#FFFFFF] to-[#F5F2FF] p-6 space-y-3"
+            className="space-y-3"
             testId="demo-typing-prism-keystroke"
           >
             <label className="block font-display text-xs font-bold text-[#1A1429]">

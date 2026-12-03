@@ -78,7 +78,7 @@ export function Tahapan() {
   return (
     <div className="space-y-10" data-testid="navigations-subpage-tahapan">
       <OriasPlaygroundCard
-        title="01. Tahapan Alur Kerja (Stepper)"
+        title="01. Tahapan"
         testId="nav-stepper-playground"
         padding="lg"
         headerAction={

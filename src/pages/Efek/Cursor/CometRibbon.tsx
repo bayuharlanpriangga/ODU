@@ -30,7 +30,7 @@ export function CometRibbon() {
   return (
     <div className="space-y-10" data-testid="efek-cursor-comet-ribbon">
       <OriasPlaygroundCard
-        title="01. Comet Ribbon (Pita Ekor Komet 4 Warna)"
+        title="01. Comet Ribbon"
         testId="efek-cursor-comet-ribbon-playground"
       >
         <div className="space-y-4">

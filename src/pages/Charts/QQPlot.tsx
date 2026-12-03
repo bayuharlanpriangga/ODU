@@ -51,7 +51,7 @@ export function QQPlot() {
   return (
     <div className="space-y-10" data-testid="charts-subpage-qqplot">
       <OriasPlaygroundCard
-        title="01. Normal Q-Q Plot (Diagnostik Normalitas Prisma)"
+        title="01. Normal Q-Q Plot"
         testId="charts-qqplot-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -77,7 +77,7 @@ export function QQPlot() {
           </div>
         }
       >
-        <div className="rounded-[16px] bg-white border border-[#D4DBE6] p-5">
+        <div>
           <OriasQQPlotChart
             data={QQ_DATASETS[sampleKind]}
             showCorridor={showCorridor}

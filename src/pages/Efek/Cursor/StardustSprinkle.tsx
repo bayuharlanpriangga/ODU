@@ -30,7 +30,7 @@ export function StardustSprinkle() {
   return (
     <div className="space-y-10" data-testid="efek-cursor-stardust-sprinkle">
       <OriasPlaygroundCard
-        title="01. Stardust Sprinkle (Taburan Debu Bintang)"
+        title="01. Stardust Sprinkle"
         testId="efek-cursor-stardust-sprinkle-playground"
       >
         <div className="space-y-4">

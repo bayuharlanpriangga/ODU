@@ -87,7 +87,7 @@ export function Banner() {
   return (
     <div className="space-y-10 pb-12" data-testid="notifications-subpage-banner">
       <OriasPlaygroundCard
-        title="01. Banner Status & Pengumuman"
+        title="01. Banner"
         testId="notifications-banner-playground"
         padding="lg"
         headerAction={

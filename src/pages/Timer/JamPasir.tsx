@@ -36,7 +36,7 @@ export function JamPasir() {
   return (
     <div className="space-y-10" data-testid="timer-subpage-hourglass">
       <OriasPlaygroundCard
-        title="01. Jam Pasir Kristal (Crystal Hourglass)"
+        title="01. Jam Pasir"
         testId="timer-hourglass-playground"
         headerAction={
           <OriasTabs<OriasTimerSize>
@@ -58,6 +58,7 @@ export function JamPasir() {
             initialMode="pomodoro"
             size={size}
             title="Fokus Membaca Buku"
+            frameless
             testId="demo-timer-hourglass"
           />
         </div>

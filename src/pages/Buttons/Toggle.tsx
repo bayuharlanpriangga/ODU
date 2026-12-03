@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
-import { OriasPlaygroundCard, OriasTabs, OriasToggle } from '@orias/ui';
-
-type SurfaceBackdrop = 'silver' | 'ice' | 'ink';
+import { OriasPlaygroundCard, OriasToggle } from '@orias/ui';
 
 const TOGGLE_CODE_TABS = [
   {
@@ -84,7 +82,6 @@ export function ExampleToggle() {
 ] as const;
 
 export function Toggle() {
-  const [backdrop, setBackdrop] = useState<SurfaceBackdrop>('silver');
   const [togglePrimary, setTogglePrimary] = useState(true);
   const [toggleSecondary, setToggleSecondary] = useState(false);
   const [toggleAccent, setToggleAccent] = useState(true);
@@ -96,29 +93,15 @@ export function Toggle() {
   };
 
   const activeTotal = [togglePrimary, toggleSecondary, toggleAccent].filter(Boolean).length;
-  const labelToneClass = backdrop === 'ink' ? 'text-[#D4DBE6]' : 'text-[#545A6E]';
-  const dividerToneClass = backdrop === 'ink' ? 'border-white/15' : 'border-[#D4DBE6]/80';
+  const labelToneClass = 'text-[#545A6E]';
+  const dividerToneClass = 'border-[#D4DBE6]/80';
 
   return (
     <div className="space-y-10" data-testid="buttons-subpage-toggle">
       <OriasPlaygroundCard
-        title="01. Ruang Uji Sakelar Bintang Prisma (Toggle)"
-        stageTone={backdrop}
+        title="01. Toggle"
         padding="lg"
         testId="buttons-toggle-playground"
-        headerAction={
-          <OriasTabs
-            ariaLabel="Uji latar permukaan sakelar toggle"
-            value={backdrop}
-            onChange={(next) => setBackdrop(next)}
-            size="xs"
-            tabs={[
-              { id: 'silver', label: 'Kanvas Perak' },
-              { id: 'ice', label: 'Embun Biru Ice' },
-              { id: 'ink', label: 'Tinta Ungu' },
-            ]}
-          />
-        }
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>

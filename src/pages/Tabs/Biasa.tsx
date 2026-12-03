@@ -121,7 +121,7 @@ export function Biasa() {
     <div className="space-y-10" data-testid="tabs-subpage-biasa">
       {/* 1. Chromatic Prism Slingshot Tabs + Animation Playground */}
       <OriasPlaygroundCard
-        title="01. Chromatic Prism Slingshot & Transisi Panel Searah"
+        title="01. Tab Biasa"
         testId="tabs-slingshot-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
@@ -189,7 +189,7 @@ export function Biasa() {
       {/* 2. Size Variants & Layout Modes */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <OriasPlaygroundCard
-          title="02. Varian Ringkas (xs) untuk Filter Cepat"
+          title="02. Tab Ringkas"
           bodyClassName="flex flex-col items-start justify-center gap-3"
           testId="tabs-xs-playground"
         >
@@ -211,7 +211,7 @@ export function Biasa() {
         </OriasPlaygroundCard>
 
         <OriasPlaygroundCard
-          title="03. Varian Lebar Penuh (md · fullWidth)"
+          title="03. Tab Lebar Penuh"
           bodyClassName="flex flex-col justify-center gap-3"
           testId="tabs-full-playground"
         >

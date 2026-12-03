@@ -116,7 +116,7 @@ export function Toast() {
   return (
     <div className="space-y-10 pb-12" data-testid="notifications-subpage-toast">
       <OriasPlaygroundCard
-        title="01. Toast Mengambang Interaktif"
+        title="01. Toast"
         testId="notifications-toast-playground"
         padding="lg"
         headerAction={

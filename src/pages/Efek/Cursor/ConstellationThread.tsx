@@ -30,7 +30,7 @@ export function ConstellationThread() {
   return (
     <div className="space-y-10" data-testid="efek-cursor-constellation-thread">
       <OriasPlaygroundCard
-        title="01. Constellation Thread (Benang Rasi Bintang Tipis)"
+        title="01. Constellation Thread"
         testId="efek-cursor-constellation-thread-playground"
       >
         <div className="space-y-4">
