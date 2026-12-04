@@ -227,8 +227,8 @@ export function InteractiveWidgets() {
 
 ```tsx
 import {
+  OriasAstrologyChart,
   OriasAstrologyIcon,
-  OriasBirthChart,
   OriasTarotCard,
   drawRandomTarotCards,
 } from '@bayuharlanpriangga/orias-ui';
@@ -256,7 +256,7 @@ export function MetaphysicsShowcase() {
         <OriasAstrologyIcon id="leo" size={24} active />
       </div>
 
-      <OriasBirthChart
+      <OriasAstrologyChart
         ascendant={132.4}
         midheaven={38.2}
         placements={[
@@ -337,7 +337,7 @@ export function MetaphysicsShowcase() {
 ### Visualisasi Data, Statistik & Tabel
 | Export | Kegunaan |
 | :--- | :--- |
-| `OriasAreaChart` | Diagram area & garis kurva Bezier multi-seri dengan animasi garis bergerak, sapuan gradien area, crosshair, dan tooltip prisma. |
+| `OriasDiagramChart` | Diagram area & garis kurva Bezier multi-seri dengan animasi garis bergerak, sapuan gradien area, crosshair, dan tooltip prisma. |
 | `OriasBarChart` | Diagram batang kristal (`mode: 'grouped' | 'stacked'`) dengan animasi naik bertahap & tooltip. |
 | `OriasDonutChart` | Diagram donat distribusi interaktif dengan pembacaan persentase di pusat cincin. |
 | `OriasSparkline` | Kurva tren mini untuk baris metrik KPI & tabel analitik. |
@@ -346,7 +346,7 @@ export function MetaphysicsShowcase() {
 | `OriasScatterChart` | Scatter Plot dengan garis regresi linier otomatis, pita kepercayaan 95%, serta pembacaan koefisien determinasi `R²` & korelasi `r`. |
 | `OriasHeatmapChart` | Matriks korelasi & heatmap warna kristal dengan skala `[-1, +1]` dan sorotan sel interaktif. |
 | `OriasQQPlotChart` | Normal Q-Q Plot statistik untuk menguji normalitas data terhadap garis referensi diagonal. |
-| `OriasBirthChart` | Diagram Birth Chart Astrologi bulat interaktif: cincin 12 Zodiak berwarna elemen, 12 Rumah + sumbu AC/DC/MC/IC, penempatan planet anti-tumpuk memakai `OriasAstrologyIcon`, jaring aspek otomatis (`computeBirthChartAspects`), & sorotan interaktif. |
+| `OriasAstrologyChart` | Diagram Astrology / Birth Chart bulat interaktif: cincin 12 Zodiak berwarna elemen, 12 Rumah + sumbu AC/DC/MC/IC, penempatan planet anti-tumpuk memakai `OriasAstrologyIcon`, jaring aspek otomatis (`computeBirthChartAspects`), & sorotan interaktif. |
 | `OriasTable` & `OriasTableBadge` | Tabel data bergaya buku kristal fantasi 4 warna: mahkota pita prisma, header buram *sticky*, sorting kolom, pencarian, seleksi baris checkbox kristal, pengatur kepadatan (`compact`/`comfortable`/`spacious`), state shimmer loading & kosong, serta paginasi bawaan. |
 
 ### Waktu, Timer, Undian & Interaksi Permainan

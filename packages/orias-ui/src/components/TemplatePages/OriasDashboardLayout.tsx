@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { OriasAreaChart, type OriasAreaChartSeries } from '../Charts/OriasAreaChart';
+import { OriasDiagramChart, type OriasDiagramChartSeries } from '../Charts/OriasDiagramChart';
 import { OriasAvatar, OriasAvatarGroup, type OriasAvatarGroupItem } from '../AvatarTag/OriasAvatar';
 import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasBarChart } from '../Charts/OriasBarChart';
@@ -72,7 +72,7 @@ export interface OriasDashboardRangeDataset {
     { label: string; value: string },
   ];
   chartLabels: readonly string[];
-  chartSeries: readonly OriasAreaChartSeries[];
+  chartSeries: readonly OriasDiagramChartSeries[];
   satellites: readonly OriasDashboardSatelliteKpi[];
   distribution: readonly OriasDonutSlice[];
 }
@@ -490,7 +490,7 @@ export function OriasDashboardLayout({
             {/* Seamless Embedded Chart Canvas */}
             <div className="pt-1">
               {chartType === 'area' ? (
-                <OriasAreaChart
+                <OriasDiagramChart
                   labels={activeData.chartLabels}
                   series={activeData.chartSeries}
                   height={208}

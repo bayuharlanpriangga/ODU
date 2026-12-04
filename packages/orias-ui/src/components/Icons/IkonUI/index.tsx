@@ -5,37 +5,35 @@ import {
   type IconGlyphFn,
   type OriasIconAppearance,
 } from './types';
-import { NAV_ICONS } from './OriasIconsNav';
-import { ACTION_ICONS } from './OriasIconsAction';
-import { MAGIC_ICONS } from './OriasIconsMagic';
-import { SOCIAL_ICONS } from './OriasIconsSocial';
-import { FINANCE_ICONS } from './OriasIconsFinance';
-import { PROD_ICONS } from './OriasIconsProd';
-import { MEDIA_ICONS } from './OriasIconsMedia';
-import { SYSTEM_ICONS } from './OriasIconsSystem';
-import { SECURITY_ICONS } from './OriasIconsSecurity';
-import { DESIGN_ICONS } from './OriasIconsDesign';
+import { NAVIGASI_ICONS } from './Navigasi';
+import { AKSI_ICONS } from './Aksi';
+import { MAGIS_ICONS } from './Magis';
+import { SOSIAL_ICONS } from './Sosial';
+import { KEUANGAN_ICONS } from './Keuangan';
+import { PRODUKTIVITAS_ICONS } from './Produktivitas';
+import { MEDIA_ICONS } from './Media';
+import { SISTEM_ICONS } from './Sistem';
+import { KEAMANAN_ICONS } from './Keamanan';
 
 export { type OriasIconAppearance } from './types';
 
-/** Unified registry of all 160 Orias 2.0 icons (plus convenient legacy aliases) */
+/** Unified registry of all Orias 2.0 UI icons organized 1:1 with the 9 UI subtab categories */
 export const ORIAS_ICON_V2_MAP: Record<string, IconGlyphFn> = {
-  ...NAV_ICONS,
-  ...ACTION_ICONS,
-  ...MAGIC_ICONS,
-  ...SOCIAL_ICONS,
-  ...FINANCE_ICONS,
-  ...PROD_ICONS,
+  ...NAVIGASI_ICONS,
+  ...AKSI_ICONS,
+  ...MAGIS_ICONS,
+  ...SOSIAL_ICONS,
+  ...KEUANGAN_ICONS,
+  ...PRODUKTIVITAS_ICONS,
   ...MEDIA_ICONS,
-  ...SYSTEM_ICONS,
-  ...SECURITY_ICONS,
-  ...DESIGN_ICONS,
+  ...SISTEM_ICONS,
+  ...KEAMANAN_ICONS,
   // Convenient shorthand aliases
-  plus: ACTION_ICONS['plus-chamfer'],
-  'spark-magic': MAGIC_ICONS['spark-prism'],
+  plus: AKSI_ICONS['plus-chamfer'],
+  'spark-magic': MAGIS_ICONS['spark-prism'],
   'palette-prism': MEDIA_ICONS['palette'],
-  reset: ACTION_ICONS['refresh'],
-  'arrow-up-right': NAV_ICONS['arrow-chamfer'],
+  reset: AKSI_ICONS['refresh'],
+  'arrow-up-right': NAVIGASI_ICONS['arrow-chamfer'],
 };
 
 export function hasOriasV2Icon(id: string): boolean {
@@ -54,7 +52,7 @@ export interface OriasIconV2SvgProps {
 }
 
 /**
- * Unified Orias 2.0 SVG Icon Renderer (160 icons) with Bidirectional Choreography:
+ * Unified Orias 2.0 SVG Icon Renderer with Bidirectional Choreography:
  * - Idle -> Active: Broken-Line morphs into Solid Cutout with bespoke physical animation
  * - Active -> Idle: Solid Cutout unwinds & redraws smoothly back into Broken-Line (zero mount jitter)
  */

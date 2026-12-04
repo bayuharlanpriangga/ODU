@@ -16,6 +16,11 @@ export interface NameplateSpec {
   invertText?: boolean;
 }
 
+export interface NameStyleArtProps {
+  animated: boolean;
+  scaleClass: string;
+}
+
 export interface NameArtProps {
   skin: string;
   animated: boolean;

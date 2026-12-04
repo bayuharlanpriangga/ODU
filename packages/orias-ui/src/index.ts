@@ -13,6 +13,7 @@ export * from './components/AvatarTag/OriasTag';
 export * from './components/Backgrounds/OriasBackground';
 
 // Bars
+export * from './components/Bars/OriasReadingProgressBar';
 export * from './components/Bars/OriasScrollArea';
 export * from './components/Bars/OriasSlider';
 
@@ -31,9 +32,9 @@ export * from './components/Cards/OriasPlaygroundCard';
 export * from './components/Cards/OriasProductCard';
 
 // Charts
-export * from './components/Charts/OriasAreaChart';
+export * from './components/Charts/OriasAstrologyChart';
 export * from './components/Charts/OriasBarChart';
-export * from './components/Charts/OriasBirthChart';
+export * from './components/Charts/OriasDiagramChart';
 export * from './components/Charts/OriasBoxPlotChart';
 export * from './components/Charts/OriasDonutChart';
 export * from './components/Charts/OriasHeatmapChart';
@@ -100,8 +101,9 @@ export * from './components/Navigations/OriasSideNavigation';
 export * from './components/Navigations/OriasSwitchMenu';
 
 // Notifications
+export * from './components/Notifications/OriasBanner';
 export * from './components/Notifications/OriasEmptyState';
-export * from './components/Notifications/OriasNotification';
+export * from './components/Notifications/OriasToast';
 
 // SecurityScan
 export * from './components/SecurityScan/OriasPinPad';

@@ -1,45 +1,51 @@
 import { useId, type ReactNode } from 'react';
 import type { OriasProfileSkinId } from '../BannerProfil/OriasProfileBanner';
-import {
-  AstrolabeEffect,
-  ChronoEffect,
-  CosmicEffect,
-  EclipseEffect,
-  GrimoireEffect,
-  OrbitEffect,
-  SolsticeEffect,
-  YinYangEffect,
-} from './Astral';
-import { ChampionEffect, GeodeEffect, GlacierEffect, MonarchEffect, VanguardEffect } from './Kristal';
-import {
-  BlizzardEffect,
-  IgnisEffect,
-  MagmaEffect,
-  SakuraEffect,
-  SylvanEffect,
-  TerraEffect,
-  TideEffect,
-  VenomEffect,
-  VoltEffect,
-  ZephyrEffect,
-} from './Elemental';
-import {
-  CrimsonEffect,
-  DemonEffect,
-  MirageEffect,
-  NightmareEffect,
-  PhantomEffect,
-  UmbraEffect,
-} from './Bayangan';
-import {
-  AetherEffect,
-  GravityEffect,
-  PlasmaEffect,
-  PulseEffect,
-  ReactorEffect,
-  VitalisEffect,
-} from './Energi';
-import { ArcadeEffect, ImpEffect, NekoEffect, NimbusEffect, SeraphEffect } from './Kreatif';
+// Astral (8)
+import { OrbitEffect } from './Astral/Orbit';
+import { AstrolabeEffect } from './Astral/Astrolabe';
+import { GrimoireEffect } from './Astral/Grimoire';
+import { SolsticeEffect } from './Astral/Solstice';
+import { EclipseEffect } from './Astral/Eclipse';
+import { YinYangEffect } from './Astral/YinYang';
+import { ChronoEffect } from './Astral/Chrono';
+import { CosmicEffect } from './Astral/Cosmic';
+// Kristal (5)
+import { MonarchEffect } from './Kristal/Monarch';
+import { GlacierEffect } from './Kristal/Glacier';
+import { ChampionEffect } from './Kristal/Champion';
+import { VanguardEffect } from './Kristal/Vanguard';
+import { GeodeEffect } from './Kristal/Geode';
+// Elemental (10)
+import { SylvanEffect } from './Elemental/Sylvan';
+import { SakuraEffect } from './Elemental/Sakura';
+import { IgnisEffect } from './Elemental/Ignis';
+import { TideEffect } from './Elemental/Tide';
+import { VoltEffect } from './Elemental/Volt';
+import { ZephyrEffect } from './Elemental/Zephyr';
+import { TerraEffect } from './Elemental/Terra';
+import { MagmaEffect } from './Elemental/Magma';
+import { VenomEffect } from './Elemental/Venom';
+import { BlizzardEffect } from './Elemental/Blizzard';
+// Bayangan (6)
+import { UmbraEffect } from './Bayangan/Umbra';
+import { NightmareEffect } from './Bayangan/Nightmare';
+import { PhantomEffect } from './Bayangan/Phantom';
+import { CrimsonEffect } from './Bayangan/Crimson';
+import { MirageEffect } from './Bayangan/Mirage';
+import { DemonEffect } from './Bayangan/Demon';
+// Energi (6)
+import { PlasmaEffect } from './Energi/Plasma';
+import { PulseEffect } from './Energi/Pulse';
+import { ReactorEffect } from './Energi/Reactor';
+import { VitalisEffect } from './Energi/Vitalis';
+import { GravityEffect } from './Energi/Gravity';
+import { AetherEffect } from './Energi/Aether';
+// Kreatif (5)
+import { NekoEffect } from './Kreatif/Neko';
+import { SeraphEffect } from './Kreatif/Seraph';
+import { NimbusEffect } from './Kreatif/Nimbus';
+import { ImpEffect } from './Kreatif/Imp';
+import { ArcadeEffect } from './Kreatif/Arcade';
 
 export interface OriasProfileEffectProps {
   /** Which theme entrance transition to play (synced 1:1 with the 40 Orias Skins) */

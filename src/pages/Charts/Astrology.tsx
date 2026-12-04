@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
+  OriasAstrologyChart,
   OriasAstrologyIcon,
-  OriasBirthChart,
   OriasButton,
   OriasPlaygroundCard,
   OriasTabs,
@@ -106,13 +106,13 @@ const PRESET_TABS: readonly { id: BirthChartPresetId; label: string }[] = [
 const ASTROLOGY_CHART_CODE_TABS = [
   {
     id: 'component',
-    label: 'Komponen Birth Chart',
-    title: 'NatalWheelCard.tsx — Pemakaian OriasBirthChart',
-    code: `import { OriasBirthChart } from '@bayuharlanpriangga/orias-ui';
+    label: 'Komponen Astrology Chart',
+    title: 'NatalWheelCard.tsx — Pemakaian OriasAstrologyChart',
+    code: `import { OriasAstrologyChart } from '@bayuharlanpriangga/orias-ui';
 
 export function NatalWheelCard() {
   return (
-    <OriasBirthChart
+    <OriasAstrologyChart
       ascendant={132.4}
       midheaven={38.2}
       showAspects
@@ -270,9 +270,9 @@ export function Astrology() {
         }
       >
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Left: Circular OriasBirthChart Wheel */}
+          {/* Left: Circular OriasAstrologyChart Wheel */}
           <div className="xl:col-span-7 flex justify-center">
-            <OriasBirthChart
+            <OriasAstrologyChart
               placements={placements}
               ascendant={ascendant}
               midheaven={midheaven}

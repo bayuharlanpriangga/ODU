@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
-  OriasAreaChart,
+  OriasDiagramChart,
   OriasPlaygroundCard,
   OriasTabs,
   type OriasChartTone,
@@ -51,12 +51,12 @@ const DIAGRAM_CODE_TABS = [
   {
     id: 'area',
     label: 'Komponen Diagram',
-    title: 'OriasAreaChart.tsx — Diagram Area & Garis Multi-Seri',
-    code: `import { OriasAreaChart } from '@bayuharlanpriangga/orias-ui';
+    title: 'OriasDiagramChart.tsx — Diagram Area & Garis Multi-Seri',
+    code: `import { OriasDiagramChart } from '@bayuharlanpriangga/orias-ui';
 
 export function RevenueTrendCard() {
   return (
-    <OriasAreaChart
+    <OriasDiagramChart
       labels={['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']}
       valuePrefix="Rp "
       valueSuffix="jt"
@@ -73,7 +73,7 @@ export function RevenueTrendCard() {
   {
     id: 'animasi',
     label: 'Animasi Garis',
-    title: 'OriasAreaChart.css — Animasi Garis Bergerak & Sapuan Area',
+    title: 'OriasDiagramChart.css — Animasi Garis Bergerak & Sapuan Area',
     code: `/* Animasi Garis Kurva Menggambar dari Kiri ke Kanan (pathLength=100) */
 @keyframes orias-chart-line-draw {
   0%   { stroke-dashoffset: 102; opacity: 0; }
@@ -96,10 +96,10 @@ export function RevenueTrendCard() {
   {
     id: 'states',
     label: 'Mode Memuat & Kosong',
-    title: 'OriasAreaChart.tsx — Status Loading & Empty State',
-    code: `import { OriasAreaChart } from '@bayuharlanpriangga/orias-ui';
+    title: 'OriasDiagramChart.tsx — Status Loading & Empty State',
+    code: `import { OriasDiagramChart } from '@bayuharlanpriangga/orias-ui';
 
-<OriasAreaChart
+<OriasDiagramChart
   labels={isEmpty ? [] : labels}
   series={isEmpty ? [] : series}
   showAreaFill={false}
@@ -169,7 +169,7 @@ export function Diagram() {
         </div>
 
         <div>
-          <OriasAreaChart
+          <OriasDiagramChart
             key={`${range}-${areaState}`}
             labels={areaState === 'empty' ? [] : currentArea.labels}
             series={areaState === 'empty' ? [] : currentArea.series}

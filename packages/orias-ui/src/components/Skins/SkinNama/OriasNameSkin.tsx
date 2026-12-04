@@ -1,12 +1,52 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { OriasAvatarFrameId } from '../../../tokens/avatarFrames';
 import type { NameplateSpec } from './shared';
-import { ASTRAL_NAME_SPECS, renderAstralNameArt } from './Astral';
-import { KRISTAL_NAME_SPECS, renderKristalNameArt } from './Kristal';
-import { ELEMENTAL_NAME_SPECS, renderElementalNameArt } from './Elemental';
-import { BAYANGAN_NAME_SPECS, renderBayanganNameArt } from './Bayangan';
-import { ENERGI_NAME_SPECS, renderEnergiNameArt } from './Energi';
-import { KREATIF_NAME_SPECS, renderKreatifNameArt } from './Kreatif';
+// Astral (8)
+import { OrbitNameArt, OrbitNameSpec } from './Astral/Orbit';
+import { AstrolabeNameArt, AstrolabeNameSpec } from './Astral/Astrolabe';
+import { GrimoireNameArt, GrimoireNameSpec } from './Astral/Grimoire';
+import { SolsticeNameArt, SolsticeNameSpec } from './Astral/Solstice';
+import { EclipseNameArt, EclipseNameSpec } from './Astral/Eclipse';
+import { YinYangNameArt, YinYangNameSpec } from './Astral/YinYang';
+import { ChronoNameArt, ChronoNameSpec } from './Astral/Chrono';
+import { CosmicNameArt, CosmicNameSpec } from './Astral/Cosmic';
+// Kristal (5)
+import { MonarchNameArt, MonarchNameSpec } from './Kristal/Monarch';
+import { GlacierNameArt, GlacierNameSpec } from './Kristal/Glacier';
+import { ChampionNameArt, ChampionNameSpec } from './Kristal/Champion';
+import { VanguardNameArt, VanguardNameSpec } from './Kristal/Vanguard';
+import { GeodeNameArt, GeodeNameSpec } from './Kristal/Geode';
+// Elemental (10)
+import { SylvanNameArt, SylvanNameSpec } from './Elemental/Sylvan';
+import { SakuraNameArt, SakuraNameSpec } from './Elemental/Sakura';
+import { IgnisNameArt, IgnisNameSpec } from './Elemental/Ignis';
+import { TideNameArt, TideNameSpec } from './Elemental/Tide';
+import { VoltNameArt, VoltNameSpec } from './Elemental/Volt';
+import { ZephyrNameArt, ZephyrNameSpec } from './Elemental/Zephyr';
+import { TerraNameArt, TerraNameSpec } from './Elemental/Terra';
+import { MagmaNameArt, MagmaNameSpec } from './Elemental/Magma';
+import { VenomNameArt, VenomNameSpec } from './Elemental/Venom';
+import { BlizzardNameArt, BlizzardNameSpec } from './Elemental/Blizzard';
+// Bayangan (6)
+import { UmbraNameArt, UmbraNameSpec } from './Bayangan/Umbra';
+import { NightmareNameArt, NightmareNameSpec } from './Bayangan/Nightmare';
+import { PhantomNameArt, PhantomNameSpec } from './Bayangan/Phantom';
+import { CrimsonNameArt, CrimsonNameSpec } from './Bayangan/Crimson';
+import { MirageNameArt, MirageNameSpec } from './Bayangan/Mirage';
+import { DemonNameArt, DemonNameSpec } from './Bayangan/Demon';
+// Energi (6)
+import { PlasmaNameArt, PlasmaNameSpec } from './Energi/Plasma';
+import { PulseNameArt, PulseNameSpec } from './Energi/Pulse';
+import { ReactorNameArt, ReactorNameSpec } from './Energi/Reactor';
+import { VitalisNameArt, VitalisNameSpec } from './Energi/Vitalis';
+import { GravityNameArt, GravityNameSpec } from './Energi/Gravity';
+import { AetherNameArt, AetherNameSpec } from './Energi/Aether';
+// Kreatif (5)
+import { NekoNameArt, NekoNameSpec } from './Kreatif/Neko';
+import { SeraphNameArt, SeraphNameSpec } from './Kreatif/Seraph';
+import { NimbusNameArt, NimbusNameSpec } from './Kreatif/Nimbus';
+import { ImpNameArt, ImpNameSpec } from './Kreatif/Imp';
+import { ArcadeNameArt, ArcadeNameSpec } from './Kreatif/Arcade';
 
 export type OriasNameSkinId = OriasAvatarFrameId;
 export type OriasNameSkinSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -28,13 +68,53 @@ export interface OriasNameSkinProps {
 }
 
 const NAMEPLATE_SPECS: Record<OriasNameSkinId, NameplateSpec> = {
-  ...ASTRAL_NAME_SPECS,
-  ...KRISTAL_NAME_SPECS,
-  ...ELEMENTAL_NAME_SPECS,
-  ...BAYANGAN_NAME_SPECS,
-  ...ENERGI_NAME_SPECS,
-  ...KREATIF_NAME_SPECS,
-} as Record<OriasNameSkinId, NameplateSpec>;
+  // Astral (8)
+  'prism-orbit': OrbitNameSpec,
+  'celestial-astrolabe': AstrolabeNameSpec,
+  'arcane-rune': GrimoireNameSpec,
+  'citrine-sunburst': SolsticeNameSpec,
+  'eclipse-halo': EclipseNameSpec,
+  'yin-yang': YinYangNameSpec,
+  'chrono-hour': ChronoNameSpec,
+  'cosmic-nebula': CosmicNameSpec,
+  // Kristal (5)
+  'crystal-crown': MonarchNameSpec,
+  'frost-aurora': GlacierNameSpec,
+  'royal-laurel': ChampionNameSpec,
+  'cyber-prism': VanguardNameSpec,
+  'amethyst-geode': GeodeNameSpec,
+  // Elemental (10)
+  'botanical-wreath': SylvanNameSpec,
+  'sakura-bloom': SakuraNameSpec,
+  'inferno-blaze': IgnisNameSpec,
+  'abyssal-tide': TideNameSpec,
+  'thunder-volt': VoltNameSpec,
+  'zephyr-gale': ZephyrNameSpec,
+  'terra-monolith': TerraNameSpec,
+  'magma-core': MagmaNameSpec,
+  'venom-acid': VenomNameSpec,
+  'blizzard-snow': BlizzardNameSpec,
+  // Bayangan (6)
+  'umbra-void': UmbraNameSpec,
+  'nightmare-thorn': NightmareNameSpec,
+  'phantom-wisp': PhantomNameSpec,
+  'crimson-blood': CrimsonNameSpec,
+  'mirage-prism': MirageNameSpec,
+  'demon-abyss': DemonNameSpec,
+  // Energi (6)
+  'plasma-arc': PlasmaNameSpec,
+  'sonic-pulse': PulseNameSpec,
+  'nuclear-reactor': ReactorNameSpec,
+  'vitalis-heal': VitalisNameSpec,
+  'gravity-well': GravityNameSpec,
+  'aether-levitate': AetherNameSpec,
+  // Kreatif (5)
+  'neko-crystal': NekoNameSpec,
+  'angelic-wings': SeraphNameSpec,
+  'starlight-cloud': NimbusNameSpec,
+  'arcane-horns': ImpNameSpec,
+  'pixel-arcade': ArcadeNameSpec,
+};
 
 const SIZE_SPECS: Record<
   OriasNameSkinSize,
@@ -82,15 +162,94 @@ function NameplateFrameArt({
   animated: boolean;
   scaleClass: string;
 }) {
-  const props = { skin, animated, scaleClass };
-  return (
-    renderAstralNameArt(props) ??
-    renderKristalNameArt(props) ??
-    renderElementalNameArt(props) ??
-    renderBayanganNameArt(props) ??
-    renderEnergiNameArt(props) ??
-    renderKreatifNameArt(props)
-  );
+  switch (skin) {
+    // Astral (8)
+    case 'prism-orbit':
+      return <OrbitNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'celestial-astrolabe':
+      return <AstrolabeNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'arcane-rune':
+      return <GrimoireNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'citrine-sunburst':
+      return <SolsticeNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'eclipse-halo':
+      return <EclipseNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'yin-yang':
+      return <YinYangNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'chrono-hour':
+      return <ChronoNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'cosmic-nebula':
+      return <CosmicNameArt animated={animated} scaleClass={scaleClass} />;
+    // Kristal (5)
+    case 'crystal-crown':
+      return <MonarchNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'frost-aurora':
+      return <GlacierNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'royal-laurel':
+      return <ChampionNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'cyber-prism':
+      return <VanguardNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'amethyst-geode':
+      return <GeodeNameArt animated={animated} scaleClass={scaleClass} />;
+    // Elemental (10)
+    case 'botanical-wreath':
+      return <SylvanNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'sakura-bloom':
+      return <SakuraNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'inferno-blaze':
+      return <IgnisNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'abyssal-tide':
+      return <TideNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'thunder-volt':
+      return <VoltNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'zephyr-gale':
+      return <ZephyrNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'terra-monolith':
+      return <TerraNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'magma-core':
+      return <MagmaNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'venom-acid':
+      return <VenomNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'blizzard-snow':
+      return <BlizzardNameArt animated={animated} scaleClass={scaleClass} />;
+    // Bayangan (6)
+    case 'umbra-void':
+      return <UmbraNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'nightmare-thorn':
+      return <NightmareNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'phantom-wisp':
+      return <PhantomNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'crimson-blood':
+      return <CrimsonNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'mirage-prism':
+      return <MirageNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'demon-abyss':
+      return <DemonNameArt animated={animated} scaleClass={scaleClass} />;
+    // Energi (6)
+    case 'plasma-arc':
+      return <PlasmaNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'sonic-pulse':
+      return <PulseNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'nuclear-reactor':
+      return <ReactorNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'vitalis-heal':
+      return <VitalisNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'gravity-well':
+      return <GravityNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'aether-levitate':
+      return <AetherNameArt animated={animated} scaleClass={scaleClass} />;
+    // Kreatif (5)
+    case 'neko-crystal':
+      return <NekoNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'angelic-wings':
+      return <SeraphNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'starlight-cloud':
+      return <NimbusNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'arcane-horns':
+      return <ImpNameArt animated={animated} scaleClass={scaleClass} />;
+    case 'pixel-arcade':
+      return <ArcadeNameArt animated={animated} scaleClass={scaleClass} />;
+  }
 }
 
 /**

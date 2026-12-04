@@ -23,22 +23,22 @@ import {
   evaluateFluidRigVars,
   triggerRigAction,
 } from '../../../tokens/mbtiRigPhysics';
-import { IntjArt } from './IntjArt';
-import { IntpArt } from './IntpArt';
-import { EntjArt } from './EntjArt';
-import { EntpArt } from './EntpArt';
-import { InfjArt } from './InfjArt';
-import { InfpArt } from './InfpArt';
-import { EnfjArt } from './EnfjArt';
-import { EnfpArt } from './EnfpArt';
-import { IstjArt } from './IstjArt';
-import { IsfjArt } from './IsfjArt';
-import { EstjArt } from './EstjArt';
-import { EsfjArt } from './EsfjArt';
-import { IstpArt } from './IstpArt';
-import { IsfpArt } from './IsfpArt';
-import { EstpArt } from './EstpArt';
-import { EsfpArt } from './EsfpArt';
+import { IntjArt } from './Analis/IntjArt';
+import { IntpArt } from './Analis/IntpArt';
+import { EntjArt } from './Analis/EntjArt';
+import { EntpArt } from './Analis/EntpArt';
+import { InfjArt } from './Diplomat/InfjArt';
+import { InfpArt } from './Diplomat/InfpArt';
+import { EnfjArt } from './Diplomat/EnfjArt';
+import { EnfpArt } from './Diplomat/EnfpArt';
+import { IstjArt } from './Penjaga/IstjArt';
+import { IsfjArt } from './Penjaga/IsfjArt';
+import { EstjArt } from './Penjaga/EstjArt';
+import { EsfjArt } from './Penjaga/EsfjArt';
+import { IstpArt } from './Penjelajah/IstpArt';
+import { IsfpArt } from './Penjelajah/IsfpArt';
+import { EstpArt } from './Penjelajah/EstpArt';
+import { EsfpArt } from './Penjelajah/EsfpArt';
 
 export interface OriasMbtiArtworkProps {
   /** MBTI character code (all 16 handcrafted fluid-rigged Orias characters) */

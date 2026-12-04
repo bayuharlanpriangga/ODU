@@ -2,12 +2,52 @@ import type { CSSProperties, ReactNode } from 'react';
 import { OriasNameSkin } from '../SkinNama/OriasNameSkin';
 import type { OriasAvatarFrameId } from '../../../tokens/avatarFrames';
 import type { BubbleThemeSpec } from './shared';
-import { ASTRAL_BUBBLE_SPECS, renderAstralBubbleArt } from './Astral';
-import { KRISTAL_BUBBLE_SPECS, renderKristalBubbleArt } from './Kristal';
-import { ELEMENTAL_BUBBLE_SPECS, renderElementalBubbleArt } from './Elemental';
-import { BAYANGAN_BUBBLE_SPECS, renderBayanganBubbleArt } from './Bayangan';
-import { ENERGI_BUBBLE_SPECS, renderEnergiBubbleArt } from './Energi';
-import { KREATIF_BUBBLE_SPECS, renderKreatifBubbleArt } from './Kreatif';
+// Astral (8)
+import { OrbitBubbleArt, OrbitBubbleSpec } from './Astral/Orbit';
+import { AstrolabeBubbleArt, AstrolabeBubbleSpec } from './Astral/Astrolabe';
+import { GrimoireBubbleArt, GrimoireBubbleSpec } from './Astral/Grimoire';
+import { SolsticeBubbleArt, SolsticeBubbleSpec } from './Astral/Solstice';
+import { EclipseBubbleArt, EclipseBubbleSpec } from './Astral/Eclipse';
+import { YinYangBubbleArt, YinYangBubbleSpec } from './Astral/YinYang';
+import { ChronoBubbleArt, ChronoBubbleSpec } from './Astral/Chrono';
+import { CosmicBubbleArt, CosmicBubbleSpec } from './Astral/Cosmic';
+// Kristal (5)
+import { MonarchBubbleArt, MonarchBubbleSpec } from './Kristal/Monarch';
+import { GlacierBubbleArt, GlacierBubbleSpec } from './Kristal/Glacier';
+import { ChampionBubbleArt, ChampionBubbleSpec } from './Kristal/Champion';
+import { VanguardBubbleArt, VanguardBubbleSpec } from './Kristal/Vanguard';
+import { GeodeBubbleArt, GeodeBubbleSpec } from './Kristal/Geode';
+// Elemental (10)
+import { SylvanBubbleArt, SylvanBubbleSpec } from './Elemental/Sylvan';
+import { SakuraBubbleArt, SakuraBubbleSpec } from './Elemental/Sakura';
+import { IgnisBubbleArt, IgnisBubbleSpec } from './Elemental/Ignis';
+import { TideBubbleArt, TideBubbleSpec } from './Elemental/Tide';
+import { VoltBubbleArt, VoltBubbleSpec } from './Elemental/Volt';
+import { ZephyrBubbleArt, ZephyrBubbleSpec } from './Elemental/Zephyr';
+import { TerraBubbleArt, TerraBubbleSpec } from './Elemental/Terra';
+import { MagmaBubbleArt, MagmaBubbleSpec } from './Elemental/Magma';
+import { VenomBubbleArt, VenomBubbleSpec } from './Elemental/Venom';
+import { BlizzardBubbleArt, BlizzardBubbleSpec } from './Elemental/Blizzard';
+// Bayangan (6)
+import { UmbraBubbleArt, UmbraBubbleSpec } from './Bayangan/Umbra';
+import { NightmareBubbleArt, NightmareBubbleSpec } from './Bayangan/Nightmare';
+import { PhantomBubbleArt, PhantomBubbleSpec } from './Bayangan/Phantom';
+import { CrimsonBubbleArt, CrimsonBubbleSpec } from './Bayangan/Crimson';
+import { MirageBubbleArt, MirageBubbleSpec } from './Bayangan/Mirage';
+import { DemonBubbleArt, DemonBubbleSpec } from './Bayangan/Demon';
+// Energi (6)
+import { PlasmaBubbleArt, PlasmaBubbleSpec } from './Energi/Plasma';
+import { PulseBubbleArt, PulseBubbleSpec } from './Energi/Pulse';
+import { ReactorBubbleArt, ReactorBubbleSpec } from './Energi/Reactor';
+import { VitalisBubbleArt, VitalisBubbleSpec } from './Energi/Vitalis';
+import { GravityBubbleArt, GravityBubbleSpec } from './Energi/Gravity';
+import { AetherBubbleArt, AetherBubbleSpec } from './Energi/Aether';
+// Kreatif (5)
+import { NekoBubbleArt, NekoBubbleSpec } from './Kreatif/Neko';
+import { SeraphBubbleArt, SeraphBubbleSpec } from './Kreatif/Seraph';
+import { NimbusBubbleArt, NimbusBubbleSpec } from './Kreatif/Nimbus';
+import { ImpBubbleArt, ImpBubbleSpec } from './Kreatif/Imp';
+import { ArcadeBubbleArt, ArcadeBubbleSpec } from './Kreatif/Arcade';
 
 export type OriasChatBubbleSkinId = OriasAvatarFrameId;
 
@@ -30,13 +70,53 @@ export interface OriasChatBubbleSkinProps {
 }
 
 const BUBBLE_SPECS: Record<OriasChatBubbleSkinId, BubbleThemeSpec> = {
-  ...ASTRAL_BUBBLE_SPECS,
-  ...KRISTAL_BUBBLE_SPECS,
-  ...ELEMENTAL_BUBBLE_SPECS,
-  ...BAYANGAN_BUBBLE_SPECS,
-  ...ENERGI_BUBBLE_SPECS,
-  ...KREATIF_BUBBLE_SPECS,
-} as Record<OriasChatBubbleSkinId, BubbleThemeSpec>;
+  // Astral (8)
+  'prism-orbit': OrbitBubbleSpec,
+  'celestial-astrolabe': AstrolabeBubbleSpec,
+  'arcane-rune': GrimoireBubbleSpec,
+  'citrine-sunburst': SolsticeBubbleSpec,
+  'eclipse-halo': EclipseBubbleSpec,
+  'yin-yang': YinYangBubbleSpec,
+  'chrono-hour': ChronoBubbleSpec,
+  'cosmic-nebula': CosmicBubbleSpec,
+  // Kristal (5)
+  'crystal-crown': MonarchBubbleSpec,
+  'frost-aurora': GlacierBubbleSpec,
+  'royal-laurel': ChampionBubbleSpec,
+  'cyber-prism': VanguardBubbleSpec,
+  'amethyst-geode': GeodeBubbleSpec,
+  // Elemental (10)
+  'botanical-wreath': SylvanBubbleSpec,
+  'sakura-bloom': SakuraBubbleSpec,
+  'inferno-blaze': IgnisBubbleSpec,
+  'abyssal-tide': TideBubbleSpec,
+  'thunder-volt': VoltBubbleSpec,
+  'zephyr-gale': ZephyrBubbleSpec,
+  'terra-monolith': TerraBubbleSpec,
+  'magma-core': MagmaBubbleSpec,
+  'venom-acid': VenomBubbleSpec,
+  'blizzard-snow': BlizzardBubbleSpec,
+  // Bayangan (6)
+  'umbra-void': UmbraBubbleSpec,
+  'nightmare-thorn': NightmareBubbleSpec,
+  'phantom-wisp': PhantomBubbleSpec,
+  'crimson-blood': CrimsonBubbleSpec,
+  'mirage-prism': MirageBubbleSpec,
+  'demon-abyss': DemonBubbleSpec,
+  // Energi (6)
+  'plasma-arc': PlasmaBubbleSpec,
+  'sonic-pulse': PulseBubbleSpec,
+  'nuclear-reactor': ReactorBubbleSpec,
+  'vitalis-heal': VitalisBubbleSpec,
+  'gravity-well': GravityBubbleSpec,
+  'aether-levitate': AetherBubbleSpec,
+  // Kreatif (5)
+  'neko-crystal': NekoBubbleSpec,
+  'angelic-wings': SeraphBubbleSpec,
+  'starlight-cloud': NimbusBubbleSpec,
+  'arcane-horns': ImpBubbleSpec,
+  'pixel-arcade': ArcadeBubbleSpec,
+};
 
 function BubbleGrandFrameArt({
   skin,
@@ -45,15 +125,94 @@ function BubbleGrandFrameArt({
   skin: OriasChatBubbleSkinId;
   animated: boolean;
 }) {
-  const props = { skin, animated };
-  return (
-    renderAstralBubbleArt(props) ??
-    renderKristalBubbleArt(props) ??
-    renderElementalBubbleArt(props) ??
-    renderBayanganBubbleArt(props) ??
-    renderEnergiBubbleArt(props) ??
-    renderKreatifBubbleArt(props)
-  );
+  switch (skin) {
+    // Astral (8)
+    case 'prism-orbit':
+      return <OrbitBubbleArt animated={animated} />;
+    case 'celestial-astrolabe':
+      return <AstrolabeBubbleArt animated={animated} />;
+    case 'arcane-rune':
+      return <GrimoireBubbleArt animated={animated} />;
+    case 'citrine-sunburst':
+      return <SolsticeBubbleArt animated={animated} />;
+    case 'eclipse-halo':
+      return <EclipseBubbleArt animated={animated} />;
+    case 'yin-yang':
+      return <YinYangBubbleArt animated={animated} />;
+    case 'chrono-hour':
+      return <ChronoBubbleArt animated={animated} />;
+    case 'cosmic-nebula':
+      return <CosmicBubbleArt animated={animated} />;
+    // Kristal (5)
+    case 'crystal-crown':
+      return <MonarchBubbleArt animated={animated} />;
+    case 'frost-aurora':
+      return <GlacierBubbleArt animated={animated} />;
+    case 'royal-laurel':
+      return <ChampionBubbleArt animated={animated} />;
+    case 'cyber-prism':
+      return <VanguardBubbleArt animated={animated} />;
+    case 'amethyst-geode':
+      return <GeodeBubbleArt animated={animated} />;
+    // Elemental (10)
+    case 'botanical-wreath':
+      return <SylvanBubbleArt animated={animated} />;
+    case 'sakura-bloom':
+      return <SakuraBubbleArt animated={animated} />;
+    case 'inferno-blaze':
+      return <IgnisBubbleArt animated={animated} />;
+    case 'abyssal-tide':
+      return <TideBubbleArt animated={animated} />;
+    case 'thunder-volt':
+      return <VoltBubbleArt animated={animated} />;
+    case 'zephyr-gale':
+      return <ZephyrBubbleArt animated={animated} />;
+    case 'terra-monolith':
+      return <TerraBubbleArt animated={animated} />;
+    case 'magma-core':
+      return <MagmaBubbleArt animated={animated} />;
+    case 'venom-acid':
+      return <VenomBubbleArt animated={animated} />;
+    case 'blizzard-snow':
+      return <BlizzardBubbleArt animated={animated} />;
+    // Bayangan (6)
+    case 'umbra-void':
+      return <UmbraBubbleArt animated={animated} />;
+    case 'nightmare-thorn':
+      return <NightmareBubbleArt animated={animated} />;
+    case 'phantom-wisp':
+      return <PhantomBubbleArt animated={animated} />;
+    case 'crimson-blood':
+      return <CrimsonBubbleArt animated={animated} />;
+    case 'mirage-prism':
+      return <MirageBubbleArt animated={animated} />;
+    case 'demon-abyss':
+      return <DemonBubbleArt animated={animated} />;
+    // Energi (6)
+    case 'plasma-arc':
+      return <PlasmaBubbleArt animated={animated} />;
+    case 'sonic-pulse':
+      return <PulseBubbleArt animated={animated} />;
+    case 'nuclear-reactor':
+      return <ReactorBubbleArt animated={animated} />;
+    case 'vitalis-heal':
+      return <VitalisBubbleArt animated={animated} />;
+    case 'gravity-well':
+      return <GravityBubbleArt animated={animated} />;
+    case 'aether-levitate':
+      return <AetherBubbleArt animated={animated} />;
+    // Kreatif (5)
+    case 'neko-crystal':
+      return <NekoBubbleArt animated={animated} />;
+    case 'angelic-wings':
+      return <SeraphBubbleArt animated={animated} />;
+    case 'starlight-cloud':
+      return <NimbusBubbleArt animated={animated} />;
+    case 'arcane-horns':
+      return <ImpBubbleArt animated={animated} />;
+    case 'pixel-arcade':
+      return <ArcadeBubbleArt animated={animated} />;
+  }
 }
 
 /**

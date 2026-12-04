@@ -1,6 +1,6 @@
 {
   "name": "@bayuharlanpriangga/orias-ui",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Orias UI Component Library & Design System",
   "type": "module",
   "main": "./dist/index.js",

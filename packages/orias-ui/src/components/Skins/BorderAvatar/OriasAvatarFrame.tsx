@@ -1,45 +1,51 @@
 import { useId, type ReactNode } from 'react';
 import type { OriasAvatarFrameId } from '../../../tokens/avatarFrames';
-import {
-  AstrolabeArt,
-  ChronoArt,
-  CosmicArt,
-  EclipseArt,
-  GrimoireArt,
-  OrbitArt,
-  SolsticeArt,
-  YinYangArt,
-} from './Astral';
-import { ChampionArt, GeodeArt, GlacierArt, MonarchArt, VanguardArt } from './Kristal';
-import {
-  BlizzardArt,
-  IgnisArt,
-  MagmaArt,
-  SakuraArt,
-  SylvanArt,
-  TerraArt,
-  TideArt,
-  VenomArt,
-  VoltArt,
-  ZephyrArt,
-} from './Elemental';
-import {
-  CrimsonArt,
-  DemonArt,
-  MirageArt,
-  NightmareArt,
-  PhantomArt,
-  UmbraArt,
-} from './Bayangan';
-import {
-  AetherArt,
-  GravityArt,
-  PlasmaArt,
-  PulseArt,
-  ReactorArt,
-  VitalisArt,
-} from './Energi';
-import { ArcadeArt, ImpArt, NekoArt, NimbusArt, SeraphArt } from './Kreatif';
+// Astral (8)
+import { OrbitArt } from './Astral/Orbit';
+import { AstrolabeArt } from './Astral/Astrolabe';
+import { GrimoireArt } from './Astral/Grimoire';
+import { SolsticeArt } from './Astral/Solstice';
+import { EclipseArt } from './Astral/Eclipse';
+import { YinYangArt } from './Astral/YinYang';
+import { ChronoArt } from './Astral/Chrono';
+import { CosmicArt } from './Astral/Cosmic';
+// Kristal (5)
+import { MonarchArt } from './Kristal/Monarch';
+import { GlacierArt } from './Kristal/Glacier';
+import { ChampionArt } from './Kristal/Champion';
+import { VanguardArt } from './Kristal/Vanguard';
+import { GeodeArt } from './Kristal/Geode';
+// Elemental (10)
+import { SylvanArt } from './Elemental/Sylvan';
+import { SakuraArt } from './Elemental/Sakura';
+import { IgnisArt } from './Elemental/Ignis';
+import { TideArt } from './Elemental/Tide';
+import { VoltArt } from './Elemental/Volt';
+import { ZephyrArt } from './Elemental/Zephyr';
+import { TerraArt } from './Elemental/Terra';
+import { MagmaArt } from './Elemental/Magma';
+import { VenomArt } from './Elemental/Venom';
+import { BlizzardArt } from './Elemental/Blizzard';
+// Bayangan (6)
+import { UmbraArt } from './Bayangan/Umbra';
+import { NightmareArt } from './Bayangan/Nightmare';
+import { PhantomArt } from './Bayangan/Phantom';
+import { CrimsonArt } from './Bayangan/Crimson';
+import { MirageArt } from './Bayangan/Mirage';
+import { DemonArt } from './Bayangan/Demon';
+// Energi (6)
+import { PlasmaArt } from './Energi/Plasma';
+import { PulseArt } from './Energi/Pulse';
+import { ReactorArt } from './Energi/Reactor';
+import { VitalisArt } from './Energi/Vitalis';
+import { GravityArt } from './Energi/Gravity';
+import { AetherArt } from './Energi/Aether';
+// Kreatif (5)
+import { NekoArt } from './Kreatif/Neko';
+import { SeraphArt } from './Kreatif/Seraph';
+import { NimbusArt } from './Kreatif/Nimbus';
+import { ImpArt } from './Kreatif/Imp';
+import { ArcadeArt } from './Kreatif/Arcade';
 
 export interface OriasAvatarFrameProps {
   /** Which handcrafted Orias border asset to render (40 official borders) */

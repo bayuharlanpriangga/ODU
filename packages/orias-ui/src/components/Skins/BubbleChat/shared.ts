@@ -15,6 +15,10 @@ export interface BubbleThemeSpec {
   invertText?: boolean;
 }
 
+export interface BubbleStyleArtProps {
+  animated: boolean;
+}
+
 export interface BubbleArtProps {
   skin: string;
   animated: boolean;

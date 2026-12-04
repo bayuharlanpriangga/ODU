@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useState, type ReactNode } from 'react';
 import {
   OriasGrimoireProgress,
   type OriasGrimoireProgressSize,
-} from './OriasLiveSection';
+} from '../Bars/OriasReadingProgressBar';
 import type { OriasTooltipPlacement } from '../Modals/OriasTooltip';
 
 export type OriasFloatingHeaderPosition = 'absolute' | 'fixed' | 'sticky';

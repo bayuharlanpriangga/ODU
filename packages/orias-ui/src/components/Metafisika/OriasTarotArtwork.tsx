@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { OriasTarotCardData } from '../../tokens/tarotDeck';
 import { renderMajorArtwork } from './TarotMayor';
-import { renderMinorArtwork } from './TarotMinor';
+import { renderMinorArtwork } from './TarotMinor/TarotMinor';
 import { Star4 } from './shared';
 
 export interface OriasTarotArtworkProps {

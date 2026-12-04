@@ -1,4 +1,4 @@
-import { SuitEmblem } from './TarotMinor';
+import { SuitEmblem } from './TarotMinor/TarotMinor';
 import { Star4 } from './shared';
 
 // ============================================================================

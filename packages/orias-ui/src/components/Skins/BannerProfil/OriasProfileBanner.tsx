@@ -1,45 +1,51 @@
 import { useId, type ReactNode } from 'react';
 import type { OriasAvatarFrameId } from '../../../tokens/avatarFrames';
-import {
-  AstrolabeBanner,
-  ChronoBanner,
-  CosmicBanner,
-  EclipseBanner,
-  GrimoireBanner,
-  OrbitBanner,
-  SolsticeBanner,
-  YinYangBanner,
-} from './Astral';
-import { ChampionBanner, GeodeBanner, GlacierBanner, MonarchBanner, VanguardBanner } from './Kristal';
-import {
-  BlizzardBanner,
-  IgnisBanner,
-  MagmaBanner,
-  SakuraBanner,
-  SylvanBanner,
-  TerraBanner,
-  TideBanner,
-  VenomBanner,
-  VoltBanner,
-  ZephyrBanner,
-} from './Elemental';
-import {
-  CrimsonBanner,
-  DemonBanner,
-  MirageBanner,
-  NightmareBanner,
-  PhantomBanner,
-  UmbraBanner,
-} from './Bayangan';
-import {
-  AetherBanner,
-  GravityBanner,
-  PlasmaBanner,
-  PulseBanner,
-  ReactorBanner,
-  VitalisBanner,
-} from './Energi';
-import { ArcadeBanner, ImpBanner, NekoBanner, NimbusBanner, SeraphBanner } from './Kreatif';
+// Astral (8)
+import { OrbitBanner } from './Astral/Orbit';
+import { AstrolabeBanner } from './Astral/Astrolabe';
+import { GrimoireBanner } from './Astral/Grimoire';
+import { SolsticeBanner } from './Astral/Solstice';
+import { EclipseBanner } from './Astral/Eclipse';
+import { YinYangBanner } from './Astral/YinYang';
+import { ChronoBanner } from './Astral/Chrono';
+import { CosmicBanner } from './Astral/Cosmic';
+// Kristal (5)
+import { MonarchBanner } from './Kristal/Monarch';
+import { GlacierBanner } from './Kristal/Glacier';
+import { ChampionBanner } from './Kristal/Champion';
+import { VanguardBanner } from './Kristal/Vanguard';
+import { GeodeBanner } from './Kristal/Geode';
+// Elemental (10)
+import { SylvanBanner } from './Elemental/Sylvan';
+import { SakuraBanner } from './Elemental/Sakura';
+import { IgnisBanner } from './Elemental/Ignis';
+import { TideBanner } from './Elemental/Tide';
+import { VoltBanner } from './Elemental/Volt';
+import { ZephyrBanner } from './Elemental/Zephyr';
+import { TerraBanner } from './Elemental/Terra';
+import { MagmaBanner } from './Elemental/Magma';
+import { VenomBanner } from './Elemental/Venom';
+import { BlizzardBanner } from './Elemental/Blizzard';
+// Bayangan (6)
+import { UmbraBanner } from './Bayangan/Umbra';
+import { NightmareBanner } from './Bayangan/Nightmare';
+import { PhantomBanner } from './Bayangan/Phantom';
+import { CrimsonBanner } from './Bayangan/Crimson';
+import { MirageBanner } from './Bayangan/Mirage';
+import { DemonBanner } from './Bayangan/Demon';
+// Energi (6)
+import { PlasmaBanner } from './Energi/Plasma';
+import { PulseBanner } from './Energi/Pulse';
+import { ReactorBanner } from './Energi/Reactor';
+import { VitalisBanner } from './Energi/Vitalis';
+import { GravityBanner } from './Energi/Gravity';
+import { AetherBanner } from './Energi/Aether';
+// Kreatif (5)
+import { NekoBanner } from './Kreatif/Neko';
+import { SeraphBanner } from './Kreatif/Seraph';
+import { NimbusBanner } from './Kreatif/Nimbus';
+import { ImpBanner } from './Kreatif/Imp';
+import { ArcadeBanner } from './Kreatif/Arcade';
 
 export type OriasProfileSkinId = OriasAvatarFrameId;
 
