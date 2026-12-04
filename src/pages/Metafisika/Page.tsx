@@ -1,30 +1,24 @@
 import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
-import { TarotMayor } from './TarotMayor';
-import { TarotMinor } from './TarotMinor';
-import { TzolkinNawal } from './TzolkinNawal';
-import { TzolkinCastle } from './TzolkinCastle';
+import { Bazi } from './Bazi';
+import { Tarot } from './Tarot/Tarot';
+import { Tzolkin } from './Tzolkin/Tzolkin';
 
-type MetafisikaSubPage =
-  | 'tarot-mayor'
-  | 'tarot-minor'
-  | 'tzolkin-nawal'
-  | 'tzolkin-castle';
+type MetafisikaSubPage = 'tarot' | 'tzolkin' | 'bazi';
 
 const METAFISIKA_SUBPAGE_TABS: readonly { id: MetafisikaSubPage; label: string }[] = [
-  { id: 'tarot-mayor', label: 'Tarot Mayor' },
-  { id: 'tarot-minor', label: 'Tarot Minor' },
-  { id: 'tzolkin-nawal', label: 'Tzolkin Nawal' },
-  { id: 'tzolkin-castle', label: 'Tzolkin Castle' },
+  { id: 'tarot', label: 'Tarot' },
+  { id: 'tzolkin', label: 'Tzolkin' },
+  { id: 'bazi', label: 'BaZi' },
 ];
 
 export function MetafisikaPage() {
-  const [activeSubPage, setActiveSubPage] = useState<MetafisikaSubPage>('tarot-mayor');
+  const [activeSubPage, setActiveSubPage] = useState<MetafisikaSubPage>('tarot');
   const [direction, setDirection] = useState<1 | -1>(1);
 
   return (
     <div className="space-y-6">
-      {/* Standalone Page-Level Magic Wand Category Tabs (Closed by Default) */}
+      {/* Standalone Page-Level Magic Wand Category Tabs */}
       <div
         data-testid="metafisika-subpage-nav"
         className="flex flex-wrap items-center justify-between gap-3"
@@ -32,7 +26,7 @@ export function MetafisikaPage() {
         <OriasMagicTabs
           tabs={METAFISIKA_SUBPAGE_TABS}
           value={activeSubPage}
-          defaultTabId="tarot-mayor"
+          defaultTabId="tarot"
           ariaLabel="Sub-halaman kategori aset Metafisika Orias"
           wandAriaLabelOpen="Sembunyikan tab kategori Metafisika"
           wandAriaLabelClosed="Tampilkan tab kategori Metafisika dengan tongkat sihir"
@@ -47,14 +41,12 @@ export function MetafisikaPage() {
 
       {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
-        {activeSubPage === 'tarot-mayor' ? (
-          <TarotMayor />
-        ) : activeSubPage === 'tarot-minor' ? (
-          <TarotMinor />
-        ) : activeSubPage === 'tzolkin-nawal' ? (
-          <TzolkinNawal />
+        {activeSubPage === 'tarot' ? (
+          <Tarot />
+        ) : activeSubPage === 'tzolkin' ? (
+          <Tzolkin />
         ) : (
-          <TzolkinCastle />
+          <Bazi />
         )}
       </OriasTabPanel>
     </div>

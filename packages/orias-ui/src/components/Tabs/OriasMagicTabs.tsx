@@ -68,6 +68,7 @@ export interface OriasMagicTabsProps<T extends string> {
   tabs: readonly OriasMagicTabOption<T>[];
   value: T;
   onChange: (nextId: T, direction: 1 | -1) => void;
+  /** Apakah tab sihir terbuka saat pertama kali dirender (default true) */
   defaultOpen?: boolean;
   /** Default/base tab ID (e.g. "all" or "semua"). Defaults to resettableFilterValue or first tab. */
   defaultTabId?: T;
@@ -101,7 +102,7 @@ export function OriasMagicTabs<T extends string>({
   tabs,
   value,
   onChange,
-  defaultOpen = false,
+  defaultOpen = true,
   defaultTabId,
   showActiveLabelInWand = true,
   speedMultiplier = 1,

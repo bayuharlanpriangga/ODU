@@ -280,8 +280,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Metafisika',
     shortTitle: 'Metafisika',
     description:
-      'Pustaka lengkap aset metafisika bergaya magis-playful Orias: 78 kartu Tarot (Tarot Mayor & Tarot Minor) serta 20 Tzolkin Nawal (4 warna) dan 5 Tzolkin Castle (5 warna).',
-    keywords: ['metafisika', 'tarot', 'mayor', 'minor', 'arcana', 'pentacles', 'swords', 'cups', 'wands', 'tzolkin', 'nawal', 'castle', 'red', 'white', 'blue', 'yellow', 'green', 'eagle', 'serpent', 'maya'],
+      'Pustaka lengkap aset metafisika bergaya magis-playful Orias: 78 kartu Tarot (Tarot Mayor & Tarot Minor), 20 Tzolkin Nawal & 5 Tzolkin Castle, serta 22 simbol Hanzi BaZi 5 Elemen (`OriasBaziArtwork`).',
+    keywords: ['metafisika', 'tarot', 'mayor', 'minor', 'arcana', 'pentacles', 'swords', 'cups', 'wands', 'tzolkin', 'nawal', 'castle', 'bazi', 'hanzi', 'wu xing', 'stems', 'branches', 'wood', 'fire', 'earth', 'metal', 'water', 'red', 'white', 'blue', 'yellow', 'green', 'eagle', 'serpent', 'maya'],
   },
   {
     id: 'tipologi',

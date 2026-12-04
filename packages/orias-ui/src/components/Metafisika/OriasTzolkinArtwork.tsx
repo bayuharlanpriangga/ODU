@@ -1,8 +1,8 @@
 export {
   OriasTzolkinNawalArtwork,
   type OriasTzolkinNawalArtworkProps,
-} from './TzolkinNawal/TzolkinNawal';
+} from './Tzolkin/Nawal/Nawal';
 export {
   OriasTzolkinCastleArtwork,
   type OriasTzolkinCastleArtworkProps,
-} from './TzolkinCastle/TzolkinCastle';
+} from './Tzolkin/Castle/Castle';

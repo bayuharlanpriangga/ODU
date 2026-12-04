@@ -39,6 +39,8 @@ export interface OriasTopUpLayoutProps {
   packages?: readonly OriasTopUpPackage[];
   /** Custom payment methods (defaults to QRIS, E-Wallet, Virtual Account) */
   paymentMethods?: readonly OriasTopUpPaymentMethod[];
+  /** Triggered when user clicks confirm to enter the live Payment status page */
+  onProceedToPayment?: (payload: OriasTopUpCompletePayload) => void;
   /** Triggered when a simulated or live payment completes */
   onCompleteTopUp?: (payload: OriasTopUpCompletePayload) => void;
   /** Triggered when user clicks shortcut to Skin Shop */
@@ -210,6 +212,7 @@ export function OriasTopUpLayout({
   accountAvatarSrc,
   packages = DEFAULT_ORIAS_TOPUP_PACKAGES,
   paymentMethods = DEFAULT_ORIAS_PAYMENT_METHODS,
+  onProceedToPayment,
   onCompleteTopUp,
   onOpenShop,
   className = '',
@@ -277,8 +280,12 @@ export function OriasTopUpLayout({
       summary,
       orderId,
     };
-    onCompleteTopUp?.(payload);
     setCheckoutModalOpen(false);
+    if (onProceedToPayment) {
+      onProceedToPayment(payload);
+      return;
+    }
+    onCompleteTopUp?.(payload);
     setReceipt(payload);
   };
 

@@ -32,12 +32,14 @@ export function TopUpPage({ user, onCreditBalance, goShop }) {
 
 export interface TopUpPageProps {
   balance?: number;
+  onProceedToPayment?: (payload: OriasTopUpCompletePayload) => void;
   onCompleteTopUp?: (payload: OriasTopUpCompletePayload) => void;
   onOpenShop?: () => void;
 }
 
 export function TopUp({
   balance = 1250,
+  onProceedToPayment,
   onCompleteTopUp,
   onOpenShop,
 }: TopUpPageProps) {
@@ -52,6 +54,7 @@ export function TopUp({
         accountName="Bayu Harlan"
         accountHandle="@bayuharlan"
         accountAvatarSrc={ORIAS_SAMPLE_PORTRAIT}
+        onProceedToPayment={onProceedToPayment}
         onCompleteTopUp={onCompleteTopUp}
         onOpenShop={onOpenShop}
       />

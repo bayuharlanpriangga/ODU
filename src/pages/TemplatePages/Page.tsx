@@ -18,6 +18,7 @@ import { TesKepribadian } from './TesKepribadian';
 import { Profil } from './Profil';
 import { TokoSkin } from './TokoSkin';
 import { TopUp } from './TopUp';
+import { Pembayaran } from './Pembayaran';
 import { Dashboard } from './Dashboard';
 
 type TemplateSubPage =
@@ -26,6 +27,7 @@ type TemplateSubPage =
   | 'profil'
   | 'toko-skin'
   | 'top-up'
+  | 'pembayaran'
   | 'dashboard';
 
 const TEMPLATE_TABS: readonly { id: TemplateSubPage; label: string }[] = [
@@ -34,6 +36,7 @@ const TEMPLATE_TABS: readonly { id: TemplateSubPage; label: string }[] = [
   { id: 'profil', label: 'Profil' },
   { id: 'toko-skin', label: 'Toko Skin' },
   { id: 'top-up', label: 'Top Up' },
+  { id: 'pembayaran', label: 'Pembayaran' },
   { id: 'dashboard', label: 'Dashboard' },
 ];
 
@@ -49,8 +52,9 @@ export function TemplatePages({ onEnterApp }: TemplatePagesProps) {
   const [activeSubPage, setActiveSubPage] = useState<TemplateSubPage>('login');
   const [direction, setDirection] = useState<1 | -1>(1);
   const [shopInitialSlot, setShopInitialSlot] = useState<OriasSkinShopSlot>('bundle');
+  const [activeOrder, setActiveOrder] = useState<OriasTopUpCompletePayload | null>(null);
 
-  // Shared Live Cross-Ecosystem Economy State (Profil <-> Toko Skin <-> Top Up)
+  // Shared Live Cross-Ecosystem Economy State (Profil <-> Toko Skin <-> Top Up <-> Pembayaran)
   const [balance, setBalance] = useState<number>(1250);
   const [ownedBanners, setOwnedBanners] = useState<OriasProfileSkinId[]>([
     'prism-orbit',
@@ -139,6 +143,11 @@ export function TemplatePages({ onEnterApp }: TemplatePagesProps) {
     navigateSubPage('profil');
   };
 
+  const handleProceedToPayment = (payload: OriasTopUpCompletePayload) => {
+    setActiveOrder(payload);
+    navigateSubPage('pembayaran');
+  };
+
   const handleCompleteTopUp = ({ summary }: OriasTopUpCompletePayload) => {
     setBalance((prev) => prev + summary.totalCurrency);
   };
@@ -201,7 +210,16 @@ export function TemplatePages({ onEnterApp }: TemplatePagesProps) {
         ) : activeSubPage === 'top-up' ? (
           <TopUp
             balance={balance}
+            onProceedToPayment={handleProceedToPayment}
             onCompleteTopUp={handleCompleteTopUp}
+            onOpenShop={() => navigateSubPage('toko-skin')}
+          />
+        ) : activeSubPage === 'pembayaran' ? (
+          <Pembayaran
+            order={activeOrder}
+            balance={balance}
+            onPaymentSuccess={handleCompleteTopUp}
+            onBackToTopUp={() => navigateSubPage('top-up')}
             onOpenShop={() => navigateSubPage('toko-skin')}
           />
         ) : (

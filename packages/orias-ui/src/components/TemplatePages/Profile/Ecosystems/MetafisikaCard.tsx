@@ -1,9 +1,11 @@
 import { OriasAstrologyIcon } from '../../../Icons/Astrology/OriasAstrologyIcon';
+import { OriasBaziArtwork } from '../../../Metafisika/OriasBaziArtwork';
 import { OriasTooltip } from '../../../Modals/OriasTooltip';
 import {
   getAstrologyIconById,
   type OriasAstrologyPlanetId,
 } from '../../../../tokens/astrologyIcons';
+import { resolveBaziSymbolFromText } from '../../../../tokens/baziCatalog';
 import {
   clampTzolkinKin,
   type OriasMetaFiveElement,
@@ -552,6 +554,8 @@ export function OriasProfileMetaphysicsCard({
                 {stats.bazi.pillars.map((p) => {
                   const stemTheme = FIVE_ELEMENT_STYLE[p.stemElement ?? 'earth'];
                   const branchTheme = FIVE_ELEMENT_STYLE[p.branchElement ?? 'wood'];
+                  const stemSymbol = resolveBaziSymbolFromText(p.stem, 'stem');
+                  const branchSymbol = resolveBaziSymbolFromText(p.branch, 'branch');
 
                   return (
                     <div
@@ -574,27 +578,47 @@ export function OriasProfileMetaphysicsCard({
                       </div>
 
                       <div
-                        className="rounded-[8px] px-1.5 py-1.5 border"
+                        className="rounded-[8px] px-1.5 py-1.5 border flex flex-col items-center gap-0.5"
                         style={{
                           backgroundColor: stemTheme.bg,
                           borderColor: stemTheme.border,
                           color: stemTheme.text,
                         }}
                       >
-                        <p className="font-display text-[11px] font-extrabold leading-tight truncate">
+                        {stemSymbol && (
+                          <OriasBaziArtwork
+                            data={stemSymbol}
+                            elementOverride={p.stemElement}
+                            size={34}
+                            showAura={false}
+                            showSparkles={false}
+                            animated={false}
+                          />
+                        )}
+                        <p className="font-display text-[11px] font-extrabold leading-tight truncate max-w-full">
                           {p.stem}
                         </p>
                       </div>
 
                       <div
-                        className="rounded-[8px] px-1.5 py-1.5 border"
+                        className="rounded-[8px] px-1.5 py-1.5 border flex flex-col items-center gap-0.5"
                         style={{
                           backgroundColor: branchTheme.bg,
                           borderColor: branchTheme.border,
                           color: branchTheme.text,
                         }}
                       >
-                        <p className="font-display text-[11px] font-extrabold leading-tight truncate">
+                        {branchSymbol && (
+                          <OriasBaziArtwork
+                            data={branchSymbol}
+                            elementOverride={p.branchElement}
+                            size={34}
+                            showAura={false}
+                            showSparkles={false}
+                            animated={false}
+                          />
+                        )}
+                        <p className="font-display text-[11px] font-extrabold leading-tight truncate max-w-full">
                           {p.branch}
                         </p>
                       </div>
