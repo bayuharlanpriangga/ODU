@@ -5,6 +5,7 @@ import {
   ORIAS_ASTROLOGY_ICONS,
   ORIAS_ASTROLOGY_PLANETS,
   ORIAS_ASTROLOGY_SIGNS,
+  ORIAS_HABIT_ICONS,
   OriasMagicTabs,
   OriasSearchBar,
   OriasTabPanel,
@@ -13,24 +14,16 @@ import {
   type IconCategory,
   type OriasAstrologyGroup,
 } from '@orias/ui';
-import { Semua } from './IkonUI/Semua';
-import { Navigasi } from './IkonUI/Navigasi';
-import { Aksi } from './IkonUI/Aksi';
-import { Magis } from './IkonUI/Magis';
-import { Sosial } from './IkonUI/Sosial';
-import { Keuangan } from './IkonUI/Keuangan';
-import { Produktivitas } from './IkonUI/Produktivitas';
-import { Media } from './IkonUI/Media';
-import { Sistem } from './IkonUI/Sistem';
-import { Keamanan } from './IkonUI/Keamanan';
-import { Planet } from './Astrology/Planet';
-import { Tanda } from './Astrology/Tanda';
+import { IkonUISection } from './IkonUI';
+import { Planet, Tanda } from './Astrology';
+import { HabitTracker } from './HabitTracker';
 
-type TopIconGroup = 'ui' | 'astrology';
+type TopIconGroup = 'ui' | 'astrology' | 'habit';
 
 const TOP_TABS: readonly { id: TopIconGroup; label: string }[] = [
   { id: 'ui', label: `Ikon UI (${ICON_CATALOG.length})` },
   { id: 'astrology', label: `Astrologi (${ORIAS_ASTROLOGY_ICONS.length})` },
+  { id: 'habit', label: `Habit Tracker (${ORIAS_HABIT_ICONS.length})` },
 ];
 
 const UI_SUBTABS: readonly { id: IconCategory; label: string }[] = [
@@ -64,34 +57,9 @@ export function IconsPage() {
     setSearchOpen(false);
   };
 
-  const renderUiSubPage = () => {
-    switch (uiSubTab) {
-      case 'navigasi':
-        return <Navigasi searchQuery={search} onResetSearch={resetSearch} />;
-      case 'aksi':
-        return <Aksi searchQuery={search} onResetSearch={resetSearch} />;
-      case 'magis':
-        return <Magis searchQuery={search} onResetSearch={resetSearch} />;
-      case 'sosial':
-        return <Sosial searchQuery={search} onResetSearch={resetSearch} />;
-      case 'keuangan':
-        return <Keuangan searchQuery={search} onResetSearch={resetSearch} />;
-      case 'produktivitas':
-        return <Produktivitas searchQuery={search} onResetSearch={resetSearch} />;
-      case 'media':
-        return <Media searchQuery={search} onResetSearch={resetSearch} />;
-      case 'sistem':
-        return <Sistem searchQuery={search} onResetSearch={resetSearch} />;
-      case 'keamanan':
-        return <Keamanan searchQuery={search} onResetSearch={resetSearch} />;
-      default:
-        return <Semua searchQuery={search} onResetSearch={resetSearch} />;
-    }
-  };
-
   return (
     <div className="space-y-6" data-testid="icons-page">
-      {/* Top Toolbar: 2 Main Tabs (Ikon UI | Astrologi) + Expanding Search */}
+      {/* Top Toolbar: 3 Main Tabs (Ikon UI | Astrologi | Habit Tracker) + Expanding Search */}
       <section
         aria-label="Navigasi koleksi ikon Orias"
         className="flex items-center justify-between gap-3 min-h-[46px] min-w-0"
@@ -121,7 +89,9 @@ export function IconsPage() {
           placeholder={
             topTab === 'astrology'
               ? 'Cari planet / zodiak...'
-              : `Cari ${ICON_CATALOG.length} ikon UI...`
+              : topTab === 'habit'
+                ? 'Cari ikon habit tracker...'
+                : `Cari ${ICON_CATALOG.length} ikon UI...`
           }
           ariaLabel="Cari ikon Orias"
           openAriaLabel="Buka pencarian ikon"
@@ -149,10 +119,14 @@ export function IconsPage() {
             </div>
 
             <OriasTabPanel panelKey={uiSubTab} direction={uiSubDir}>
-              {renderUiSubPage()}
+              <IkonUISection
+                category={uiSubTab}
+                searchQuery={search}
+                onResetSearch={resetSearch}
+              />
             </OriasTabPanel>
           </div>
-        ) : (
+        ) : topTab === 'astrology' ? (
           <div className="space-y-5" data-testid="astrology-icons-panel">
             {/* Sub-Tabs inside Astrologi: Planet & Tanda */}
             <OriasTabs<OriasAstrologyGroup>
@@ -174,6 +148,8 @@ export function IconsPage() {
               )}
             </OriasTabPanel>
           </div>
+        ) : (
+          <HabitTracker searchQuery={search} onResetSearch={resetSearch} />
         )}
       </OriasTabPanel>
     </div>
