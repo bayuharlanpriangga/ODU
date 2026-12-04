@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { OriasTimerStatus } from '../../tokens/timerUtils';
 
+/**
  * 4. ORBIT KOMET (Orbital Prism Ring)
  * Glowing 360-degree prism ring led by a blazing 4-point Citrine Comet Star!
  */

@@ -5,6 +5,15 @@ import {
 } from '../../tokens/spinnerUtils';
 import { WinnerEnergyBurst, type OriasSpinnerStageProps } from './shared';
 
+const CUBE_FACE_ROTATIONS = [
+  'rotateX(0deg) rotateY(0deg)',
+  'rotateX(0deg) rotateY(-90deg)',
+  'rotateX(0deg) rotateY(-180deg)',
+  'rotateX(0deg) rotateY(90deg)',
+  'rotateX(-90deg) rotateY(0deg)',
+  'rotateX(90deg) rotateY(0deg)',
+];
+
 /**
  * 6. ORACLE COIN & CUBE — Duration-synced 3D Parabolic Fate Coin & 6-Sided 3D Crystal Cube!
  */

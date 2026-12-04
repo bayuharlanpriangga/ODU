@@ -191,17 +191,3 @@ export function ArcaneGachaponStage({
     </div>
   );
 }
-
-const FAN_OFFSETS = [-3, -2, -1, 0, 1, 2, 3] as const;
-
-const SHUFFLE_RUNES = [
-  { glyph: '✦', left: '12%', top: '18%', color: '#FFD426', delay: '0ms', size: 15 },
-  { glyph: '☾', left: '84%', top: '20%', color: '#93D2FF', delay: '220ms', size: 16 },
-  { glyph: '✧', left: '20%', top: '76%', color: '#7C5AF0', delay: '440ms', size: 14 },
-  { glyph: '◈', left: '78%', top: '74%', color: '#FFD426', delay: '140ms', size: 13 },
-  { glyph: '✦', left: '50%', top: '8%', color: '#49A6F2', delay: '320ms', size: 14 },
-  { glyph: '✧', left: '8%', top: '48%', color: '#7C5AF0', delay: '500ms', size: 13 },
-  { glyph: '✦', left: '92%', top: '48%', color: '#FFD426', delay: '180ms', size: 14 },
-  { glyph: '☾', left: '34%', top: '84%', color: '#49A6F2', delay: '380ms', size: 13 },
-  { glyph: '◈', left: '66%', top: '84%', color: '#7C5AF0', delay: '260ms', size: 12 },
-] as const;

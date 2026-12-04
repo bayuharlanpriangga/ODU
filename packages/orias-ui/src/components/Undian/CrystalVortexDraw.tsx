@@ -498,12 +498,3 @@ export function CrystalVortexDrawStage({
     </div>
   );
 }
-
-const CUBE_FACE_ROTATIONS = [
-  'rotateX(0deg) rotateY(0deg)',
-  'rotateX(0deg) rotateY(-90deg)',
-  'rotateX(0deg) rotateY(-180deg)',
-  'rotateX(0deg) rotateY(90deg)',
-  'rotateX(-90deg) rotateY(0deg)',
-  'rotateX(90deg) rotateY(0deg)',
-];
