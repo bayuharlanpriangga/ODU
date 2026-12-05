@@ -1,6 +1,6 @@
 import { useEffect, useId, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 
 export type OriasModalSize = 'sm' | 'md' | 'lg';
 

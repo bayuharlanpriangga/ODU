@@ -1,5 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
-import type { OriasHabitIconId } from '../../../tokens/habitTrackerIcons';
+import type { OriasHabitIconId } from '../../../lib/catalogs/Icons/habitTracker';
 import {
   BuahSegarArt,
   MakanSaladArt,

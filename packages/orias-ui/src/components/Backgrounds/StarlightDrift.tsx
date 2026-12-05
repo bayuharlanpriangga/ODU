@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { generateStarlightField } from '../../tokens/backgroundUtils';
+import { generateStarlightField } from '../../lib/utils/Backgrounds/background';
 import type { BackgroundLayerProps } from './shared';
 
 export function StarlightDriftBg({ isTwilight, animated }: BackgroundLayerProps) {

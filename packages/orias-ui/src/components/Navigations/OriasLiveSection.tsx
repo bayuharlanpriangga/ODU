@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { OriasAnimatedIcon, useIconBursts } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
 import {
   calculateScrollProgress,
   getActiveSectionId,
   type PageSectionItem,
-} from '../../tokens/navigationUtils';
+} from '../../lib/utils/Navigations/navigation';
 
 export interface OriasLiveSectionProps {
   sections: readonly PageSectionItem[];

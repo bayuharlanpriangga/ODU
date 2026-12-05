@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { computeQQPlot } from '../../tokens/statChartUtils';
+import { computeQQPlot } from '../../lib/utils/Charts/stat';
 
 export interface OriasQQPlotChartProps {
   /** Sample numeric observations to test against normal quantiles */

@@ -1,4 +1,4 @@
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { TONE_META, type NotificationTone } from './shared';
 
 export type { NotificationTone } from './shared';

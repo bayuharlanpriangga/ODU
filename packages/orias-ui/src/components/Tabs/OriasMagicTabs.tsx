@@ -7,7 +7,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import {
   calculateSlingshotBridge,
   computeTargetTabScrollLeft,
@@ -16,7 +16,7 @@ import {
   resolveMagicWandActiveLabel,
   type HorizontalSlideState,
   type SlingshotBridge,
-} from '../../tokens/tabPhysics';
+} from '../../lib/physics/Tabs/tabs';
 
 export interface OriasMagicTabOption<T extends string> {
   id: T;

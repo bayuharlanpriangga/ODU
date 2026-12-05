@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { OriasTimerMode, OriasTimerStatus } from '../../tokens/timerUtils';
+import type { OriasTimerMode, OriasTimerStatus } from '../../lib/utils/Timer/timer';
 
 /**
  * 5. TABUNG RAMUAN CAIR (Alchemist Potion Liquid Vial)

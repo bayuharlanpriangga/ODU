@@ -11,7 +11,7 @@ import {
   type OriasBackgroundIntensity,
   type OriasBackgroundStyle,
   type OriasBackgroundSurface,
-} from '../../tokens/backgroundUtils';
+} from '../../lib/utils/Backgrounds/background';
 import { ArcaneRuneSnowBg } from './ArcaneRuneSnow';
 import { AstrolabeRingsBg } from './AstrolabeRings';
 import { AuroraPrismBg } from './AuroraPrism';

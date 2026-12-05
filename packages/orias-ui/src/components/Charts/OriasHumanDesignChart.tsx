@@ -1,5 +1,5 @@
 import { Fragment, useId, useMemo, useState } from 'react';
-import type { OriasAstrologyPlanetId } from '../../tokens/astrologyIcons';
+import type { OriasAstrologyPlanetId } from '../../lib/catalogs/Icons/astrology';
 import {
   INTEGRATION_JUNCTION,
   ORIAS_HD_CENTERS,
@@ -17,7 +17,7 @@ import {
   type OriasHdCenterMeta,
   type OriasHdPlanetId,
   type OriasHdVariables,
-} from '../../tokens/humanDesignUtils';
+} from '../../lib/utils/Charts/humanDesign';
 import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
 
 export type OriasHdSelection =

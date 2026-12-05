@@ -14,13 +14,13 @@ import { OriasButton } from '../../Buttons/OriasButton';
 import {
   OriasChatBubbleSkin,
   type OriasChatBubbleSkinId,
-} from '../../Skins/BubbleChat/OriasChatBubbleSkin';
+} from '../../Skins/ChatBubble/OriasChatBubbleSkin';
 import { OriasDrawer } from '../../Modals/OriasDrawer';
 import { OriasEmptyState } from '../../Notifications/OriasEmptyState';
 import { OriasInput, OriasTextarea } from '../../Forms/OriasInput';
-import { OriasNameSkin, type OriasNameSkinId } from '../../Skins/SkinNama/OriasNameSkin';
-import { OriasProfileBanner, type OriasProfileSkinId } from '../../Skins/BannerProfil/OriasProfileBanner';
-import { OriasProfileEffect } from '../../Skins/TransisiProfil/OriasProfileEffect';
+import { OriasNameSkin, type OriasNameSkinId } from '../../Skins/NameSkin/OriasNameSkin';
+import { OriasProfileBanner, type OriasProfileSkinId } from '../../Skins/ProfileBanner/OriasProfileBanner';
+import { OriasProfileEffect } from '../../Skins/ProfileTransition/OriasProfileEffect';
 import { OriasProgress } from '../../Loading/OriasProgress';
 import { OriasTabs } from '../../Tabs/OriasTabs';
 import { OriasTag } from '../../AvatarTag/OriasTag';
@@ -32,8 +32,8 @@ import {
   type OriasAvatarFrameCategory,
   type OriasAvatarFrameId,
   type OriasAvatarFrameMeta,
-} from '../../../tokens/avatarFrames';
-import { computeUnifiedProfileLevel } from '../../../tokens/profileEcosystemUtils';
+} from '../../../lib/catalogs/Skins/avatarFrames';
+import { computeUnifiedProfileLevel } from '../../../lib/utils/TemplatePages/profileEcosystem';
 import { buildDefaultEcosystems } from './defaultEcosystems';
 import type {
   OriasProfileEcosystemAccent,

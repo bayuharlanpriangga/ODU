@@ -12,17 +12,17 @@ import {
 import { createPortal } from 'react-dom';
 import { OriasBackground } from '../Backgrounds/OriasBackground';
 import { OriasButton } from '../Buttons/OriasButton';
-import { OriasClickEffect } from '../Efek/Click/OriasClickEffect';
-import { OriasCursorTrail } from '../Efek/Cursor/OriasCursorTrail';
+import { OriasClickEffect } from '../Effect/Click/OriasClickEffect';
+import { OriasCursorTrail } from '../Effect/Cursor/OriasCursorTrail';
 import { OriasDropDown, type OriasDropDownOption } from '../Dropdown/OriasDropDown';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasSlider } from '../Bars/OriasSlider';
-import { OriasTypingEffect } from '../Efek/Ketik/OriasTypingEffect';
+import { OriasTypingEffect } from '../Effect/Typing/OriasTypingEffect';
 import {
   ORIAS_BACKGROUND_CATALOG,
   type OriasBackgroundIntensity,
   type OriasBackgroundMeta,
-} from '../../tokens/backgroundUtils';
+} from '../../lib/utils/Backgrounds/background';
 import {
   DEFAULT_ORIAS_BACKGROUND_SETTING,
   DEFAULT_ORIAS_EXPERIENCE_STATE,
@@ -38,7 +38,7 @@ import {
   type OriasCursorTrailSelection,
   type OriasExperienceState,
   type OriasTypingEffectSelection,
-} from '../../tokens/clickEffectUtils';
+} from '../../lib/utils/Effect/clickEffect';
 import {
   ORIAS_CLICK_SOUND_CATALOG,
   ORIAS_TYPING_SOUND_CATALOG,
@@ -47,7 +47,7 @@ import {
   playOriasTypingSound,
   type OriasClickSoundStyle,
   type OriasTypingSoundStyle,
-} from '../../tokens/soundUtils';
+} from '../../lib/utils/Effect/sound';
 
 export type OriasAtelierCategory =
   | 'background'

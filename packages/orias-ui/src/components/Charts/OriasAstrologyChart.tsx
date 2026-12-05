@@ -4,7 +4,7 @@ import {
   ORIAS_ASTROLOGY_SIGNS,
   getAstrologyIconById,
   type OriasAstrologyPlanetId,
-} from '../../tokens/astrologyIcons';
+} from '../../lib/catalogs/Icons/astrology';
 import {
   BIRTH_CHART_ASPECT_DEFINITIONS,
   buildEqualHouseCusps,
@@ -16,7 +16,7 @@ import {
   resolvePlanetLayouts,
   type OriasBirthChartAspect,
   type OriasBirthChartPlacement,
-} from '../../tokens/birthChartUtils';
+} from '../../lib/utils/Charts/astrology';
 import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
 
 export interface OriasAstrologyChartProps {

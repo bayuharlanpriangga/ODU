@@ -6,7 +6,7 @@ import {
   type OriasTimerSize,
   type OriasTimerStatus,
   type OriasTimerStyle,
-} from '../../tokens/timerUtils';
+} from '../../lib/utils/Timer/timer';
 import { FlipClockFace } from './FlipClock';
 import { WedgeFace } from './IrisanWaktu';
 import { HourglassFace } from './JamPasir';

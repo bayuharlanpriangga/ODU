@@ -4,7 +4,7 @@ Sistem desain antarmuka **Orias UI** dan library komponen React + TypeScript ber
 
 Repository ini berisi:
 - **`packages/orias-ui`** — Library npm siap pakai (`@bayuharlanpriangga/orias-ui`) yang dipublikasikan ke GitHub Packages.
-- **`src/`** — Situs dokumentasi interaktif dan ruang uji komponen Orias.
+- **`frontend/`** — Seluruh aplikasi web dokumentasi & ruang uji Orias (`index.html`, `public/`, `src/`, `vite.config.ts`, `tsconfig.json`).
 
 ---
 

@@ -11,7 +11,7 @@ import {
   toggleTableSort,
   type OriasTableDensity,
   type OriasTableSortState,
-} from '../../tokens/tableUtils';
+} from '../../lib/utils/Table/table';
 
 export type OriasTableBadgeTone =
   | 'amethyst'

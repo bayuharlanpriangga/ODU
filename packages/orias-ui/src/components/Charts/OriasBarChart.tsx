@@ -4,7 +4,7 @@ import {
   formatChartCompactValue,
   getOriasSeriesStyle,
   type OriasChartTone,
-} from '../../tokens/chartUtils';
+} from '../../lib/utils/Charts/base';
 
 export interface OriasBarChartSeries {
   id: string;

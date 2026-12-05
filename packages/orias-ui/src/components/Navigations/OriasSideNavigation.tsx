@@ -6,8 +6,8 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { OriasAnimatedIcon, useIconBursts } from '../Icons/IkonUI/OriasIcon';
-import { calculateVerticalCometGlide, type VerticalRect } from '../../tokens/tabPhysics';
+import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
+import { calculateVerticalCometGlide, type VerticalRect } from '../../lib/physics/Tabs/tabs';
 
 export interface OriasSideNavItem {
   id: string;

@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react';
-import { generateRuneFlakes } from '../../tokens/backgroundUtils';
+import { generateRuneFlakes } from '../../lib/utils/Backgrounds/background';
 import type { BackgroundLayerProps } from './shared';
 
 export function ArcaneRuneSnowBg({ isTwilight, animated }: BackgroundLayerProps) {

@@ -6,7 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasMagicWandOverlay } from './OriasMagicWand';
 
 export type OriasHomeAccent = 'orias' | 'ice' | 'citrine' | 'emerald';

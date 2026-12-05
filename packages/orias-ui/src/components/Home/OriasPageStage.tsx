@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import {
   classifyInitialRevealElements,
   computeRevealStaggerDelay,
-} from '../../tokens/scrollReveal';
+} from '../../lib/utils/Home/scrollReveal';
 
 export interface UseOriasScrollRevealOptions {
   /** Ref to the container wrapping your page sections. */

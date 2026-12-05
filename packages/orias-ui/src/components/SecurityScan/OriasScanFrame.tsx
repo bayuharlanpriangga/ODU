@@ -3,7 +3,7 @@ import {
   normalizeScanCode,
   type OriasScanMode,
   type OriasScanStatus,
-} from '../../tokens/securityScanUtils';
+} from '../../lib/utils/SecurityScan/securityScan';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasInput } from '../Forms/OriasInput';
 import { OriasTabs } from '../Tabs/OriasTabs';

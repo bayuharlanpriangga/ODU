@@ -2,7 +2,7 @@ import { OriasButton } from '../Buttons/OriasButton';
 import {
   buildPaginationItems,
   clampPaginationPage,
-} from '../../tokens/paginationUtils';
+} from '../../lib/utils/Navigations/pagination';
 
 export interface OriasPaginationProps {
   /** Active 1-based page number */

@@ -14,7 +14,7 @@ import {
   type OriasTimerSize,
   type OriasTimerStatus,
   type OriasTimerStyle,
-} from '../../tokens/timerUtils';
+} from '../../lib/utils/Timer/timer';
 
 export interface UseOriasTimerOptions {
   initialMode?: OriasTimerMode;

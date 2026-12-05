@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { OriasAvatarFrame } from '../Skins/BorderAvatar/OriasAvatarFrame';
-import type { OriasAvatarFrameId } from '../../tokens/avatarFrames';
+import { OriasAvatarFrame } from '../Skins/AvatarBorder/OriasAvatarFrame';
+import type { OriasAvatarFrameId } from '../../lib/catalogs/Skins/avatarFrames';
 
 export type OriasAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 export type OriasAvatarShape = 'circle' | 'squircle';

@@ -1,4 +1,4 @@
-import type { OriasTimerStatus } from '../../tokens/timerUtils';
+import type { OriasTimerStatus } from '../../lib/utils/Timer/timer';
 
 /**
  * 7. ZEN DIGITAL MINIMALIS (Breathing Prism Sanctuary)

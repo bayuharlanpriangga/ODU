@@ -9,7 +9,7 @@ import {
 import { OriasBadge } from '../../AvatarTag/OriasBadge';
 import { OriasTag } from '../../AvatarTag/OriasTag';
 import { OriasTooltip } from '../../Modals/OriasTooltip';
-import { filterActiveQuests } from '../../../tokens/profileEcosystemUtils';
+import { filterActiveQuests } from '../../../lib/utils/TemplatePages/profileEcosystem';
 import {
   ACCENT_CYCLE,
   AURA_MAP,

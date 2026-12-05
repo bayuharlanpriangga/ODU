@@ -21,7 +21,7 @@ import {
   pointerToClockMinute,
   type OriasTimeFormat,
   type OriasTimeValue,
-} from '../../tokens/timeUtils';
+} from '../../lib/utils/DateTime/time';
 
 export interface OriasTimeDialProps {
   /** Current time value (controlled) */

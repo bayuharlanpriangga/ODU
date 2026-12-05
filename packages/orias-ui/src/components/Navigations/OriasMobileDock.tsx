@@ -1,4 +1,4 @@
-import { OriasAnimatedIcon, useIconBursts } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
 
 export interface OriasMobileDockProps {
   currentTitle: string;

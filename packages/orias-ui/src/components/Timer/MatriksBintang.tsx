@@ -1,4 +1,4 @@
-import { DOT_MATRIX_DIGITS, type OriasTimerStatus } from '../../tokens/timerUtils';
+import { DOT_MATRIX_DIGITS, type OriasTimerStatus } from '../../lib/utils/Timer/timer';
 
 /**
  * 8. MATRIKS BINTANG (Starlight 5x7 Crystal LED Matrix)

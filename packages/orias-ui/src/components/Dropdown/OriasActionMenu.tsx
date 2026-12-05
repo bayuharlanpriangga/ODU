@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasAnimatedIcon, useIconBursts } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
 
 export interface OriasActionMenuItem {
   id: string;

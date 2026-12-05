@@ -15,8 +15,8 @@ import {
   normalizeCalendarDate,
   toCalendarIsoKey,
   type OriasDateRange,
-} from '../../tokens/calendarUtils';
-import { getOriasSeriesStyle, type OriasChartTone } from '../../tokens/chartUtils';
+} from '../../lib/utils/DateTime/calendar';
+import { getOriasSeriesStyle, type OriasChartTone } from '../../lib/utils/Charts/base';
 
 export interface OriasCalendarEvent {
   date: Date | string;

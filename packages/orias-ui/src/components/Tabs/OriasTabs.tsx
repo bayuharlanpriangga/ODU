@@ -10,7 +10,7 @@ import {
   computeTargetTabScrollLeft,
   getTabDirection,
   type SlingshotBridge,
-} from '../../tokens/tabPhysics';
+} from '../../lib/physics/Tabs/tabs';
 
 export interface OriasTabOption<T extends string> {
   id: T;

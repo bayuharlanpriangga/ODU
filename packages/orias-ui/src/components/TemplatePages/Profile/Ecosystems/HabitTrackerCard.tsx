@@ -1,4 +1,4 @@
-import type { OriasProfileCadenceStat } from '../../../../tokens/profileEcosystemUtils';
+import type { OriasProfileCadenceStat } from '../../../../lib/utils/TemplatePages/profileEcosystem';
 import {
   Star4Svg,
   type OriasProfileEcosystemMetric,

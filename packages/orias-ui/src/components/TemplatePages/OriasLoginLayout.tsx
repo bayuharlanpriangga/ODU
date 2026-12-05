@@ -11,7 +11,7 @@ import {
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasCheckbox } from '../Buttons/OriasCheckbox';
 import { type OriasHomeAccent, type OriasHomeStageSurface } from '../Home/OriasHomeLayout';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import {
   OriasAstralOwlMascot,
   OriasCrystalSpiritMascot,
@@ -38,7 +38,7 @@ import {
   type OriasLoginMascotMood,
   type OriasLoginMascotVariant,
   type OriasPortalSealState,
-} from '../../tokens/loginPortalUtils';
+} from '../../lib/utils/TemplatePages/loginPortal';
 
 export interface OriasLoginSubmitPayload {
   mode: OriasLoginAuthMode;

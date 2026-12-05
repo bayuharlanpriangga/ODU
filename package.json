@@ -7,13 +7,13 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
-    "test": "tsx --test packages/orias-ui/src/tokens/*.test.ts",
-    "preview": "vite preview",
+    "dev": "vite --config frontend/vite.config.ts --port=3000 --host=0.0.0.0",
+    "build": "vite build --config frontend/vite.config.ts",
+    "build:lib": "vite build --config packages/orias-ui/vite.config.ts && tsc -p packages/orias-ui/tsconfig.json",
+    "test": "tsx --test packages/orias-ui/src/tests/*/*.test.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
     "clean": "rm -rf dist server.js packages/orias-ui/dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc -p frontend/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

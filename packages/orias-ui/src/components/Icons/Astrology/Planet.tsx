@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { OriasAstrologyPlanetId } from '../../../tokens/astrologyIcons';
+import type { OriasAstrologyPlanetId } from '../../../lib/catalogs/Icons/astrology';
 import { MiniSpark, type AstrologyGlyphProps } from './shared';
 
 export function renderPlanetGlyph(

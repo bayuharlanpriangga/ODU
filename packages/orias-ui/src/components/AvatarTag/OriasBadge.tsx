@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 
 export type OriasBadgeShape = 'cloud' | 'crystal' | 'ribbon' | 'ticket' | 'pill';
 export type OriasBadgeTone =

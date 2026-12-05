@@ -3,7 +3,7 @@ import {
   computeDonutSegments,
   formatChartCompactValue,
   type DonutSliceInput,
-} from '../../tokens/chartUtils';
+} from '../../lib/utils/Charts/base';
 
 export type OriasDonutSlice = DonutSliceInput;
 

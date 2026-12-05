@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { generateMeteorTrails } from '../../tokens/backgroundUtils';
+import { generateMeteorTrails } from '../../lib/utils/Backgrounds/background';
 import type { BackgroundLayerProps } from './shared';
 
 export function MeteorShowerBg({ isTwilight, animated }: BackgroundLayerProps) {

@@ -1,7 +1,7 @@
 import {
   selectTopInProgressModules,
   type OriasProfileProgrammingStats,
-} from '../../../../tokens/profileEcosystemUtils';
+} from '../../../../lib/utils/TemplatePages/profileEcosystem';
 import {
   Star4Svg,
   type OriasProfileEcosystemMetric,

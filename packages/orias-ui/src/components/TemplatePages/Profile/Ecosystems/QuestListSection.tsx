@@ -3,7 +3,7 @@ import { OriasTooltip } from '../../../Modals/OriasTooltip';
 import {
   formatQuestCountdown,
   type OriasProfileQuest,
-} from '../../../../tokens/profileEcosystemUtils';
+} from '../../../../lib/utils/TemplatePages/profileEcosystem';
 import { Star4Svg, type AuraPalette } from '../ecosystemShared';
 
 export interface QuestListSectionProps {

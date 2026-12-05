@@ -4,7 +4,7 @@ import {
   type OriasLikertOption,
   type OriasLikertValue,
   type OriasPersonalityAnswerStyle,
-} from '../../tokens/personalityTestUtils';
+} from '../../lib/utils/TemplatePages/personalityTest';
 
 export interface OriasPersonalityAnswerControlProps {
   styleVariant: OriasPersonalityAnswerStyle;

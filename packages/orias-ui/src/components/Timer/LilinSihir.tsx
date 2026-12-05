@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { OriasTimerMode, OriasTimerStatus } from '../../tokens/timerUtils';
+import type { OriasTimerMode, OriasTimerStatus } from '../../lib/utils/Timer/timer';
 
 /**
  * 6. LILIN SIHIR (Arcane Melting Starlight Candle)

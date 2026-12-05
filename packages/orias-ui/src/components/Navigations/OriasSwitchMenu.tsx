@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { OriasAnimatedIcon, useIconBursts } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
 
 export interface OriasSwitchMenuItem {
   id: string;

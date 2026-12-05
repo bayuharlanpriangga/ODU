@@ -20,7 +20,7 @@ import {
   type OriasArticleReadingSurface,
   type OriasArticleReference,
   type OriasArticleSection,
-} from '../../tokens/articleCardUtils';
+} from '../../lib/utils/Cards/article';
 import { OriasAccordionItem, type OriasAccordionTone } from './OriasAccordion';
 import { OriasPopover, type OriasPopoverTone } from '../Modals/OriasPopover';
 

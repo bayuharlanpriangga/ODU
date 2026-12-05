@@ -16,7 +16,7 @@ import {
   type OriasSliderMark,
   type OriasSliderSize,
   type OriasSliderTone,
-} from '../../tokens/sliderUtils';
+} from '../../lib/utils/Bars/slider';
 
 export interface OriasSliderBaseProps {
   /** Minimum value (default 0) */

@@ -1,4 +1,4 @@
-import type { OriasTimerStatus } from '../../tokens/timerUtils';
+import type { OriasTimerStatus } from '../../lib/utils/Timer/timer';
 
 /**
  * 2. FLIP CLOCK 3D (Split-Flap Crystal Mechanical Cards)

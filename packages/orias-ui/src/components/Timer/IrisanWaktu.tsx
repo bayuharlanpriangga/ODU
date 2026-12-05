@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { buildWedgeSectorPath, type OriasTimerMode } from '../../tokens/timerUtils';
+import { buildWedgeSectorPath, type OriasTimerMode } from '../../lib/utils/Timer/timer';
 
 /**
  * 3. IRISAN WAKTU (Astral Time Timer Wedge Dial)

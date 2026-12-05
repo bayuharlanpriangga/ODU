@@ -1,18 +1,18 @@
 import { OriasAstrologyIcon } from '../../../Icons/Astrology/OriasAstrologyIcon';
-import { OriasBaziArtwork } from '../../../Metafisika/OriasBaziArtwork';
+import { OriasBaziArtwork } from '../../../Metaphysics/OriasBaziArtwork';
 import { OriasTooltip } from '../../../Modals/OriasTooltip';
 import {
   getAstrologyIconById,
   type OriasAstrologyPlanetId,
-} from '../../../../tokens/astrologyIcons';
-import { resolveBaziSymbolFromText } from '../../../../tokens/baziCatalog';
+} from '../../../../lib/catalogs/Icons/astrology';
+import { resolveBaziSymbolFromText } from '../../../../lib/catalogs/Metaphysics/bazi';
 import {
   clampTzolkinKin,
   type OriasMetaFiveElement,
   type OriasMetaHdChannelSide,
   type OriasMetaInnerPlanetId,
   type OriasProfileMetaphysicsStats,
-} from '../../../../tokens/profileEcosystemUtils';
+} from '../../../../lib/utils/TemplatePages/profileEcosystem';
 import {
   Star4Svg,
   type OriasProfileEcosystemMetric,

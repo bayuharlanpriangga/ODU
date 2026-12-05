@@ -4,8 +4,8 @@ import {
   computeNiceYScale,
   getOriasSeriesStyle,
   type OriasChartTone,
-} from '../../tokens/chartUtils';
-import { computeHistogram } from '../../tokens/statChartUtils';
+} from '../../lib/utils/Charts/base';
+import { computeHistogram } from '../../lib/utils/Charts/stat';
 
 export interface OriasHistogramChartProps {
   /** Raw numeric sample observations */

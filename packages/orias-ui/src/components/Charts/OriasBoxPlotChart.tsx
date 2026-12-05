@@ -3,8 +3,8 @@ import {
   computeNiceYScale,
   getOriasSeriesStyle,
   type OriasChartTone,
-} from '../../tokens/chartUtils';
-import { computeBoxPlotSummary } from '../../tokens/statChartUtils';
+} from '../../lib/utils/Charts/base';
+import { computeBoxPlotSummary } from '../../lib/utils/Charts/stat';
 
 export interface OriasBoxPlotGroup {
   id: string;

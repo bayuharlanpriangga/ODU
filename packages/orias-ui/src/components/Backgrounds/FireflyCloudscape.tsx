@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { generateFireflies } from '../../tokens/backgroundUtils';
+import { generateFireflies } from '../../lib/utils/Backgrounds/background';
 import type { BackgroundLayerProps } from './shared';
 
 export function FireflyCloudscapeBg({ isTwilight, animated }: BackgroundLayerProps) {

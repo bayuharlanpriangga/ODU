@@ -14,7 +14,7 @@ import {
   type OriasPersonalityDimension,
   type OriasPersonalityQuestion,
   type OriasPersonalityResult,
-} from '../../tokens/personalityTestUtils';
+} from '../../lib/utils/TemplatePages/personalityTest';
 
 export interface OriasSoulRevealTransitionProps {
   /** Optional computed personality result whose winning dimension codes spiral into the prism core */

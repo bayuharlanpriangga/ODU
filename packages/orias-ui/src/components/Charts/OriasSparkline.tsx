@@ -3,7 +3,7 @@ import {
   buildSmoothAreaPath,
   getOriasSeriesStyle,
   type OriasChartTone,
-} from '../../tokens/chartUtils';
+} from '../../lib/utils/Charts/base';
 
 export interface OriasSparklineProps {
   data: readonly number[];

@@ -1,5 +1,5 @@
 import { useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
-import { OriasAnimatedIcon, type IconStyleVariant } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon, type IconStyleVariant } from '../Icons/UIIcons/OriasIcon';
 
 export type OriasButtonVariant = 'primary' | 'ice' | 'citrine' | 'outline';
 export type OriasButtonSize = 'sm' | 'md' | 'lg' | 'icon';

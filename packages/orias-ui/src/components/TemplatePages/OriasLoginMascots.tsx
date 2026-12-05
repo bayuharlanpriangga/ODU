@@ -6,7 +6,7 @@ import {
   type OriasLoginMascotMood,
   type OriasLoginMascotVariant,
   type OriasMascotGaze,
-} from '../../tokens/loginPortalUtils';
+} from '../../lib/utils/TemplatePages/loginPortal';
 
 export interface OriasMascotBoopState {
   id: OriasLoginMascotId;

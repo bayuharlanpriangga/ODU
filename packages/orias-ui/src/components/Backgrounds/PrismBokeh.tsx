@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { generateBokehOrbs } from '../../tokens/backgroundUtils';
+import { generateBokehOrbs } from '../../lib/utils/Backgrounds/background';
 import type { BackgroundLayerProps } from './shared';
 
 export function PrismBokehBg({ animated }: BackgroundLayerProps) {

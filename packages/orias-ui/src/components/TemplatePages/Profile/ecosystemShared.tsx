@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import type { OriasBadgeTone } from '../../AvatarTag/OriasBadge';
-import { OriasAnimatedIcon, type IconStyleVariant } from '../../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon, type IconStyleVariant } from '../../Icons/UIIcons/OriasIcon';
 import type {
   OriasProfileAccountingStats,
   OriasProfileCadenceStat,
   OriasProfileMetaphysicsStats,
   OriasProfileProgrammingStats,
   OriasProfileQuest,
-} from '../../../tokens/profileEcosystemUtils';
+} from '../../../lib/utils/TemplatePages/profileEcosystem';
 
 export type OriasProfileEcosystemAccent = 'amethyst' | 'ice' | 'citrine' | 'emerald';
 export type OriasProfileEcosystemKind = 'habit-tracker' | 'programming' | 'akuntansi' | 'metafisika';

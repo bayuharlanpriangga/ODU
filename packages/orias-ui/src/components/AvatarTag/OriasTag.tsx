@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 
 export type OriasTagVariant = 'prism' | 'soft' | 'outline' | 'solid';
 export type OriasTagStatus = 'default' | 'info' | 'success' | 'warning' | 'danger';

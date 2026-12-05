@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { OriasTimerStatus } from '../../tokens/timerUtils';
+import type { OriasTimerStatus } from '../../lib/utils/Timer/timer';
 
 /**
  * 4. ORBIT KOMET (Orbital Prism Ring)

@@ -25,7 +25,7 @@ import {
   type OriasAiModelVerifyResult,
   type OriasAiProvider,
   type OriasAiProviderId,
-} from '../../tokens/aiChatUtils';
+} from '../../lib/utils/Modals/aiChat';
 
 export type OriasAiVerifyModelFn = (params: {
   providerId: OriasAiProviderId;

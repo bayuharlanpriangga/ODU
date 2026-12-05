@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react';
-import { generateLevitationShards } from '../../tokens/backgroundUtils';
+import { generateLevitationShards } from '../../lib/utils/Backgrounds/background';
 import type { BackgroundLayerProps } from './shared';
 
 function CrystalShardSvg({ tone }: { tone: 'amethyst' | 'ice' | 'citrine' }) {

@@ -11,7 +11,7 @@ import {
   calculateDiscountPercent,
   resolvePriceDisplay,
   validateProductImageFile,
-} from '../../tokens/productCardUtils';
+} from '../../lib/utils/Cards/product';
 
 export interface OriasProductSwatch {
   id: string;

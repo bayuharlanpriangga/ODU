@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 
 export interface OriasCodeBlockProps {
   title?: string;

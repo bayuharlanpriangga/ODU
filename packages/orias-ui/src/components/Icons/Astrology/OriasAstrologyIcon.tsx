@@ -5,9 +5,9 @@ import {
   type OriasAstrologyIconId,
   type OriasAstrologyPlanetId,
   type OriasAstrologySignId,
-} from '../../../tokens/astrologyIcons';
-import type { IconKineticProfile } from '../../../tokens/designTokens';
-import { OriasIconBurstStage } from '../IkonUI/OriasIcon';
+} from '../../../lib/catalogs/Icons/astrology';
+import type { IconKineticProfile } from '../../../lib/tokens/Icons/kinetics';
+import { OriasIconBurstStage } from '../UIIcons/OriasIcon';
 import { renderPlanetGlyph } from './Planet';
 import { renderSignGlyph } from './Tanda';
 

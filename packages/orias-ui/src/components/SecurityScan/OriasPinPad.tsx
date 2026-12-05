@@ -6,7 +6,7 @@ import {
   isPinComplete,
   removeLastPinDigit,
   type OriasPinStatus,
-} from '../../tokens/securityScanUtils';
+} from '../../lib/utils/SecurityScan/securityScan';
 
 export interface OriasPinPadProps {
   /** Number of PIN digits (4 or 6) */

@@ -2,11 +2,11 @@ import { useId, useMemo, useRef, useState, type MouseEvent } from 'react';
 import {
   getOriasSeriesStyle,
   type OriasChartTone,
-} from '../../tokens/chartUtils';
+} from '../../lib/utils/Charts/base';
 import {
   computeLinearRegression,
   type ScatterDatum,
-} from '../../tokens/statChartUtils';
+} from '../../lib/utils/Charts/stat';
 
 export interface OriasScatterChartProps {
   data: readonly ScatterDatum[];

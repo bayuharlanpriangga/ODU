@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getOriasHeatmapCellStyle } from '../../tokens/statChartUtils';
+import { getOriasHeatmapCellStyle } from '../../lib/utils/Charts/stat';
 
 export interface OriasHeatmapChartProps {
   /** Variable labels for both rows and columns */

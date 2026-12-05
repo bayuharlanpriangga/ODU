@@ -6,7 +6,7 @@ import { OriasBarChart } from '../Charts/OriasBarChart';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasDonutChart, type OriasDonutSlice } from '../Charts/OriasDonutChart';
 import { OriasDrawer } from '../Modals/OriasDrawer';
-import { OriasAnimatedIcon } from '../Icons/IkonUI/OriasIcon';
+import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasInput } from '../Forms/OriasInput';
 import { OriasProgress, OriasProgressRing } from '../Loading/OriasProgress';
 import { OriasSkeletonCard } from '../Loading/OriasSkeleton';
@@ -20,7 +20,7 @@ import {
 import { OriasTabs } from '../Tabs/OriasTabs';
 import { OriasTag } from '../AvatarTag/OriasTag';
 import { OriasTooltip } from '../Modals/OriasTooltip';
-import type { OriasChartTone } from '../../tokens/chartUtils';
+import type { OriasChartTone } from '../../lib/utils/Charts/base';
 
 export type OriasDashboardRange = '7H' | '30H' | '90H' | '1T';
 export type OriasDashboardRecordStatus = 'Selesai' | 'Proses' | 'Tertunda';

@@ -14,7 +14,7 @@ export * from './components/Backgrounds/OriasBackground';
 
 // Bars
 export * from './components/Bars/OriasReadingProgressBar';
-export * from './components/Bars/OriasScrollArea';
+export * from './components/Bars/OriasScrollBar';
 export * from './components/Bars/OriasSlider';
 
 // Buttons
@@ -53,10 +53,10 @@ export * from './components/DateTime/OriasTimePicker';
 export * from './components/Dropdown/OriasActionMenu';
 export * from './components/Dropdown/OriasDropDown';
 
-// Efek
-export * from './components/Efek/Click/OriasClickEffect';
-export * from './components/Efek/Cursor/OriasCursorTrail';
-export * from './components/Efek/Ketik/OriasTypingEffect';
+// Effect
+export * from './components/Effect/Click/OriasClickEffect';
+export * from './components/Effect/Cursor/OriasCursorTrail';
+export * from './components/Effect/Typing/OriasTypingEffect';
 
 // Forms
 export * from './components/Forms/OriasInput';
@@ -67,7 +67,7 @@ export * from './components/Home/OriasMagicWand';
 export * from './components/Home/OriasPageStage';
 
 // Icons
-export * from './components/Icons/IkonUI/OriasIcon';
+export * from './components/Icons/UIIcons/OriasIcon';
 export * from './components/Icons/Astrology/OriasAstrologyIcon';
 export * from './components/Icons/HabitTracker/OriasHabitIcon';
 
@@ -76,12 +76,12 @@ export * from './components/Loading/OriasLoadingOverlay';
 export * from './components/Loading/OriasProgress';
 export * from './components/Loading/OriasSkeleton';
 
-// Metafisika
-export * from './components/Metafisika/OriasBaziArtwork';
-export * from './components/Metafisika/OriasTarotArtwork';
-export * from './components/Metafisika/OriasTarotCard';
-export * from './components/Metafisika/OriasTzolkinArtwork';
-export * from './components/Metafisika/OriasTzolkinCard';
+// Metaphysics
+export * from './components/Metaphysics/OriasBaziArtwork';
+export * from './components/Metaphysics/OriasTarotArtwork';
+export * from './components/Metaphysics/OriasTarotCard';
+export * from './components/Metaphysics/OriasTzolkinArtwork';
+export * from './components/Metaphysics/OriasTzolkinCard';
 
 // Modals
 export * from './components/Modals/OriasAiChatBubble';
@@ -111,11 +111,11 @@ export * from './components/SecurityScan/OriasPinPad';
 export * from './components/SecurityScan/OriasScanFrame';
 
 // Skins
-export * from './components/Skins/BorderAvatar/OriasAvatarFrame';
-export * from './components/Skins/BubbleChat/OriasChatBubbleSkin';
-export * from './components/Skins/SkinNama/OriasNameSkin';
-export * from './components/Skins/BannerProfil/OriasProfileBanner';
-export * from './components/Skins/TransisiProfil/OriasProfileEffect';
+export * from './components/Skins/AvatarBorder/OriasAvatarFrame';
+export * from './components/Skins/ChatBubble/OriasChatBubbleSkin';
+export * from './components/Skins/NameSkin/OriasNameSkin';
+export * from './components/Skins/ProfileBanner/OriasProfileBanner';
+export * from './components/Skins/ProfileTransition/OriasProfileEffect';
 
 // Table
 export * from './components/Table/OriasTable';
@@ -128,8 +128,11 @@ export * from './components/Tabs/OriasTabs';
 export * from './components/TemplatePages/OriasDashboardLayout';
 export * from './components/TemplatePages/OriasLoginLayout';
 export * from './components/TemplatePages/OriasLoginMascots';
+export * from './components/TemplatePages/OriasPaymentLayout';
 export * from './components/TemplatePages/OriasPersonalityControls';
 export * from './components/TemplatePages/OriasPersonalityTest';
+export * from './components/TemplatePages/OriasSkinShopLayout';
+export * from './components/TemplatePages/OriasTopUpLayout';
 export * from './components/TemplatePages/Profile/OriasProfileLayout';
 export * from './components/TemplatePages/Profile/OriasProfileEcosystemBoard';
 export * from './components/TemplatePages/Profile/Ecosystems/HabitTrackerCard';
@@ -137,55 +140,65 @@ export * from './components/TemplatePages/Profile/Ecosystems/ProgrammingCard';
 export * from './components/TemplatePages/Profile/Ecosystems/AkuntansiCard';
 export * from './components/TemplatePages/Profile/Ecosystems/MetafisikaCard';
 export * from './components/TemplatePages/Profile/Ecosystems/QuestListSection';
-export * from './components/TemplatePages/Shop/OriasSkinShopLayout';
-export * from './components/TemplatePages/TopUp/OriasPaymentLayout';
-export * from './components/TemplatePages/TopUp/OriasTopUpLayout';
 
 // Timer
 export * from './components/Timer/OriasTimer';
 export * from './components/Timer/OriasTimerFaces';
 
-// Tipologi
-export * from './components/Tipologi/MBTI/OriasMbtiArtwork';
+// Typology
+export * from './components/Typology/MBTI/OriasMbtiArtwork';
 
-// Undian
-export * from './components/Undian/OriasSpinner';
-export * from './components/Undian/OriasSpinnerStages';
+// Spinner
+export * from './components/Spinner/OriasSpinner';
+export * from './components/Spinner/OriasSpinnerStages';
 
-// Design Tokens, Color Contrast, Motion Physics, Chart/Calendar/Pagination/Product Math & Scroll Utilities
-export * from './tokens/aiChatUtils';
-export * from './tokens/articleCardUtils';
-export * from './tokens/astrologyIcons';
-export * from './tokens/habitTrackerIcons';
-export * from './tokens/avatarFrames';
-export * from './tokens/backgroundUtils';
-export * from './tokens/birthChartUtils';
-export * from './tokens/calendarUtils';
-export * from './tokens/chartUtils';
-export * from './tokens/clickEffectUtils';
-export * from './tokens/designTokens';
-export * from './tokens/humanDesignUtils';
-export * from './tokens/loginPortalUtils';
-export * from './tokens/paginationUtils';
-export * from './tokens/paymentUtils';
-export * from './tokens/personalityTestUtils';
-export * from './tokens/productCardUtils';
-export * from './tokens/profileEcosystemUtils';
-export * from './tokens/skinShopUtils';
-export * from './tokens/securityScanUtils';
-export * from './tokens/sliderUtils';
-export * from './tokens/soundUtils';
-export * from './tokens/spinnerUtils';
-export * from './tokens/statChartUtils';
-export * from './tokens/tabPhysics';
-export * from './tokens/tableUtils';
-export * from './tokens/tarotDeck';
-export * from './tokens/timeUtils';
-export * from './tokens/timerUtils';
-export * from './tokens/mbtiArtUtils';
-export * from './tokens/mbtiRigPhysics';
-export * from './tokens/typologyCatalog';
-export * from './tokens/baziCatalog';
-export * from './tokens/tzolkinCatalog';
-export * from './tokens/scrollReveal';
-export * from './tokens/navigationUtils';
+// Design Tokens
+export * from './lib/tokens/Colors/color';
+export * from './lib/tokens/Effect/motion';
+export * from './lib/tokens/Icons/kinetics';
+export * from './lib/tokens/Typography/typography';
+
+// Domain Catalogs
+export * from './lib/catalogs/Icons/astrology';
+export * from './lib/catalogs/Icons/habitTracker';
+export * from './lib/catalogs/Icons/uiIcons';
+export * from './lib/catalogs/Metaphysics/bazi';
+export * from './lib/catalogs/Metaphysics/tarot';
+export * from './lib/catalogs/Metaphysics/tzolkin';
+export * from './lib/catalogs/Skins/avatarFrames';
+export * from './lib/catalogs/Typology/typology';
+
+// Motion & Rig Physics
+export * from './lib/physics/Tabs/tabs';
+export * from './lib/physics/Typology/mbtiRig';
+
+// Pure Domain Utilities, Color Contrast & Chart/Calendar/Pagination/Product Math
+export * from './lib/utils/Backgrounds/background';
+export * from './lib/utils/Bars/slider';
+export * from './lib/utils/Cards/article';
+export * from './lib/utils/Cards/product';
+export * from './lib/utils/Charts/astrology';
+export * from './lib/utils/Charts/base';
+export * from './lib/utils/Charts/humanDesign';
+export * from './lib/utils/Charts/stat';
+export * from './lib/utils/Colors/contrast';
+export * from './lib/utils/DateTime/calendar';
+export * from './lib/utils/DateTime/time';
+export * from './lib/utils/Effect/clickEffect';
+export * from './lib/utils/Effect/sound';
+export * from './lib/utils/Home/scrollReveal';
+export * from './lib/utils/Modals/aiChat';
+export * from './lib/utils/Navigations/navigation';
+export * from './lib/utils/Navigations/pagination';
+export * from './lib/utils/SecurityScan/securityScan';
+export * from './lib/utils/Table/table';
+export * from './lib/utils/TemplatePages/loginPortal';
+export * from './lib/utils/TemplatePages/payment';
+export * from './lib/utils/TemplatePages/personalityTest';
+export * from './lib/utils/TemplatePages/profileEcosystem';
+export * from './lib/utils/TemplatePages/skinShop';
+export * from './lib/utils/Timer/timer';
+export * from './lib/utils/Typology/mbtiArt';
+export * from './lib/utils/Spinner/spinner';
+
+
