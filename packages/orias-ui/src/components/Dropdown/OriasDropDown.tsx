@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
@@ -6,8 +14,64 @@ import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvi
 export interface OriasDropDownOption {
   value: string;
   label: string;
-  swatch?: string;
+  /** Optional secondary description line shown inside the dropdown menu */
+  description?: string;
+  /** Custom leading visual: any ReactNode (SVG logo, icon component, emoji, avatar, etc.) */
+  icon?: ReactNode;
+  /** Built-in Orias UI icon ID shortcut (e.g. `'spark-prism'`, `'wand'`, `'shield'`) */
   iconId?: string;
+  /** Optional image/logo URL rendered inside a clean rounded mini medallion */
+  logoSrc?: string;
+  /** Accessible alt text for `logoSrc` (defaults to empty decorative string) */
+  logoAlt?: string;
+  /** Optional color swatch dot (only rendered when explicitly provided) */
+  swatch?: string;
+  /** Optional trailing compact badge pill */
+  badge?: string;
+}
+
+function renderDropDownLeading(
+  opt: OriasDropDownOption | undefined,
+  iconSize: number,
+  isSelected: boolean
+): ReactNode {
+  if (!opt) return null;
+  if (opt.icon !== undefined && opt.icon !== null) {
+    return (
+      <span className="inline-flex items-center justify-center shrink-0">
+        {opt.icon}
+      </span>
+    );
+  }
+  if (opt.logoSrc) {
+    return (
+      <img
+        src={opt.logoSrc}
+        alt={opt.logoAlt ?? ''}
+        className="w-4.5 h-4.5 rounded-[5px] object-contain shrink-0 border border-[#1A1429]/10 bg-white"
+      />
+    );
+  }
+  if (opt.iconId) {
+    return (
+      <OriasAnimatedIcon
+        iconId={opt.iconId}
+        size={iconSize}
+        variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
+        compact
+      />
+    );
+  }
+  if (opt.swatch) {
+    return (
+      <span
+        aria-hidden="true"
+        className="w-3.5 h-3.5 rounded-full border border-[#1A1429]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] shrink-0"
+        style={{ backgroundColor: opt.swatch }}
+      />
+    );
+  }
+  return null;
 }
 
 export interface OriasDropDownProps {
@@ -212,28 +276,28 @@ export function OriasDropDown({
                   }`}
                 >
                   <span className="inline-flex items-center gap-2.5 min-w-0">
-                    {opt.swatch && (
-                      <span
-                        aria-hidden="true"
-                        className="w-3.5 h-3.5 rounded-full border border-[#1A1429]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] shrink-0"
-                        style={{ backgroundColor: opt.swatch }}
-                      />
-                    )}
-                    {opt.iconId && (
-                      <OriasAnimatedIcon
-                        iconId={opt.iconId}
-                        size={resolvedSize === 'sm' ? 14 : 15}
-                        variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
-                        compact
-                      />
-                    )}
-                    <span className="truncate">{opt.label}</span>
-                  </span>
-                  {isSelected && (
-                    <span className="orias-nav-star-land inline-flex shrink-0">
-                      <SelectStar size={12} />
+                    {renderDropDownLeading(opt, resolvedSize === 'sm' ? 14 : 15, isSelected)}
+                    <span className="min-w-0">
+                      <span className="block truncate">{opt.label}</span>
+                      {opt.description && (
+                        <span className="block text-[10.5px] font-normal text-[#6F7894] truncate">
+                          {opt.description}
+                        </span>
+                      )}
                     </span>
-                  )}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 shrink-0">
+                    {opt.badge && (
+                      <span className="rounded-full bg-[#F3EEFF] border border-[#DDD4FC] px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#5227CC]">
+                        {opt.badge}
+                      </span>
+                    )}
+                    {isSelected && (
+                      <span className="orias-nav-star-land inline-flex shrink-0">
+                        <SelectStar size={12} />
+                      </span>
+                    )}
+                  </span>
                 </button>
               );
             })}
@@ -265,21 +329,7 @@ export function OriasDropDown({
         }`}
       >
         <span className="inline-flex items-center gap-2 min-w-0">
-          {selected?.swatch && (
-            <span
-              aria-hidden="true"
-              className="w-3.5 h-3.5 rounded-full border border-[#1A1429]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6)] shrink-0"
-              style={{ backgroundColor: selected.swatch }}
-            />
-          )}
-          {selected?.iconId && (
-            <OriasAnimatedIcon
-              iconId={selected.iconId}
-              size={size === 'sm' ? 14 : 15}
-              variant="duotone-purple"
-              compact
-            />
-          )}
+          {renderDropDownLeading(selected, resolvedSize === 'sm' ? 14 : 15, true)}
           <span className="truncate">{selected?.label ?? ''}</span>
         </span>
 
@@ -291,7 +341,7 @@ export function OriasDropDown({
         >
           <OriasAnimatedIcon
             iconId="chevron-down"
-            size={size === 'sm' ? 14 : 16}
+            size={resolvedSize === 'sm' ? 14 : 16}
             variant="duotone-purple"
             burstKey={burstTick}
             compact

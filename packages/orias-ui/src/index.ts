@@ -54,6 +54,7 @@ export * from './components/DateTime/OriasTimePicker';
 
 // Dropdown
 export * from './components/Dropdown/OriasActionMenu';
+export * from './components/Dropdown/OriasContextMenu';
 export * from './components/Dropdown/OriasDropDown';
 
 // Effect
@@ -63,6 +64,10 @@ export * from './components/Effect/Typing/OriasTypingEffect';
 
 // Forms
 export * from './components/Forms/OriasInput';
+export * from './components/Forms/OriasCombobox';
+export * from './components/Forms/OriasFileUpload';
+export * from './components/Forms/OriasOtpInput';
+export * from './components/Forms/OriasNumberInput';
 
 // Home
 export * from './components/Home/OriasHomeLayout';
@@ -90,6 +95,8 @@ export * from './components/Metaphysics/OriasTzolkinCard';
 // Modals
 export * from './components/Modals/OriasAiChatBubble';
 export * from './components/Modals/OriasAtelierPanel';
+export * from './components/Modals/OriasBottomSheet';
+export * from './components/Modals/OriasConfirmDialog';
 export * from './components/Modals/OriasDrawer';
 export * from './components/Modals/OriasGuideBookModal';
 export * from './components/Modals/OriasModal';
@@ -191,6 +198,7 @@ export * from './lib/utils/DateTime/calendar';
 export * from './lib/utils/DateTime/time';
 export * from './lib/utils/Effect/clickEffect';
 export * from './lib/utils/Effect/sound';
+export * from './lib/utils/Forms/forms';
 export * from './lib/utils/Home/scrollReveal';
 export * from './lib/utils/Modals/aiChat';
 export * from './lib/utils/Navigations/navigation';

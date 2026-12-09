@@ -17,14 +17,13 @@ const SHAPE_LIST: readonly { id: OriasBadgeShape; label: string; sample: string 
   { id: 'crystal', label: 'Kristal', sample: 'PERIODE 30H' },
   { id: 'ribbon', label: 'Pita', sample: 'PRO MEMBER' },
   { id: 'ticket', label: 'Tiket', sample: 'PASS #01' },
-  { id: 'pill', label: 'Kapsul', sample: 'v1.2 Live' },
 ];
 
 const BADGE_CODE_TABS = [
   {
     id: 'badge',
     label: 'OriasBadge',
-    title: 'OriasBadge.tsx — Bentuk Awan, Kristal, Pita, Tiket & Kapsul',
+    title: 'OriasBadge.tsx — Bentuk Awan, Kristal, Pita & Tiket',
     code: `import { OriasBadge } from '@bayuharlanpriangga/orias-ui';
 
 export function StatusBadges() {
@@ -110,8 +109,8 @@ export function Badge() {
         }
       >
         <div className="space-y-7">
-          {/* 5 Shapes */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {/* 4 Shapes */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {SHAPE_LIST.map((item, idx) => (
               <div
                 key={item.id}
@@ -126,12 +125,10 @@ export function Badge() {
                         ? 'citrine'
                         : idx === 2
                           ? 'amethyst'
-                          : idx === 3
-                            ? 'ice'
-                            : 'emerald'
+                          : 'ice'
                   }
                   size={size}
-                  live={live && (item.id === 'cloud' || item.id === 'pill')}
+                  live={live && item.id === 'cloud'}
                   sparkle={sparkle || item.id === 'crystal'}
                 >
                   {item.sample}
@@ -232,12 +229,12 @@ export function Badge() {
           </div>
 
           <div className="flex flex-col items-center gap-2.5">
-            <OriasCounterBadge count={128} max={99} shape="pill" tone="amethyst">
+            <OriasCounterBadge count={128} max={99} shape="crystal" tone="amethyst">
               <OriasButton variant="outline" size="sm" iconId="layers">
                 <span>Pesan</span>
               </OriasButton>
             </OriasCounterBadge>
-            <span className="font-mono text-[10px] font-bold uppercase text-[#64748B]">Max 99+</span>
+            <span className="font-mono text-[10px] font-bold uppercase text-[#64748B]">Kristal 99+</span>
           </div>
 
           <div className="flex flex-col items-center gap-2.5">

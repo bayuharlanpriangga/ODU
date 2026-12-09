@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
-  NUMEROLOGY_GROUP_META,
+  OriasBadge,
   OriasButton,
   OriasModal,
   OriasNumerologyArtwork,
@@ -76,9 +76,9 @@ export function Numerology() {
 
   return (
     <div className="space-y-10 pb-12" data-testid="metafisika-subpage-numerology">
-      {/* 01. Core Numbers (1-9) */}
+      {/* 01. Core Numbers */}
       <OriasPlaygroundCard
-        title={`01. ${NUMEROLOGY_GROUP_META.core.label}`}
+        title="01. Angka Inti"
         testId="numerology-group-core"
         padding="lg"
       >
@@ -111,9 +111,9 @@ export function Numerology() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* 02. Master Numbers (11, 22, 33) */}
+      {/* 02. Master Numbers */}
       <OriasPlaygroundCard
-        title={`02. ${NUMEROLOGY_GROUP_META.master.label}`}
+        title="02. Angka Master"
         testId="numerology-group-master"
         padding="lg"
       >
@@ -197,19 +197,11 @@ export function Numerology() {
                 {selected.description}
               </p>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {selected.keywords.map((kw) => (
-                  <span
-                    key={kw}
-                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold border"
-                    style={{
-                      backgroundColor: selected.palette.softBg,
-                      borderColor: selected.palette.border,
-                      color: selected.palette.text,
-                    }}
-                  >
-                    ✦ {kw}
-                  </span>
+                  <OriasBadge key={kw} shape="cloud" tone="prism" size="sm" sparkle>
+                    {kw}
+                  </OriasBadge>
                 ))}
               </div>
 

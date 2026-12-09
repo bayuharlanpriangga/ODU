@@ -2,26 +2,35 @@ import { useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasActionMenu,
+  OriasAiProviderLogo,
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
   OriasPlaygroundCard,
   OriasTabs,
+  type OriasDropDownOption,
 } from '@orias/ui';
 
-const ENV_OPTIONS = [
-  { value: 'prod', label: 'Produksi · Jakarta (ID-JKT)' },
-  { value: 'staging', label: 'Staging · Singapura (SG-01)' },
-  { value: 'preview', label: 'Pratinjau · Tokyo (JP-02)' },
-  { value: 'local', label: 'Pengembangan Lokal' },
-] as const;
+const ENV_OPTIONS: readonly OriasDropDownOption[] = [
+  { value: 'prod', label: 'Produksi · Jakarta (ID-JKT)', iconId: 'globe', badge: 'Live' },
+  { value: 'staging', label: 'Staging · Singapura (SG-01)', iconId: 'spark-prism' },
+  { value: 'preview', label: 'Pratinjau · Tokyo (JP-02)', iconId: 'wand' },
+  { value: 'local', label: 'Pengembangan Lokal', iconId: 'shield' },
+];
 
-const SWATCH_OPTIONS = [
+const LOGO_PROVIDER_OPTIONS: readonly OriasDropDownOption[] = [
+  { value: 'gemini', label: 'Google Gemini', icon: <OriasAiProviderLogo providerId="gemini" size={16} /> },
+  { value: 'openai', label: 'OpenAI', icon: <OriasAiProviderLogo providerId="openai" size={16} /> },
+  { value: 'anthropic', label: 'Anthropic Claude', icon: <OriasAiProviderLogo providerId="anthropic" size={16} /> },
+  { value: 'groq', label: 'Groq LPU', icon: <OriasAiProviderLogo providerId="groq" size={16} /> },
+];
+
+const SWATCH_OPTIONS: readonly OriasDropDownOption[] = [
   { value: 'ungu', label: 'Ungu Royal (#5227CC)', swatch: '#5227CC' },
   { value: 'ice', label: 'Biru Ice (#49A6F2)', swatch: '#49A6F2' },
   { value: 'kuning', label: 'Kuning Cerah (#FFD426)', swatch: '#FFD426' },
   { value: 'perak', label: 'Putih Perak (#F4F5F8)', swatch: '#F4F5F8' },
-] as const;
+];
 
 const ACTION_MENU_ITEMS = [
   {
@@ -129,9 +138,11 @@ export function ExampleDropdown() {
       value={region}
       onChange={setRegion}
       options={[
-        { value: 'prod', label: 'Produksi · Jakarta (ID-JKT)', swatch: '#5227CC' },
-        { value: 'staging', label: 'Staging · Singapura (SG-01)', swatch: '#49A6F2' },
-        { value: 'preview', label: 'Pratinjau · Tokyo (JP-02)', swatch: '#FFD426' },
+        // Bisa pakai iconId bawaan, icon JSX/logo kustom, logoSrc URL, swatch warna, atau polos!
+        { value: 'prod', label: 'Produksi · Jakarta (ID-JKT)', iconId: 'globe', badge: 'Live' },
+        { value: 'gemini', label: 'Google Gemini', icon: <MyCustomLogo /> },
+        { value: 'img', label: 'Logo Gambar', logoSrc: '/brand-logo.png' },
+        { value: 'ungu', label: 'Ungu Royal', swatch: '#5227CC' },
       ]}
     />
   );
@@ -154,6 +165,7 @@ function StarIcon({ size = 11 }: { size?: number }) {
 
 export function Dropdown() {
   const [envValue, setEnvValue] = useState('prod');
+  const [logoValue, setLogoValue] = useState('gemini');
   const [swatchValue, setSwatchValue] = useState('ungu');
   const [selectedAction, setSelectedAction] = useState<string>('gaya');
 
@@ -175,37 +187,55 @@ export function Dropdown() {
       <OriasPlaygroundCard
         title="01. Dropdown"
         overflowVisible
-        bodyClassName="grid grid-cols-1 md:grid-cols-3 gap-6"
+        bodyClassName="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
         testId="dropdown-styles-playground"
       >
-        {/* Standard md dropdown */}
+        {/* Dropdown with Orias Icons (iconId) */}
         <div className="space-y-2">
           <label
             htmlFor="dropdown-demo-env"
             className="block text-xs font-semibold text-[#1A1429]"
           >
-            Dropdown Standar (md)
+            Dropdown Ikon (iconId)
           </label>
           <OriasDropDown
             id="dropdown-demo-env"
-            ariaLabel="Dropdown standar lingkungan deploy"
+            ariaLabel="Dropdown dengan ikon lingkungan deploy"
             value={envValue}
             onChange={setEnvValue}
             options={ENV_OPTIONS}
-            size="md"
+            size="sm"
           />
           <p className="text-[11px] text-[#545A6E]">
             Aktif: <span className="font-mono text-[#5227CC]">{envValue}</span>
           </p>
         </div>
 
-        {/* Compact sm dropdown with color swatch dots */}
+        {/* Dropdown with Custom SVG Logos (icon) */}
+        <div className="space-y-2">
+          <label
+            htmlFor="dropdown-demo-logo"
+            className="block text-xs font-semibold text-[#1A1429]"
+          >
+            Dropdown Logo Kustom (icon / logoSrc)
+          </label>
+          <OriasDropDown
+            id="dropdown-demo-logo"
+            ariaLabel="Dropdown dengan logo provider"
+            value={logoValue}
+            onChange={setLogoValue}
+            options={LOGO_PROVIDER_OPTIONS}
+            size="sm"
+          />
+        </div>
+
+        {/* Compact sm dropdown with optional color swatch dots */}
         <div className="space-y-2">
           <label
             htmlFor="dropdown-demo-swatch"
             className="block text-xs font-semibold text-[#1A1429]"
           >
-            Dropdown Swatch Warna (sm)
+            Dropdown Swatch Warna (Opsional)
           </label>
           <OriasDropDown
             id="dropdown-demo-swatch"

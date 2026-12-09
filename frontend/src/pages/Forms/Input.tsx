@@ -70,7 +70,7 @@ function CitrineStar({ size = 10 }: { size?: number }) {
   );
 }
 
-export function Form() {
+export function Input() {
   const [projectName, setProjectName] = useState('');
   const [email, setEmail] = useState('');
   const [scope, setScope] = useState('Aplikasi SaaS');
