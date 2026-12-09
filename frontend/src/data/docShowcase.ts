@@ -110,7 +110,7 @@ export function generateCssVariables(): string {
   );
   lines.push('');
   lines.push('  /* Scrollbar Gradien Gabungan Palet */');
-  lines.push('  --orias-scrollbar-track: #E9ECF2;');
+  lines.push('  --orias-scrollbar-track: transparent;');
   lines.push(
     '  --orias-scrollbar-gradient-y: linear-gradient(180deg, #5227CC 0%, #49A6F2 46%, #93D2FF 72%, #FFD426 100%);'
   );

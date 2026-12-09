@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../components/CodeBlock';
+import { CodeBlock } from '../../../components/CodeBlock';
 import {
   OriasButton,
   OriasPlaygroundCard,
   OriasTabs,
   OriasTag,
+  type OriasTagShape,
   type OriasTagSize,
 } from '@orias/ui';
 
@@ -24,42 +25,23 @@ const INITIAL_REMOVABLE_TAGS = [
   'Design Tokens',
 ];
 
-const TAG_CODE_TABS = [
-  {
-    id: 'basic',
-    label: 'OriasTag',
-    title: 'OriasTag.tsx — Filter Chip, Status & Tag yang Bisa Dihapus',
-    code: `import { useState } from 'react';
-import { OriasTag } from '@bayuharlanpriangga/orias-ui';
+export interface TagStyleShowcaseProps {
+  shape: OriasTagShape;
+  title: string;
+  codeTitle: string;
+  codeLabel: string;
+  code: string;
+  testIdPrefix: string;
+}
 
-export function FilterTagsDemo() {
-  const [selected, setSelected] = useState(true);
-
-  return (
-    <div className="flex flex-wrap gap-2">
-      <OriasTag variant="prism" sparkle>
-        Orias UI
-      </OriasTag>
-      <OriasTag
-        selected={selected}
-        iconId="spark-prism"
-        onClick={() => setSelected((s) => !s)}
-      >
-        Filter Aktif
-      </OriasTag>
-      <OriasTag status="success" dot>
-        Terverifikasi
-      </OriasTag>
-      <OriasTag variant="soft" removable onRemove={() => console.log('removed')}>
-        TypeScript
-      </OriasTag>
-    </div>
-  );
-}`,
-  },
-] as const;
-
-export function Tag() {
+export function TagStyleShowcase({
+  shape,
+  title,
+  codeTitle,
+  codeLabel,
+  code,
+  testIdPrefix,
+}: TagStyleShowcaseProps) {
   const [size, setSize] = useState<OriasTagSize>('md');
   const [selectedFilters, setSelectedFilters] = useState<string[]>(['ui', 'motion']);
   const [removableTags, setRemovableTags] = useState<string[]>(INITIAL_REMOVABLE_TAGS);
@@ -71,12 +53,11 @@ export function Tag() {
   };
 
   return (
-    <div className="space-y-10" data-testid="avatar-tag-subpage-tag">
-      {/* 01. Interactive Filter & Removable Tags */}
+    <div className="space-y-10" data-testid={`avatar-tag-subpage-tag-${testIdPrefix}`}>
       <OriasPlaygroundCard
-        title="01. Tag"
+        title={title}
         padding="lg"
-        testId="tag-main-playground"
+        testId={`tag-${testIdPrefix}-playground`}
         headerAction={
           <OriasTabs<OriasTagSize>
             ariaLabel="Pilih ukuran tag"
@@ -97,17 +78,17 @@ export function Tag() {
             <p className="font-mono text-[10.5px] font-bold uppercase text-[#545A6E]">
               Gaya Utama
             </p>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <OriasTag size={size} variant="prism" sparkle>
+            <div className="flex flex-wrap items-center gap-3">
+              <OriasTag size={size} shape={shape} variant="prism" sparkle>
                 Prism
               </OriasTag>
-              <OriasTag size={size} variant="soft" iconId="spark-magic">
+              <OriasTag size={size} shape={shape} variant="soft" iconId="spark-magic">
                 Soft Amethyst
               </OriasTag>
-              <OriasTag size={size} variant="outline" dot>
+              <OriasTag size={size} shape={shape} variant="outline" dot>
                 Outline
               </OriasTag>
-              <OriasTag size={size} variant="solid" sparkle>
+              <OriasTag size={size} shape={shape} variant="solid" sparkle>
                 Solid Utama
               </OriasTag>
             </div>
@@ -118,11 +99,12 @@ export function Tag() {
             <p className="font-mono text-[10.5px] font-bold uppercase text-[#545A6E]">
               Filter
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {FILTER_CATEGORIES.map((cat) => (
                 <OriasTag
                   key={cat.id}
                   size={size}
+                  shape={shape}
                   variant="outline"
                   iconId={cat.iconId}
                   selected={selectedFilters.includes(cat.id)}
@@ -151,12 +133,13 @@ export function Tag() {
                 </OriasButton>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2 min-h-[32px]">
+            <div className="flex flex-wrap items-center gap-2.5 min-h-[36px]">
               {removableTags.length > 0 ? (
                 removableTags.map((label) => (
                   <OriasTag
                     key={label}
                     size={size}
+                    shape={shape}
                     variant="prism"
                     removable
                     onRemove={() =>
@@ -177,17 +160,17 @@ export function Tag() {
             <p className="font-mono text-[10.5px] font-bold uppercase text-[#545A6E]">
               Status Semantik
             </p>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <OriasTag size={size} status="info" dot>
+            <div className="flex flex-wrap items-center gap-3">
+              <OriasTag size={size} shape={shape} status="info" dot>
                 Diproses
               </OriasTag>
-              <OriasTag size={size} status="success" dot>
+              <OriasTag size={size} shape={shape} status="success" dot>
                 Terverifikasi
               </OriasTag>
-              <OriasTag size={size} status="warning" dot>
+              <OriasTag size={size} shape={shape} status="warning" dot>
                 Menunggu
               </OriasTag>
-              <OriasTag size={size} status="danger" dot>
+              <OriasTag size={size} shape={shape} status="danger" dot>
                 Dibatalkan
               </OriasTag>
             </div>
@@ -197,9 +180,18 @@ export function Tag() {
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Tag
+          Spesifikasi Kode {codeLabel}
         </h2>
-        <CodeBlock tabs={TAG_CODE_TABS} />
+        <CodeBlock
+          tabs={[
+            {
+              id: shape,
+              label: codeLabel,
+              title: codeTitle,
+              code,
+            },
+          ]}
+        />
       </section>
     </div>
   );

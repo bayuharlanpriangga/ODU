@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { OriasAvatarFrame } from '../Skins/AvatarBorder/OriasAvatarFrame';
 import type { OriasAvatarFrameId } from '../../lib/catalogs/Skins/avatarFrames';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
 export type OriasAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 export type OriasAvatarShape = 'circle' | 'squircle';
@@ -13,8 +14,8 @@ export interface OriasAvatarProps {
   alt?: string;
   /** Person or workspace name (auto-generates crisp 2-letter initials when no image) */
   name?: string;
-  /** Size scale (default `'md'`) */
-  size?: OriasAvatarSize;
+  /** Size scale (default follows OriasProvider, `'sm'`) */
+  size?: OriasAvatarSize | 'auto';
   /** Circle or playful Orias crystal squircle (default `'circle'`) */
   shape?: OriasAvatarShape;
   /** Optional live presence dot */
@@ -100,7 +101,7 @@ export function OriasAvatar({
   src,
   alt,
   name,
-  size = 'md',
+  size: rawSize,
   shape = 'circle',
   status,
   ring = false,
@@ -111,6 +112,12 @@ export function OriasAvatar({
   className = '',
   testId = 'orias-avatar',
 }: OriasAvatarProps) {
+  const isCustomAvatarSize =
+    rawSize === 'xs' || rawSize === 'xl' || rawSize === '2xl';
+  const baseSize = useOriasSize(
+    isCustomAvatarSize ? undefined : (rawSize as OriasGlobalSize | undefined)
+  );
+  const size: OriasAvatarSize = isCustomAvatarSize ? rawSize : baseSize;
   const [imgError, setImgError] = useState(false);
   const spec = SIZE_SPEC[size];
   const hasFrame = Boolean(frame && frame !== 'none');

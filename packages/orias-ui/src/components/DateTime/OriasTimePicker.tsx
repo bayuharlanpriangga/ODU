@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {
   clampTimeValue,
   clockDegToPoint,
@@ -22,6 +23,8 @@ import {
   type OriasTimeFormat,
   type OriasTimeValue,
 } from '../../lib/utils/DateTime/time';
+
+export type OriasTimePickerSize = 'sm' | 'md' | 'lg';
 
 export interface OriasTimeDialProps {
   /** Current time value (controlled) */
@@ -38,6 +41,8 @@ export interface OriasTimeDialProps {
   showPresets?: boolean;
   /** Show direct `"HH:MM"` keyboard input + `-1/+1` minute steppers (default true) */
   showQuickInput?: boolean;
+  /** Size preset: 'sm' (default, compact for modals/forms), 'md', 'lg', or 'auto' */
+  size?: OriasGlobalSize;
   /** Optional callback triggered when user clicks Done/Confirm inside popover */
   onConfirm?: (time: OriasTimeValue) => void;
   className?: string;
@@ -54,10 +59,114 @@ export interface OriasTimePickerProps {
   clearable?: boolean;
   disabled?: boolean;
   showPresets?: boolean;
+  /** Size preset for trigger and floating clock dial ('sm' default, 'md', 'lg', or 'auto') */
+  size?: OriasGlobalSize;
+  /** Optional independent size override for the floating OriasTimeDial */
+  dialSize?: OriasGlobalSize;
+  /** Optional extra className for the floating popover container */
+  popoverClassName?: string;
   ariaLabel?: string;
   className?: string;
   testId?: string;
 }
+
+const TIME_DIAL_SIZE_CFG: Record<
+  OriasTimePickerSize,
+  {
+    maxWidth: string;
+    dialPx: number;
+    headerPad: string;
+    phaseIconBox: string;
+    phaseIconSize: number;
+    readoutBtn: string;
+    bodyPad: string;
+    hintText: string;
+    stepBtn: string;
+    typedInput: string;
+    presetBtn: string;
+    confirmBtn: string;
+    estWidth: number;
+    estHeight: number;
+  }
+> = {
+  sm: {
+    maxWidth: 'max-w-[248px]',
+    dialPx: 164,
+    headerPad: 'px-3 pt-2.5 pb-2.5',
+    phaseIconBox: 'w-7 h-7 rounded-[9px]',
+    phaseIconSize: 15,
+    readoutBtn: 'px-1.5 py-0.5 rounded-[8px] text-base',
+    bodyPad: 'px-3 pt-2.5 pb-2.5 gap-2',
+    hintText: 'text-[10px]',
+    stepBtn: 'px-2 py-1 rounded-[8px] text-[10px]',
+    typedInput: 'w-20 px-2 py-1 rounded-[8px] text-[11px]',
+    presetBtn: 'px-1.5 py-0.5 rounded-[7px] text-[9.5px]',
+    confirmBtn: 'py-1.5 rounded-[9px] text-[11px]',
+    estWidth: 248,
+    estHeight: 345,
+  },
+  md: {
+    maxWidth: 'max-w-[280px]',
+    dialPx: 192,
+    headerPad: 'px-3.5 pt-3 pb-3',
+    phaseIconBox: 'w-7.5 h-7.5 rounded-[10px]',
+    phaseIconSize: 16,
+    readoutBtn: 'px-2 py-1 rounded-[9px] text-lg',
+    bodyPad: 'px-3.5 pt-3 pb-2.5 gap-2.5',
+    hintText: 'text-[10px]',
+    stepBtn: 'px-2.5 py-1 rounded-[9px] text-[11px]',
+    typedInput: 'w-22 px-2 py-1 rounded-[9px] text-xs',
+    presetBtn: 'px-2 py-0.5 rounded-[8px] text-[10px]',
+    confirmBtn: 'py-1.5 rounded-[10px] text-xs',
+    estWidth: 280,
+    estHeight: 390,
+  },
+  lg: {
+    maxWidth: 'max-w-[312px]',
+    dialPx: 224,
+    headerPad: 'px-4 pt-3.5 pb-3.5',
+    phaseIconBox: 'w-8 h-8 rounded-[11px]',
+    phaseIconSize: 18,
+    readoutBtn: 'px-2 py-1 rounded-[10px] text-xl',
+    bodyPad: 'px-4 pt-4 pb-3 gap-3',
+    hintText: 'text-[10.5px]',
+    stepBtn: 'px-2.5 py-1.5 rounded-[10px] text-[11px]',
+    typedInput: 'w-24 px-2.5 py-1.5 rounded-[10px] text-xs',
+    presetBtn: 'px-2 py-1 rounded-[8px] text-[10px]',
+    confirmBtn: 'py-2 rounded-[11px] text-xs',
+    estWidth: 312,
+    estHeight: 445,
+  },
+};
+
+const TIME_PICKER_TRIGGER_CFG: Record<
+  OriasTimePickerSize,
+  {
+    triggerHeight: string;
+    iconBox: string;
+    iconSize: number;
+    textSize: string;
+  }
+> = {
+  sm: {
+    triggerHeight: 'h-9 px-2.5',
+    iconBox: 'w-6 h-6 rounded-[7px]',
+    iconSize: 14,
+    textSize: 'text-xs',
+  },
+  md: {
+    triggerHeight: 'h-10 px-3',
+    iconBox: 'w-6.5 h-6.5 rounded-[8px]',
+    iconSize: 15,
+    textSize: 'text-sm',
+  },
+  lg: {
+    triggerHeight: 'h-12 px-3.5',
+    iconBox: 'w-7 h-7 rounded-[9px]',
+    iconSize: 16,
+    textSize: 'text-sm',
+  },
+};
 
 const CELESTIAL_PRESETS: readonly { label: string; time: OriasTimeValue }[] = [
   { label: 'Fajar', time: { hours: 6, minutes: 0 } },
@@ -84,10 +193,13 @@ export function OriasTimeDial({
   minuteStep = 1,
   showPresets = true,
   showQuickInput = true,
+  size,
   onConfirm,
   className = '',
   testId = 'orias-time-dial',
 }: OriasTimeDialProps) {
+  const resolvedSize = useOriasSize(size);
+  const sz = TIME_DIAL_SIZE_CFG[resolvedSize];
   const isControlled = value !== undefined;
   const [internalTime, setInternalTime] = useState<OriasTimeValue>(() =>
     clampTimeValue(defaultValue.hours, defaultValue.minutes)
@@ -205,11 +317,12 @@ export function OriasTimeDial({
     <div
       data-testid={testId}
       data-sky-phase={skyPhase.id}
-      className={`orias-chrono-shell w-full max-w-[312px] overflow-hidden select-none ${className}`}
+      data-size={resolvedSize}
+      className={`orias-chrono-shell w-full ${sz.maxWidth} overflow-hidden select-none ${className}`}
     >
       {/* 1. LIVING SKY-PHASE CHRONO HEADER */}
       <div
-        className="relative px-4 pt-3.5 pb-3.5 transition-all duration-300 overflow-hidden"
+        className={`relative ${sz.headerPad} transition-all duration-300 overflow-hidden`}
         style={{ background: skyPhase.gradientCss }}
       >
         {/* Tiny twinkling stars when Malam */}
@@ -225,7 +338,7 @@ export function OriasTimeDial({
           {/* Sky Phase Pill */}
           <div className="inline-flex items-center gap-2 min-w-0">
             <span
-              className={`w-8 h-8 rounded-[11px] inline-flex items-center justify-center border ${
+              className={`${sz.phaseIconBox} inline-flex items-center justify-center border ${
                 skyPhase.isNight
                   ? 'bg-white/12 border-white/20'
                   : 'bg-white/85 border-white shadow-[0_2px_8px_rgba(82,39,204,0.1)]'
@@ -233,7 +346,7 @@ export function OriasTimeDial({
             >
               <OriasAstrologyIcon
                 id={skyPhase.isNight ? 'moon' : 'sun'}
-                size={18}
+                size={sz.phaseIconSize}
                 color={skyPhase.isNight ? '#FFD426' : skyPhase.accentHex}
                 active
                 showSpark={false}
@@ -263,7 +376,7 @@ export function OriasTimeDial({
               type="button"
               data-testid={`${testId}-hour-btn`}
               onClick={() => setDialMode('hours')}
-              className={`px-2 py-1 rounded-[10px] font-mono text-xl font-bold tabular-nums leading-none transition-all cursor-pointer ${
+              className={`${sz.readoutBtn} font-mono font-bold tabular-nums leading-none transition-all cursor-pointer ${
                 dialMode === 'hours'
                   ? 'bg-[#5227CC] text-white shadow-[0_3px_10px_rgba(82,39,204,0.35)]'
                   : skyPhase.isNight
@@ -284,7 +397,7 @@ export function OriasTimeDial({
               type="button"
               data-testid={`${testId}-minute-btn`}
               onClick={() => setDialMode('minutes')}
-              className={`px-2 py-1 rounded-[10px] font-mono text-xl font-bold tabular-nums leading-none transition-all cursor-pointer ${
+              className={`${sz.readoutBtn} font-mono font-bold tabular-nums leading-none transition-all cursor-pointer ${
                 dialMode === 'minutes'
                   ? 'bg-[#5227CC] text-white shadow-[0_3px_10px_rgba(82,39,204,0.35)]'
                   : skyPhase.isNight
@@ -323,8 +436,8 @@ export function OriasTimeDial({
       </div>
 
       {/* 2. INTERACTIVE CIRCULAR ASTROLABE CHRONO-DIAL */}
-      <div className="px-4 pt-4 pb-3 flex flex-col items-center gap-3 bg-white">
-        <div className="flex items-center justify-between w-full text-[10.5px] font-mono text-[#545A6E]">
+      <div className={`${sz.bodyPad} flex flex-col items-center bg-white`}>
+        <div className={`flex items-center justify-between w-full ${sz.hintText} font-mono text-[#545A6E]`}>
           <span className="font-semibold text-[#5227CC]">
             {dialMode === 'hours'
               ? format === '24h'
@@ -337,8 +450,8 @@ export function OriasTimeDial({
         <div className="orias-chrono-dial-face relative rounded-full p-1">
           <svg
             ref={dialRef}
-            width={DIAL_SIZE}
-            height={DIAL_SIZE}
+            width={sz.dialPx}
+            height={sz.dialPx}
             viewBox={`0 0 ${DIAL_SIZE} ${DIAL_SIZE}`}
             onPointerDown={handleDialPointerDown}
             onPointerMove={handleDialPointerMove}
@@ -501,7 +614,7 @@ export function OriasTimeDial({
 
         {/* 3. DIRECT PINPOINT INPUT & +/-1 MINUTE STEPPERS (Essential for Birth Charts!) */}
         {showQuickInput && (
-          <div className="w-full flex items-center justify-between gap-2 pt-1">
+          <div className="w-full flex items-center justify-between gap-2 pt-0.5">
             <button
               type="button"
               aria-label="Kurangi 1 menit"
@@ -509,7 +622,7 @@ export function OriasTimeDial({
                 const total = (current.hours * 60 + current.minutes - 1 + 1440) % 1440;
                 commitTime(Math.floor(total / 60), total % 60);
               }}
-              className="px-2.5 py-1.5 rounded-[10px] bg-[#F5F7FC] hover:bg-[#EFEAFE] border border-[#DCE4F2] font-mono text-[11px] font-bold text-[#5227CC] transition-colors cursor-pointer"
+              className={`${sz.stepBtn} bg-[#F5F7FC] hover:bg-[#EFEAFE] border border-[#DCE4F2] font-mono font-bold text-[#5227CC] transition-colors cursor-pointer`}
             >
               −1m
             </button>
@@ -528,7 +641,7 @@ export function OriasTimeDial({
                 }
               }}
               placeholder="04:27"
-              className="w-24 text-center px-2.5 py-1.5 rounded-[10px] bg-[#F8FAFF] border border-[#CBD7EC] focus:border-[#5227CC] focus:outline-none font-mono text-xs font-bold text-[#1A1429] tabular-nums"
+              className={`${sz.typedInput} text-center bg-[#F8FAFF] border border-[#CBD7EC] focus:border-[#5227CC] focus:outline-none font-mono font-bold text-[#1A1429] tabular-nums`}
             />
 
             <button
@@ -538,7 +651,7 @@ export function OriasTimeDial({
                 const total = (current.hours * 60 + current.minutes + 1) % 1440;
                 commitTime(Math.floor(total / 60), total % 60);
               }}
-              className="px-2.5 py-1.5 rounded-[10px] bg-[#F5F7FC] hover:bg-[#EFEAFE] border border-[#DCE4F2] font-mono text-[11px] font-bold text-[#5227CC] transition-colors cursor-pointer"
+              className={`${sz.stepBtn} bg-[#F5F7FC] hover:bg-[#EFEAFE] border border-[#DCE4F2] font-mono font-bold text-[#5227CC] transition-colors cursor-pointer`}
             >
               +1m
             </button>
@@ -547,7 +660,7 @@ export function OriasTimeDial({
 
         {/* 4. CELESTIAL QUICK PRESETS & CONFIRM */}
         {(showPresets || onConfirm) && (
-          <div className="w-full pt-2.5 border-t border-[#EAEFF8] space-y-2">
+          <div className="w-full pt-2 border-t border-[#EAEFF8] space-y-2">
             {showPresets && (
               <div className="flex flex-wrap items-center justify-between gap-1">
                 {CELESTIAL_PRESETS.map((preset) => {
@@ -558,7 +671,7 @@ export function OriasTimeDial({
                       key={preset.label}
                       type="button"
                       onClick={() => commitTime(preset.time.hours, preset.time.minutes)}
-                      className={`px-2 py-1 rounded-[8px] font-mono text-[10px] font-semibold border transition-colors cursor-pointer ${
+                      className={`${sz.presetBtn} font-mono font-semibold border transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#EFEAFE] border-[#7C5AF0] text-[#5227CC]'
                           : 'bg-[#FAFBFD] border-[#E2E8F2] text-[#545A6E] hover:border-[#93D2FF] hover:text-[#1A1429]'
@@ -571,7 +684,7 @@ export function OriasTimeDial({
                 <button
                   type="button"
                   onClick={handleSetNow}
-                  className="px-2 py-1 rounded-[8px] font-mono text-[10px] font-semibold bg-[#E9F5FF] border border-[#93D2FF] text-[#0A549E] hover:bg-[#D8EEFF] transition-colors cursor-pointer"
+                  className={`${sz.presetBtn} font-mono font-semibold bg-[#E9F5FF] border border-[#93D2FF] text-[#0A549E] hover:bg-[#D8EEFF] transition-colors cursor-pointer`}
                 >
                   Kini
                 </button>
@@ -582,7 +695,7 @@ export function OriasTimeDial({
               <button
                 type="button"
                 onClick={() => onConfirm(current)}
-                className="w-full py-2 rounded-[11px] bg-gradient-to-r from-[#5227CC] to-[#49A6F2] text-white font-display text-xs font-bold shadow-[0_3px_0_0_#31128A] hover:brightness-105 active:translate-y-0.5 transition-all cursor-pointer"
+                className={`w-full ${sz.confirmBtn} bg-gradient-to-r from-[#5227CC] to-[#49A6F2] text-white font-display font-bold shadow-[0_3px_0_0_#31128A] hover:brightness-105 active:translate-y-0.5 transition-all cursor-pointer`}
               >
                 Terapkan Waktu ({formatOriasTime(current, format)})
               </button>
@@ -608,10 +721,17 @@ export function OriasTimePicker({
   clearable = true,
   disabled = false,
   showPresets = true,
+  size,
+  dialSize,
+  popoverClassName = '',
   ariaLabel,
   className = '',
   testId = 'orias-time-picker',
 }: OriasTimePickerProps) {
+  const resolvedTriggerSize = useOriasSize(size);
+  const resolvedDialSize = useOriasSize(dialSize ?? size);
+  const triggerCfg = TIME_PICKER_TRIGGER_CFG[resolvedTriggerSize];
+  const dialCfg = TIME_DIAL_SIZE_CFG[resolvedDialSize];
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<{ top: number; left: number; placement: 'bottom' | 'top' }>({
     top: 0,
@@ -627,14 +747,34 @@ export function OriasTimePicker({
     const trigger = triggerRef.current;
     if (!trigger) return;
     const rect = trigger.getBoundingClientRect();
-    const popW = 312;
-    const popH = 445;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const placement = spaceBelow < popH && rect.top > popH ? 'top' : 'bottom';
-    const top = placement === 'bottom' ? rect.bottom + 8 : Math.max(12, rect.top - popH - 8);
-    const left = Math.max(12, Math.min(rect.left, window.innerWidth - popW - 12));
+    const popEl = popoverRef.current;
+    const popW = popEl ? popEl.offsetWidth : dialCfg.estWidth;
+    const popH = popEl ? popEl.offsetHeight : dialCfg.estHeight;
+    const pad = 12;
+    const gap = 8;
+    const spaceBelow = window.innerHeight - rect.bottom - gap - pad;
+    const spaceAbove = rect.top - gap - pad;
+
+    let placement: 'bottom' | 'top' = 'bottom';
+    let top: number;
+    if (spaceBelow >= popH) {
+      placement = 'bottom';
+      top = rect.bottom + gap;
+    } else if (spaceAbove >= popH) {
+      placement = 'top';
+      top = rect.top - popH - gap;
+    } else {
+      placement = spaceAbove > spaceBelow ? 'top' : 'bottom';
+      top = Math.max(pad, Math.min(rect.bottom + gap, window.innerHeight - popH - pad));
+    }
+
+    const clampedW = Math.min(popW, window.innerWidth - pad * 2);
+    const left =
+      window.innerWidth < 640
+        ? Math.max(pad, Math.round((window.innerWidth - clampedW) / 2))
+        : Math.max(pad, Math.min(rect.left, window.innerWidth - clampedW - pad));
     setCoords({ top, left, placement });
-  }, []);
+  }, [dialCfg.estWidth, dialCfg.estHeight]);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -678,8 +818,9 @@ export function OriasTimePicker({
             ref={popoverRef}
             data-testid={`${testId}-popover`}
             data-placement={coords.placement}
+            data-size={resolvedDialSize}
             style={{ top: coords.top, left: coords.left }}
-            className="fixed z-[90] orias-chrono-popover rounded-[22px]"
+            className={`fixed z-[90] orias-chrono-popover rounded-[22px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto ${popoverClassName}`}
           >
             <OriasTimeDial
               value={value ?? { hours: 9, minutes: 30 }}
@@ -687,6 +828,7 @@ export function OriasTimePicker({
               format={format}
               minuteStep={minuteStep}
               showPresets={showPresets}
+              size={resolvedDialSize}
               onConfirm={(finalVal) => {
                 onChange?.(finalVal);
                 setOpen(false);
@@ -719,13 +861,13 @@ export function OriasTimePicker({
           aria-label={ariaLabel ?? label ?? 'Pilih waktu'}
           aria-expanded={open}
           onClick={() => !disabled && setOpen((prev) => !prev)}
-          className={`orias-chrono-trigger w-full h-11 px-3 flex items-center justify-between gap-2.5 text-left cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
+          className={`orias-chrono-trigger w-full ${triggerCfg.triggerHeight} flex items-center justify-between gap-2.5 text-left cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
             open ? 'orias-chrono-trigger-open' : ''
           }`}
         >
-          <span className="inline-flex items-center gap-2.5 min-w-0">
+          <span className="inline-flex items-center gap-2 min-w-0">
             <span
-              className="w-7 h-7 rounded-[9px] inline-flex items-center justify-center shrink-0 border"
+              className={`${triggerCfg.iconBox} inline-flex items-center justify-center shrink-0 border`}
               style={
                 skyPhase
                   ? {
@@ -740,14 +882,14 @@ export function OriasTimePicker({
             >
               <OriasAstrologyIcon
                 id={skyPhase?.isNight ? 'moon' : 'sun'}
-                size={16}
+                size={triggerCfg.iconSize}
                 color={skyPhase ? skyPhase.badgeText : '#5227CC'}
                 active={Boolean(value)}
                 showSpark={false}
               />
             </span>
             <span
-              className={`font-mono text-sm font-bold tabular-nums truncate ${
+              className={`font-mono ${triggerCfg.textSize} font-bold tabular-nums truncate ${
                 value ? 'text-[#1A1429]' : 'font-sans font-medium text-[#8A91A6]'
               }`}
             >

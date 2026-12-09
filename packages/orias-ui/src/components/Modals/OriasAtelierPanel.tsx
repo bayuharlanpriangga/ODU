@@ -19,9 +19,19 @@ import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasSlider } from '../Bars/OriasSlider';
 import { OriasTypingEffect } from '../Effect/Typing/OriasTypingEffect';
 import {
+  OriasAtelierCauldron,
+  type OriasAtelierCauldronProps,
+} from './OriasAtelierCauldron';
+import {
+  useOriasSize,
+  type OriasGlobalSize,
+  type OriasScaleSize,
+} from '../../lib/context/OriasProvider';
+import {
   ORIAS_BACKGROUND_CATALOG,
   type OriasBackgroundIntensity,
   type OriasBackgroundMeta,
+  type OriasBackgroundStyle,
 } from '../../lib/utils/Backgrounds/background';
 import {
   DEFAULT_ORIAS_BACKGROUND_SETTING,
@@ -117,18 +127,36 @@ function ModalCornerStar({ size = 15 }: { size?: number }) {
   );
 }
 
-function AtelierPortalBurst({ burstKey }: { burstKey: number }) {
+function AtelierPortalBurst({
+  burstKey,
+  origin,
+  closing,
+}: {
+  burstKey: number;
+  origin: { x: number; y: number } | null;
+  closing: boolean;
+}) {
   if (burstKey <= 0) return null;
+  const cx = origin ? `${origin.x}px` : 'calc(100vw - 56px)';
+  const cy = origin ? `${origin.y}px` : 'calc(100vh - 64px)';
+
   return (
     <div
       key={`portal-burst-${burstKey}`}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[61] flex items-center justify-center overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[61] overflow-hidden"
     >
-      <span className="orias-atelier-portal-ring absolute w-[360px] h-[360px] rounded-full border-2 border-dashed border-[#FFD426]/85 shadow-[0_0_32px_rgba(255,212,38,0.45)]" />
       <span
-        className="orias-atelier-portal-ring absolute w-[300px] h-[300px] rounded-full border-2 border-[#49A6F2]/80"
-        style={{ animationDelay: '70ms' }}
+        className={`${
+          closing ? 'orias-atelier-portal-ring-absorb' : 'orias-atelier-portal-ring'
+        } absolute w-[220px] h-[220px] rounded-full border-2 border-dashed border-[#FFD426]/90 shadow-[0_0_28px_rgba(255,212,38,0.55)]`}
+        style={{ left: cx, top: cy }}
+      />
+      <span
+        className={`${
+          closing ? 'orias-atelier-portal-ring-absorb' : 'orias-atelier-portal-ring'
+        } absolute w-[155px] h-[155px] rounded-full border-2 border-[#49A6F2]/85`}
+        style={{ left: cx, top: cy, animationDelay: '65ms' }}
       />
       {PORTAL_STARS.map((st, idx) => (
         <svg
@@ -137,9 +165,11 @@ function AtelierPortalBurst({ burstKey }: { burstKey: number }) {
           height={st.size}
           viewBox="0 0 16 16"
           fill="none"
-          className="orias-winner-star-burst absolute"
+          className="orias-winner-star-burst absolute -translate-x-1/2 -translate-y-1/2"
           style={
             {
+              left: cx,
+              top: cy,
               animationDelay: st.delay,
               '--bx': st.bx,
               '--by': st.by,
@@ -156,62 +186,49 @@ function AtelierPortalBurst({ burstKey }: { burstKey: number }) {
   );
 }
 
-function LumiAtelierCharm({ excited = false, size = 38 }: { excited?: boolean; size?: number }) {
+function ArchmageCrownCrest() {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 48 48"
-      fill="none"
+    <div
       aria-hidden="true"
-      className={excited ? 'orias-atelier-wiggle shrink-0' : 'orias-mascot-bob shrink-0'}
+      className="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center drop-shadow-[0_4px_10px_rgba(82,39,204,0.45)]"
     >
-      <defs>
-        <linearGradient id="orias-charm-grad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="48%" stopColor="#E6F4FF" />
-          <stop offset="100%" stopColor="#D6C8FF" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M24 2.5L25.8 7.1L30.4 8.9L25.8 10.7L24 15.3L22.2 10.7L17.6 8.9L22.2 7.1Z"
-        fill="#FFD426"
-        stroke="#1A1429"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <rect
-        x="8"
-        y="15"
-        width="32"
-        height="27"
-        rx="13.5"
-        fill="url(#orias-charm-grad)"
-        stroke="#1A1429"
-        strokeWidth="2.2"
-      />
-      <ellipse cx="15.5" cy="30.5" rx="2.8" ry="1.6" fill="#FF9ED2" opacity="0.72" />
-      <ellipse cx="32.5" cy="30.5" rx="2.8" ry="1.6" fill="#FF9ED2" opacity="0.72" />
-      {excited ? (
-        <>
-          <path d="M16.5 26.8 L19 24.5 L21.5 26.8" stroke="#1A1429" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M26.5 26.8 L29 24.5 L31.5 26.8" stroke="#1A1429" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </>
-      ) : (
-        <>
-          <circle cx="19" cy="26.5" r="2.3" fill="#1A1429" />
-          <circle cx="18.3" cy="25.7" r="0.8" fill="#FFFFFF" />
-          <circle cx="29" cy="26.5" r="2.3" fill="#1A1429" />
-          <circle cx="28.3" cy="25.7" r="0.8" fill="#FFFFFF" />
-        </>
-      )}
-      <path
-        d="M21.5 31.2 Q24 33.8 26.5 31.2"
-        stroke="#5227CC"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
+      <svg width="96" height="28" viewBox="0 0 96 28" fill="none">
+        {/* Left & Right Golden Filigree Wings */}
+        <path
+          d="M 8 18 Q 22 10 38 14 Q 26 20 14 21 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 88 18 Q 74 10 58 14 Q 70 20 82 21 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        {/* Royal Amethyst Center Crest Shield */}
+        <path
+          d="M 35 16 L 48 4 L 61 16 L 48 24 Z"
+          fill="#5227CC"
+          stroke="#1A1429"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        {/* Radiant Citrine 4-Point Archmage Gem */}
+        <path
+          d="M 48 7.5 L 50.2 12.8 L 55.5 15 L 50.2 17.2 L 48 22.5 L 45.8 17.2 L 40.5 15 L 45.8 12.8 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="0.9"
+          strokeLinejoin="round"
+        />
+        <circle cx="48" cy="15" r="1.8" fill="#FFFFFF" />
+        <circle cx="26" cy="16" r="1.8" fill="#93D2FF" stroke="#1A1429" strokeWidth="0.8" />
+        <circle cx="70" cy="16" r="1.8" fill="#93D2FF" stroke="#1A1429" strokeWidth="0.8" />
+      </svg>
+    </div>
   );
 }
 
@@ -229,14 +246,15 @@ export interface OriasAtelierPanelProps {
   defaultCategory?: OriasAtelierCategory;
   /** Optional external state override */
   externalState?: OriasExperienceState;
+  /** Optional viewport coordinates of the Cauldron trigger so the modal emerges from / retracts into it */
+  originPoint?: { x: number; y: number } | null;
   className?: string;
   testId?: string;
 }
 
 /**
- * OriasAtelierPanel — Playful Magical Unified Atmosphere & Effects Studio
- * Uses official OriasDropDown to switch cleanly across Background (12), Click FX (6),
- * Click Sound (4), Cursor Trail (6), and Typing FX (4 + Sound), with dramatic 3D portal animations!
+ * OriasAtelierPanel — Legendary Archmage Playful Alchemy Studio
+ * Emerges directly out of the transparent magic cauldron on open and swirls back into it on close!
  */
 export function OriasAtelierPanel({
   open = true,
@@ -246,6 +264,7 @@ export function OriasAtelierPanel({
   pageLabel: propPageLabel,
   defaultCategory = 'background',
   externalState,
+  originPoint = null,
   className = '',
   testId = 'orias-atelier-panel',
 }: OriasAtelierPanelProps) {
@@ -301,7 +320,7 @@ export function OriasAtelierPanel({
         setMounted(false);
         setClosing(false);
         setInspectingBg(null);
-      }, 360);
+      }, 400);
     }
 
     return () => {
@@ -455,10 +474,23 @@ export function OriasAtelierPanel({
     setInspectingBg(meta);
   };
 
+  const cauldronVectorStyle = useMemo<CSSProperties | undefined>(() => {
+    if (mode !== 'modal' || typeof window === 'undefined') return undefined;
+    const ox = originPoint?.x ?? window.innerWidth - 56;
+    const oy = originPoint?.y ?? window.innerHeight - 64;
+    const dx = Math.round(ox - window.innerWidth / 2);
+    const dy = Math.round(oy - window.innerHeight / 2);
+    return {
+      '--atelier-dx': `${dx}px`,
+      '--atelier-dy': `${dy}px`,
+    } as CSSProperties;
+  }, [mode, originPoint]);
+
   if (mode === 'modal' && !mounted) return null;
 
   const activeClickMeta = ORIAS_CLICK_EFFECT_CATALOG.find((c) => c.id === state.clickEffect);
   const activeCursorMeta = ORIAS_CURSOR_TRAIL_CATALOG.find((c) => c.id === state.cursorTrail);
+
   const modalMotionClass =
     mode === 'modal'
       ? closing
@@ -469,11 +501,21 @@ export function OriasAtelierPanel({
   const panelBody = (
     <div
       data-testid={testId}
-      className={`orias-modal-prism ${modalMotionClass} relative w-full ${
+      style={cauldronVectorStyle}
+      className={`orias-atelier-archmage-shell ${modalMotionClass} relative w-full ${
         mode === 'modal' ? 'max-w-[540px] max-h-[88vh] flex flex-col' : ''
       } overflow-visible ${className}`}
     >
-      {/* Twinkling Citrine Star Accent perched on Top-Right Crystal Rim */}
+      {/* Legendary Archmage Winged Crown Crest perched on Top-Center Rim */}
+      <ArchmageCrownCrest />
+
+      {/* Twin Twinkling Corner Starlight Accents */}
+      <span
+        aria-hidden="true"
+        className="orias-nav-star-land pointer-events-none absolute -top-2 -left-2 z-30 inline-flex drop-shadow-[0_2px_4px_rgba(73,166,242,0.52)]"
+      >
+        <ModalCornerStar size={14} />
+      </span>
       <span
         aria-hidden="true"
         className="orias-nav-star-land pointer-events-none absolute -top-2 -right-2 z-30 inline-flex drop-shadow-[0_2px_4px_rgba(229,184,0,0.52)]"
@@ -482,7 +524,7 @@ export function OriasAtelierPanel({
       </span>
 
       <div
-        className={`relative flex flex-col rounded-[20.5px] overflow-hidden ${
+        className={`relative flex flex-col rounded-[22px] overflow-hidden ${
           mode === 'modal' ? 'max-h-[88vh]' : ''
         }`}
       >
@@ -494,16 +536,48 @@ export function OriasAtelierPanel({
           />
         )}
 
-        {/* Cute Magical Studio Header */}
-        <div className="relative px-5 pt-4 pb-3.5 border-b border-[#E4EBF8] bg-gradient-to-r from-[#FAF7FF] via-[#FFFFFF] to-[#EFF7FF] shrink-0">
-          <div className="flex items-start justify-between gap-3">
+        {/* Legendary Archmage Starlit Alchemy Header */}
+        <div
+          className="relative px-4 sm:px-5 pt-5 pb-3.5 border-b border-[#5227CC]/30 shrink-0 overflow-hidden"
+          style={{
+            background:
+              'linear-gradient(132deg, #21104F 0%, #371A82 48%, #15346E 100%)',
+          }}
+        >
+          {/* Ambient Constellation Stardust Inside Header */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-70">
+            <span className="absolute top-3 left-14 w-1 h-1 rounded-full bg-[#FFD426]" />
+            <span className="absolute top-8 right-24 w-1.5 h-1.5 rounded-full bg-[#93D2FF]" />
+            <span className="absolute bottom-12 right-12 w-1 h-1 rounded-full bg-[#FFD426]" />
+            <span className="absolute top-5 right-44 w-1 h-1 rounded-full bg-white/80" />
+            <div
+              className="absolute -top-10 -right-10 w-44 h-44 rounded-full blur-2xl"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,212,38,0.22) 0%, rgba(73,166,242,0.16) 55%, transparent 100%)',
+              }}
+            />
+          </div>
+
+          <div className="relative z-10 flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <LumiAtelierCharm excited={mascotExcited} size={42} />
+              {/* Live Bubbling Mini Cauldron Showing Current Active Brew! */}
+              <div className="shrink-0 -my-1">
+                <OriasAtelierCauldron
+                  backgroundStyle={effectiveBg.variant}
+                  cursorTrail={state.cursorTrail}
+                  clickEffect={state.clickEffect}
+                  typingEffect={state.typingEffect}
+                  size={52}
+                  open={mascotExcited || open}
+                />
+              </div>
+
               <div className="min-w-0">
-                <h3 className="font-display text-base font-extrabold text-[#1A1429]">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug">
                   Orias Atelier Studio
                 </h3>
-                <p className="text-[11px] font-semibold text-[#5227CC] mt-0.5 leading-snug">
+                <p className="text-[11px] font-medium text-[#D6E6FF] mt-0.5 leading-snug">
                   {mascotMood}
                 </p>
               </div>
@@ -514,16 +588,17 @@ export function OriasAtelierPanel({
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup Orias Atelier Studio"
-                className="orias-dropdown-trigger w-9 h-9 rounded-[11px] inline-flex items-center justify-center text-[#545A6E] hover:text-[#5227CC] shrink-0 cursor-pointer"
+                className="w-8 h-8 rounded-[10px] border border-white/25 bg-white/10 hover:bg-[#FFD426] hover:border-[#FFD426] text-white hover:text-[#1A1429] inline-flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-95"
               >
-                <OriasAnimatedIcon iconId="close" size={16} variant="duotone-purple" compact />
+                <OriasAnimatedIcon iconId="close" size={15} variant="inverse" compact />
               </button>
             )}
           </div>
 
           {/* Official OriasDropDown Category Selector (Scales across 5+ Effect Categories!) */}
-          <div className="mt-3.5" data-testid={`${testId}-category-dropdown`}>
+          <div className="relative z-10 mt-3" data-testid={`${testId}-category-dropdown`}>
             <OriasDropDown
+              size="sm"
               ariaLabel="Pilih kategori kustomisasi Orias Atelier"
               value={category}
               options={ATELIER_CATEGORY_OPTIONS}
@@ -532,13 +607,13 @@ export function OriasAtelierPanel({
                 setCategory(next);
                 setMascotMood(
                   next === 'background'
-                    ? 'Klik background mana saja untuk pratinjau, atur intensitas & animasi ✦'
+                    ? 'Klik background mana saja untuk meracik suasana ke dalam tungku ✦'
                     : next === 'click'
-                      ? 'Pilih gaya percikan klik lalu coba di papan tes! ✨'
+                      ? 'Pilih percikan mantra klik lalu uji di papan tes! ✨'
                       : next === 'sound'
-                        ? 'Pilih suara klik kristal favoritmu & atur volumenya ✦'
+                        ? 'Pilih denting kristal favoritmu & atur volumenya ✦'
                         : next === 'cursor'
-                          ? 'Pilih jejak kursor lalu gerakkan mouse di papan tes! ✨'
+                          ? 'Pilih jejak sihir kursor lalu gerakkan mouse di papan tes! ✨'
                           : 'Pilih efek pengetikan & suara tuts lalu ketik di kotak bawah! ✦'
                 );
               }}
@@ -546,9 +621,9 @@ export function OriasAtelierPanel({
           </div>
         </div>
 
-        {/* Scrollable Studio Body */}
+        {/* Scrollable Enchanted Workbench Body */}
         <div
-          className={`p-4 sm:p-5 ${
+          className={`p-4 sm:p-5 bg-gradient-to-b from-[#FAF7FF]/85 via-[#FFFFFF] to-[#F3F8FF]/90 ${
             mode === 'modal' ? 'overflow-y-auto flex-1 min-h-0' : ''
           }`}
         >
@@ -1031,17 +1106,25 @@ export function OriasAtelierPanel({
           )}
         </div>
 
-        {/* Studio Footer */}
-        <div className="px-5 py-3 border-t border-[#E4EBF8] bg-gradient-to-r from-[#F9F8FF]/90 via-[#F6FAFF]/90 to-[#FFFDF5]/90 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
-          <span className="font-mono text-[10px] text-[#6F7894]">
-            ✦ Tersimpan otomatis di browser
+        {/* Archmage Alchemy Footer */}
+        <div
+          className="px-4 sm:px-5 py-2.5 border-t border-[#5227CC]/18 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(245,241,255,0.96) 0%, rgba(238,248,255,0.96) 52%, rgba(255,250,230,0.96) 100%)',
+          }}
+        >
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#5227CC]">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#FFD426] ring-2 ring-[#5227CC]/25" />
+            Ramuan tersimpan otomatis di browser
           </span>
           <button
             type="button"
             onClick={handleResetAll}
-            className="font-bold text-[#5227CC] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full border border-[#5227CC]/25 bg-white/90 hover:bg-[#5227CC] px-2.5 py-1 font-display text-[11px] font-extrabold text-[#5227CC] hover:text-white transition-all shadow-2xs cursor-pointer active:scale-95"
           >
-            Reset Semua
+            <span>↺</span>
+            <span>Reset Semua</span>
           </button>
         </div>
 
@@ -1184,12 +1267,16 @@ export function OriasAtelierPanel({
 
   const dialogNode = (
     <>
-      <AtelierPortalBurst burstKey={portalBurstKey} />
+      <AtelierPortalBurst
+        burstKey={portalBurstKey}
+        origin={originPoint}
+        closing={closing}
+      />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Orias Atelier Panel Kustomisasi"
-        className={`fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#1A1429]/50 backdrop-blur-[5px] ${
+        className={`fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#140B30]/58 backdrop-blur-[6px] ${
           closing ? 'orias-atelier-backdrop-out' : 'orias-atelier-backdrop-in'
         }`}
         onClick={(e) => {
@@ -1269,6 +1356,7 @@ export function OriasExperienceProvider({
     loadPersistedState(persistKey, initialState)
   );
   const [panelOpen, setPanelOpen] = useState(false);
+  const [cauldronOrigin, setCauldronOrigin] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!persistKey || typeof window === 'undefined') return;
@@ -1426,7 +1514,19 @@ export function OriasExperienceProvider({
       {showFloatingTrigger && (
         <OriasAtelierTrigger
           active={hasCustomActive}
-          onClick={() => setPanelOpen(true)}
+          open={panelOpen}
+          onClick={() => {
+            if (typeof document !== 'undefined') {
+              const btn = document.querySelector<HTMLElement>(
+                '[data-testid="orias-atelier-floating-trigger"]'
+              );
+              if (btn) {
+                const r = btn.getBoundingClientRect();
+                setCauldronOrigin({ x: r.left + r.width / 2, y: r.top + r.height * 0.42 });
+              }
+            }
+            setPanelOpen((v) => !v);
+          }}
           testId="orias-atelier-floating-trigger"
           className={`fixed bottom-[76px] lg:bottom-5 ${
             floatingPosition === 'bottom-left' ? 'left-3.5 lg:left-5' : 'right-3.5 lg:right-5'
@@ -1437,7 +1537,19 @@ export function OriasExperienceProvider({
       <OriasAtelierPanel
         mode="modal"
         open={panelOpen}
-        onClose={() => setPanelOpen(false)}
+        onClose={() => {
+          if (typeof document !== 'undefined') {
+            const btn = document.querySelector<HTMLElement>(
+              '[data-testid="orias-atelier-floating-trigger"]'
+            );
+            if (btn) {
+              const r = btn.getBoundingClientRect();
+              setCauldronOrigin({ x: r.left + r.width / 2, y: r.top + r.height * 0.42 });
+            }
+          }
+          setPanelOpen(false);
+        }}
+        originPoint={cauldronOrigin}
         pageKey={pageKey}
         pageLabel={pageLabel}
         testId="orias-atelier-floating-modal"
@@ -1446,26 +1558,108 @@ export function OriasExperienceProvider({
   );
 }
 
+export { OriasAtelierCauldron, type OriasAtelierCauldronProps };
+
 export interface OriasAtelierTriggerProps {
-  /** Whether any custom background/effect is active (highlights with Citrine dot & "Aktif" sublabel) */
+  /** Whether any custom background/effect is active (auto-detected inside OriasExperienceProvider) */
   active?: boolean;
   /** Whether the associated Atelier panel is currently open */
   open?: boolean;
+  /** Optional override for the background swirling inside the transparent cauldron */
+  backgroundStyle?: OriasBackgroundStyle | 'none';
+  /** Optional override for the cursor trail swirling inside the cauldron */
+  cursorTrail?: OriasCursorTrailSelection;
+  /** Optional override for the click effect swirling inside the cauldron */
+  clickEffect?: OriasClickEffectSelection;
+  /** Optional override for the typing effect swirling inside the cauldron */
+  typingEffect?: OriasTypingEffectSelection;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
+  /** Show compact label pill beneath the cauldron (default false for clean floating vessel) */
+  showLabel?: boolean;
   onClick?: () => void;
   className?: string;
   testId?: string;
 }
 
+const CAULDRON_TRIGGER_SIZE: Record<OriasScaleSize, { svgPx: number; labelText: string }> = {
+  sm: { svgPx: 64, labelText: 'text-[9.5px] px-2 py-0.5' },
+  md: { svgPx: 74, labelText: 'text-[10px] px-2.5 py-0.5' },
+  lg: { svgPx: 86, labelText: 'text-[11px] px-3 py-1' },
+};
+
 /**
- * OriasAtelierTrigger — Iconic Lumi Atelier pill trigger button for opening/closing OriasAtelierPanel.
+ * OriasAtelierTrigger — Sacred & Playful Transparent Magic Cauldron Trigger
+ * Visually brews and swirls whichever Orias Background, Cursor Trail, Click FX,
+ * and Typing FX are currently active right inside its crystal glass vessel!
  */
 export function OriasAtelierTrigger({
-  active = false,
+  active: activeProp,
   open = false,
+  backgroundStyle: bgProp,
+  cursorTrail: trailProp,
+  clickEffect: clickProp,
+  typingEffect: typingProp,
+  size: rawSize,
+  showLabel = false,
   onClick,
   className = '',
   testId = 'orias-atelier-trigger',
 }: OriasAtelierTriggerProps) {
+  const exp = useOriasExperience();
+  const resolvedSize = useOriasSize(rawSize);
+  const sz = CAULDRON_TRIGGER_SIZE[resolvedSize];
+
+  const resolvedBg: OriasBackgroundStyle | 'none' =
+    bgProp ?? exp?.effectiveBackground.variant ?? 'none';
+  const resolvedTrail: OriasCursorTrailSelection =
+    trailProp ?? exp?.state.cursorTrail ?? 'none';
+  const resolvedClick: OriasClickEffectSelection =
+    clickProp ?? exp?.state.clickEffect ?? 'none';
+  const resolvedTyping: OriasTypingEffectSelection =
+    typingProp ?? exp?.state.typingEffect ?? 'none';
+
+  const activeIngredients: { key: string; label: string; color: string }[] = [];
+  if (resolvedBg !== 'none') {
+    const meta = ORIAS_BACKGROUND_CATALOG.find((b) => b.id === resolvedBg);
+    activeIngredients.push({
+      key: 'bg',
+      label: `BG: ${meta?.name ?? resolvedBg}`,
+      color: meta?.swatches[0] ?? '#5227CC',
+    });
+  }
+  if (resolvedTrail !== 'none') {
+    const meta = ORIAS_CURSOR_TRAIL_CATALOG.find((c) => c.id === resolvedTrail);
+    activeIngredients.push({
+      key: 'trail',
+      label: `Trail: ${meta?.name ?? resolvedTrail}`,
+      color: meta?.swatches[1] ?? '#49A6F2',
+    });
+  }
+  if (resolvedClick !== 'none') {
+    const meta = ORIAS_CLICK_EFFECT_CATALOG.find((c) => c.id === resolvedClick);
+    activeIngredients.push({
+      key: 'click',
+      label: `Klik: ${meta?.name ?? resolvedClick}`,
+      color: meta?.swatches[0] ?? '#FFD426',
+    });
+  }
+  if (resolvedTyping !== 'none') {
+    const meta = ORIAS_TYPING_EFFECT_CATALOG.find((t) => t.id === resolvedTyping);
+    activeIngredients.push({
+      key: 'typing',
+      label: `Ketik: ${meta?.name ?? resolvedTyping}`,
+      color: meta?.swatches[2] ?? '#7C5AF0',
+    });
+  }
+
+  void activeProp;
+  void showLabel;
+  const brewSummary =
+    activeIngredients.length > 0
+      ? `Tungku Atelier Aktif — ${activeIngredients.map((i) => i.label).join(' · ')}`
+      : 'Buka Tungku Sihir Orias Atelier untuk meracik Background & Efek';
+
   return (
     <button
       type="button"
@@ -1474,23 +1668,25 @@ export function OriasAtelierTrigger({
       aria-label={
         open
           ? 'Tutup Orias Atelier Panel Kustomisasi Suasana & Efek'
-          : 'Buka Orias Atelier Panel Kustomisasi Suasana & Efek'
+          : brewSummary
       }
+      title={brewSummary}
       data-testid={testId}
-      className={`group inline-flex items-center gap-2 rounded-full border-2 border-[#1A1429] bg-gradient-to-br from-[#FFFFFF] via-[#F7F3FF] to-[#E5F4FF] pl-2 pr-3.5 py-1.5 shadow-[0_5px_0_#5227CC,0_14px_28px_-10px_rgba(82,39,204,0.52)] hover:-translate-y-1 active:translate-y-0.5 transition-all cursor-pointer ${className}`}
+      data-size={resolvedSize}
+      data-brew-bg={resolvedBg}
+      data-brew-trail={resolvedTrail}
+      data-brew-click={resolvedClick}
+      data-brew-typing={resolvedTyping}
+      className={`orias-cauldron-trigger group inline-flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC] rounded-3xl ${className}`}
     >
-      <LumiAtelierCharm size={30} />
-      <span className="text-left">
-        <span className="block font-display text-[11px] font-extrabold text-[#1A1429] leading-none">
-          Atelier ✦
-        </span>
-        <span className="block font-mono text-[9px] font-bold text-[#5227CC] mt-0.5 leading-none">
-          {open ? 'Tutup' : active ? 'Aktif' : 'Suasana'}
-        </span>
-      </span>
-      {active && (
-        <span className="w-2.5 h-2.5 rounded-full bg-[#FFD426] border border-[#1A1429] shadow-[0_0_8px_#FFD426]" />
-      )}
+      <OriasAtelierCauldron
+        backgroundStyle={resolvedBg}
+        cursorTrail={resolvedTrail}
+        clickEffect={resolvedClick}
+        typingEffect={resolvedTyping}
+        size={sz.svgPx}
+        open={open}
+      />
     </button>
   );
 }

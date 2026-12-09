@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
 export interface OriasDropDownOption {
   value: string;
@@ -15,9 +16,12 @@ export interface OriasDropDownProps {
   options: readonly OriasDropDownOption[];
   onChange: (nextValue: string) => void;
   ariaLabel?: string;
-  size?: 'sm' | 'md';
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Stagger option entrance with Orias cascade animation. Defaults to `true`. */
   cascade?: boolean;
+  /** Optional extra className for the floating options popover */
+  popoverClassName?: string;
   className?: string;
 }
 
@@ -46,10 +50,12 @@ export function OriasDropDown({
   options,
   onChange,
   ariaLabel,
-  size = 'md',
+  size,
   cascade = true,
+  popoverClassName = '',
   className = '',
 }: OriasDropDownProps) {
+  const resolvedSize = useOriasSize(size);
   const [open, setOpen] = useState(false);
   const [burstTick, setBurstTick] = useState(0);
   const [menuStyle, setMenuStyle] = useState<CSSProperties | null>(null);
@@ -161,8 +167,10 @@ export function OriasDropDown({
   };
 
   const sizeClass =
-    size === 'sm'
-      ? 'h-10 pl-3 pr-9 text-xs font-medium'
+    resolvedSize === 'sm'
+      ? 'h-9 pl-3 pr-9 text-xs font-medium'
+      : resolvedSize === 'lg'
+      ? 'h-12 pl-4 pr-10 text-base'
       : 'h-11 pl-3.5 pr-10 text-sm';
 
   const popover =
@@ -173,7 +181,7 @@ export function OriasDropDown({
             role="listbox"
             aria-label={ariaLabel}
             style={menuStyle}
-            className="orias-dropdown-prism z-[90] p-2 space-y-1 overflow-y-auto"
+            className={`orias-dropdown-prism z-[90] p-2 space-y-1 overflow-y-auto ${popoverClassName}`}
           >
             {options.map((opt, idx) => {
               const isSelected = opt.value === value;
@@ -196,7 +204,7 @@ export function OriasDropDown({
                   className={`${
                     cascade ? 'orias-dropdown-item-cascade ' : ''
                   }w-full px-3 py-2 rounded-[12px] text-left flex items-center justify-between gap-2.5 transition-all duration-150 active:scale-[0.985] cursor-pointer ${
-                    size === 'sm' ? 'text-xs' : 'text-sm'
+                    resolvedSize === 'sm' ? 'text-xs' : 'text-sm'
                   } ${
                     isSelected
                       ? 'orias-nav-active font-semibold text-[#1A1429]'
@@ -214,7 +222,7 @@ export function OriasDropDown({
                     {opt.iconId && (
                       <OriasAnimatedIcon
                         iconId={opt.iconId}
-                        size={size === 'sm' ? 14 : 15}
+                        size={resolvedSize === 'sm' ? 14 : 15}
                         variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
                         compact
                       />

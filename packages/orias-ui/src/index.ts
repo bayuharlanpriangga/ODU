@@ -4,10 +4,13 @@
 // Component folder structure mirrors `src/pages/` 1:1 by UI domain.
 // ============================================================================
 
+// Global Config & Responsive Sizing Provider
+export * from './lib/context/OriasProvider';
+
 // AvatarTag
 export * from './components/AvatarTag/OriasAvatar';
 export * from './components/AvatarTag/OriasBadge';
-export * from './components/AvatarTag/OriasTag';
+export * from './components/AvatarTag/Tag/OriasTag';
 
 // Backgrounds
 export * from './components/Backgrounds/OriasBackground';
@@ -78,6 +81,7 @@ export * from './components/Loading/OriasSkeleton';
 
 // Metaphysics
 export * from './components/Metaphysics/OriasBaziArtwork';
+export * from './components/Metaphysics/Numerology/OriasNumerologyArtwork';
 export * from './components/Metaphysics/OriasTarotArtwork';
 export * from './components/Metaphysics/OriasTarotCard';
 export * from './components/Metaphysics/OriasTzolkinArtwork';
@@ -163,6 +167,7 @@ export * from './lib/catalogs/Icons/astrology';
 export * from './lib/catalogs/Icons/habitTracker';
 export * from './lib/catalogs/Icons/uiIcons';
 export * from './lib/catalogs/Metaphysics/bazi';
+export * from './lib/catalogs/Metaphysics/numerology';
 export * from './lib/catalogs/Metaphysics/tarot';
 export * from './lib/catalogs/Metaphysics/tzolkin';
 export * from './lib/catalogs/Skins/avatarFrames';

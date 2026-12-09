@@ -1,71 +1,179 @@
-import type { BackgroundLayerProps } from './shared';
+import { useEffect, useRef } from 'react';
+import {
+  getOriasBgPalette,
+  setupHiDpiCanvas,
+  shouldRunBgAnimation,
+  type BackgroundLayerProps,
+} from './shared';
 
-const CAUSTIC_NODES = [
-  { cx: 210, cy: 148, c: '#FFFFFF' },
-  { cx: 468, cy: 262, c: '#FFD426' },
-  { cx: 742, cy: 184, c: '#93D2FF' },
-  { cx: 318, cy: 382, c: '#FFD426' },
-  { cx: 634, cy: 368, c: '#FFFFFF' },
-] as const;
+interface WaterWave {
+  x: number;
+  y: number;
+  r: number;
+  alpha: number;
+  color: string;
+}
 
-export function CrystalCausticsBg({ uid, isTwilight, animated }: BackgroundLayerProps) {
+/**
+ * CrystalCausticsBg — Interactive 60fps Liquid Crystal Water Pool
+ * Luminous rippling caustic light curves that physically trail water ripples behind
+ * the cursor/finger and radiate multi-ring interference waves on tap/click.
+ */
+export function CrystalCausticsBg({
+  isTwilight,
+  animated,
+  interactive,
+  pointerRef,
+  rippleQueueRef,
+}: BackgroundLayerProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const palette = getOriasBgPalette(isTwilight);
+    const shouldAnimate = shouldRunBgAnimation(animated);
+    let { width, height } = setupHiDpiCanvas(canvas, ctx);
+
+    const waves: WaterWave[] = [];
+    let lastTrailX = -999;
+    let lastTrailY = -999;
+    let t = 0;
+    let rafId = 0;
+
+    const renderFrame = () => {
+      ctx.clearRect(0, 0, width, height);
+      const ptr = pointerRef.current;
+      const ptrX = (ptr.x / 100) * width;
+      const ptrY = (ptr.y / 100) * height;
+      const pulses = rippleQueueRef.current;
+
+      if (shouldAnimate) {
+        t += 0.025;
+      }
+
+      // Spawn subtle trailing water ripples as cursor/finger moves across the crystal pool
+      if (shouldAnimate && interactive && ptr.active) {
+        const moved = Math.hypot(ptrX - lastTrailX, ptrY - lastTrailY);
+        if (moved > 32) {
+          lastTrailX = ptrX;
+          lastTrailY = ptrY;
+          if (waves.length < 22) {
+            waves.push({
+              x: ptrX,
+              y: ptrY,
+              r: 10,
+              alpha: ptr.down ? 0.8 : 0.52,
+              color: palette[waves.length % palette.length],
+            });
+          }
+        }
+      }
+
+      // Tap/click drops a crystal pebble -> 3 concentric interference ripples
+      for (let i = pulses.length - 1; i >= 0; i -= 1) {
+        const p = pulses[i];
+        if (p.r <= 12) {
+          for (let k = 0; k < 3; k += 1) {
+            waves.push({
+              x: p.x,
+              y: p.y,
+              r: 6 + k * 16,
+              alpha: 0.9 - k * 0.18,
+              color: palette[k % palette.length],
+            });
+          }
+        }
+        p.r += 4;
+        p.alpha *= 0.85;
+        if (p.alpha < 0.05) pulses.splice(i, 1);
+      }
+
+      // Draw shimmering caustic interference mesh lines distorted by active water waves
+      const rows = 7;
+      const cols = 28;
+      for (let r = 0; r < rows; r += 1) {
+        const baseY = ((r + 0.7) / rows) * height;
+        ctx.beginPath();
+        for (let c = 0; c <= cols; c += 1) {
+          const sx = (c / cols) * width;
+          let sy =
+            baseY +
+            Math.sin(sx * 0.012 + t + r * 0.9) * 14 +
+            Math.cos(sx * 0.02 - t * 0.8 + r) * 7;
+
+          for (const w of waves) {
+            const dist = Math.hypot(sx - w.x, sy - w.y);
+            const band = Math.abs(dist - w.r);
+            if (band < 48) {
+              const disp = Math.cos((band / 48) * (Math.PI / 2)) * w.alpha * 18;
+              sy += sy >= w.y ? disp : -disp;
+            }
+          }
+
+          if (c === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.strokeStyle = isTwilight
+          ? r % 2 === 0
+            ? 'rgba(147, 210, 255, 0.24)'
+            : 'rgba(167, 139, 250, 0.2)'
+          : r % 2 === 0
+            ? 'rgba(73, 166, 242, 0.22)'
+            : 'rgba(124, 90, 240, 0.16)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      // Draw expanding liquid crystal rings
+      for (let i = waves.length - 1; i >= 0; i -= 1) {
+        const w = waves[i];
+        ctx.save();
+        ctx.globalAlpha = w.alpha;
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#FFFFFFAA';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, Math.max(2, w.r - 4), -Math.PI * 0.8, -Math.PI * 0.2);
+        ctx.stroke();
+        ctx.restore();
+
+        if (shouldAnimate) {
+          w.r += 2.6;
+          w.alpha *= 0.962;
+          if (w.alpha < 0.025) waves.splice(i, 1);
+        }
+      }
+
+      if (shouldAnimate) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const onResize = () => {
+      ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+    };
+
+    renderFrame();
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
+
   return (
-    <>
-      <div
-        className="absolute inset-0"
-        style={{
-          background: isTwilight
-            ? 'radial-gradient(ellipse 80% 70% at 50% 45%, rgba(73,166,242,0.28), rgba(82,39,204,0.24) 55%, transparent 82%)'
-            : 'radial-gradient(ellipse 80% 70% at 50% 45%, rgba(147,210,255,0.34), rgba(239,234,254,0.35) 55%, transparent 82%)',
-        }}
-      />
-      <svg
-        viewBox="0 0 1000 560"
-        preserveAspectRatio="xMidYMid slice"
-        className={`absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)] ${
-          animated ? 'orias-bg-caustics-a' : ''
-        }`}
-      >
-        <defs>
-          <linearGradient id={`${uid}-caus-a`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#49A6F2" stopOpacity="0.65" />
-            <stop offset="52%" stopColor="#93D2FF" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#7C5AF0" stopOpacity="0.55" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke={`url(#${uid}-caus-a)`} strokeWidth="2.4" strokeLinecap="round">
-          <path d="M-20 120 Q 140 30, 260 150 T 520 110 T 790 170 T 1040 90" />
-          <path d="M-30 270 Q 120 170, 290 280 T 590 230 T 860 310 T 1040 240" />
-          <path d="M-20 430 Q 170 340, 340 440 T 660 390 T 910 470 T 1040 410" />
-          <path d="M120 -20 Q 220 130, 140 280 T 210 580" />
-          <path d="M440 -20 Q 340 160, 470 300 T 390 580" />
-          <path d="M760 -20 Q 870 150, 740 320 T 840 580" />
-        </g>
-      </svg>
-      <svg
-        viewBox="0 0 1000 560"
-        preserveAspectRatio="xMidYMid slice"
-        className={`absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)] ${
-          animated ? 'orias-bg-caustics-b' : ''
-        }`}
-      >
-        <defs>
-          <linearGradient id={`${uid}-caus-b`} x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#FFD426" stopOpacity="0.55" />
-            <stop offset="50%" stopColor="#7C5AF0" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#49A6F2" stopOpacity="0.6" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke={`url(#${uid}-caus-b)`} strokeWidth="1.9" strokeLinecap="round">
-          <path d="M-20 190 Q 180 280, 360 170 T 680 230 T 1040 160" />
-          <path d="M-20 350 Q 160 440, 390 330 T 720 400 T 1040 340" />
-          <path d="M260 -20 Q 180 170, 310 310 T 240 580" />
-          <path d="M610 -20 Q 700 180, 560 340 T 650 580" />
-        </g>
-        {CAUSTIC_NODES.map((n, i) => (
-          <circle key={i} cx={n.cx} cy={n.cy} r="5.5" fill={n.c} opacity="0.72" />
-        ))}
-      </svg>
-    </>
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 w-full h-full"
+    />
   );
 }

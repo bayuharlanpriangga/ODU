@@ -590,6 +590,22 @@ export async function verifyProviderModelAvailability({
 }
 
 /**
+ * Formats an official API model ID for clean UI display by stripping leading
+ * vendor/namespace prefixes (e.g. `"openai/gpt-oss-120b"` -> `"gpt-oss-120b"`,
+ * `"google/gemini-2.5-flash"` -> `"gemini-2.5-flash"`), while keeping the full
+ * raw model ID untouched for actual provider API requests.
+ */
+export function formatAiModelDisplayName(rawModel: string | null | undefined): string {
+  const trimmed = (rawModel ?? '').trim();
+  if (!trimmed) return '';
+  const slashIdx = trimmed.lastIndexOf('/');
+  if (slashIdx >= 0 && slashIdx < trimmed.length - 1) {
+    return trimmed.slice(slashIdx + 1);
+  }
+  return trimmed;
+}
+
+/**
  * Groups saved API keys by their provider while preserving catalog ordering.
  * Only providers that have at least 1 saved API key are included.
  */

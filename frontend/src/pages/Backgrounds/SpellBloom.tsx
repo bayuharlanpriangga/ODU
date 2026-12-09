@@ -8,41 +8,50 @@ import {
   type OriasBackgroundIntensity,
 } from '@orias/ui';
 
-export function PrismMandala() {
+export function SpellBloom() {
   const [intensity, setIntensity] = useState<OriasBackgroundIntensity>('medium');
   const [animated, setAnimated] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
 
   const snippet = `import { OriasBackground } from '@bayuharlanpriangga/orias-ui';
 
-export function MandalaSection() {
+export function CrystalBloomCanvas() {
   return (
     <OriasBackground
-      variant="prism-mandala"
+      variant="spell-bloom"
       intensity="${intensity}"
       animated={${animated}}
+      interactive
       className="min-h-screen"
     >
-      {/* Konten utama di depan kaleidoskop kristal */}
+      {/* Gerakkan kursor untuk memutar kelopak & klik/tap untuk memekarkan bunga kristal! */}
     </OriasBackground>
   );
 }`;
 
   return (
-    <div className="space-y-10" data-testid="backgrounds-subpage-prism-mandala">
+    <div className="space-y-10" data-testid="backgrounds-subpage-spell-bloom">
       {fullscreen && (
         <div className="fixed inset-0 z-50">
           <OriasBackground
-            variant="prism-mandala"
+            variant="spell-bloom"
             intensity={intensity}
             animated={animated}
-            className="w-full h-full flex items-center justify-center p-6"
+            className="w-full h-full flex items-center justify-center p-6 cursor-pointer"
           >
-            <div className="text-center space-y-4 max-w-md">
+            <div className="text-center space-y-4 max-w-md pointer-events-auto">
               <h2 className="font-display text-3xl font-bold text-[#1A1429]">
-                Prism Mandala
+                Spell Bloom
               </h2>
-              <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
+              <OriasButton
+                variant="primary"
+                size="md"
+                iconId="close"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFullscreen(false);
+                }}
+              >
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
             </div>
@@ -51,9 +60,9 @@ export function MandalaSection() {
       )}
 
       <OriasPlaygroundCard
-        title="01. Prism Mandala"
+        title="01. Spell Bloom"
         padding="none"
-        testId="bg-prism-mandala-playground"
+        testId="bg-spell-bloom-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
             <OriasTabs<OriasBackgroundIntensity>
@@ -84,30 +93,33 @@ export function MandalaSection() {
         }
       >
         <OriasBackground
-          variant="prism-mandala"
+          variant="spell-bloom"
           intensity={intensity}
           animated={animated}
-          className="min-h-[340px] flex items-center justify-center p-6 sm:p-10"
-          testId="demo-bg-prism-mandala"
+          className="min-h-[340px] flex items-center justify-center p-6 sm:p-10 cursor-pointer"
+          testId="demo-bg-spell-bloom"
         >
-          <div className="text-center max-w-md space-y-3">
+          <div className="text-center max-w-md space-y-2 pointer-events-none select-none">
             <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1429]">
-              Kaleidoskop Bunga Kristal
+              Taman Kelopak Kristal
             </h3>
+            <p className="text-xs sm:text-sm text-[#545A6E]">
+              Putar kursor / jari untuk embusan angin, klik atau tap untuk memekarkan bunga kristal
+            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Prism Mandala
+          Spesifikasi Kode Spell Bloom
         </h2>
         <CodeBlock
           tabs={[
             {
-              id: 'mandala',
-              label: 'Prism Mandala',
-              title: 'OriasBackground — variant="prism-mandala"',
+              id: 'spell-bloom',
+              label: 'Spell Bloom',
+              title: 'OriasBackground — variant="spell-bloom"',
               code: snippet,
             },
           ]}

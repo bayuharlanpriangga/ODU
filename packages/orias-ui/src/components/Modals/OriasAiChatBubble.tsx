@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -11,10 +12,16 @@ import { OriasButton } from '../Buttons/OriasButton';
 import { OriasDropDown } from '../Dropdown/OriasDropDown';
 import { OriasEmptyState } from '../Notifications/OriasEmptyState';
 import { OriasInput } from '../Forms/OriasInput';
+import {
+  OriasChatBubbleSkin,
+  type OriasChatBubbleSkinId,
+} from '../Skins/ChatBubble/OriasChatBubbleSkin';
+import { useOriasChatBubbleSkin } from '../../lib/context/OriasProvider';
 import { OriasTooltip } from './OriasTooltip';
 import {
   ORIAS_AI_PROVIDERS,
   detectProviderFromApiKey,
+  formatAiModelDisplayName,
   getAiProviderById,
   groupApiKeysByProvider,
   maskApiKey,
@@ -319,14 +326,336 @@ function SendSparkIcon({ size = 15 }: { size?: number }) {
 
 function SettingsGearIcon({ size = 15 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="10" r="2.7" stroke="currentColor" strokeWidth="1.7" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M10 2.8V4.6M10 15.4V17.2M2.8 10H4.6M15.4 10H17.2M4.9 4.9L6.2 6.2M13.8 13.8L15.1 15.1M15.1 4.9L13.8 6.2M6.2 13.8L4.9 15.1"
+        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.066 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.066-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066Z"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.9" />
+    </svg>
+  );
+}
+
+/** Enchanted Archmage Grimoire Top Crest (Winged Crescent & Star Gem) */
+function GrimoireTopCrest() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-3.5 left-1/2 -translate-x-1/2 z-30 drop-shadow-[0_4px_10px_rgba(82,39,204,0.45)]"
+    >
+      <svg width="108" height="28" viewBox="0 0 108 28" fill="none">
+        {/* Left & Right Golden Filigree Scrolls */}
+        <path
+          d="M 10 18 Q 26 9 43 14 Q 30 21 16 21 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 98 18 Q 82 9 65 14 Q 78 21 92 21 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        {/* Royal Amethyst Center Shield */}
+        <path
+          d="M 40 16 L 54 3 L 68 16 L 54 25 Z"
+          fill="#5227CC"
+          stroke="#1A1429"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        {/* Crescent Moon & Starlight Core */}
+        <path
+          d="M 55.6 9.5 A 5.2 5.2 0 1 0 55.6 18.7 A 3.8 3.8 0 1 1 55.6 9.5 Z"
+          fill="#FFD426"
+        />
+        <path
+          d="M 57.5 11.4 L 58.3 13.3 L 60.2 14.1 L 58.3 14.9 L 57.5 16.8 L 56.7 14.9 L 54.8 14.1 L 56.7 13.3 Z"
+          fill="#FFFFFF"
+        />
+        <circle cx="29" cy="16" r="1.9" fill="#93D2FF" stroke="#1A1429" strokeWidth="0.9" />
+        <circle cx="79" cy="16" r="1.9" fill="#93D2FF" stroke="#1A1429" strokeWidth="0.9" />
+      </svg>
+    </div>
+  );
+}
+
+/** Enchanted Golden Grimoire Side Clasps & Celestial Rune Wings hugging Left & Right Edges */
+function GrimoireSideOrnament({ side }: { side: 'left' | 'right' }) {
+  const isLeft = side === 'left';
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute top-1/2 -translate-y-1/2 z-30 flex flex-col items-center ${
+        isLeft ? '-left-[11px]' : '-right-[11px]'
+      }`}
+    >
+      <svg
+        width="18"
+        height="220"
+        viewBox="0 0 18 220"
+        fill="none"
+        className={isLeft ? '' : '-scale-x-100'}
+      >
+        {/* Vertical Starlight Constellation Spine */}
+        <line
+          x1="12"
+          y1="26"
+          x2="12"
+          y2="194"
+          stroke="#FFD426"
+          strokeWidth="1.4"
+          strokeDasharray="3 5"
+          strokeOpacity="0.85"
+        />
+
+        {/* Upper Golden Clasp Wing */}
+        <path
+          d="M 16 24 C 6 24, 3 32, 8 42 L 16 48 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="9.5" cy="35" r="2.4" fill="#93D2FF" stroke="#1A1429" strokeWidth="1" />
+
+        {/* Center Arcane Diamond Medallion */}
+        <polygon
+          points="10,94 16,110 10,126 3,110"
+          fill="#5227CC"
+          stroke="#1A1429"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <polygon points="10,101 13.5,110 10,119 6.5,110" fill="#FFD426" />
+        <circle cx="10" cy="110" r="1.6" fill="#FFFFFF" />
+
+        {/* Tiny Orbiting Twinkle Stars */}
+        <path
+          d="M 9 68 L 10.2 71.2 L 13.4 72.4 L 10.2 73.6 L 9 76.8 L 7.8 73.6 L 4.6 72.4 L 7.8 71.2 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="0.7"
+        />
+        <path
+          d="M 9 143 L 10.2 146.2 L 13.4 147.4 L 10.2 148.6 L 9 151.8 L 7.8 148.6 L 4.6 147.4 L 7.8 146.2 Z"
+          fill="#93D2FF"
+          stroke="#1A1429"
+          strokeWidth="0.7"
+        />
+
+        {/* Lower Golden Clasp Wing */}
+        <path
+          d="M 16 172 L 8 178 C 3 188, 6 196, 16 196 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="9.5" cy="185" r="2.4" fill="#93D2FF" stroke="#1A1429" strokeWidth="1" />
+      </svg>
+    </div>
+  );
+}
+
+/** Playful Archmage Witch-Hat Crystal Oracle Orb — Floating AI Trigger Artwork */
+function ArchmageOracleOrb({
+  open,
+  active,
+  size = 66,
+}: {
+  open: boolean;
+  active: boolean;
+  size?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const auraId = `orias-oracle-aura-${uid}`;
+  const orbId = `orias-oracle-orb-${uid}`;
+  const hatId = `orias-oracle-hat-${uid}`;
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 88 88"
+      fill="none"
+      aria-hidden="true"
+      className="overflow-visible select-none drop-shadow-[0_10px_18px_rgba(82,39,204,0.42)]"
+    >
+      <defs>
+        <radialGradient id={auraId} cx="50%" cy="56%" r="48%">
+          <stop offset="0%" stopColor="#93D2FF" stopOpacity="0.65" />
+          <stop offset="58%" stopColor="#5227CC" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#5227CC" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={orbId} cx="36%" cy="32%" r="68%">
+          <stop offset="0%" stopColor="#7C5AF0" />
+          <stop offset="52%" stopColor="#3B1A99" />
+          <stop offset="100%" stopColor="#140C33" />
+        </radialGradient>
+        <linearGradient id={hatId} x1="22" y1="6" x2="66" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#7C5AF0" />
+          <stop offset="55%" stopColor="#5227CC" />
+          <stop offset="100%" stopColor="#2A126E" />
+        </linearGradient>
+      </defs>
+
+      {/* Soft Levitating Arcane Halo */}
+      <circle cx="44" cy="52" r="36" fill={`url(#${auraId})`} />
+      <ellipse cx="44" cy="80" rx="18" ry="4" fill="#5227CC" fillOpacity="0.22" />
+
+      {/* Back Orbiting Golden Astrolabe Ring */}
+      <ellipse
+        cx="44"
+        cy="54"
+        rx="32"
+        ry="11"
+        transform="rotate(-14 44 54)"
+        stroke="#FFD426"
+        strokeWidth="2"
+        strokeDasharray="6 4"
+        strokeOpacity="0.88"
+      />
+
+      {/* Crystal Divination Orb Vessel */}
+      <circle
+        cx="44"
+        cy="54"
+        r="24"
+        fill={`url(#${orbId})`}
+        stroke="#1A1429"
+        strokeWidth="2.5"
+      />
+
+      {/* Swirling Nebula & Glass Reflection inside the Crystal Orb */}
+      <circle cx="37" cy="46" r="14" fill="#49A6F2" fillOpacity="0.22" />
+      <path
+        d="M 27 46 C 30 37, 40 34, 49 35"
+        stroke="#FFFFFF"
+        strokeOpacity="0.65"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
+      <circle cx="29" cy="52" r="1.5" fill="#93D2FF" />
+      <circle cx="58" cy="59" r="1.4" fill="#FFD426" />
+
+      {/* Inner Core Icon: Close Seal when Open, Radiant AI Starburst when Closed */}
+      {open ? (
+        <g>
+          <path
+            d="M 37.5 47.5 L 50.5 60.5 M 50.5 47.5 L 37.5 60.5"
+            stroke="#FFD426"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <circle cx="44" cy="54" r="14" stroke="#93D2FF" strokeOpacity="0.45" strokeWidth="1.2" />
+        </g>
+      ) : (
+        <g className="transition-transform duration-300 group-hover:scale-110" style={{ transformOrigin: '44px 54px' }}>
+          <path
+            d="M 44 41.5 L 47.2 50.8 L 56.5 54 L 47.2 57.2 L 44 66.5 L 40.8 57.2 L 31.5 54 L 40.8 50.8 Z"
+            fill="#FFD426"
+            stroke="#1A1429"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          <circle cx="44" cy="54" r="2.2" fill="#FFFFFF" />
+          <path
+            d="M 55 43.5 L 56.3 46.7 L 59.5 48 L 56.3 49.3 L 55 52.5 L 53.7 49.3 L 50.5 48 L 53.7 46.7 Z"
+            fill="#93D2FF"
+          />
+        </g>
+      )}
+
+      {/* Front Golden Astrolabe Arc Wrapping Across the Orb */}
+      <path
+        d="M 14 60 C 26 70, 62 63, 74 47"
+        stroke="#FFD426"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Playful Tilted Archmage Witch Hat Perched Jauntily on Top */}
+      <g
+        transform={open ? 'translate(0, -2) rotate(-10 44 32)' : 'rotate(-6 44 32)'}
+        className="transition-transform duration-300"
+      >
+        {/* Hat Wide Brim */}
+        <path
+          d="M 16 34 C 24 27, 64 27, 72 34 C 63 39, 25 39, 16 34 Z"
+          fill="#3B1A99"
+          stroke="#1A1429"
+          strokeWidth="2.3"
+          strokeLinejoin="round"
+        />
+        {/* Hat Cone Crown with Playful Bent Tip */}
+        <path
+          d="M 27 32 C 30 19, 36 10, 48 6 C 53 4.5, 58 7, 56 12 C 54 15, 50 15, 52 19 C 56 23, 59 27, 61 32 Z"
+          fill={`url(#${hatId})`}
+          stroke="#1A1429"
+          strokeWidth="2.3"
+          strokeLinejoin="round"
+        />
+        {/* Golden Hatband */}
+        <path
+          d="M 28.5 29.5 Q 44 33 59.5 29.5 L 60.5 33 Q 44 36.5 27.5 33 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        {/* Hatband Star Buckle */}
+        <rect
+          x="40"
+          y="28.5"
+          width="8"
+          height="6.5"
+          rx="1.8"
+          fill="#FFFBEB"
+          stroke="#1A1429"
+          strokeWidth="1.5"
+        />
+        <rect x="42.4" y="30.5" width="3.2" height="2.6" rx="0.6" fill="#5227CC" />
+
+        {/* Dangling Golden Star Charm on the Bent Hat Tip */}
+        <path
+          d="M 59 12 L 60.4 15.6 L 64 17 L 60.4 18.4 L 59 22 L 57.6 18.4 L 54 17 L 57.6 15.6 Z"
+          fill="#FFD426"
+          stroke="#1A1429"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Floating Twinkle Sparkles Flanking the Orb */}
+      <path
+        d="M 14 40 L 15.3 43.2 L 18.5 44.5 L 15.3 45.8 L 14 49 L 12.7 45.8 L 9.5 44.5 L 12.7 43.2 Z"
+        fill="#FFD426"
+        className="orias-eco-star-twinkle"
+      />
+      <circle cx="74" cy="36" r="2.2" fill="#93D2FF" stroke="#1A1429" strokeWidth="0.9" />
+
+      {/* Live Status Crystal Gem (Emerald = API Key Ready, Citrine = Needs Setup) */}
+      <g transform="translate(68, 66)">
+        {active && (
+          <circle cx="0" cy="0" r="8" fill="#34D399" fillOpacity="0.32" />
+        )}
+        <circle
+          cx="0"
+          cy="0"
+          r="5"
+          fill={active ? '#10B981' : '#FFD426'}
+          stroke="#FFFFFF"
+          strokeWidth="2"
+        />
+      </g>
     </svg>
   );
 }
@@ -720,8 +1049,11 @@ export function OriasAiKeyVault({
                           className="w-2 h-2 rounded-full shrink-0"
                           style={{ backgroundColor: provider.accent }}
                         />
-                        <span className="font-mono text-[11px] font-bold text-[#1A1429] truncate">
-                          {modelName}
+                        <span
+                          title={modelName}
+                          className="font-mono text-[11px] font-bold text-[#1A1429] truncate"
+                        >
+                          {formatAiModelDisplayName(modelName)}
                         </span>
                       </div>
 
@@ -789,7 +1121,7 @@ export function OriasAiKeyVault({
 
             const modelOptions = provider.models.map((m) => ({
               value: m,
-              label: m,
+              label: formatAiModelDisplayName(m),
               swatch: provider.accent,
             }));
 
@@ -907,8 +1239,11 @@ export function OriasAiKeyVault({
                         className="w-full"
                       />
                     ) : (
-                      <span className="font-mono text-[10.5px] font-bold text-[#64748B]">
-                        {item.model || 'Belum ada model'}
+                      <span
+                        title={item.model || undefined}
+                        className="font-mono text-[10.5px] font-bold text-[#64748B]"
+                      >
+                        {item.model ? formatAiModelDisplayName(item.model) : 'Belum ada model'}
                       </span>
                     )}
                   </div>
@@ -1221,7 +1556,7 @@ export function OriasAiKeyForm({
           const provider = row.provider;
           const modelOptions = row.models.map((m) => ({
             value: m,
-            label: m,
+            label: formatAiModelDisplayName(m),
             swatch: provider?.accent ?? '#5227CC',
           }));
 
@@ -1465,6 +1800,10 @@ export interface OriasAiChatBubbleProps {
   initialMessages?: readonly OriasAiChatMessage[];
   /** Quick prompt suggestions shown when chat has no user messages yet */
   starterPrompts?: readonly string[];
+  /** Equipped user Chat Bubble Skin applied to both user & AI bubbles (inherits from OriasProvider when omitted) */
+  chatBubbleSkin?: OriasChatBubbleSkinId | 'none';
+  /** Optional separate bubble skin for AI responses (defaults to `chatBubbleSkin` so both sides match the user's equipped skin) */
+  assistantBubbleSkin?: OriasChatBubbleSkinId | 'none';
   /** Optional custom async provider detector for BYOK input modal */
   onDetectProvider?: OriasAiKeyFormProps['onDetectProvider'];
   /** Optional custom model availability verifier (defaults to official provider `/models` check) */
@@ -1516,6 +1855,8 @@ export function OriasAiChatBubble({
   storageKey,
   initialMessages,
   starterPrompts = DEFAULT_STARTER_PROMPTS,
+  chatBubbleSkin: chatBubbleSkinProp,
+  assistantBubbleSkin: assistantBubbleSkinProp,
   onDetectProvider,
   onVerifyModel,
   onSendMessage,
@@ -1526,6 +1867,9 @@ export function OriasAiChatBubble({
   testId = 'orias-ai-chat-bubble',
 }: OriasAiChatBubbleProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const activeUserBubbleSkin = useOriasChatBubbleSkin(chatBubbleSkinProp);
+  const activeAiBubbleSkin =
+    assistantBubbleSkinProp !== undefined ? assistantBubbleSkinProp : activeUserBubbleSkin;
   const [modalLayer, setModalLayer] = useState<OriasAiModalLayer>(defaultModalLayer);
   const [inspectedProviderId, setInspectedProviderId] =
     useState<OriasAiProviderId | null>(null);
@@ -1765,7 +2109,8 @@ export function OriasAiChatBubble({
           replyText =
             'Belum ada API key aktif. Klik ikon kunci di kanan atas lalu ikon "+" untuk menempel API key Anda.';
         } else {
-          replyText = `[Simulasi · ${activeProvider.shortName} / ${activeKey.model}] Pesan "${trimmed}" siap diproses memakai kunci "${activeKey.label}" (${maskApiKey(activeKey.apiKey)}).`;
+          const displayModel = formatAiModelDisplayName(activeKey.model);
+          replyText = `[Simulasi · ${activeProvider.shortName} / ${displayModel}] Pesan "${trimmed}" siap diproses memakai kunci "${activeKey.label}" (${maskApiKey(activeKey.apiKey)}).`;
         }
       }
 
@@ -1816,60 +2161,88 @@ export function OriasAiChatBubble({
     position === 'bottom-left' ? 'items-start' : 'items-end';
 
   const chatWindow = (
-    /* Outer 4-Color Orias Prism Crystal Rim */
+    /* Outer Legendary Archmage Grimoire Shell with Top Crest & Side Filigree Clasps */
     <div
       data-testid={`${testId}-panel`}
-      className="orias-ai-panel-in p-[2px] rounded-[28px] shadow-[0_28px_70px_-24px_rgba(82,39,204,0.45),0_12px_30px_-18px_rgba(73,166,242,0.38)]"
+      className="orias-ai-panel-in relative overflow-visible p-[2.5px] rounded-[28px] shadow-[0_8px_0_rgba(59,24,153,0.34),0_28px_70px_-22px_rgba(26,20,41,0.52),0_0_0_1px_rgba(255,212,38,0.42)]"
       style={{
         background:
-          'linear-gradient(135deg, #93D2FF 0%, #6F44EB 48%, #FFD426 100%)',
+          'linear-gradient(135deg, #5227CC 0%, #93D2FF 36%, #FFD426 68%, #5227CC 100%)',
       }}
     >
+      {/* Top Archmage Crescent & Winged Star Crest */}
+      <GrimoireTopCrest />
+
+      {/* Left & Right Enchanted Golden Side Clasps & Celestial Rune Wings */}
+      <GrimoireSideOrnament side="left" />
+      <GrimoireSideOrnament side="right" />
+
+      {/* Twin Corner Twinkling Stars */}
+      <Star4Glint
+        size={13}
+        color="#FFD426"
+        className="orias-eco-star-twinkle pointer-events-none absolute -top-2 -left-2 z-30 drop-shadow-[0_2px_4px_rgba(82,39,204,0.45)]"
+      />
+      <Star4Glint
+        size={15}
+        color="#FFD426"
+        className="orias-eco-star-twinkle pointer-events-none absolute -top-2 -right-2 z-30 drop-shadow-[0_2px_4px_rgba(229,184,0,0.55)]"
+      />
+
       <div
-        className="relative w-[min(400px,calc(100vw-2rem))] h-[544px] max-h-[calc(100vh-6.5rem)] rounded-[26px] overflow-hidden flex flex-col"
+        className="relative w-[min(404px,calc(100vw-2.5rem))] h-[548px] max-h-[calc(100vh-6.5rem)] rounded-[25.5px] overflow-hidden flex flex-col"
         style={{
           background:
-            'radial-gradient(circle at 12% 18%, rgba(147,210,255,0.18), transparent 42%), radial-gradient(circle at 90% 85%, rgba(255,212,38,0.12), transparent 40%), linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%)',
+            'radial-gradient(circle at 12% 20%, rgba(147,210,255,0.22), transparent 44%), radial-gradient(circle at 88% 82%, rgba(255,212,38,0.16), transparent 42%), linear-gradient(180deg, #FCF9FF 0%, #FFFFFF 48%, #F4F7FF 100%)',
         }}
       >
         {/* ====================================================================
-            BASE LAYER: Magical-Playful AI Chat Window
+            BASE LAYER: Enchanted Archmage Grimoire AI Chat Window
            ==================================================================== */}
         <div
-          className="relative px-4 py-3.5 text-white shrink-0 overflow-hidden"
+          className="relative px-4 pt-4 pb-3.5 text-white shrink-0 overflow-hidden border-b border-[#FFD426]/30"
           style={{
             background:
-              'linear-gradient(135deg, #16102E 0%, #311D73 56%, #18366B 100%)',
+              'linear-gradient(132deg, #160C38 0%, #371A82 52%, #15346E 100%)',
           }}
         >
-          {/* Subtle constellation sparkle decoration */}
+          {/* Starlit Nebula & Constellation Dots */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 -right-8 w-32 h-32 rounded-full bg-[#7C5CFF]/40 blur-2xl"
+            className="pointer-events-none absolute -top-10 -right-8 w-36 h-36 rounded-full bg-[#7C5CFF]/40 blur-2xl"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 -left-8 w-32 h-32 rounded-full bg-[#49A6F2]/25 blur-2xl"
           />
           <Star4Glint
             size={9}
             color="#FFD426"
-            className="orias-eco-star-twinkle pointer-events-none absolute top-2.5 right-24 opacity-80"
+            className="orias-eco-star-twinkle pointer-events-none absolute top-2.5 right-24 opacity-85"
           />
           <Star4Glint
             size={7}
             color="#93D2FF"
-            className="pointer-events-none absolute bottom-2 right-32 opacity-65"
+            className="pointer-events-none absolute bottom-2 right-32 opacity-70"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 left-16 w-1 h-1 rounded-full bg-[#FFD426]/90"
           />
 
           <div className="relative z-10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="relative w-10 h-10 rounded-[14px] bg-white/14 border border-white/25 backdrop-blur-sm inline-flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(147,210,255,0.28)]">
+              {/* Enchanted Crystal Seal Avatar */}
+              <span className="relative w-10 h-10 rounded-[14px] bg-gradient-to-br from-white/20 via-[#7C5AF0]/35 to-[#49A6F2]/25 border border-[#FFD426]/45 backdrop-blur-sm inline-flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(147,210,255,0.35)]">
                 {activeProvider ? (
                   <OriasAiProviderLogo providerId={activeProvider.id} size={21} />
                 ) : (
                   <Star4Glint size={19} color="#FFD426" />
                 )}
                 <Star4Glint
-                  size={8}
+                  size={9}
                   color="#FFD426"
-                  className="absolute -top-1 -right-1"
+                  className="absolute -top-1.5 -right-1.5"
                 />
               </span>
               <div className="min-w-0">
@@ -1886,8 +2259,13 @@ export function OriasAiChatBubble({
                     {activeProvider ? activeProvider.shortName : 'BYOK'}
                   </OriasBadge>
                 </div>
-                <p className="font-mono text-[10px] font-semibold text-white/75 truncate mt-0.5">
-                  {activeKey ? `${activeKey.label} · ${activeKey.model}` : 'Belum ada API key'}
+                <p
+                  title={activeKey?.model || undefined}
+                  className="font-mono text-[10px] font-semibold text-[#D6E6FF] truncate mt-0.5"
+                >
+                  {activeKey
+                    ? `${activeKey.label}${activeKey.model ? ` · ${formatAiModelDisplayName(activeKey.model)}` : ''}`
+                    : 'Belum ada API key'}
                 </p>
               </div>
             </div>
@@ -1903,7 +2281,7 @@ export function OriasAiChatBubble({
                   }}
                   aria-label="Buka modal provider"
                   data-testid={`${testId}-open-vault`}
-                  className="relative w-8 h-8 rounded-full bg-white/14 hover:bg-white/25 border border-white/20 text-white inline-flex items-center justify-center transition-all cursor-pointer"
+                  className="relative w-8 h-8 rounded-full bg-white/14 hover:bg-[#FFD426]/25 border border-[#FFD426]/35 text-white inline-flex items-center justify-center transition-all cursor-pointer"
                 >
                   <KeyVaultIcon size={15} />
                   {apiKeys.length > 0 && (
@@ -1919,7 +2297,7 @@ export function OriasAiChatBubble({
                 onClick={() => setOpen(false)}
                 aria-label="Tutup bubble chat"
                 data-testid={`${testId}-close-chat`}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/22 border border-white/15 text-white/85 hover:text-white inline-flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FFD426] border border-white/20 hover:border-[#FFD426] text-white/85 hover:text-[#1A1429] inline-flex items-center justify-center transition-all cursor-pointer"
               >
                 <CloseXIcon size={14} />
               </button>
@@ -1929,9 +2307,9 @@ export function OriasAiChatBubble({
 
         {/* Gentle prompt if no API key exists yet */}
         {!activeKey && (
-          <div className="mx-3.5 mt-3 rounded-[16px] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7]/70 border border-[#FDE68A] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+          <div className="relative z-10 mx-3.5 mt-3 rounded-[16px] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7]/75 border border-[#FDE68A] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
             <p className="font-mono text-[10.5px] font-bold text-[#92400E]">
-              Tambahkan API key untuk mulai chat.
+              ✦ Tambahkan API key untuk mulai chat.
             </p>
             <button
               type="button"
@@ -1943,78 +2321,168 @@ export function OriasAiChatBubble({
           </div>
         )}
 
-        {/* Scrollable Messages */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 min-h-0">
-          {messages.map((msg) => {
-            const isUser = msg.role === 'user';
-            return (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
-              >
-                <div
-                  className={`relative max-w-[86%] rounded-[20px] px-3.5 py-2.5 text-[13px] leading-relaxed ${
-                    isUser
-                      ? 'bg-gradient-to-br from-[#5227CC] via-[#4C3CE5] to-[#2B6EF2] text-white rounded-br-[6px] shadow-[0_12px_24px_-14px_rgba(82,39,204,0.65)]'
-                      : 'bg-white/95 border border-[#DDE7F9] text-[#1A1429] rounded-bl-[6px] shadow-[0_8px_20px_-16px_rgba(82,39,204,0.25)]'
-                  }`}
-                >
-                  <p className="whitespace-pre-wrap break-words">{msg.content}</p>
-                </div>
-                <div className="flex items-center gap-1.5 mt-1 px-1">
-                  {!isUser && msg.providerName && (
-                    <span className="font-mono text-[9.5px] font-bold text-[#5227CC]">
-                      {msg.providerName}
-                      {msg.model ? ` · ${msg.model}` : ''}
-                    </span>
-                  )}
-                  {msg.timestamp && (
-                    <span className="font-mono text-[9.5px] font-medium text-[#94A3B8]">
-                      {msg.timestamp}
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+        {/* Scrollable Enchanted Grimoire Message Canvas */}
+        <div className="relative flex-1 overflow-y-auto px-4 py-3.5 space-y-3 min-h-0">
+          {/* Sacred Celestial Astrolabe Watermark + Subtle Inner Left/Right Rune Margin Rails */}
+          <div aria-hidden="true" className="pointer-events-none sticky top-0 h-0 overflow-visible">
+            <svg
+              width="210"
+              height="210"
+              viewBox="0 0 210 210"
+              fill="none"
+              className="mx-auto mt-16 opacity-[0.065]"
+            >
+              <circle cx="105" cy="105" r="94" stroke="#5227CC" strokeWidth="1.4" strokeDasharray="6 6" />
+              <circle cx="105" cy="105" r="72" stroke="#49A6F2" strokeWidth="1.1" />
+              <polygon
+                points="105,18 166,44 192,105 166,166 105,192 44,166 18,105 44,44"
+                stroke="#5227CC"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M 105 42 L 116 94 L 168 105 L 116 116 L 105 168 L 94 116 L 42 105 L 94 94 Z"
+                stroke="#FFD426"
+                strokeWidth="1.5"
+              />
+            </svg>
+          </div>
 
-          {thinking && (
-            <div className="flex items-start">
-              <div className="rounded-[20px] rounded-bl-[6px] bg-white border border-[#DDE7F9] px-3.5 py-2.5 inline-flex items-center gap-1.5 shadow-2xs">
-                {[0, 1, 2].map((idx) => (
-                  <Star4Glint
-                    key={idx}
-                    size={10}
-                    color={idx === 1 ? '#FFD426' : idx === 2 ? '#49A6F2' : '#5227CC'}
-                    className="orias-ai-think-star"
-                  />
+          {/* Inner Delicate Side Margin Constellation Lines */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3 bottom-3 left-1.5 w-[1px] bg-gradient-to-b from-transparent via-[#7C5AF0]/25 to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3 bottom-3 right-1.5 w-[1px] bg-gradient-to-b from-transparent via-[#49A6F2]/25 to-transparent"
+          />
+
+          <div className="relative z-10 space-y-3.5">
+            {messages.map((msg) => {
+              const isUser = msg.role === 'user';
+              const resolvedMsgSkin = isUser ? activeUserBubbleSkin : activeAiBubbleSkin;
+              const useSkinnedBubble = resolvedMsgSkin !== 'none';
+
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
+                >
+                  {useSkinnedBubble ? (
+                    <OriasChatBubbleSkin
+                      skin={resolvedMsgSkin}
+                      align={isUser ? 'right' : 'left'}
+                      animated
+                      className="max-w-[90%]"
+                    >
+                      <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed">
+                        {msg.content}
+                      </p>
+                    </OriasChatBubbleSkin>
+                  ) : (
+                    <div
+                      className={`relative max-w-[87%] rounded-[20px] px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                        isUser
+                          ? 'bg-gradient-to-br from-[#5227CC] via-[#4C3CE5] to-[#2B6EF2] text-white rounded-br-[6px] border border-white/25 shadow-[0_12px_24px_-14px_rgba(82,39,204,0.68)]'
+                          : 'bg-white/95 border border-[#DDD4FA] border-l-[3px] border-l-[#7C5AF0]/70 text-[#1A1429] rounded-bl-[6px] shadow-[0_10px_22px_-16px_rgba(82,39,204,0.3)]'
+                      }`}
+                    >
+                      {!isUser && (
+                        <Star4Glint
+                          size={8}
+                          color="#FFD426"
+                          className="pointer-events-none absolute -top-1 -right-1 opacity-85"
+                        />
+                      )}
+                      <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-1.5 mt-1.5 px-1">
+                    {!isUser && msg.providerName && (
+                      <span
+                        title={msg.model || undefined}
+                        className="font-mono text-[9.5px] font-bold text-[#5227CC]"
+                      >
+                        {msg.providerName}
+                        {msg.model ? ` · ${formatAiModelDisplayName(msg.model)}` : ''}
+                      </span>
+                    )}
+                    {msg.timestamp && (
+                      <span className="font-mono text-[9.5px] font-medium text-[#94A3B8]">
+                        {msg.timestamp}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+
+            {thinking && (
+              <div className="flex items-start">
+                {activeAiBubbleSkin !== 'none' ? (
+                  <OriasChatBubbleSkin skin={activeAiBubbleSkin} align="left" animated>
+                    <div className="inline-flex items-center gap-1.5 py-0.5">
+                      {[0, 1, 2].map((idx) => (
+                        <Star4Glint
+                          key={idx}
+                          size={10}
+                          color={idx === 1 ? '#FFD426' : idx === 2 ? '#49A6F2' : '#5227CC'}
+                          className="orias-ai-think-star"
+                        />
+                      ))}
+                    </div>
+                  </OriasChatBubbleSkin>
+                ) : (
+                  <div className="rounded-[20px] rounded-bl-[6px] bg-white/95 border border-[#DDD4FA] px-3.5 py-2.5 inline-flex items-center gap-1.5 shadow-2xs">
+                    {[0, 1, 2].map((idx) => (
+                      <Star4Glint
+                        key={idx}
+                        size={10}
+                        color={idx === 1 ? '#FFD426' : idx === 2 ? '#49A6F2' : '#5227CC'}
+                        className="orias-ai-think-star"
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {messages.length <= 1 && starterPrompts.length > 0 && !thinking && (
+              <div className="pt-1 flex flex-wrap gap-1.5">
+                {starterPrompts.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => void sendUserMessage(prompt)}
+                    className="group text-left px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FFFFFF] via-[#FAF7FF] to-[#F4FAFF] border border-[#D7CEF7] hover:border-[#5227CC] hover:-translate-y-0.5 text-[11.5px] font-semibold text-[#2E2547] transition-all cursor-pointer shadow-[0_3px_0_rgba(82,39,204,0.12)] hover:shadow-[0_4px_0_rgba(82,39,204,0.22)]"
+                  >
+                    <span className="text-[#FFD426] mr-1 inline-block transition-transform group-hover:rotate-45">
+                      ✦
+                    </span>
+                    {prompt}
+                  </button>
                 ))}
               </div>
-            </div>
-          )}
+            )}
 
-          {messages.length <= 1 && starterPrompts.length > 0 && !thinking && (
-            <div className="pt-1 flex flex-wrap gap-1.5">
-              {starterPrompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => void sendUserMessage(prompt)}
-                  className="text-left px-3 py-1.5 rounded-full bg-white/95 border border-[#DCE5F5] hover:border-[#5227CC] hover:bg-[#F5F0FF] text-[11.5px] font-semibold text-[#334155] transition-all cursor-pointer shadow-[0_4px_12px_-10px_rgba(82,39,204,0.35)]"
-                >
-                  <span className="text-[#FFD426] mr-1">✦</span>
-                  {prompt}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
+            <div ref={messagesEndRef} />
+          </div>
         </div>
 
-        {/* Magical Crystal Composer */}
-        <div className="p-3 border-t border-[#E6EEFA] bg-white/85 backdrop-blur-sm shrink-0">
-          <div className="flex items-end gap-2 rounded-[18px] bg-white border-[1.5px] border-[#D8E3F6] focus-within:border-[#5227CC] focus-within:ring-2 focus-within:ring-[#5227CC]/15 pl-3.5 pr-2 py-1.5 transition-all shadow-[inset_0_1px_2px_rgba(26,20,41,0.03)]">
+        {/* Enchanted Spell-Scribe Composer */}
+        <div
+          className="relative p-3 border-t border-[#5227CC]/15 shrink-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(246,242,255,0.92) 0%, rgba(255,255,255,0.95) 50%, rgba(240,248,255,0.92) 100%)',
+          }}
+        >
+          {/* Miniature Centered Gold Diamond Filigree on Divider */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 rounded-[2px] bg-[#FFD426] border border-[#5227CC]/45"
+          />
+          <div className="flex items-center gap-2 rounded-[18px] bg-white border-[1.5px] border-[#D5CCF5] focus-within:border-[#5227CC] focus-within:ring-2 focus-within:ring-[#5227CC]/18 pl-3.5 pr-2 py-1.5 transition-all shadow-[inset_0_1px_2px_rgba(26,20,41,0.03)]">
             <textarea
               rows={1}
               value={draft}
@@ -2023,17 +2491,17 @@ export function OriasAiChatBubble({
               placeholder={
                 activeProvider
                   ? `Tanya ${activeProvider.shortName}...`
-                  : 'Tulis pesan...'
+                  : 'Tulis mantra pertanyaanmu...'
               }
               aria-label="Ketik pesan ke asisten AI"
-              className="flex-1 resize-none bg-transparent text-[13px] text-[#1A1429] placeholder:text-[#94A3B8] focus:outline-none max-h-24 leading-snug py-1"
+              className="block flex-1 resize-none bg-transparent text-[13px] text-[#1A1429] placeholder:text-[#94A3B8] focus:outline-none max-h-24 leading-[22px] py-[7px]"
             />
             <button
               type="button"
               disabled={!draft.trim() || thinking}
               onClick={() => void sendUserMessage(draft)}
               aria-label="Kirim pesan"
-              className="w-9 h-9 rounded-[13px] disabled:opacity-40 disabled:cursor-not-allowed text-white inline-flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0 shadow-[0_8px_18px_-8px_rgba(82,39,204,0.65)]"
+              className="w-9 h-9 rounded-[13px] disabled:opacity-40 disabled:cursor-not-allowed text-white inline-flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0 shadow-[0_4px_0_rgba(59,24,153,0.45),0_8px_18px_-8px_rgba(82,39,204,0.65)]"
               style={{
                 background:
                   'linear-gradient(135deg, #5227CC 0%, #3B55E6 65%, #38BDF8 100%)',
@@ -2247,7 +2715,7 @@ export function OriasAiChatBubble({
     </div>
   );
 
-  // Floating Trigger FAB
+  // Floating Enchanted Witch-Hat Oracle Orb Trigger
   const triggerButton = (
     <OriasTooltip
       placement={position === 'bottom-left' ? 'right' : 'left'}
@@ -2265,46 +2733,9 @@ export function OriasAiChatBubble({
         aria-expanded={open}
         aria-label={open ? `Tutup ${assistantName}` : `Buka ${assistantName}`}
         data-testid={`${testId}-trigger`}
-        className="group relative inline-flex items-center justify-center w-14 h-14 rounded-full text-white cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD426]"
-        style={{
-          background:
-            'linear-gradient(135deg, #16102E 0%, #5227CC 60%, #2563EB 100%)',
-          border: '2px solid rgba(255, 255, 255, 0.78)',
-          boxShadow:
-            '0 18px 36px -14px rgba(82, 39, 204, 0.65), 0 0 0 3px rgba(147, 210, 255, 0.28)',
-        }}
+        className="group relative inline-flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer transition-transform duration-250 hover:-translate-y-1.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD426] rounded-full"
       >
-        <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
-          {activeKey && (
-            <span className="orias-badge-sonar absolute inset-0 rounded-full bg-[#34D399]" />
-          )}
-          <span
-            className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white"
-            style={{ backgroundColor: activeKey ? '#10B981' : '#FFD426' }}
-          />
-        </span>
-
-        {open ? (
-          <CloseXIcon size={18} />
-        ) : (
-          <svg
-            width="25"
-            height="25"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:rotate-12"
-          >
-            <path
-              d="M11 2.4L13.4 8.6L19.6 11L13.4 13.4L11 19.6L8.6 13.4L2.4 11L8.6 8.6L11 2.4Z"
-              fill="#FFD426"
-            />
-            <path
-              d="M18.8 14.5L19.7 17L22.2 17.9L19.7 18.8L18.8 21.3L17.9 18.8L15.4 17.9L17.9 17L18.8 14.5Z"
-              fill="#93D2FF"
-            />
-          </svg>
-        )}
+        <ArchmageOracleOrb open={open} active={Boolean(activeKey)} size={66} />
       </button>
     </OriasTooltip>
   );

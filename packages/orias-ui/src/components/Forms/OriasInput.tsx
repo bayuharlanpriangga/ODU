@@ -3,11 +3,19 @@ import {
   type InputHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
-export interface OriasInputProps extends InputHTMLAttributes<HTMLInputElement> {
+export type OriasInputSize = 'sm' | 'md' | 'lg';
+
+export interface OriasInputProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: string;
   helperText?: string;
   error?: string;
+  /** Size preset: 'sm' (default, h-9), 'md' (h-11), 'lg' (h-12), or 'auto' */
+  size?: OriasGlobalSize;
+  /** Native HTML `size` attribute (character width) */
+  htmlSize?: number;
   containerClassName?: string;
 }
 
@@ -16,8 +24,22 @@ export interface OriasTextareaProps
   label?: string;
   helperText?: string;
   error?: string;
+  /** Size preset: 'sm' (default), 'md', 'lg', or 'auto' */
+  size?: OriasGlobalSize;
   containerClassName?: string;
 }
+
+const INPUT_SIZE_CLASS: Record<OriasInputSize, string> = {
+  sm: 'h-9 px-3 text-xs',
+  md: 'h-11 px-3.5 text-sm',
+  lg: 'h-12 px-4 text-base',
+};
+
+const TEXTAREA_SIZE_CLASS: Record<OriasInputSize, string> = {
+  sm: 'px-3 py-2 text-xs',
+  md: 'px-3.5 py-2.5 text-sm',
+  lg: 'px-4 py-3 text-base',
+};
 
 function InputFocusStar({ size = 12 }: { size?: number }) {
   return (
@@ -43,10 +65,13 @@ export function OriasInput({
   label,
   helperText,
   error,
+  size,
+  htmlSize,
   containerClassName = '',
   className = '',
   ...rest
 }: OriasInputProps) {
+  const resolvedSize = useOriasSize(size);
   const autoId = useId();
   const inputId = id ?? autoId;
   const descId = error || helperText ? `${inputId}-desc` : undefined;
@@ -65,9 +90,10 @@ export function OriasInput({
       <div className="orias-input-wrap relative">
         <input
           id={inputId}
+          size={htmlSize}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={descId}
-          className={`orias-input-prism w-full h-11 px-3.5 text-sm text-[#1A1429] placeholder:text-[#8A94AC] ${
+          className={`orias-input-prism w-full ${INPUT_SIZE_CLASS[resolvedSize]} text-[#1A1429] placeholder:text-[#8A94AC] ${
             error ? 'border-[#FB7185] focus:border-[#E11D48]' : ''
           } ${className}`}
           {...rest}
@@ -102,11 +128,13 @@ export function OriasTextarea({
   label,
   helperText,
   error,
+  size,
   containerClassName = '',
   className = '',
   rows = 3,
   ...rest
 }: OriasTextareaProps) {
+  const resolvedSize = useOriasSize(size);
   const autoId = useId();
   const inputId = id ?? autoId;
   const descId = error || helperText ? `${inputId}-desc` : undefined;
@@ -128,7 +156,7 @@ export function OriasTextarea({
           rows={rows}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={descId}
-          className={`orias-input-prism w-full px-3.5 py-2.5 text-sm text-[#1A1429] placeholder:text-[#8A94AC] resize-none ${
+          className={`orias-input-prism w-full ${TEXTAREA_SIZE_CLASS[resolvedSize]} text-[#1A1429] placeholder:text-[#8A94AC] resize-none ${
             error ? 'border-[#FB7185] focus:border-[#E11D48]' : ''
           } ${className}`}
           {...rest}

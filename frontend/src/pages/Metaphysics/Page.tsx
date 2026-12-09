@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
 import { Bazi } from './Bazi';
+import { Numerology } from './Numerology';
 import { Tarot } from './Tarot/Tarot';
 import { Tzolkin } from './Tzolkin/Tzolkin';
 
-type MetafisikaSubPage = 'tarot' | 'tzolkin' | 'bazi';
+type MetafisikaSubPage = 'tarot' | 'tzolkin' | 'bazi' | 'numerology';
 
 const METAFISIKA_SUBPAGE_TABS: readonly { id: MetafisikaSubPage; label: string }[] = [
   { id: 'tarot', label: 'Tarot' },
   { id: 'tzolkin', label: 'Tzolkin' },
   { id: 'bazi', label: 'BaZi' },
+  { id: 'numerology', label: 'Numerology' },
 ];
 
 export function MetaphysicsPage() {
@@ -45,8 +47,10 @@ export function MetaphysicsPage() {
           <Tarot />
         ) : activeSubPage === 'tzolkin' ? (
           <Tzolkin />
-        ) : (
+        ) : activeSubPage === 'bazi' ? (
           <Bazi />
+        ) : (
+          <Numerology />
         )}
       </OriasTabPanel>
     </div>

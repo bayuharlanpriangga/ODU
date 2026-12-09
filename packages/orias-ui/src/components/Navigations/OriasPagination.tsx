@@ -1,4 +1,5 @@
 import { OriasButton } from '../Buttons/OriasButton';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {
   buildPaginationItems,
   clampPaginationPage,
@@ -15,8 +16,8 @@ export interface OriasPaginationProps {
   siblingCount?: number;
   /** Number of boundary pages pinned at the start and end */
   boundaryCount?: number;
-  /** Compact or standard crystal key size */
-  size?: 'sm' | 'md';
+  /** Compact ('sm', default) or standard ('md') crystal key size */
+  size?: 'sm' | 'md' | 'auto';
   /** Optional inline "Hal X / Y" tabular status readout */
   showStatus?: boolean;
   /** Accessible navigation landmark label */
@@ -33,12 +34,14 @@ export function OriasPagination({
   onPageChange,
   siblingCount = 1,
   boundaryCount = 1,
-  size = 'md',
+  size: rawSize,
   showStatus = false,
   ariaLabel = 'Navigasi paginasi',
   className = '',
   testId = 'orias-pagination',
 }: OriasPaginationProps) {
+  const globalSize = useOriasSize(rawSize as OriasGlobalSize | undefined);
+  const size = globalSize === 'sm' ? 'sm' : 'md';
   const safeTotal = Math.max(1, Math.floor(totalPages));
   const current = clampPaginationPage(page, safeTotal);
   const items = buildPaginationItems(current, safeTotal, siblingCount, boundaryCount);

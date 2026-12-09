@@ -13,9 +13,9 @@ import { PrismBokeh } from './PrismBokeh';
 import { CrystalCaustics } from './CrystalCaustics';
 import { ArcaneRuneSnow } from './ArcaneRuneSnow';
 import { GravityStarWeb } from './GravityStarWeb';
-import { LevitationShards } from './LevitationShards';
+import { CelestialRibbons } from './CelestialRibbons';
 import { FireflyCloudscape } from './FireflyCloudscape';
-import { PrismMandala } from './PrismMandala';
+import { SpellBloom } from './SpellBloom';
 
 const BACKGROUND_STYLE_TABS: readonly {
   id: OriasBackgroundStyle;
@@ -30,9 +30,9 @@ const BACKGROUND_STYLE_TABS: readonly {
   { id: 'crystal-caustics', label: 'Crystal Caustics' },
   { id: 'arcane-rune-snow', label: 'Arcane Rune Snow' },
   { id: 'gravity-star-web', label: 'Gravity Star Web' },
-  { id: 'levitation-shards', label: 'Levitation Shards' },
+  { id: 'celestial-ribbons', label: 'Celestial Ribbons' },
   { id: 'firefly-cloudscape', label: 'Firefly Cloudscape' },
-  { id: 'prism-mandala', label: 'Prism Mandala' },
+  { id: 'spell-bloom', label: 'Spell Bloom' },
 ];
 
 export function BackgroundsPage() {
@@ -60,12 +60,12 @@ export function BackgroundsPage() {
         return <ArcaneRuneSnow />;
       case 'gravity-star-web':
         return <GravityStarWeb />;
-      case 'levitation-shards':
-        return <LevitationShards />;
+      case 'celestial-ribbons':
+        return <CelestialRibbons />;
       case 'firefly-cloudscape':
         return <FireflyCloudscape />;
-      case 'prism-mandala':
-        return <PrismMandala />;
+      case 'spell-bloom':
+        return <SpellBloom />;
     }
   };
 

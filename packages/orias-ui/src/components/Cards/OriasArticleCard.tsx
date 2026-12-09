@@ -4,25 +4,27 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
   type ReactNode,
 } from 'react';
 import {
-  ARTICLE_FONT_SCALE_SPECS,
-  ARTICLE_SURFACE_THEMES,
   buildArticleCitation,
   computeArticleViewportProgress,
   tokenizeParagraphWithGlossary,
-  type OriasArticleFontScale,
   type OriasArticleGlossaryEntry,
   type OriasArticleInfoboxItem,
   type OriasArticleLayout,
-  type OriasArticleReadingSurface,
   type OriasArticleReference,
   type OriasArticleSection,
 } from '../../lib/utils/Cards/article';
-import { OriasAccordionItem, type OriasAccordionTone } from './OriasAccordion';
-import { OriasPopover, type OriasPopoverTone } from '../Modals/OriasPopover';
+import { OriasAccordionItem } from './OriasAccordion';
+import { OriasPopover } from '../Modals/OriasPopover';
+
+const ARTICLE_PALETTE = {
+  heading: '#1A1429',
+  body: '#2C273F',
+  muted: '#5E6478',
+  divider: 'rgba(147, 210, 255, 0.45)',
+} as const;
 
 export interface OriasArticleCardProps {
   /** Article headline */
@@ -52,13 +54,9 @@ export interface OriasArticleCardProps {
   references?: readonly OriasArticleReference[];
   /** Card layout mode: 'wiki' (2-col with infobox & TOC), 'editorial' (1-col focused essay), or 'ringkas' (expandable preview) */
   layout?: OriasArticleLayout;
-  /** Initial reading surface theme ('porcelain' | 'parchment' | 'night') */
-  defaultSurface?: OriasArticleReadingSurface;
-  /** Initial typography scale ('sm' | 'md' | 'lg') */
-  defaultFontScale?: OriasArticleFontScale;
   /** Enable Orias Illuminated Crystal Drop-Cap medallion on the lead paragraph (default true) */
   dropCap?: boolean;
-  /** Show interactive reading toolbar (A-/A+, surface theme, bookmark, citation copy) */
+  /** Show interactive reading toolbar (citation copy) */
   showToolbar?: boolean;
   /** Show live top Reading Progress Crystal Rail with comet star head */
   showReadingProgress?: boolean;
@@ -109,31 +107,15 @@ function CrystalStarIcon({
   );
 }
 
-function surfaceToPopoverTone(surface: OriasArticleReadingSurface): OriasPopoverTone {
-  if (surface === 'night') return 'astral';
-  if (surface === 'parchment') return 'citrine';
-  return 'prism';
-}
-
-function surfaceToAccordionTone(surface: OriasArticleReadingSurface): OriasAccordionTone {
-  if (surface === 'night') return 'astral';
-  if (surface === 'parchment') return 'citrine';
-  return 'prism';
-}
-
 interface GlossaryParagraphProps {
   text: string;
   glossary: readonly OriasArticleGlossaryEntry[];
-  surface: OriasArticleReadingSurface;
-  theme: (typeof ARTICLE_SURFACE_THEMES)[OriasArticleReadingSurface];
   isDropCap?: boolean;
 }
 
 function GlossaryParagraph({
   text,
   glossary,
-  surface,
-  theme,
   isDropCap = false,
 }: GlossaryParagraphProps) {
   const trimmed = text.trim();
@@ -146,17 +128,8 @@ function GlossaryParagraph({
     [bodyText, glossary]
   );
 
-  const popoverTone = surfaceToPopoverTone(surface);
-  const termColor = surface === 'night' ? '#FFD426' : '#5227CC';
-  const termHoverBg =
-    surface === 'night'
-      ? 'hover:bg-[#7C5AF0]/25'
-      : surface === 'parchment'
-      ? 'hover:bg-[#FFF0BD]'
-      : 'hover:bg-[#EFEAFE]';
-
   return (
-    <p className="orias-article-prose" style={{ color: theme.body }}>
+    <p className="orias-article-prose" style={{ color: ARTICLE_PALETTE.body }}>
       {hasDropCap && (
         <span className="orias-article-dropcap-tile select-none" aria-hidden="true">
           <span>{firstLetter}</span>
@@ -189,14 +162,14 @@ function GlossaryParagraph({
             inline
             placement="top"
             align="center"
-            tone={popoverTone}
+            tone="prism"
             badge={tok.entry.category ?? 'Glosarium'}
             title={tok.entry.term}
             widthClass="w-[min(300px,82vw)]"
             trigger={
               <span
-                className={`orias-article-term font-semibold ${termHoverBg}`}
-                style={{ color: termColor }}
+                className="orias-article-term font-semibold hover:bg-[#EFEAFE]"
+                style={{ color: '#5227CC' }}
               >
                 {tok.value}
               </span>
@@ -223,7 +196,7 @@ function GlossaryParagraph({
  * - Live Comet-Head Reading Progress Crystal Rail + auto word count & reading time
  * - Illuminated Crystal Drop-Cap medallion + Arcane Chapter Medallions & Constellation Dividers
  * - Interactive OriasPopover glossary definitions + OriasAccordionItem deep-dives & references
- * - 3 hybrid layouts ('wiki', 'editorial', 'ringkas') & 3 WCAG-AAA surfaces (Porselen, Hangat, Malam)
+ * - 3 hybrid layouts ('wiki', 'editorial', 'ringkas')
  */
 export function OriasArticleCard({
   title,
@@ -241,8 +214,6 @@ export function OriasArticleCard({
   glossary = [],
   references = [],
   layout = 'wiki',
-  defaultSurface = 'porcelain',
-  defaultFontScale = 'md',
   dropCap = true,
   showToolbar = true,
   showReadingProgress = true,
@@ -256,8 +227,6 @@ export function OriasArticleCard({
 }: OriasArticleCardProps) {
   const uid = useId().replace(/:/g, '');
   const articleRef = useRef<HTMLElement | null>(null);
-  const surface = defaultSurface;
-  const fontScale = defaultFontScale;
   const [bookmarked, setBookmarked] = useState(false);
   const [copiedCitation, setCopiedCitation] = useState(false);
   const [progress, setProgress] = useState(14);
@@ -270,19 +239,6 @@ export function OriasArticleCard({
       : controlledExpanded !== undefined
       ? controlledExpanded
       : internalExpanded;
-
-  const theme = ARTICLE_SURFACE_THEMES[surface];
-  const scaleSpec = ARTICLE_FONT_SCALE_SPECS[fontScale];
-  const isNight = surface === 'night';
-  const isParchment = surface === 'parchment';
-  const accordionTone = surfaceToAccordionTone(surface);
-
-  const grimoireShellClass =
-    surface === 'night'
-      ? 'orias-article-grimoire-night'
-      : surface === 'parchment'
-      ? 'orias-article-grimoire-parchment'
-      : 'orias-article-grimoire-porcelain';
 
   useEffect(() => {
     if (!showReadingProgress) return;
@@ -347,34 +303,16 @@ export function OriasArticleCard({
   const hasInfobox = Boolean(infoboxTitle || infoboxEmblem || infoboxItems.length > 0);
   const showWikiSidebar = layout === 'wiki' && (hasInfobox || sections.length > 1);
 
-  const proseVars: CSSProperties = {
-    ['--orias-article-font-size' as string]: `${scaleSpec.fontSizePx}px`,
-    ['--orias-article-line-height' as string]: String(scaleSpec.lineHeight),
-  };
-
-  const toolbarPillSurface = isNight
-    ? 'bg-[#261B4D] border-[#513C99] text-[#E5E9F8] shadow-[0_3px_0_rgba(8,4,24,0.65)]'
-    : isParchment
-    ? 'bg-[#FFFDF7] border-[#DFC99B] text-[#352A1D] shadow-[0_3px_0_rgba(196,158,76,0.34)]'
-    : 'bg-white border-[#D6CCF9] text-[#1A1429] shadow-[0_3px_0_rgba(147,210,255,0.58)]';
-
-  const headerDividerColor = isNight
-    ? 'rgba(124, 90, 240, 0.32)'
-    : isParchment
-    ? 'rgba(217, 179, 102, 0.45)'
-    : 'rgba(147, 210, 255, 0.45)';
+  const toolbarPillSurface =
+    'bg-white border-[#D6CCF9] text-[#1A1429] shadow-[0_3px_0_rgba(147,210,255,0.58)]';
 
   return (
     <article
       ref={articleRef}
       data-testid={testId}
       data-orias-article-layout={layout}
-      data-orias-article-surface={surface}
-      className={`orias-article-shell rounded-[26px] transition-colors duration-300 ${grimoireShellClass} ${className}`}
-      style={{
-        color: theme.body,
-        ...proseVars,
-      }}
+      className={`orias-article-shell rounded-[26px] transition-colors duration-300 orias-article-grimoire-porcelain ${className}`}
+      style={{ color: ARTICLE_PALETTE.body }}
     >
       {/* Floating Twin Orias Stardust Sparkles at Top-Left Corner */}
       <span
@@ -408,8 +346,6 @@ export function OriasArticleCard({
           height: bookmarked ? '60px' : '40px',
           background: bookmarked
             ? 'linear-gradient(180deg, #FFD426 0%, #FFB800 100%)'
-            : isNight
-            ? 'linear-gradient(180deg, #3A2976 0%, #261954 100%)'
             : 'linear-gradient(180deg, #EFEAFE 0%, #DDD2FE 100%)',
           boxShadow: bookmarked
             ? '0 8px 18px -6px rgba(229, 184, 0, 0.72)'
@@ -419,7 +355,7 @@ export function OriasArticleCard({
       >
         <CrystalStarIcon
           size={bookmarked ? 15 : 12}
-          fill={bookmarked ? '#5227CC' : isNight ? '#FFD426' : '#5227CC'}
+          fill="#5227CC"
           stroke="none"
         />
       </button>
@@ -430,11 +366,7 @@ export function OriasArticleCard({
           aria-hidden="true"
           className="relative h-[6px] w-full rounded-t-[24px] overflow-hidden"
           style={{
-            backgroundColor: isNight
-              ? 'rgba(124,90,240,0.22)'
-              : isParchment
-              ? 'rgba(217,179,102,0.28)'
-              : 'rgba(147,210,255,0.28)',
+            backgroundColor: 'rgba(147,210,255,0.28)',
           }}
         >
           <div
@@ -455,7 +387,7 @@ export function OriasArticleCard({
       {/* 2. Arcane Grimoire Header & Tactile Reading Toolbar */}
       <header
         className="relative px-5 sm:px-8 pt-6 pb-5 border-b pr-16 sm:pr-20"
-        style={{ borderColor: headerDividerColor }}
+        style={{ borderColor: ARTICLE_PALETTE.divider }}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Category Gem Pill & Updated Date */}
@@ -463,25 +395,21 @@ export function OriasArticleCard({
             <span
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide border shadow-[0_2.5px_0_rgba(82,39,204,0.16)]"
               style={{
-                background: isNight
-                  ? 'linear-gradient(135deg, #2D1F5E 0%, #1F2D59 100%)'
-                  : isParchment
-                  ? 'linear-gradient(135deg, #FFF7D6 0%, #FFEBB0 100%)'
-                  : 'linear-gradient(135deg, #EFEAFE 0%, #E4F3FF 100%)',
-                borderColor: isNight ? '#7C5AF0' : isParchment ? '#E0B243' : '#93D2FF',
-                color: isNight ? '#FFD426' : isParchment ? '#7A5300' : '#5227CC',
+                background: 'linear-gradient(135deg, #EFEAFE 0%, #E4F3FF 100%)',
+                borderColor: '#93D2FF',
+                color: '#5227CC',
               }}
             >
               <CrystalStarIcon
                 size={12}
                 fill="#FFD426"
-                stroke={isNight ? '#1A132F' : '#5227CC'}
+                stroke="#5227CC"
               />
               <span>{category}</span>
             </span>
 
             {updatedAt && (
-              <span className="text-[11px] font-medium" style={{ color: theme.muted }}>
+              <span className="text-[11px] font-medium" style={{ color: ARTICLE_PALETTE.muted }}>
                 Diperbarui {updatedAt}
               </span>
             )}
@@ -510,14 +438,14 @@ export function OriasArticleCard({
         <div className="mt-5 max-w-[74ch]">
           <h2
             className="font-display text-2xl sm:text-[31px] font-extrabold tracking-tight leading-[1.16] text-balance"
-            style={{ color: theme.heading }}
+            style={{ color: ARTICLE_PALETTE.heading }}
           >
             {title}
           </h2>
           {subtitle && (
             <p
               className="mt-2.5 text-[15px] sm:text-base leading-relaxed"
-              style={{ color: theme.muted }}
+              style={{ color: ARTICLE_PALETTE.muted }}
             >
               {subtitle}
             </p>
@@ -526,14 +454,14 @@ export function OriasArticleCard({
           {(author || glossary.length > 0) && (
             <div
               className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs"
-              style={{ color: theme.muted }}
+              style={{ color: ARTICLE_PALETTE.muted }}
             >
               {author && (
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FFD426]" />
                   <span>
                     Disusun oleh{' '}
-                    <strong style={{ color: theme.heading }}>{author}</strong>
+                    <strong style={{ color: ARTICLE_PALETTE.heading }}>{author}</strong>
                   </span>
                 </span>
               )}
@@ -570,17 +498,9 @@ export function OriasArticleCard({
                 <div
                   className="relative rounded-[18px] p-4 sm:p-5 border-[1.75px] overflow-hidden"
                   style={{
-                    background: isNight
-                      ? 'linear-gradient(135deg, rgba(45,31,94,0.85) 0%, rgba(22,42,84,0.8) 100%)'
-                      : isParchment
-                      ? 'linear-gradient(135deg, #FFF8DF 0%, #FFF0BD 100%)'
-                      : 'linear-gradient(135deg, #F5F1FF 0%, #EAF6FF 60%, #FFFBE8 100%)',
-                    borderColor: isNight ? '#7C5AF0' : isParchment ? '#E2B84F' : '#93D2FF',
-                    boxShadow: isNight
-                      ? '0 4px 0 0 rgba(10, 6, 28, 0.65)'
-                      : isParchment
-                      ? '0 4px 0 0 rgba(196, 158, 76, 0.35)'
-                      : '0 4px 0 0 rgba(147, 210, 255, 0.55)',
+                    background: 'linear-gradient(135deg, #F5F1FF 0%, #EAF6FF 60%, #FFFBE8 100%)',
+                    borderColor: '#93D2FF',
+                    boxShadow: '0 4px 0 0 rgba(147, 210, 255, 0.55)',
                   }}
                 >
                   {/* Prismatic Left Crystal Spine */}
@@ -595,15 +515,13 @@ export function OriasArticleCard({
                   <div className="pl-2.5">
                     <div
                       className="flex items-center justify-between gap-2 text-[11px] font-mono font-extrabold uppercase tracking-wider mb-1.5"
-                      style={{
-                        color: isNight ? '#FFD426' : isParchment ? '#7A5300' : '#5227CC',
-                      }}
+                      style={{ color: '#5227CC' }}
                     >
                       <span className="inline-flex items-center gap-1.5">
                         <CrystalStarIcon
                           size={12}
                           fill="#FFD426"
-                          stroke={isNight ? '#1A132F' : '#5227CC'}
+                          stroke="#5227CC"
                         />
                         <span>Inti Cepat · Ringkasan Grimoire</span>
                       </span>
@@ -613,7 +531,7 @@ export function OriasArticleCard({
                     </div>
                     <p
                       className="text-sm leading-relaxed font-semibold"
-                      style={{ color: theme.heading }}
+                      style={{ color: ARTICLE_PALETTE.heading }}
                     >
                       {summary}
                     </p>
@@ -627,8 +545,6 @@ export function OriasArticleCard({
                   <GlossaryParagraph
                     text={lead}
                     glossary={glossary}
-                    surface={surface}
-                    theme={theme}
                     isDropCap={dropCap}
                   />
                 </div>
@@ -647,21 +563,17 @@ export function OriasArticleCard({
                       <span
                         className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-[11px] font-mono text-xs font-extrabold border"
                         style={{
-                          background: isNight
-                            ? 'linear-gradient(135deg, #5227CC 0%, #7C5AF0 100%)'
-                            : 'linear-gradient(135deg, #5227CC 0%, #49A6F2 100%)',
-                          borderColor: isNight ? '#9B7DF7' : '#5227CC',
+                          background: 'linear-gradient(135deg, #5227CC 0%, #49A6F2 100%)',
+                          borderColor: '#5227CC',
                           color: '#FFFFFF',
-                          boxShadow: isNight
-                            ? '0 3px 0 #26106B'
-                            : '0 3px 0 rgba(147, 210, 255, 0.75)',
+                          boxShadow: '0 3px 0 rgba(147, 210, 255, 0.75)',
                         }}
                       >
                         {String(secIdx + 1).padStart(2, '0')}
                       </span>
                       <h3
                         className="font-display text-lg sm:text-[21px] font-extrabold tracking-tight"
-                        style={{ color: theme.heading }}
+                        style={{ color: ARTICLE_PALETTE.heading }}
                       >
                         {sec.title}
                       </h3>
@@ -672,14 +584,13 @@ export function OriasArticleCard({
                       <span
                         className="h-[2px] flex-1 rounded-full"
                         style={{
-                          background: isNight
-                            ? 'linear-gradient(90deg, rgba(124,90,240,0.65) 0%, rgba(73,166,242,0.4) 60%, rgba(255,212,38,0) 100%)'
-                            : 'linear-gradient(90deg, rgba(82,39,204,0.32) 0%, rgba(73,166,242,0.36) 55%, rgba(255,212,38,0.45) 100%)',
+                          background:
+                            'linear-gradient(90deg, rgba(82,39,204,0.32) 0%, rgba(73,166,242,0.36) 55%, rgba(255,212,38,0.45) 100%)',
                         }}
                       />
                       <CrystalStarIcon
                         size={10}
-                        fill={isNight ? '#FFD426' : '#5227CC'}
+                        fill="#5227CC"
                         stroke="none"
                       />
                     </div>
@@ -692,8 +603,6 @@ export function OriasArticleCard({
                         key={`${sec.id}-p-${pIdx}`}
                         text={para}
                         glossary={glossary}
-                        surface={surface}
-                        theme={theme}
                       />
                     ))}
                   </div>
@@ -705,15 +614,9 @@ export function OriasArticleCard({
                       style={{
                         background:
                           sec.callout.tone === 'warning'
-                            ? isNight
-                              ? 'linear-gradient(135deg, rgba(72,52,14,0.65) 0%, rgba(45,32,12,0.7) 100%)'
-                              : 'linear-gradient(135deg, #FFFBEB 0%, #FFF2BF 100%)'
+                            ? 'linear-gradient(135deg, #FFFBEB 0%, #FFF2BF 100%)'
                             : sec.callout.tone === 'magic'
-                            ? isNight
-                              ? 'linear-gradient(135deg, rgba(60,36,125,0.62) 0%, rgba(36,24,78,0.72) 100%)'
-                              : 'linear-gradient(135deg, #F6F1FF 0%, #EBE3FE 100%)'
-                            : isNight
-                            ? 'linear-gradient(135deg, rgba(20,52,96,0.65) 0%, rgba(18,34,68,0.72) 100%)'
+                            ? 'linear-gradient(135deg, #F6F1FF 0%, #EBE3FE 100%)'
                             : 'linear-gradient(135deg, #F0F8FF 0%, #DFF1FF 100%)',
                         borderColor:
                           sec.callout.tone === 'warning'
@@ -747,15 +650,9 @@ export function OriasArticleCard({
                           style={{
                             color:
                               sec.callout.tone === 'warning'
-                                ? isNight
-                                  ? '#FFD426'
-                                  : '#7A5300'
+                                ? '#7A5300'
                                 : sec.callout.tone === 'magic'
-                                ? isNight
-                                  ? '#D5C5FF'
-                                  : '#5227CC'
-                                : isNight
-                                ? '#93D2FF'
+                                ? '#5227CC'
                                 : '#0A549E',
                           }}
                         >
@@ -774,7 +671,7 @@ export function OriasArticleCard({
                         </p>
                         <p
                           className="text-[13.5px] leading-relaxed"
-                          style={{ color: theme.body }}
+                          style={{ color: ARTICLE_PALETTE.body }}
                         >
                           {sec.callout.body}
                         </p>
@@ -787,15 +684,9 @@ export function OriasArticleCard({
                     <blockquote
                       className="relative rounded-[18px] px-5 py-4 border-[1.5px] overflow-hidden"
                       style={{
-                        borderColor: isNight ? '#5C43AD' : '#D5C8FB',
-                        background: isNight
-                          ? 'linear-gradient(135deg, rgba(42,30,86,0.72) 0%, rgba(25,20,56,0.75) 100%)'
-                          : isParchment
-                          ? 'linear-gradient(135deg, #FFFDF7 0%, #F7EDD6 100%)'
-                          : 'linear-gradient(135deg, #FAF8FF 0%, #F1F6FF 100%)',
-                        boxShadow: isNight
-                          ? '0 4px 0 rgba(10,6,28,0.6)'
-                          : '0 4px 0 rgba(147,210,255,0.45)',
+                        borderColor: '#D5C8FB',
+                        background: 'linear-gradient(135deg, #FAF8FF 0%, #F1F6FF 100%)',
+                        boxShadow: '0 4px 0 rgba(147,210,255,0.45)',
                       }}
                     >
                       <span
@@ -814,14 +705,14 @@ export function OriasArticleCard({
                       </span>
                       <p
                         className="pl-2 font-display text-[15.5px] italic font-semibold leading-relaxed"
-                        style={{ color: theme.heading }}
+                        style={{ color: ARTICLE_PALETTE.heading }}
                       >
                         “{sec.quote.text}”
                       </p>
                       {sec.quote.author && (
                         <footer
                           className="pl-2 mt-2 text-xs font-mono font-bold"
-                          style={{ color: isNight ? '#FFD426' : '#5227CC' }}
+                          style={{ color: '#5227CC' }}
                         >
                           — {sec.quote.author}
                         </footer>
@@ -833,7 +724,7 @@ export function OriasArticleCard({
                   {sec.deepDive && (
                     <OriasAccordionItem
                       title={`Pelajari Lebih Dalam: ${sec.deepDive.title}`}
-                      tone={accordionTone}
+                      tone="prism"
                       testId={`${testId}-deepdive-${sec.id}`}
                     >
                       <p>{sec.deepDive.content}</p>
@@ -851,7 +742,7 @@ export function OriasArticleCard({
                   <OriasAccordionItem
                     title={`Referensi & Daftar Pustaka (${references.length})`}
                     emblem="§"
-                    tone={accordionTone}
+                    tone="prism"
                     testId={`${testId}-references`}
                   >
                     <ol className="space-y-2.5">
@@ -863,17 +754,17 @@ export function OriasArticleCard({
                           <span
                             className="shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 rounded-[7px] font-mono text-[11px] font-extrabold border"
                             style={{
-                              backgroundColor: isNight ? '#2D205A' : '#EFEAFE',
-                              borderColor: isNight ? '#6E52D4' : '#D5C7FB',
-                              color: isNight ? '#FFD426' : '#5227CC',
+                              backgroundColor: '#EFEAFE',
+                              borderColor: '#D5C7FB',
+                              color: '#5227CC',
                             }}
                           >
                             [{idx + 1}]
                           </span>
                           <span>
-                            <strong style={{ color: theme.heading }}>{ref.label}</strong>
+                            <strong style={{ color: ARTICLE_PALETTE.heading }}>{ref.label}</strong>
                             {ref.detail && (
-                              <span style={{ color: theme.muted }}>. {ref.detail}</span>
+                              <span style={{ color: ARTICLE_PALETTE.muted }}>. {ref.detail}</span>
                             )}
                             {ref.url && (
                               <a
@@ -881,7 +772,7 @@ export function OriasArticleCard({
                                 target="_blank"
                                 rel="noreferrer"
                                 className="ml-1.5 font-semibold underline"
-                                style={{ color: isNight ? '#93D2FF' : '#0A549E' }}
+                                style={{ color: '#0A549E' }}
                               >
                                 Tautan ↗
                               </a>
@@ -943,12 +834,9 @@ export function OriasArticleCard({
                       <div
                         className="relative px-4 py-4 flex items-center justify-center border-b"
                         style={{
-                          borderColor: headerDividerColor,
-                          background: isNight
-                            ? 'radial-gradient(circle at 50% 50%, rgba(124,90,240,0.34) 0%, rgba(27,19,56,0.9) 70%)'
-                            : isParchment
-                            ? 'radial-gradient(circle at 50% 50%, rgba(255,232,148,0.52) 0%, rgba(255,253,248,0.92) 72%)'
-                            : 'radial-gradient(circle at 50% 50%, rgba(224,214,255,0.55) 0%, rgba(235,246,255,0.45) 48%, rgba(255,255,255,0.95) 75%)',
+                          borderColor: ARTICLE_PALETTE.divider,
+                          background:
+                            'radial-gradient(circle at 50% 50%, rgba(224,214,255,0.55) 0%, rgba(235,246,255,0.45) 48%, rgba(255,255,255,0.95) 75%)',
                         }}
                       >
                         {infoboxEmblem}
@@ -957,27 +845,23 @@ export function OriasArticleCard({
 
                     {/* Fact Table Rows */}
                     {infoboxItems.length > 0 && (
-                      <dl className="divide-y" style={{ borderColor: headerDividerColor }}>
+                      <dl className="divide-y" style={{ borderColor: ARTICLE_PALETTE.divider }}>
                         {infoboxItems.map((item, idx) => (
                           <div
                             key={`${item.label}-${idx}`}
                             className="px-4 py-2.5 grid grid-cols-[94px_1fr] gap-2 text-xs items-baseline"
-                            style={{ borderColor: headerDividerColor }}
+                            style={{ borderColor: ARTICLE_PALETTE.divider }}
                           >
                             <dt
                               className="font-semibold"
-                              style={{ color: theme.muted }}
+                              style={{ color: ARTICLE_PALETTE.muted }}
                             >
                               {item.label}
                             </dt>
                             <dd
                               className="font-bold leading-snug"
                               style={{
-                                color: item.accent
-                                  ? isNight
-                                    ? '#FFD426'
-                                    : '#5227CC'
-                                  : theme.heading,
+                                color: item.accent ? '#5227CC' : ARTICLE_PALETTE.heading,
                               }}
                             >
                               {item.value}
@@ -993,17 +877,11 @@ export function OriasArticleCard({
                 {sections.length > 1 && (
                   <nav
                     aria-label="Daftar isi artikel"
-                    className={`rounded-[20px] p-4 ${
-                      isNight
-                        ? 'orias-accordion-astral'
-                        : isParchment
-                        ? 'orias-accordion-parchment'
-                        : 'orias-accordion-prism'
-                    }`}
+                    className="rounded-[20px] p-4 orias-accordion-prism"
                   >
                     <p
                       className="flex items-center gap-1.5 text-[10px] font-mono font-extrabold uppercase tracking-wider mb-2.5"
-                      style={{ color: isNight ? '#FFD426' : '#5227CC' }}
+                      style={{ color: '#5227CC' }}
                     >
                       <CrystalStarIcon size={10} fill="#FFD426" stroke="none" />
                       <span>Peta Bab Artikel</span>
@@ -1029,31 +907,17 @@ export function OriasArticleCard({
                               className="flex items-start gap-2 rounded-[11px] px-2.5 py-2 text-xs transition-all border"
                               style={{
                                 background: active
-                                  ? isNight
-                                    ? 'linear-gradient(135deg, rgba(124,90,240,0.34), rgba(73,166,242,0.22))'
-                                    : 'linear-gradient(135deg, #EFEAFE 0%, #E5F4FF 100%)'
+                                  ? 'linear-gradient(135deg, #EFEAFE 0%, #E5F4FF 100%)'
                                   : 'transparent',
-                                borderColor: active
-                                  ? isNight
-                                    ? '#7C5AF0'
-                                    : '#93D2FF'
-                                  : 'transparent',
-                                color: active
-                                  ? isNight
-                                    ? '#FFD426'
-                                    : '#5227CC'
-                                  : theme.body,
+                                borderColor: active ? '#93D2FF' : 'transparent',
+                                color: active ? '#5227CC' : ARTICLE_PALETTE.body,
                                 fontWeight: active ? 800 : 600,
                               }}
                             >
                               <span
                                 className="font-mono text-[10px] mt-0.5 shrink-0"
                                 style={{
-                                  color: active
-                                    ? isNight
-                                      ? '#FFD426'
-                                      : '#5227CC'
-                                    : theme.muted,
+                                  color: active ? '#5227CC' : ARTICLE_PALETTE.muted,
                                 }}
                               >
                                 {String(idx + 1).padStart(2, '0')}
@@ -1077,11 +941,7 @@ export function OriasArticleCard({
               className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
               style={{
                 background:
-                  surface === 'night'
-                    ? 'linear-gradient(to bottom, rgba(23,16,46,0) 0%, #17102E 86%)'
-                    : surface === 'parchment'
-                    ? 'linear-gradient(to bottom, rgba(250,244,230,0) 0%, #F7EFDD 86%)'
-                    : 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, #F8FBFF 86%)',
+                  'linear-gradient(to bottom, rgba(255,255,255,0) 0%, #F8FBFF 86%)',
               }}
             />
           )}
@@ -1097,24 +957,12 @@ export function OriasArticleCard({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold border-2 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5 cursor-pointer"
               style={{
                 background: isExpanded
-                  ? isNight
-                    ? '#281C54'
-                    : '#FFFFFF'
+                  ? '#FFFFFF'
                   : 'linear-gradient(135deg, #5227CC 0%, #6D3CEB 58%, #49A6F2 100%)',
-                borderColor: isExpanded
-                  ? isNight
-                    ? '#7C5AF0'
-                    : '#93D2FF'
-                  : '#3C199E',
-                color: isExpanded
-                  ? isNight
-                    ? '#FFD426'
-                    : '#5227CC'
-                  : '#FFFFFF',
+                borderColor: isExpanded ? '#93D2FF' : '#3C199E',
+                color: isExpanded ? '#5227CC' : '#FFFFFF',
                 boxShadow: isExpanded
-                  ? isNight
-                    ? '0 4px 0 rgba(8,4,24,0.65)'
-                    : '0 4px 0 rgba(147,210,255,0.62)'
+                  ? '0 4px 0 rgba(147,210,255,0.62)'
                   : '0 4.5px 0 #31128A, 0 14px 26px -12px rgba(82,39,204,0.58)',
               }}
             >

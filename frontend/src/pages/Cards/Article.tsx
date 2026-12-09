@@ -100,7 +100,7 @@ const DEMO_SECTIONS: readonly OriasArticleSection[] = [
     callout: {
       tone: 'magic',
       title: 'Prinsip Desain Edukasi Orias',
-      body: 'Gunakan lebar paragraf 60–68 karakter, fitur glosarium interaktif untuk istilah teknis, dan pilihan permukaan baca (Porselen, Hangat, Malam) agar pembaca tetap fokus saat membaca materi panjang.',
+      body: 'Gunakan lebar paragraf 60–68 karakter, fitur glosarium interaktif untuk istilah teknis, serta kontras warna WCAG AAA agar pembaca tetap fokus saat membaca materi panjang.',
     },
   },
 ];
@@ -230,9 +230,8 @@ const ARTICLE_CODE_TABS = [
 
 <OriasArticleCard
   layout="editorial"
-  defaultSurface="parchment"
   title="Seni Tipografi untuk Bacaan Panjang"
-  summary="Satu kolom baca optimal 66ch dengan kontrol ukuran teks & mode baca."
+  summary="Satu kolom baca optimal 66ch untuk fokus membaca materi panjang."
   lead="Desain bacaan panjang yang tenang membantu pembaca menyerap materi kompleks..."
   sections={sections}
 />`,

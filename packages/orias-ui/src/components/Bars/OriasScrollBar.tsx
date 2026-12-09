@@ -107,7 +107,11 @@ export function OriasScrollBar({
         ref={viewportRef}
         onScroll={updateScrollState}
         className={`w-full ${overflowClass} ${
-          surface === 'dark' ? 'orias-scrollbar-dark' : ''
+          surface === 'dark'
+            ? 'orias-scrollbar-dark'
+            : surface === 'inset'
+              ? 'orias-scrollbar-inset'
+              : ''
         } ${viewportClassName}`}
         style={
           maxHeight !== undefined

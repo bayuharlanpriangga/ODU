@@ -18,7 +18,7 @@ import {
   type OriasTableColumn,
 } from '../Table/OriasTable';
 import { OriasTabs } from '../Tabs/OriasTabs';
-import { OriasTag } from '../AvatarTag/OriasTag';
+import { OriasTag } from '../AvatarTag/Tag/OriasTag';
 import { OriasTooltip } from '../Modals/OriasTooltip';
 import type { OriasChartTone } from '../../lib/utils/Charts/base';
 

@@ -1,12 +1,14 @@
 import { useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import { OriasAnimatedIcon, type IconStyleVariant } from '../Icons/UIIcons/OriasIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
 export type OriasButtonVariant = 'primary' | 'ice' | 'citrine' | 'outline';
 export type OriasButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
-interface OriasButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface OriasButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: OriasButtonVariant;
-  size?: OriasButtonSize;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasButtonSize | 'auto';
   iconId?: string;
   iconVariant?: IconStyleVariant;
   loading?: boolean;
@@ -48,7 +50,7 @@ function StarFourPoint({ size, color }: { size: number; color: string }) {
 
 export function OriasButton({
   variant = 'primary',
-  size = 'md',
+  size,
   iconId,
   iconVariant,
   loading = false,
@@ -59,6 +61,10 @@ export function OriasButton({
   children,
   ...rest
 }: OriasButtonProps) {
+  const baseSize = useOriasSize(
+    size === 'icon' ? undefined : (size as OriasGlobalSize | undefined)
+  );
+  const resolvedSize: OriasButtonSize = size === 'icon' ? 'icon' : baseSize;
   const [popTick, setPopTick] = useState(0);
   const isDisabled = disabled || loading;
 
@@ -86,10 +92,11 @@ export function OriasButton({
       disabled={isDisabled}
       onClick={handleClick}
       data-orias-button={variant}
+      data-size={resolvedSize}
       data-pop-count={popTick}
       className={`orias-btn-arcane inline-flex items-center justify-center font-semibold leading-none whitespace-nowrap select-none ${
         VARIANT_CLASS[variant]
-      } ${SIZE_CLASS[size]} ${
+      } ${SIZE_CLASS[resolvedSize]} ${
         isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
       } ${className}`}
       {...rest}
@@ -140,14 +147,14 @@ export function OriasButton({
       <span
         key={popTick > 0 ? `body-${popTick}` : 'body-idle'}
         className={`relative z-10 inline-flex items-center justify-center gap-inherit ${
-          size === 'sm' ? 'gap-1.5' : 'gap-2'
+          resolvedSize === 'sm' ? 'gap-1.5' : 'gap-2'
         } ${popTick > 0 ? 'orias-btn-pop' : ''}`}
       >
         {loading ? (
           <>
             <OriasAnimatedIcon
               iconId="spinner"
-              size={size === 'sm' ? 14 : 16}
+              size={resolvedSize === 'sm' ? 14 : 16}
               variant={resolvedIconVariant}
               compact
             />
@@ -158,7 +165,7 @@ export function OriasButton({
             {iconId && (
               <OriasAnimatedIcon
                 iconId={iconId}
-                size={size === 'sm' ? 14 : size === 'icon' ? 18 : 16}
+                size={resolvedSize === 'sm' ? 14 : resolvedSize === 'icon' ? 18 : 16}
                 variant={resolvedIconVariant}
                 burstKey={popTick}
                 compact

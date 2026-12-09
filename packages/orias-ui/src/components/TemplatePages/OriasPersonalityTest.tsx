@@ -385,8 +385,30 @@ export function OriasPersonalityTest({
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const [answers, setAnswers] = useState<Record<string, OriasLikertValue>>({});
   const [pendingResult, setPendingResult] = useState<OriasPersonalityResult | null>(null);
+  const [questionGridOpen, setQuestionGridOpen] = useState(false);
 
   const autoAdvanceTimerRef = useRef<number | null>(null);
+
+  const jumpToQuestion = useCallback(
+    (targetIdx: number) => {
+      if (autoAdvanceTimerRef.current !== null) {
+        window.clearTimeout(autoAdvanceTimerRef.current);
+        autoAdvanceTimerRef.current = null;
+      }
+      const clamped = Math.max(0, Math.min(questions.length - 1, targetIdx));
+      if (clamped !== currentIndex) {
+        setSlideDir(clamped > currentIndex ? 1 : -1);
+        setCurrentIndex(clamped);
+      }
+      setQuestionGridOpen(false);
+    },
+    [currentIndex, questions.length]
+  );
+
+  const firstUnansweredIndex = useMemo(
+    () => questions.findIndex((q) => answers[q.id] === undefined),
+    [questions, answers]
+  );
 
   useEffect(() => {
     setStyleVariant(initialStyle);
@@ -519,14 +541,72 @@ export function OriasPersonalityTest({
            ============================================================ */}
         {phase === 'testing' && currentQuestion && (
           <div className="max-w-[680px] mx-auto space-y-6">
-            {/* Header Row: Question Counter + OriasDropDown Style Switcher + OriasProgress */}
+            {/* Header Row: Clickable Question Counter (Opens Jump Grid) + OriasDropDown Style Switcher + OriasProgress */}
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="space-y-0.5">
-                  <p className="font-display text-sm sm:text-base font-extrabold text-[#1A1429]">
-                    Soal {currentIndex + 1} / {questions.length}
-                  </p>
-                  <p className="text-xs font-medium text-[#545A6E]">
+                <div className="space-y-1">
+                  <button
+                    type="button"
+                    onClick={() => setQuestionGridOpen((v) => !v)}
+                    aria-expanded={questionGridOpen}
+                    aria-label={`Peta lompat soal — saat ini Soal ${currentIndex + 1} dari ${questions.length}`}
+                    data-testid={`${testId}-jump-trigger`}
+                    className={`group inline-flex items-center gap-2 rounded-full border-[1.5px] px-3 py-1 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC] ${
+                      questionGridOpen
+                        ? 'border-[#5227CC] bg-gradient-to-r from-[#5227CC] to-[#49A6F2] text-white shadow-[0_3px_0_#31128A]'
+                        : 'border-[#D4C5FC] bg-white/95 text-[#1A1429] shadow-[0_3px_0_rgba(147,210,255,0.52)] hover:-translate-y-0.5 hover:border-[#7C5AF0]'
+                    }`}
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      className={questionGridOpen ? 'text-[#FFD426]' : 'text-[#5227CC]'}
+                    >
+                      <rect x="1.5" y="1.5" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="6.25" y="1.5" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="11" y="1.5" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="1.5" y="6.25" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="6.25" y="6.25" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="11" y="6.25" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="1.5" y="11" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="6.25" y="11" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                      <rect x="11" y="11" width="3.5" height="3.5" rx="1" fill="currentColor" />
+                    </svg>
+                    <span className="font-display text-xs sm:text-sm font-extrabold tabular-nums">
+                      Soal {currentIndex + 1} / {questions.length}
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                        questionGridOpen
+                          ? 'bg-white/20 text-[#FFF4B8]'
+                          : 'bg-[#F3EEFF] text-[#5227CC]'
+                      }`}
+                    >
+                      Peta
+                    </span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`transition-transform duration-200 ${
+                        questionGridOpen ? 'rotate-180 text-[#FFD426]' : 'text-[#5227CC]'
+                      }`}
+                    >
+                      <path
+                        d="M4 6L8 10L12 6"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <p className="text-xs font-medium text-[#545A6E] pl-1">
                     {checkpointEncouragement}
                   </p>
                 </div>
@@ -543,6 +623,104 @@ export function OriasPersonalityTest({
                   </div>
                 )}
               </div>
+
+              {/* Expandable Interactive Question Jump Grid */}
+              {questionGridOpen && (
+                <div
+                  role="region"
+                  aria-label="Peta lompat soal tes kepribadian"
+                  data-testid={`${testId}-jump-grid`}
+                  className="orias-personality-slide-next rounded-[20px] border-[1.5px] border-[#C9BCFA] bg-gradient-to-br from-[#FFFFFF] via-[#F9F6FF] to-[#F0F8FF] p-3.5 sm:p-4 shadow-[0_5px_0_rgba(147,210,255,0.45),0_16px_30px_-18px_rgba(82,39,204,0.3)] space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#5227CC]">
+                        ✦ Lompat ke Soal
+                      </span>
+                      <span className="font-mono text-[10px] font-semibold text-[#545A6E]">
+                        ({answeredCount}/{questions.length} terjawab)
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {firstUnansweredIndex !== -1 && firstUnansweredIndex !== currentIndex && (
+                        <button
+                          type="button"
+                          onClick={() => jumpToQuestion(firstUnansweredIndex)}
+                          className="rounded-full border border-[#93D2FF] bg-[#EAF6FF] px-2.5 py-1 font-mono text-[10px] font-bold text-[#0A549E] hover:bg-[#D8EEFF] transition-colors cursor-pointer"
+                        >
+                          Belum Dijawab (#{firstUnansweredIndex + 1})
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setQuestionGridOpen(false)}
+                        aria-label="Tutup peta soal"
+                        className="rounded-full border border-[#DCE4F2] bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#545A6E] hover:border-[#7C5AF0] hover:text-[#5227CC] cursor-pointer"
+                      >
+                        Tutup ✕
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1.5">
+                    {questions.map((q, idx) => {
+                      const isCurrent = idx === currentIndex;
+                      const isAnswered = answers[q.id] !== undefined;
+                      return (
+                        <button
+                          key={q.id}
+                          type="button"
+                          data-testid={`${testId}-jump-item-${idx + 1}`}
+                          aria-current={isCurrent ? 'step' : undefined}
+                          aria-label={`Soal ${idx + 1}${isAnswered ? ' (sudah dijawab)' : ' (belum dijawab)'}: ${q.prompt}`}
+                          title={`Soal ${idx + 1}: ${q.prompt}`}
+                          onClick={() => jumpToQuestion(idx)}
+                          className={`relative h-9 rounded-[11px] border-[1.5px] font-mono text-xs font-extrabold tabular-nums inline-flex items-center justify-center transition-all duration-150 cursor-pointer active:scale-95 ${
+                            isCurrent
+                              ? 'border-[#3B179E] bg-gradient-to-br from-[#5227CC] via-[#6D42EC] to-[#49A6F2] text-white shadow-[0_3px_0_#31128A] -translate-y-0.5'
+                              : isAnswered
+                                ? 'border-[#93D2FF] bg-gradient-to-b from-[#EAF6FF] to-[#DFEEFF] text-[#0A549E] shadow-[0_2px_0_rgba(147,210,255,0.65)] hover:-translate-y-0.5 hover:border-[#49A6F2]'
+                                : 'border-[#DCE4F2] bg-white text-[#545A6E] shadow-[0_2px_0_rgba(212,219,230,0.65)] hover:-translate-y-0.5 hover:border-[#BFA8FC] hover:text-[#5227CC]'
+                          }`}
+                        >
+                          <span>{idx + 1}</span>
+                          {isCurrent && (
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-1 -right-1 text-[9px] text-[#FFD426] drop-shadow-[0_1px_1px_#1A1429]"
+                            >
+                              ✦
+                            </span>
+                          )}
+                          {!isCurrent && isAnswered && (
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-0.5 right-1 w-1.5 h-1.5 rounded-full bg-[#10B981]"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Mini Legend */}
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[10px] font-mono text-[#64748B]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-[4px] bg-[#5227CC]" />
+                      <span>Aktif</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-[4px] bg-[#EAF6FF] border border-[#49A6F2]" />
+                      <span>Terjawab</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-[4px] bg-white border border-[#CBD6EA]" />
+                      <span>Belum Dijawab</span>
+                    </span>
+                  </div>
+                </div>
+              )}
 
               <OriasProgress
                 value={progressPct}

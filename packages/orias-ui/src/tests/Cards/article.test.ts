@@ -1,9 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ARTICLE_SURFACE_THEMES,
   buildArticleCitation,
-  clampFontScaleStep,
   computeArticleViewportProgress,
   computeReadingProgress,
   countArticleWords,
@@ -11,7 +9,6 @@ import {
   formatReadingTime,
   tokenizeParagraphWithGlossary,
 } from '../../lib/utils/Cards/article';
-import { calculateContrastRatio } from '../../lib/utils/Colors/contrast';
 
 test('countArticleWords and estimateReadingMinutes compute accurate word counts and reading times', () => {
   const words = countArticleWords({
@@ -34,13 +31,6 @@ test('countArticleWords and estimateReadingMinutes compute accurate word counts 
   assert.equal(estimateReadingMinutes(35, 200), 1);
   assert.equal(estimateReadingMinutes(420, 200), 3);
   assert.equal(formatReadingTime(3), '3 mnt baca');
-});
-
-test('clampFontScaleStep steps cleanly within sm -> md -> lg bounds', () => {
-  assert.equal(clampFontScaleStep('md', 1), 'lg');
-  assert.equal(clampFontScaleStep('lg', 1), 'lg');
-  assert.equal(clampFontScaleStep('md', -1), 'sm');
-  assert.equal(clampFontScaleStep('sm', -1), 'sm');
 });
 
 test('computeReadingProgress and computeArticleViewportProgress clamp cleanly to 0..100', () => {
@@ -68,15 +58,6 @@ test('tokenizeParagraphWithGlossary matches longest terms case-insensitively wit
   assert.equal(matchedTerms[0].entry.term, 'fungsi kognitif');
   assert.equal(matchedTerms[1].value, 'kognitif');
   assert.ok(tokens.some((t) => t.type === 'text' && t.value.includes('kognitifitas')));
-});
-
-test('all 3 reading surface themes meet WCAG AA/AAA body text contrast', () => {
-  for (const theme of Object.values(ARTICLE_SURFACE_THEMES)) {
-    const bodyContrast = calculateContrastRatio(theme.body, theme.bg);
-    const headingContrast = calculateContrastRatio(theme.heading, theme.bg);
-    assert.ok(bodyContrast >= 7, `${theme.id} body contrast should be AAA (>=7), got ${bodyContrast}`);
-    assert.ok(headingContrast >= 7, `${theme.id} heading contrast should be AAA (>=7), got ${headingContrast}`);
-  }
 });
 
 test('buildArticleCitation formats clean Indonesian reference string', () => {

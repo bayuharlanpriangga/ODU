@@ -4,6 +4,7 @@ import {
   ORIAS_AI_PROVIDERS,
   buildProviderModelCheckRequest,
   detectProviderFromApiKey,
+  formatAiModelDisplayName,
   getAiProviderById,
   groupApiKeysByProvider,
   maskApiKey,
@@ -128,6 +129,17 @@ describe('aiChatUtils', () => {
     assert.equal(validateProviderModelFormat('openrouter', 'openai/gpt-6-astra').valid, true);
     assert.equal(validateProviderModelFormat('openrouter', 'google/gemini-4-hydrogen:free').valid, true);
     assert.equal(validateProviderModelFormat('openrouter', 'gpt-6-astra').valid, false);
+  });
+
+  it('strips vendor prefixes for clean UI model display while preserving bare IDs', () => {
+    assert.equal(formatAiModelDisplayName('openai/gpt-oss-120b'), 'gpt-oss-120b');
+    assert.equal(formatAiModelDisplayName('gemini/gemini-3.8-flash'), 'gemini-3.8-flash');
+    assert.equal(
+      formatAiModelDisplayName('meta-llama/llama-4-scout-17b-16e-instruct'),
+      'llama-4-scout-17b-16e-instruct'
+    );
+    assert.equal(formatAiModelDisplayName('gemini-2.5-flash'), 'gemini-2.5-flash');
+    assert.equal(formatAiModelDisplayName('   '), '');
   });
 
   it('builds official provider verification endpoints cleanly', () => {

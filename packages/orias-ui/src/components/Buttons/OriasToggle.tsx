@@ -1,12 +1,23 @@
 import { useRef, useState } from 'react';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
-interface OriasToggleProps {
+export type OriasToggleSize = 'sm' | 'md' | 'lg';
+
+export interface OriasToggleProps {
   checked: boolean;
   onChange: (next: boolean) => void;
   ariaLabel: string;
+  /** Size preset: 'sm' (default), 'md', 'lg', or 'auto' */
+  size?: OriasGlobalSize;
   disabled?: boolean;
   className?: string;
 }
+
+const TOGGLE_SCALE_CLASS: Record<OriasToggleSize, string> = {
+  sm: 'scale-[0.82]',
+  md: '',
+  lg: 'scale-[1.15]',
+};
 
 /**
  * OriasToggle — "Sakelar Bintang Prisma"
@@ -18,9 +29,11 @@ export function OriasToggle({
   checked,
   onChange,
   ariaLabel,
+  size,
   disabled = false,
   className = '',
 }: OriasToggleProps) {
+  const resolvedSize = useOriasSize(size);
   const [toggleTick, setToggleTick] = useState(0);
   const hasInteractedRef = useRef(false);
 
@@ -46,7 +59,8 @@ export function OriasToggle({
       disabled={disabled}
       onClick={handleToggle}
       data-checked={checked ? 'true' : 'false'}
-      className={`group relative inline-flex w-[54px] h-[30px] items-center rounded-full p-[3px] cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#93D2FF]/50 disabled:opacity-45 disabled:cursor-not-allowed ${
+      data-size={resolvedSize}
+      className={`group relative inline-flex w-[54px] h-[30px] items-center rounded-full p-[3px] cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#93D2FF]/50 disabled:opacity-45 disabled:cursor-not-allowed origin-center ${TOGGLE_SCALE_CLASS[resolvedSize]} ${
         checked
           ? 'border border-[#7C5AF0]/70 shadow-[0_3px_0_0_#31128A,0_8px_18px_-6px_rgba(82,39,204,0.52),inset_0_1.5px_0_rgba(255,255,255,0.32)] hover:-translate-y-[1px]'
           : 'border border-[#CBD5E6] bg-gradient-to-b from-[#E5EAF3] to-[#F1F5FB] shadow-[inset_0_2px_4px_rgba(26,20,41,0.09),0_2px_0_0_rgba(212,219,230,0.75)] hover:border-[#93D2FF]'

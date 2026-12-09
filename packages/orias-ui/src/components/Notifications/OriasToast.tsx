@@ -2,6 +2,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { TONE_META, type NotificationTone } from './shared';
+import {
+  useOriasSize,
+  type OriasGlobalSize,
+  type OriasScaleSize,
+} from '../../lib/context/OriasProvider';
 
 export interface OriasToastItem {
   id: string;
@@ -14,19 +19,61 @@ export interface OriasToastItem {
 export interface OriasToastViewportProps {
   toasts: readonly OriasToastItem[];
   onDismiss: (id: string) => void;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
+  className?: string;
 }
+
+const TOAST_SIZE_CFG: Record<
+  OriasScaleSize,
+  { width: string; cardPad: string; iconBox: string; iconSize: number; title: string; msg: string }
+> = {
+  sm: {
+    width: 'w-[296px]',
+    cardPad: 'p-2.5 pr-2 gap-2.5',
+    iconBox: 'w-7 h-7 rounded-[8px]',
+    iconSize: 14,
+    title: 'text-[11.5px]',
+    msg: 'text-[10.5px]',
+  },
+  md: {
+    width: 'w-[340px]',
+    cardPad: 'p-3.5 pr-3 gap-3',
+    iconBox: 'w-8 h-8 rounded-[10px]',
+    iconSize: 16,
+    title: 'text-xs',
+    msg: 'text-[11px]',
+  },
+  lg: {
+    width: 'w-[390px]',
+    cardPad: 'p-4 pr-3.5 gap-3.5',
+    iconBox: 'w-9 h-9 rounded-[11px]',
+    iconSize: 18,
+    title: 'text-sm',
+    msg: 'text-xs',
+  },
+};
 
 /**
  * OriasToastViewport — Floating Crystal Toast Stack with 4-Color Countdown Prism Bar
  */
-export function OriasToastViewport({ toasts, onDismiss }: OriasToastViewportProps) {
+export function OriasToastViewport({
+  toasts,
+  onDismiss,
+  size: rawSize,
+  className = '',
+}: OriasToastViewportProps) {
+  const resolvedSize = useOriasSize(rawSize);
+  const sz = TOAST_SIZE_CFG[resolvedSize];
+
   if (toasts.length === 0) return null;
 
   const viewportNode = (
     <div
       aria-live="polite"
       data-testid="orias-toast-viewport"
-      className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2.5 w-[340px] max-w-[calc(100vw-2rem)] pointer-events-none"
+      data-size={resolvedSize}
+      className={`fixed bottom-16 lg:bottom-6 right-3 sm:right-6 z-50 flex flex-col gap-2 ${sz.width} max-w-[calc(100vw-1.5rem)] pointer-events-none ${className}`}
     >
       {toasts.map((toast) => {
         const meta = TONE_META[toast.tone];
@@ -37,24 +84,24 @@ export function OriasToastViewport({ toasts, onDismiss }: OriasToastViewportProp
             key={toast.id}
             role={toast.tone === 'danger' ? 'alert' : 'status'}
             data-testid={`orias-toast-${toast.tone}`}
-            className="orias-toast-enter orias-dropdown-prism pointer-events-auto relative overflow-hidden p-3.5 pr-3 flex items-start gap-3"
+            className={`orias-toast-enter orias-dropdown-prism pointer-events-auto relative overflow-hidden ${sz.cardPad} flex items-start`}
           >
             <span
-              className={`w-8 h-8 rounded-[10px] ${meta.badgeBg} inline-flex items-center justify-center shrink-0`}
+              className={`${sz.iconBox} ${meta.badgeBg} inline-flex items-center justify-center shrink-0`}
             >
               <OriasAnimatedIcon
                 iconId={meta.iconId}
-                size={16}
+                size={sz.iconSize}
                 variant={meta.iconVariant}
                 compact
               />
             </span>
 
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-[#1A1429] leading-snug">
+              <p className={`${sz.title} font-bold text-[#1A1429] leading-snug`}>
                 {toast.title}
               </p>
-              <p className="mt-0.5 text-[11px] text-[#545A6E] leading-relaxed">
+              <p className={`mt-0.5 ${sz.msg} text-[#545A6E] leading-relaxed`}>
                 {toast.message}
               </p>
             </div>

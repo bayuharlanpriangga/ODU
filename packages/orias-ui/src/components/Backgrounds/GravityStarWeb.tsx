@@ -1,17 +1,17 @@
-import { useEffect, useRef, type RefObject } from 'react';
-
-export interface GravityStarWebBgProps {
-  isTwilight: boolean;
-  animated: boolean;
-  interactive: boolean;
-  pointerRef: RefObject<{ x: number; y: number; active: boolean }>;
-  rippleQueueRef: RefObject<{ x: number; y: number; r: number; alpha: number }[]>;
-}
+import { useEffect, useRef } from 'react';
+import {
+  drawOriasStar4,
+  getOriasBgPalette,
+  setupHiDpiCanvas,
+  shouldRunBgAnimation,
+  type BackgroundLayerProps,
+} from './shared';
 
 /**
- * Interactive 60fps Canvas 2D Physics Engine for `gravity-star-web`:
+ * GravityStarWebBg — Interactive 60fps Canvas 2D Physics Engine:
  * Floating Orias 4-color star nodes connected by glowing threads that bend toward
- * the cursor and burst with prism ripple waves on click.
+ * the cursor/touch, intensify into a gravity vortex on press-hold, and burst with
+ * dual prism ripple shockwaves on click/tap.
  */
 export function GravityStarWebBg({
   isTwilight,
@@ -19,7 +19,7 @@ export function GravityStarWebBg({
   interactive,
   pointerRef,
   rippleQueueRef,
-}: GravityStarWebBgProps) {
+}: BackgroundLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -28,30 +28,11 @@ export function GravityStarWebBg({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const colors = isTwilight
-      ? ['#93D2FF', '#A78BFA', '#FFD426', '#49A6F2']
-      : ['#5227CC', '#49A6F2', '#E5B800', '#7C5AF0'];
+    const colors = getOriasBgPalette(isTwilight);
+    const shouldAnimate = shouldRunBgAnimation(animated);
+    let { width, height } = setupHiDpiCanvas(canvas, ctx);
 
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const shouldAnimate = animated && !reducedMotion;
-
-    let width = 0;
-    let height = 0;
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      width = parent.clientWidth || 640;
-      height = parent.clientHeight || 360;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-
-    const NODE_COUNT = 34;
+    const NODE_COUNT = 36;
     const nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
       const s1 = ((i * 73 + 19) % 100) / 100;
       const s2 = ((i * 41 + 37) % 100) / 100;
@@ -66,22 +47,6 @@ export function GravityStarWebBg({
         isStar: i % 3 === 0,
       };
     });
-
-    const drawStar = (x: number, y: number, r: number, color: string) => {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      const ir = r * 0.36;
-      ctx.moveTo(x, y - r);
-      ctx.lineTo(x + ir, y - ir);
-      ctx.lineTo(x + r, y);
-      ctx.lineTo(x + ir, y + ir);
-      ctx.lineTo(x, y + r);
-      ctx.lineTo(x - ir, y + ir);
-      ctx.lineTo(x - r, y);
-      ctx.lineTo(x - ir, y - ir);
-      ctx.closePath();
-      ctx.fill();
-    };
 
     let rafId = 0;
 
@@ -98,8 +63,9 @@ export function GravityStarWebBg({
             const dx = ptrX - n.x;
             const dy = ptrY - n.y;
             const dist = Math.hypot(dx, dy);
-            if (dist > 28 && dist < 175) {
-              const pull = (1 - dist / 175) * 0.045;
+            const pullRadius = ptr.down ? 225 : 180;
+            if (dist > 24 && dist < pullRadius) {
+              const pull = (1 - dist / pullRadius) * (ptr.down ? 0.095 : 0.05);
               n.vx += (dx / dist) * pull;
               n.vy += (dy / dist) * pull;
             }
@@ -109,17 +75,18 @@ export function GravityStarWebBg({
             const dx = n.x - rip.x;
             const dy = n.y - rip.y;
             const dist = Math.hypot(dx, dy);
-            if (dist > 1 && Math.abs(dist - rip.r) < 28) {
-              const push = rip.alpha * 0.55;
+            if (dist > 1 && Math.abs(dist - rip.r) < 30) {
+              const push = rip.alpha * 0.62;
               n.vx += (dx / dist) * push;
               n.vy += (dy / dist) * push;
             }
           }
 
           const speed = Math.hypot(n.vx, n.vy);
-          if (speed > 1.45) {
-            n.vx *= 0.94;
-            n.vy *= 0.94;
+          const maxSpeed = ptr.down ? 2.4 : 1.55;
+          if (speed > maxSpeed) {
+            n.vx *= 0.93;
+            n.vy *= 0.93;
           }
 
           n.x += n.vx;
@@ -132,14 +99,14 @@ export function GravityStarWebBg({
         }
       }
 
-      const maxDist = 132;
+      const maxDist = 136;
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j += 1) {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * (isTwilight ? 0.36 : 0.28);
+            const alpha = (1 - d / maxDist) * (isTwilight ? 0.38 : 0.28);
             ctx.strokeStyle = isTwilight
               ? `rgba(147, 210, 255, ${alpha.toFixed(3)})`
               : `rgba(82, 39, 204, ${alpha.toFixed(3)})`;
@@ -153,10 +120,13 @@ export function GravityStarWebBg({
 
         if (interactive && ptr.active) {
           const dp = Math.hypot(a.x - ptrX, a.y - ptrY);
-          if (dp < 155) {
-            const alpha = (1 - dp / 155) * 0.62;
-            ctx.strokeStyle = `rgba(73, 166, 242, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.4;
+          const tetherRadius = ptr.down ? 200 : 160;
+          if (dp < tetherRadius) {
+            const alpha = (1 - dp / tetherRadius) * (ptr.down ? 0.78 : 0.62);
+            ctx.strokeStyle = ptr.down
+              ? `rgba(255, 212, 38, ${alpha.toFixed(3)})`
+              : `rgba(73, 166, 242, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = ptr.down ? 1.7 : 1.4;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(ptrX, ptrY);
@@ -179,14 +149,14 @@ export function GravityStarWebBg({
         ctx.arc(rip.x, rip.y, Math.max(1, rip.r * 0.72), 0, Math.PI * 2);
         ctx.stroke();
 
-        rip.r += 3.8;
+        rip.r += 3.9;
         rip.alpha *= 0.94;
         if (rip.alpha < 0.03) ripples.splice(i, 1);
       }
 
       for (const n of nodes) {
         if (n.isStar) {
-          drawStar(n.x, n.y, n.r * 2.1, n.color);
+          drawOriasStar4(ctx, n.x, n.y, n.r * 2.1, n.color);
         } else {
           ctx.fillStyle = n.color;
           ctx.beginPath();
@@ -200,11 +170,15 @@ export function GravityStarWebBg({
       }
     };
 
+    const onResize = () => {
+      ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+    };
+
     renderFrame();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', onResize);
 
     return () => {
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);

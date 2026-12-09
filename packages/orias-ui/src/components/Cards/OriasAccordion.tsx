@@ -1,4 +1,9 @@
 import { useId, useState, type ReactNode } from 'react';
+import {
+  useOriasSize,
+  type OriasGlobalSize,
+  type OriasScaleSize,
+} from '../../lib/context/OriasProvider';
 
 export type OriasAccordionTone = 'prism' | 'astral' | 'citrine' | 'ice';
 
@@ -13,6 +18,8 @@ export interface OriasAccordionItemProps {
   emblem?: ReactNode;
   /** Visual Magis Playful crystal theme (default 'prism') */
   tone?: OriasAccordionTone;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Controlled open state */
   open?: boolean;
   /** Initial uncontrolled open state (default false) */
@@ -39,6 +46,8 @@ export interface OriasAccordionProps {
   items: readonly OriasAccordionEntry[];
   /** Visual Magis Playful crystal theme (default 'prism') */
   tone?: OriasAccordionTone;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Allow opening multiple panels simultaneously (default false) */
   allowMultiple?: boolean;
   /** Show numbered 01, 02, ... crystal medallions automatically when emblem is omitted (default true) */
@@ -52,6 +61,33 @@ export interface OriasAccordionProps {
   className?: string;
   testId?: string;
 }
+
+const ACCORDION_SIZE_CFG: Record<
+  OriasScaleSize,
+  { trigger: string; emblem: string; title: string; bodyPad: string; bodyText: string }
+> = {
+  sm: {
+    trigger: 'gap-2.5 px-3 py-2.5',
+    emblem: 'w-7 h-7 rounded-[9px] text-[10px]',
+    title: 'text-[13px]',
+    bodyPad: 'px-3 pb-3',
+    bodyText: 'text-xs',
+  },
+  md: {
+    trigger: 'gap-3 px-4 py-3.5',
+    emblem: 'w-8 h-8 rounded-[11px] text-[11px]',
+    title: 'text-[14.5px]',
+    bodyPad: 'px-4 pb-4',
+    bodyText: 'text-[13.5px]',
+  },
+  lg: {
+    trigger: 'gap-3.5 px-5 py-4',
+    emblem: 'w-9 h-9 rounded-[12px] text-xs',
+    title: 'text-base',
+    bodyPad: 'px-5 pb-5',
+    bodyText: 'text-sm',
+  },
+};
 
 const ACCORDION_TONE_STYLES: Record<
   OriasAccordionTone,
@@ -167,6 +203,7 @@ export function OriasAccordionItem({
   badge,
   emblem,
   tone = 'prism',
+  size: rawSize,
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
@@ -174,6 +211,8 @@ export function OriasAccordionItem({
   className = '',
   testId = 'orias-accordion-item',
 }: OriasAccordionItemProps) {
+  const resolvedSize = useOriasSize(rawSize);
+  const sz = ACCORDION_SIZE_CFG[resolvedSize];
   const panelId = useId();
   const buttonId = useId();
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
@@ -224,12 +263,12 @@ export function OriasAccordionItem({
         aria-controls={panelId}
         data-testid={`${testId}-trigger`}
         onClick={handleToggle}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer rounded-[17px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5227CC]"
+        className={`w-full flex items-center justify-between ${sz.trigger} text-left cursor-pointer rounded-[17px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5227CC]`}
       >
-        <span className="flex items-center gap-3 min-w-0">
+        <span className="flex items-center gap-2.5 min-w-0">
           {/* Left Crystal Emblem Medallion */}
           <span
-            className={`shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-[11px] border font-mono text-[11px] font-extrabold transition-all duration-200 ${
+            className={`shrink-0 inline-flex items-center justify-center ${sz.emblem} border font-mono font-extrabold transition-all duration-200 ${
               isOpen ? styles.emblemOpen : styles.emblemClosed
             }`}
           >
@@ -239,7 +278,7 @@ export function OriasAccordionItem({
           <span className="min-w-0 block">
             <span className="flex flex-wrap items-center gap-2">
               <span
-                className={`font-display text-[14.5px] font-extrabold tracking-tight leading-snug ${styles.title}`}
+                className={`font-display ${sz.title} font-extrabold tracking-tight leading-snug ${styles.title}`}
               >
                 {title}
               </span>
@@ -294,9 +333,9 @@ export function OriasAccordionItem({
         className={`orias-accordion-body-wrap ${isOpen ? 'orias-accordion-body-open' : ''}`}
       >
         <div className="overflow-hidden">
-          <div className="px-4 pb-4">
+          <div className={sz.bodyPad}>
             {/* Constellation Prismatic Divider */}
-            <div className="flex items-center gap-2 mb-3" aria-hidden="true">
+            <div className="flex items-center gap-2 mb-2.5" aria-hidden="true">
               <span className={`h-[1.5px] flex-1 rounded-full bg-gradient-to-r ${styles.dividerLine}`} />
               <span style={{ color: styles.dividerStar }} className="text-[10px] leading-none">
                 ✦
@@ -304,7 +343,7 @@ export function OriasAccordionItem({
               <span className={`h-[1.5px] flex-1 rounded-full bg-gradient-to-l ${styles.dividerLine}`} />
             </div>
 
-            <div className={`text-[13.5px] leading-relaxed ${styles.body}`}>{children}</div>
+            <div className={`${sz.bodyText} leading-relaxed ${styles.body}`}>{children}</div>
           </div>
         </div>
       </div>
@@ -318,6 +357,7 @@ export function OriasAccordionItem({
 export function OriasAccordion({
   items,
   tone = 'prism',
+  size,
   allowMultiple = false,
   numbered = true,
   openIds: controlledOpenIds,
@@ -356,6 +396,7 @@ export function OriasAccordion({
           badge={item.badge}
           emblem={item.emblem ?? (numbered ? String(idx + 1).padStart(2, '0') : undefined)}
           tone={tone}
+          size={size}
           open={activeIds.includes(item.id)}
           onOpenChange={() => toggleItem(item.id)}
           testId={`${testId}-item-${item.id}`}

@@ -1,14 +1,17 @@
 import { type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
-interface OriasCardBaseProps {
+export interface OriasCardBaseProps {
   selected?: boolean;
   interactive?: boolean;
   sparkle?: boolean;
+  /** Optional size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   className?: string;
   children: ReactNode;
 }
 
-type OriasCardProps =
+export type OriasCardProps =
   | (OriasCardBaseProps & { as?: 'article' | 'div' } & HTMLAttributes<HTMLElement>)
   | (OriasCardBaseProps & { as: 'button' } & ButtonHTMLAttributes<HTMLButtonElement>);
 
@@ -46,10 +49,12 @@ export function OriasCard(props: OriasCardProps) {
     selected = false,
     interactive = true,
     sparkle = true,
+    size: rawSize,
     className = '',
     children,
     ...rest
   } = props;
+  const resolvedSize = useOriasSize(rawSize);
 
   const baseClasses = `orias-card-prism ${
     interactive ? 'orias-card-prism-interactive' : ''
@@ -61,6 +66,7 @@ export function OriasCard(props: OriasCardProps) {
       <button
         type={buttonProps.type ?? 'button'}
         data-orias-card="prism"
+        data-size={resolvedSize}
         data-selected={selected ? 'true' : 'false'}
         className={`${baseClasses} text-left cursor-pointer`}
         {...buttonProps}
@@ -76,6 +82,7 @@ export function OriasCard(props: OriasCardProps) {
     return (
       <div
         data-orias-card="prism"
+        data-size={resolvedSize}
         data-selected={selected ? 'true' : 'false'}
         className={baseClasses}
         {...divProps}
@@ -90,6 +97,7 @@ export function OriasCard(props: OriasCardProps) {
   return (
     <article
       data-orias-card="prism"
+      data-size={resolvedSize}
       data-selected={selected ? 'true' : 'false'}
       className={baseClasses}
       {...articleProps}

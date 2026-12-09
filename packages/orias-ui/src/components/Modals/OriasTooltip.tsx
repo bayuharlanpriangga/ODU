@@ -9,6 +9,11 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import {
+  useOriasSize,
+  type OriasGlobalSize,
+  type OriasScaleSize,
+} from '../../lib/context/OriasProvider';
 
 export type OriasTooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type OriasTooltipTone = 'prism' | 'astral' | 'citrine' | 'ice';
@@ -25,13 +30,15 @@ export interface OriasTooltipProps {
   placement?: OriasTooltipPlacement;
   /** Visual crystal surface style (default 'prism') */
   tone?: OriasTooltipTone;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Open on hover+focus (default) or toggle on click */
   trigger?: OriasTooltipTrigger;
   /** Hover open delay in ms (default 90ms) */
   delayMs?: number;
   /** Show decorative animated corner stardust glints (default true) */
   showSparkles?: boolean;
-  /** Maximum width CSS class (default 'max-w-[260px]') */
+  /** Optional maximum width CSS class override */
   maxWidthClass?: string;
   /** Stretch tooltip trigger wrapper to full width of its container (useful for progress bars & cards) */
   fullWidth?: boolean;
@@ -40,6 +47,15 @@ export interface OriasTooltipProps {
   className?: string;
   testId?: string;
 }
+
+const TOOLTIP_SIZE_CFG: Record<
+  OriasScaleSize,
+  { maxWidth: string; pad: string; text: string }
+> = {
+  sm: { maxWidth: 'max-w-[min(220px,84vw)]', pad: 'px-2.5 py-2 rounded-[13px]', text: 'text-[11px]' },
+  md: { maxWidth: 'max-w-[min(260px,86vw)]', pad: 'px-3.5 py-2.5 rounded-[16px]', text: 'text-xs' },
+  lg: { maxWidth: 'max-w-[min(310px,90vw)]', pad: 'px-4 py-3 rounded-[18px]', text: 'text-[13px]' },
+};
 
 const POP_ANIMATION: Record<OriasTooltipPlacement, string> = {
   top: 'orias-tooltip-pop-top',
@@ -116,16 +132,20 @@ export function OriasTooltip({
   shortcut,
   placement = 'top',
   tone = 'prism',
+  size,
   trigger = 'hover',
   delayMs = 90,
   showSparkles = true,
-  maxWidthClass = 'max-w-[260px]',
+  maxWidthClass,
   fullWidth = false,
   disabled = false,
   children,
   className = '',
   testId = 'orias-tooltip',
 }: OriasTooltipProps) {
+  const resolvedSize = useOriasSize(size);
+  const tipSz = TOOLTIP_SIZE_CFG[resolvedSize];
+  const effectiveMaxWidth = maxWidthClass ?? tipSz.maxWidth;
   const tooltipId = useId();
   const [open, setOpen] = useState(false);
   const [resolvedPlacement, setResolvedPlacement] =
@@ -318,7 +338,8 @@ export function OriasTooltip({
             data-testid={`${testId}-bubble`}
             data-placement={resolvedPlacement}
             data-tone={tone}
-            className={`pointer-events-none fixed z-[95] w-max ${maxWidthClass}`}
+            data-size={resolvedSize}
+            className={`pointer-events-none fixed z-[95] w-max ${effectiveMaxWidth}`}
             style={
               portalCoords
                 ? { left: `${portalCoords.left}px`, top: `${portalCoords.top}px` }
@@ -327,7 +348,7 @@ export function OriasTooltip({
           >
             {/* Inner Animated Magical Crystal Card */}
             <span
-              className={`relative block rounded-[16px] px-3.5 py-2.5 text-left ${POP_ANIMATION[resolvedPlacement]} ${styleCfg.surface}`}
+              className={`relative block ${tipSz.pad} text-left ${POP_ANIMATION[resolvedPlacement]} ${styleCfg.surface}`}
             >
               {/* Playful Animated Corner Stardust Sparkles */}
               {showSparkles && (
@@ -392,7 +413,7 @@ export function OriasTooltip({
               )}
 
               {/* Main Content */}
-              <span className={`flex items-start gap-1.5 text-xs font-semibold leading-snug ${styleCfg.body}`}>
+              <span className={`flex items-start gap-1.5 ${tipSz.text} font-semibold leading-snug ${styleCfg.body}`}>
                 {!title && (
                   <span
                     aria-hidden="true"

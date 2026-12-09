@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasCalendar, type OriasCalendarEvent } from './OriasCalendar';
+import { OriasCalendar, type OriasCalendarEvent, type OriasCalendarSize } from './OriasCalendar';
 import { OriasSvgIcon } from '../Icons/UIIcons/OriasIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {
   createCalendarDate,
   formatOriasDate,
@@ -31,10 +32,53 @@ export interface OriasDatePickerProps {
   presets?: readonly OriasDateRangePreset[];
   clearable?: boolean;
   disabled?: boolean;
+  /** Size preset for trigger and calendar popover ('sm' default, 'md', 'lg', or 'auto') */
+  size?: OriasGlobalSize;
+  /** Optional independent size override for the floating OriasCalendar */
+  calendarSize?: OriasGlobalSize;
+  /** Optional extra className for the floating popover container */
+  popoverClassName?: string;
   ariaLabel?: string;
   className?: string;
   testId?: string;
 }
+
+const DATE_PICKER_TRIGGER_CFG: Record<
+  OriasCalendarSize,
+  {
+    triggerHeight: string;
+    iconSize: number;
+    textSize: string;
+    popoverPad: string;
+    estWidth: number;
+    estHeight: number;
+  }
+> = {
+  sm: {
+    triggerHeight: 'h-9 px-2.5 rounded-[10px]',
+    iconSize: 15,
+    textSize: 'text-xs',
+    popoverPad: 'p-2.5',
+    estWidth: 288,
+    estHeight: 310,
+  },
+  md: {
+    triggerHeight: 'h-10 px-3 rounded-[12px]',
+    iconSize: 17,
+    textSize: 'text-xs',
+    popoverPad: 'p-3',
+    estWidth: 332,
+    estHeight: 370,
+  },
+  lg: {
+    triggerHeight: 'h-12 px-3.5 rounded-[12px]',
+    iconSize: 18,
+    textSize: 'text-sm',
+    popoverPad: 'p-3.5',
+    estWidth: 364,
+    estHeight: 432,
+  },
+};
 
 export const DEFAULT_ORIAS_RANGE_PRESETS: OriasDateRangePreset[] = [
   {
@@ -95,17 +139,23 @@ export function OriasDatePicker({
   presets,
   clearable = true,
   disabled = false,
+  size,
+  calendarSize,
+  popoverClassName = '',
   ariaLabel,
   className = '',
   testId = 'orias-date-picker',
 }: OriasDatePickerProps) {
   const uid = useId();
+  const resolvedTriggerSize = useOriasSize(size);
+  const resolvedCalSize = useOriasSize(calendarSize ?? size);
+  const triggerCfg = DATE_PICKER_TRIGGER_CFG[resolvedTriggerSize];
+  const calCfg = DATE_PICKER_TRIGGER_CFG[resolvedCalSize];
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState<{
     top: number;
     left: number;
-    openAbove: boolean;
-  }>({ top: 0, left: 0, openAbove: false });
+  }>({ top: 0, left: 0 });
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -125,20 +175,32 @@ export function OriasDatePicker({
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const popWidth = effectivePresets.length > 0 ? 500 : 352;
-    const estimatedHeight = 432;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const openAbove = spaceBelow < estimatedHeight && rect.top > estimatedHeight;
-    const clampedLeft = Math.max(
-      12,
-      Math.min(rect.left, window.innerWidth - Math.min(popWidth, window.innerWidth - 24) - 12)
-    );
-    setCoords({
-      top: openAbove ? rect.top - 8 : rect.bottom + 8,
-      left: clampedLeft,
-      openAbove,
-    });
-  }, [effectivePresets.length]);
+    const popEl = popoverRef.current;
+    const estW = effectivePresets.length > 0 ? calCfg.estWidth + 150 : calCfg.estWidth;
+    const popW = popEl ? popEl.offsetWidth : Math.min(estW, window.innerWidth - 24);
+    const popH = popEl ? popEl.offsetHeight : calCfg.estHeight;
+    const pad = 12;
+    const gap = 8;
+
+    const spaceBelow = window.innerHeight - rect.bottom - gap - pad;
+    const spaceAbove = rect.top - gap - pad;
+    let top: number;
+    if (spaceBelow >= popH) {
+      top = rect.bottom + gap;
+    } else if (spaceAbove >= popH) {
+      top = rect.top - popH - gap;
+    } else {
+      // Neither side fits cleanly: clamp strictly inside viewport so popover is never cut off
+      top = Math.max(pad, Math.min(rect.bottom + gap, window.innerHeight - popH - pad));
+    }
+
+    const clampedW = Math.min(popW, window.innerWidth - pad * 2);
+    const left =
+      window.innerWidth < 640
+        ? Math.max(pad, Math.round((window.innerWidth - clampedW) / 2))
+        : Math.max(pad, Math.min(rect.left, window.innerWidth - clampedW - pad));
+    setCoords({ top, left });
+  }, [effectivePresets.length, calCfg.estWidth, calCfg.estHeight]);
 
   useLayoutEffect(() => {
     if (open) updatePosition();
@@ -221,23 +283,23 @@ export function OriasDatePicker({
           onClick={() => !disabled && setOpen((v) => !v)}
           className={`orias-dropdown-trigger ${
             open ? 'orias-dropdown-trigger-open' : ''
-          } w-full h-11 px-3.5 rounded-[12px] flex items-center justify-between gap-2.5 text-left transition-all duration-150 ${
+          } w-full ${triggerCfg.triggerHeight} flex items-center justify-between gap-2.5 text-left transition-all duration-150 ${
             disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
           }`}
         >
           <span
-            className={`inline-flex items-center gap-2.5 min-w-0 ${
+            className={`inline-flex items-center gap-2 min-w-0 ${
               clearable && displayText && !disabled ? 'pr-7' : ''
             }`}
           >
             <OriasSvgIcon
               id="calendar"
-              size={18}
+              size={triggerCfg.iconSize}
               variant={open || displayText ? 'duotone-purple' : 'duotone-ice'}
             />
             <span
               data-testid={`${testId}-value`}
-              className={`font-mono text-xs tabular-nums truncate ${
+              className={`font-mono ${triggerCfg.textSize} tabular-nums truncate ${
                 displayText ? 'font-semibold text-[#1A1429]' : 'text-[#646B82]'
               }`}
             >
@@ -299,14 +361,14 @@ export function OriasDatePicker({
             role="dialog"
             aria-label={ariaLabel ?? label ?? 'Pemilih tanggal Orias'}
             data-testid={`${testId}-popover`}
-            className="orias-calendar-shell orias-calendar-popover fixed z-[90] p-3.5 max-w-[calc(100vw-24px)]"
+            data-size={resolvedCalSize}
+            className={`orias-calendar-shell orias-calendar-popover fixed z-[90] ${calCfg.popoverPad} max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto ${popoverClassName}`}
             style={{
               top: coords.top,
               left: coords.left,
-              transform: coords.openAbove ? 'translateY(-100%)' : undefined,
             }}
           >
-            <div className="flex flex-col sm:flex-row gap-3.5 items-stretch">
+            <div className="flex flex-col sm:flex-row gap-3 items-stretch">
               {effectivePresets.length > 0 && (
                 <div className="sm:w-36 sm:border-r sm:border-[#E9ECF2] sm:pr-3 flex sm:flex-col flex-wrap gap-1.5 justify-start">
                   <span className="hidden sm:block text-[11px] font-semibold text-[#646B82] px-2 pb-1">
@@ -337,6 +399,7 @@ export function OriasDatePicker({
                 weekStartsOn={weekStartsOn}
                 events={events}
                 clearable={clearable}
+                size={resolvedCalSize}
                 borderless
                 testId={`${testId}-calendar`}
               />

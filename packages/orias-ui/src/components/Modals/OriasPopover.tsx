@@ -6,6 +6,11 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import {
+  useOriasSize,
+  type OriasGlobalSize,
+  type OriasScaleSize,
+} from '../../lib/context/OriasProvider';
 
 export type OriasPopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type OriasPopoverAlign = 'start' | 'center' | 'end';
@@ -30,6 +35,8 @@ export interface OriasPopoverProps {
   align?: OriasPopoverAlign;
   /** Magis Playful crystal surface style (default 'prism') */
   tone?: OriasPopoverTone;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Controlled open state */
   open?: boolean;
   /** Initial uncontrolled open state */
@@ -40,7 +47,7 @@ export interface OriasPopoverProps {
   showCloseButton?: boolean;
   /** Show decorative animated Orias 4-point corner sparkles (default true) */
   showSparkles?: boolean;
-  /** Width utility class for the floating card (default 'w-[min(320px,86vw)]') */
+  /** Optional width utility class override */
   widthClass?: string;
   /** Render wrapper as 'span' for inline text usage (e.g. inside <p>) or 'div' for block usage */
   inline?: boolean;
@@ -48,6 +55,36 @@ export interface OriasPopoverProps {
   className?: string;
   testId?: string;
 }
+
+const POPOVER_SIZE_CFG: Record<
+  OriasScaleSize,
+  { width: string; header: string; title: string; body: string; footer: string; closeBtn: string }
+> = {
+  sm: {
+    width: 'w-[min(268px,88vw)]',
+    header: 'px-3 pt-2.5 pb-2 gap-2',
+    title: 'text-[13.5px]',
+    body: 'px-3 py-2.5 text-xs',
+    footer: 'px-3 py-2',
+    closeBtn: 'w-6 h-6 text-[11px]',
+  },
+  md: {
+    width: 'w-[min(320px,86vw)]',
+    header: 'px-4 pt-3.5 pb-2.5 gap-2.5',
+    title: 'text-[15px]',
+    body: 'px-4 py-3 text-[13px]',
+    footer: 'px-4 py-2.5',
+    closeBtn: 'w-7 h-7 text-xs',
+  },
+  lg: {
+    width: 'w-[min(380px,90vw)]',
+    header: 'px-5 pt-4 pb-3 gap-3',
+    title: 'text-base',
+    body: 'px-5 py-3.5 text-sm',
+    footer: 'px-5 py-3',
+    closeBtn: 'w-7.5 h-7.5 text-xs',
+  },
+};
 
 const POP_ANIMATION: Record<OriasPopoverPlacement, string> = {
   top: 'orias-tooltip-pop-top',
@@ -184,17 +221,21 @@ export function OriasPopover({
   placement = 'bottom',
   align = 'center',
   tone = 'prism',
+  size,
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
   showCloseButton = true,
   showSparkles = true,
-  widthClass = 'w-[min(320px,86vw)]',
+  widthClass,
   inline = false,
   disabled = false,
   className = '',
   testId = 'orias-popover',
 }: OriasPopoverProps) {
+  const resolvedSize = useOriasSize(size);
+  const popSz = POPOVER_SIZE_CFG[resolvedSize];
+  const effectiveWidthClass = widthClass ?? popSz.width;
   const popoverId = useId();
   const titleId = useId();
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
@@ -277,8 +318,9 @@ export function OriasPopover({
           data-testid={`${testId}-panel`}
           data-placement={placement}
           data-tone={tone}
+          data-size={resolvedSize}
           onClick={(e) => e.stopPropagation()}
-          className={`pointer-events-auto absolute z-50 block ${widthClass} ${outerPos}`}
+          className={`pointer-events-auto absolute z-50 block ${effectiveWidthClass} ${outerPos}`}
         >
           <span
             className={`relative block rounded-[20px] text-left ${POP_ANIMATION[placement]} ${styleCfg.surface}`}
@@ -322,7 +364,7 @@ export function OriasPopover({
             {/* Header Band */}
             {(title || badge || icon || showCloseButton) && (
               <span
-                className={`flex items-start justify-between gap-2.5 px-4 pt-3.5 pb-2.5 border-b ${styleCfg.headerBorder}`}
+                className={`flex items-start justify-between ${popSz.header} border-b ${styleCfg.headerBorder}`}
               >
                 <span className="flex items-start gap-2.5 min-w-0">
                   {icon && (
@@ -342,7 +384,7 @@ export function OriasPopover({
                     {title && (
                       <span
                         id={titleId}
-                        className={`block font-display text-[15px] font-extrabold tracking-tight leading-snug ${styleCfg.title}`}
+                        className={`block font-display ${popSz.title} font-extrabold tracking-tight leading-snug ${styleCfg.title}`}
                       >
                         {title}
                       </span>
@@ -356,7 +398,7 @@ export function OriasPopover({
                     onClick={() => setOpen(false)}
                     aria-label="Tutup popover"
                     data-testid={`${testId}-close`}
-                    className={`shrink-0 w-7 h-7 rounded-[9px] border inline-flex items-center justify-center text-xs font-extrabold transition-transform duration-150 active:translate-y-[1px] cursor-pointer ${styleCfg.closeBtn}`}
+                    className={`shrink-0 ${popSz.closeBtn} rounded-[9px] border inline-flex items-center justify-center font-extrabold transition-transform duration-150 active:translate-y-[1px] cursor-pointer ${styleCfg.closeBtn}`}
                   >
                     ✕
                   </button>
@@ -365,14 +407,14 @@ export function OriasPopover({
             )}
 
             {/* Interactive Rich Body */}
-            <span className={`block px-4 py-3 text-[13px] leading-relaxed ${styleCfg.body}`}>
+            <span className={`block ${popSz.body} leading-relaxed ${styleCfg.body}`}>
               {content}
             </span>
 
             {/* Optional Interactive Footer Actions */}
             {footer && (
               <span
-                className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-b-[18px] border-t ${styleCfg.footerBorder}`}
+                className={`flex flex-wrap items-center justify-between gap-2 ${popSz.footer} rounded-b-[18px] border-t ${styleCfg.footerBorder}`}
               >
                 {footer}
               </span>

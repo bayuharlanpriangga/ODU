@@ -6,6 +6,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
 export type OriasSearchBarSize = 'sm' | 'md';
 export type OriasSearchBarExpandDirection = 'left' | 'right';
@@ -27,8 +28,8 @@ export interface OriasSearchBarProps {
   onExpandedChange?: (expanded: boolean) => void;
   /** Direction the bar expands visually relative to its container ('left' for right-aligned toolbars, 'right' for left-aligned) */
   expandDirection?: OriasSearchBarExpandDirection;
-  /** Compact ('sm' = 36px) or standard ('md' = 40px) height */
-  size?: OriasSearchBarSize;
+  /** Compact ('sm' = 36px, default) or standard ('md' = 40px) height */
+  size?: OriasSearchBarSize | 'auto';
   /** Tailwind width class applied when expanded */
   expandedWidthClass?: string;
   placeholder?: string;
@@ -55,7 +56,7 @@ export function OriasSearchBar({
   defaultExpanded = false,
   onExpandedChange,
   expandDirection = 'left',
-  size = 'md',
+  size: rawSize,
   expandedWidthClass = 'w-[228px] sm:w-[264px]',
   placeholder = 'Cari...',
   ariaLabel = 'Pencarian Orias',
@@ -65,6 +66,8 @@ export function OriasSearchBar({
   className = '',
   testId = 'orias-search-bar',
 }: OriasSearchBarProps) {
+  const globalSize = useOriasSize(rawSize as OriasGlobalSize | undefined);
+  const size: OriasSearchBarSize = globalSize === 'sm' ? 'sm' : 'md';
   const isValueControlled = value !== undefined;
   const isExpandedControlled = expanded !== undefined;
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
 export type OriasBadgeShape = 'cloud' | 'crystal' | 'ribbon' | 'ticket' | 'pill';
 export type OriasBadgeTone =
@@ -17,8 +18,8 @@ export interface OriasBadgeProps {
   shape?: OriasBadgeShape;
   /** Semantic / visual color tone (default `'prism'`; use `'glass'` on dark surfaces) */
   tone?: OriasBadgeTone;
-  /** Size scale (default `'md'`) */
-  size?: OriasBadgeSize;
+  /** Size scale (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Animated live sonar indicator dot (great for `'Sinkron Live'`, `'Online'`) */
   live?: boolean;
   /** Decorative twinkling Citrine 4-point star */
@@ -207,7 +208,7 @@ function BadgeLiveDot({ color }: { color: string }) {
 export function OriasBadge({
   shape = 'cloud',
   tone = 'prism',
-  size = 'md',
+  size: rawSize,
   live = false,
   sparkle = false,
   iconId,
@@ -215,6 +216,7 @@ export function OriasBadge({
   className = '',
   testId = `orias-badge-${shape}`,
 }: OriasBadgeProps) {
+  const size = useOriasSize(rawSize);
   const t = TONE_SPEC[tone];
   const s = SIZE_SPEC[size];
 

@@ -8,42 +8,50 @@ import {
   type OriasBackgroundIntensity,
 } from '@orias/ui';
 
-export function LevitationShards() {
+export function CelestialRibbons() {
   const [intensity, setIntensity] = useState<OriasBackgroundIntensity>('medium');
   const [animated, setAnimated] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
 
   const snippet = `import { OriasBackground } from '@bayuharlanpriangga/orias-ui';
 
-export function CrystalFramedPage() {
+export function MagicSilkHero() {
   return (
     <OriasBackground
-      variant="levitation-shards"
+      variant="celestial-ribbons"
       intensity="${intensity}"
       animated={${animated}}
       interactive
       className="min-h-screen"
     >
-      {/* Konten utama tetap lapang di tengah! */}
+      {/* Sapu kursor atau jari untuk memetik pita sihir & klik/tap untuk kord prisma! */}
     </OriasBackground>
   );
 }`;
 
   return (
-    <div className="space-y-10" data-testid="backgrounds-subpage-levitation-shards">
+    <div className="space-y-10" data-testid="backgrounds-subpage-celestial-ribbons">
       {fullscreen && (
         <div className="fixed inset-0 z-50">
           <OriasBackground
-            variant="levitation-shards"
+            variant="celestial-ribbons"
             intensity={intensity}
             animated={animated}
-            className="w-full h-full flex items-center justify-center p-6"
+            className="w-full h-full flex items-center justify-center p-6 cursor-pointer"
           >
-            <div className="text-center space-y-4 max-w-md">
+            <div className="text-center space-y-4 max-w-md pointer-events-auto">
               <h2 className="font-display text-3xl font-bold text-[#1A1429]">
-                Levitation Shards
+                Celestial Ribbons
               </h2>
-              <OriasButton variant="primary" size="md" iconId="close" onClick={() => setFullscreen(false)}>
+              <OriasButton
+                variant="primary"
+                size="md"
+                iconId="close"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFullscreen(false);
+                }}
+              >
                 <span>Tutup Layar Penuh</span>
               </OriasButton>
             </div>
@@ -52,9 +60,9 @@ export function CrystalFramedPage() {
       )}
 
       <OriasPlaygroundCard
-        title="01. Levitation Shards"
+        title="01. Celestial Ribbons"
         padding="none"
-        testId="bg-levitation-shards-playground"
+        testId="bg-celestial-ribbons-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
             <OriasTabs<OriasBackgroundIntensity>
@@ -85,30 +93,33 @@ export function CrystalFramedPage() {
         }
       >
         <OriasBackground
-          variant="levitation-shards"
+          variant="celestial-ribbons"
           intensity={intensity}
           animated={animated}
-          className="min-h-[340px] flex items-center justify-center p-6 sm:p-10"
-          testId="demo-bg-levitation-shards"
+          className="min-h-[340px] flex items-center justify-center p-6 sm:p-10 cursor-pointer"
+          testId="demo-bg-celestial-ribbons"
         >
-          <div className="text-center max-w-md space-y-3">
+          <div className="text-center max-w-md space-y-2 pointer-events-none select-none">
             <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1429]">
-              Pecahan Kristal Melayang
+              Pita Sihir Harpa Langit
             </h3>
+            <p className="text-xs sm:text-sm text-[#545A6E]">
+              Geser kursor / jari untuk memetik pita, klik atau tap untuk kord cahaya
+            </p>
           </div>
         </OriasBackground>
       </OriasPlaygroundCard>
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Levitation Shards
+          Spesifikasi Kode Celestial Ribbons
         </h2>
         <CodeBlock
           tabs={[
             {
-              id: 'shards',
-              label: 'Levitation Shards',
-              title: 'OriasBackground — variant="levitation-shards"',
+              id: 'celestial-ribbons',
+              label: 'Celestial Ribbons',
+              title: 'OriasBackground — variant="celestial-ribbons"',
               code: snippet,
             },
           ]}

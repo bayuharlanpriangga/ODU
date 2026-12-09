@@ -23,7 +23,7 @@ import { OriasProfileBanner, type OriasProfileSkinId } from '../../Skins/Profile
 import { OriasProfileEffect } from '../../Skins/ProfileTransition/OriasProfileEffect';
 import { OriasProgress } from '../../Loading/OriasProgress';
 import { OriasTabs } from '../../Tabs/OriasTabs';
-import { OriasTag } from '../../AvatarTag/OriasTag';
+import { OriasTag } from '../../AvatarTag/Tag/OriasTag';
 import { OriasTooltip } from '../../Modals/OriasTooltip';
 import {
   ORIAS_AVATAR_FRAMES,

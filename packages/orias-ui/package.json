@@ -1,6 +1,6 @@
 {
   "name": "@bayuharlanpriangga/orias-ui",
-  "version": "1.9.4",
+  "version": "1.11.0",
   "description": "Orias UI Component Library & Design System",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,7 +29,8 @@
   },
   "homepage": "https://github.com/bayuharlanpriangga/ODU#readme",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

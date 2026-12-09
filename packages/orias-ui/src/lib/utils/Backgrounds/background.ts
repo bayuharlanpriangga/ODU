@@ -13,9 +13,9 @@ export type OriasBackgroundStyle =
   | 'crystal-caustics'
   | 'arcane-rune-snow'
   | 'gravity-star-web'
-  | 'levitation-shards'
+  | 'celestial-ribbons'
   | 'firefly-cloudscape'
-  | 'prism-mandala';
+  | 'spell-bloom';
 
 export type OriasBackgroundIntensity = 'subtle' | 'medium' | 'vivid';
 export type OriasBackgroundSurface = 'light' | 'twilight';
@@ -33,72 +33,72 @@ export const ORIAS_BACKGROUND_CATALOG: readonly OriasBackgroundMeta[] = [
   {
     id: 'aurora-prism',
     name: 'Aurora Prism',
-    tagline: 'Kabut Aurora 4 Warna',
+    tagline: 'Tirai Aurora Interaktif',
     description:
-      'Gumpalan cahaya aurora pastel yang berembus pelan mengikuti sorot kursor — lembut dan nyaman di mata.',
+      'Tirai cahaya aurora 4 warna yang melengkung dan bergelombang nyata mengikuti gerakan kursor/sentuhan serta memekarkan gelombang prisma saat ditekan.',
     glyph: '✦',
     swatches: ['#93D2FF', '#7C5AF0', '#FFD426'],
   },
   {
     id: 'constellation-grid',
     name: 'Constellation Grid',
-    tagline: 'Kisi Rasi Bintang',
+    tagline: 'Kisi Gravitasi Elastis',
     description:
-      'Grid geometris halus dengan persimpangan bintang berkilau, sangat cocok untuk dashboard, analitik, dan form.',
+      'Kisi geometris elastis yang melengkung tertarik kursor/jari, menyalakan bintang di persimpangan terdekat, dan bergetar memantul saat disentuh.',
     glyph: '⊞',
-    swatches: ['#49A6F2', '#5227CC', '#E9ECF2'],
+    swatches: ['#49A6F2', '#5227CC', '#FFD426'],
   },
   {
     id: 'starlight-drift',
     name: 'Starlight Drift',
-    tagline: 'Hujan Bintang Melayang',
+    tagline: 'Lautan Bintang Pusaran',
     description:
-      'Puluhan bintang 4-sudut dan titik cahaya yang melayang pelan dengan ritme kerlip hangat.',
+      'Hamparan bintang 4-sudut yang membelah dan berpusar halus saat dilalui kursor/jari, serta memicu ledakan percikan bintang saat diklik/tap.',
     glyph: '✧',
     swatches: ['#FFD426', '#93D2FF', '#5227CC'],
   },
   {
     id: 'meteor-shower',
     name: 'Meteor Shower',
-    tagline: 'Hujan Meteor Prisma',
+    tagline: 'Hujan Meteor Panggil',
     description:
-      'Lintasan meteor bercahaya diagonal yang sesekali melintas cepat di langit kristal Orias.',
+      'Meteor prisma yang membelok melewati medan kursor dan memanggil hujan bintang jatuh langsung dari titik klik atau sentuhan layar.',
     glyph: '☄',
     swatches: ['#49A6F2', '#FFD426', '#5227CC'],
   },
   {
     id: 'astrolabe-rings',
     name: 'Astrolabe Rings',
-    tagline: 'Cincin Orbit Astrolab',
+    tagline: 'Astrolab Orbit 3D',
     description:
-      'Cincin kosmik konsentris yang berotasi berlawanan arah secara halus dengan satelit kristal mini.',
+      'Cincin kosmik konsentris yang memiring secara 3D mengikuti arah kursor/jari dan memancarkan denyut resonansi emas saat ditekan.',
     glyph: '◎',
     swatches: ['#5227CC', '#49A6F2', '#FFD426'],
   },
   {
     id: 'prism-bokeh',
     name: 'Prism Bokeh',
-    tagline: 'Gelembung Bokeh Kaca',
+    tagline: 'Gelembung Kaca Memantul',
     description:
-      'Bola-bola bokeh kaca buram yang mengambang santai seperti cahaya lentera di balik embun kristal.',
+      'Gelembung kaca buram mengambang yang memantul dan menyingkir kenyal saat tersentuh kursor/jari, serta pecah jadi gelembung mini saat di-tap.',
     glyph: '○',
     swatches: ['#93D2FF', '#FFD426', '#7C5AF0'],
   },
   {
     id: 'crystal-caustics',
     name: 'Crystal Caustics',
-    tagline: 'Bias Cahaya Air Kristal',
+    tagline: 'Kolam Riak Air Kristal',
     description:
-      'Dua lapisan interferensi bias cahaya prisma yang bergelombang organik layaknya dasar kolam kristal.',
+      'Permukaan air cahaya kristal yang meninggalkan jejak riak nyata saat disentuh kursor/jari dan memancarkan cincin interferensi saat ditekan.',
     glyph: '◈',
     swatches: ['#49A6F2', '#93D2FF', '#FFD426'],
   },
   {
     id: 'arcane-rune-snow',
     name: 'Arcane Rune Snow',
-    tagline: 'Salju Simbol Rune',
+    tagline: 'Salju Rune Tiupan Angin',
     description:
-      'Kepingan simbol rune bintang dan bulan yang turun perlahan mengayun seperti salju magis.',
+      'Kepingan simbol rune magis yang tertiup dan berputar mengikuti arah sapuan kursor/jari serta terangkat pusaran angin saat di-tap.',
     glyph: '☾',
     swatches: ['#7C5AF0', '#93D2FF', '#FFD426'],
   },
@@ -107,36 +107,36 @@ export const ORIAS_BACKGROUND_CATALOG: readonly OriasBackgroundMeta[] = [
     name: 'Gravity Star Web',
     tagline: 'Jaring Gravitasi Interaktif',
     description:
-      'Kanvas 60fps jaring bintang yang melengkung tertarik kursor dan memicu riak gelombang saat diklik.',
+      'Kanvas 60fps jaring bintang yang melengkung tertarik kursor/sentuhan dan memicu riak gelombang cahaya saat ditekan.',
     glyph: '✳',
     swatches: ['#5227CC', '#49A6F2', '#FFD426'],
   },
   {
-    id: 'levitation-shards',
-    name: 'Levitation Shards',
-    tagline: 'Pecahan Kristal Paralaks',
+    id: 'celestial-ribbons',
+    name: 'Celestial Ribbons',
+    tagline: 'Pita Sihir Harpa Langit',
     description:
-      'Pecahan kristal 3D melayang di tepi layar dengan kedalaman paralaks yang merespons gerakan kursor.',
-    glyph: '◆',
+      'Pita sutra cahaya transparan yang bergetar dan melentur seperti senar harpa magis saat disapu kursor/jari, serta memetik kord prisma saat ditekan.',
+    glyph: '〰',
     swatches: ['#7C5AF0', '#49A6F2', '#FFD426'],
   },
   {
     id: 'firefly-cloudscape',
     name: 'Firefly Cloudscape',
-    tagline: 'Awan Kunang-Kunang',
+    tagline: 'Kunang-Kunang Menari',
     description:
-      'Hamparan awan lembut penuh kunang-kunang cahaya emas yang menenangkan — favorit untuk mode fokus & timer.',
+      'Awan pastel lembut dengan kawanan kunang-kunang emas yang mendekat mengorbit kursor/jari dan berhamburan berkilau saat di-tap.',
     glyph: '☁',
     swatches: ['#FFD426', '#93D2FF', '#7C5AF0'],
   },
   {
-    id: 'prism-mandala',
-    name: 'Prism Mandala',
-    tagline: 'Mandala Sakral 12-Lipat',
+    id: 'spell-bloom',
+    name: 'Spell Bloom',
+    tagline: 'Taman Kelopak Kristal',
     description:
-      'Geometri mandala simetris 12-lipat yang berputar pelan dan berdenyut harmonis — cocok untuk tarot & meditasi.',
-    glyph: '❖',
-    swatches: ['#5227CC', '#FFD426', '#49A6F2'],
+      'Kelopak kristal bercahaya yang berputar terbawa pusaran angin kursor/jari dan memekarkan bunga kristal bercahaya tepat di titik sentuhan.',
+    glyph: '✿',
+    swatches: ['#5227CC', '#FFD426', '#93D2FF'],
   },
 ] as const;
 

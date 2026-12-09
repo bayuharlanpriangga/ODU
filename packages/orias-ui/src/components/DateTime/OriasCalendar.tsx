@@ -17,6 +17,9 @@ import {
   type OriasDateRange,
 } from '../../lib/utils/DateTime/calendar';
 import { getOriasSeriesStyle, type OriasChartTone } from '../../lib/utils/Charts/base';
+import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
+
+export type OriasCalendarSize = 'sm' | 'md' | 'lg';
 
 export interface OriasCalendarEvent {
   date: Date | string;
@@ -38,10 +41,69 @@ export interface OriasCalendarProps {
   showTodayButton?: boolean;
   clearable?: boolean;
   borderless?: boolean;
+  /** Size preset: 'sm' (default, compact for modals/forms), 'md', 'lg', or 'auto' */
+  size?: OriasGlobalSize;
   ariaLabel?: string;
   className?: string;
   testId?: string;
 }
+
+const CALENDAR_SIZE_CFG: Record<
+  OriasCalendarSize,
+  {
+    maxWidth: string;
+    shellPad: string;
+    headerPad: string;
+    navBtn: string;
+    titleText: string;
+    weekdayCell: string;
+    rowHeight: string;
+    dayBtn: string;
+    gridCellBtn: string;
+    footerWrap: string;
+    footerBtn: string;
+  }
+> = {
+  sm: {
+    maxWidth: 'max-w-[268px]',
+    shellPad: 'p-2.5',
+    headerPad: 'pb-2 mb-1.5',
+    navBtn: 'w-7 h-7 rounded-[8px]',
+    titleText: 'px-2 py-1 text-xs',
+    weekdayCell: 'h-6 text-[10px]',
+    rowHeight: 'h-8',
+    dayBtn: 'w-8 h-8 rounded-[8px] text-[11px]',
+    gridCellBtn: 'h-8 rounded-[9px] text-[11px]',
+    footerWrap: 'mt-2 pt-2',
+    footerBtn: 'px-2 py-0.5 rounded-[7px] text-[11px]',
+  },
+  md: {
+    maxWidth: 'max-w-[308px]',
+    shellPad: 'p-3.5',
+    headerPad: 'pb-2.5 mb-1.5',
+    navBtn: 'w-8 h-8 rounded-[10px]',
+    titleText: 'px-2.5 py-1 text-sm',
+    weekdayCell: 'h-6 text-[11px]',
+    rowHeight: 'h-9',
+    dayBtn: 'w-9 h-9 rounded-[9px] text-xs',
+    gridCellBtn: 'h-9 rounded-[10px] text-xs',
+    footerWrap: 'mt-2.5 pt-2',
+    footerBtn: 'px-2.5 py-1 rounded-[9px] text-xs',
+  },
+  lg: {
+    maxWidth: 'max-w-[336px]',
+    shellPad: 'p-4',
+    headerPad: 'pb-3 mb-2',
+    navBtn: 'w-8 h-8 rounded-[10px]',
+    titleText: 'px-3 py-1.5 text-sm',
+    weekdayCell: 'h-7 text-[11px]',
+    rowHeight: 'h-10',
+    dayBtn: 'w-10 h-10 rounded-[10px] text-xs',
+    gridCellBtn: 'h-10 rounded-[11px] text-xs',
+    footerWrap: 'mt-3 pt-2.5',
+    footerBtn: 'px-2.5 py-1 rounded-[9px] text-xs',
+  },
+};
 
 type CalendarViewMode = 'days' | 'months' | 'years';
 
@@ -100,10 +162,13 @@ export function OriasCalendar({
   showTodayButton = true,
   clearable = false,
   borderless = false,
+  size,
   ariaLabel = 'Kalender Orias',
   className = '',
   testId = 'orias-calendar',
 }: OriasCalendarProps) {
+  const resolvedSize = useOriasSize(size);
+  const sz = CALENDAR_SIZE_CFG[resolvedSize];
   const initialAnchor = useMemo(() => {
     const base =
       defaultMonth ??
@@ -230,14 +295,15 @@ export function OriasCalendar({
       data-testid={testId}
       data-mode={mode}
       data-view={viewMode}
+      data-size={resolvedSize}
       role="group"
       aria-label={ariaLabel}
-      className={`w-full max-w-[336px] select-none ${
-        borderless ? 'bg-white' : 'orias-calendar-shell p-4'
+      className={`w-full ${sz.maxWidth} select-none ${
+        borderless ? 'bg-white' : `orias-calendar-shell ${sz.shellPad}`
       } ${className}`}
     >
       {/* Top Navigation Header */}
-      <div className="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-[#E9ECF2]">
+      <div className={`flex items-center justify-between gap-2 ${sz.headerPad} border-b border-[#E9ECF2]`}>
         <button
           type="button"
           data-testid={`${testId}-prev`}
@@ -249,7 +315,7 @@ export function OriasCalendar({
               : 'Dekade sebelumnya'
           }
           onClick={() => navigateStep(-1)}
-          className="orias-dropdown-trigger w-8 h-8 rounded-[10px] inline-flex items-center justify-center text-[#1A1429] hover:text-[#5227CC] cursor-pointer shrink-0"
+          className={`orias-dropdown-trigger ${sz.navBtn} inline-flex items-center justify-center text-[#1A1429] hover:text-[#5227CC] cursor-pointer shrink-0`}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
@@ -271,7 +337,7 @@ export function OriasCalendar({
             )
           }
           aria-label="Ubah tampilan bulan atau tahun"
-          className="px-3 py-1.5 rounded-[10px] inline-flex items-center gap-1.5 font-display text-sm font-bold text-[#1A1429] hover:bg-[#E5F4FF]/70 hover:text-[#5227CC] cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#49A6F2]"
+          className={`${sz.titleText} rounded-[10px] inline-flex items-center gap-1.5 font-display font-bold text-[#1A1429] hover:bg-[#E5F4FF]/70 hover:text-[#5227CC] cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#49A6F2]`}
         >
           <span>
             {viewMode === 'days'
@@ -311,7 +377,7 @@ export function OriasCalendar({
               : 'Dekade berikutnya'
           }
           onClick={() => navigateStep(1)}
-          className="orias-dropdown-trigger w-8 h-8 rounded-[10px] inline-flex items-center justify-center text-[#1A1429] hover:text-[#5227CC] cursor-pointer shrink-0"
+          className={`orias-dropdown-trigger ${sz.navBtn} inline-flex items-center justify-center text-[#1A1429] hover:text-[#5227CC] cursor-pointer shrink-0`}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
@@ -395,11 +461,11 @@ export function OriasCalendar({
           onMouseLeave={() => setHoverDay(null)}
         >
           {/* Weekday Rail */}
-          <div className="grid grid-cols-7 mb-1.5">
+          <div className="grid grid-cols-7 mb-1">
             {weekdays.map((dayLabel) => (
               <div
                 key={dayLabel}
-                className="h-7 flex items-center justify-center text-[11px] font-semibold text-[#646B82]"
+                className={`${sz.weekdayCell} flex items-center justify-center font-semibold text-[#646B82]`}
               >
                 {dayLabel}
               </div>
@@ -461,7 +527,7 @@ export function OriasCalendar({
               return (
                 <div
                   key={cell.isoKey}
-                  className="relative flex items-center justify-center h-10"
+                  className={`relative flex items-center justify-center ${sz.rowHeight}`}
                 >
                   {/* Continuous 4-Color Orias Gradient Range Highlight Layer */}
                   {isMidRange && (
@@ -505,7 +571,7 @@ export function OriasCalendar({
                       }
                     }}
                     onClick={() => handleDaySelect(cell.date)}
-                    className={`relative w-10 h-10 rounded-[10px] inline-flex flex-col items-center justify-center font-mono text-xs tabular-nums transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#49A6F2] ${
+                    className={`relative ${sz.dayBtn} inline-flex flex-col items-center justify-center font-mono tabular-nums transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#49A6F2] ${
                       disabled
                         ? 'opacity-30 cursor-not-allowed text-[#94A3B8]'
                         : isEndpoint
@@ -589,7 +655,7 @@ export function OriasCalendar({
                   setViewMonth(createCalendarDate(year, mIdx, 1));
                   setViewMode('days');
                 }}
-                className={`h-10 rounded-[11px] text-xs font-semibold cursor-pointer transition-all duration-150 ${
+                className={`${sz.gridCellBtn} font-semibold cursor-pointer transition-all duration-150 ${
                   isCurrent
                     ? 'orias-tab-active text-[#1A1429]'
                     : 'text-[#1A1429] hover:bg-[#E5F4FF]/70 hover:text-[#5227CC]'
@@ -623,7 +689,7 @@ export function OriasCalendar({
                   setViewMonth(createCalendarDate(yr, month, 1));
                   setViewMode('months');
                 }}
-                className={`h-10 rounded-[11px] font-mono text-xs font-semibold tabular-nums cursor-pointer transition-all duration-150 ${
+                className={`${sz.gridCellBtn} font-mono font-semibold tabular-nums cursor-pointer transition-all duration-150 ${
                   isCurrent
                     ? 'orias-tab-active text-[#1A1429]'
                     : 'text-[#1A1429] hover:bg-[#E5F4FF]/70 hover:text-[#5227CC]'
@@ -639,13 +705,13 @@ export function OriasCalendar({
 
       {/* Quick Action Footer */}
       {(showTodayButton || (clearable && hasSelection)) && (
-        <div className="mt-3 pt-2.5 border-t border-[#E9ECF2] flex items-center justify-between gap-2">
+        <div className={`${sz.footerWrap} border-t border-[#E9ECF2] flex items-center justify-between gap-2`}>
           {showTodayButton ? (
             <button
               type="button"
               data-testid={`${testId}-today`}
               onClick={handleJumpToday}
-              className="px-2.5 py-1 rounded-[9px] text-xs font-semibold text-[#5227CC] hover:bg-[#F1ECFE] cursor-pointer transition-colors"
+              className={`${sz.footerBtn} font-semibold text-[#5227CC] hover:bg-[#F1ECFE] cursor-pointer transition-colors`}
             >
               Hari Ini
             </button>
@@ -658,7 +724,7 @@ export function OriasCalendar({
               type="button"
               data-testid={`${testId}-clear`}
               onClick={handleClear}
-              className="px-2.5 py-1 rounded-[9px] text-xs font-medium text-[#545A6E] hover:text-[#1A1429] hover:bg-[#F4F5F8] cursor-pointer transition-colors"
+              className={`${sz.footerBtn} font-medium text-[#545A6E] hover:text-[#1A1429] hover:bg-[#F4F5F8] cursor-pointer transition-colors`}
             >
               Bersihkan
             </button>

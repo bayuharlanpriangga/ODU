@@ -5,6 +5,7 @@ import {
   OriasAiKeyForm,
   OriasAiKeyVault,
   OriasButton,
+  OriasDropDown,
   OriasPlaygroundCard,
   validateProviderModelFormat,
   verifyProviderModelAvailability,
@@ -12,7 +13,19 @@ import {
   type OriasAiProvider,
   type OriasAiProviderId,
   type OriasAiVerifyModelFn,
+  type OriasChatBubbleSkinId,
 } from '@orias/ui';
+
+const DEMO_BUBBLE_SKIN_OPTIONS: readonly { value: OriasChatBubbleSkinId | 'none'; label: string }[] = [
+  { value: 'arcane-rune', label: 'Skin: Grimoire Rune' },
+  { value: 'prism-orbit', label: 'Skin: Prism Orbit' },
+  { value: 'celestial-astrolabe', label: 'Skin: Celestial Astrolabe' },
+  { value: 'cosmic-nebula', label: 'Skin: Cosmic Nebula' },
+  { value: 'crystal-crown', label: 'Skin: Crystal Crown' },
+  { value: 'sakura-bloom', label: 'Skin: Sakura Bloom' },
+  { value: 'starlight-cloud', label: 'Skin: Starlight Cloud' },
+  { value: 'none', label: 'Skin: Polos (Default)' },
+];
 import { CodeBlock } from '../../components/CodeBlock';
 
 const DEMO_API_KEYS: readonly OriasAiApiKey[] = [
@@ -99,22 +112,24 @@ const AI_CHAT_CODE_TABS = [
     id: 'floating',
     label: 'OriasAiChatBubble',
     title: 'OriasAiChatBubble.tsx — Floating Chat + Stacked BYOK & Live Model Verify',
-    code: `import { OriasAiChatBubble } from '@bayuharlanpriangga/orias-ui';
+    code: `import { OriasAiChatBubble, OriasProvider } from '@bayuharlanpriangga/orias-ui';
 
-export function AppWithAiAssistant() {
+export function AppWithAiAssistant({ userBubbleSkin }: { userBubbleSkin: 'arcane-rune' | 'prism-orbit' | 'none' }) {
   return (
-    <OriasAiChatBubble
-      assistantName="Orias AI"
-      position="bottom-right"
-      storageKey="orias-byok-keys"
-      // Otomatis memverifikasi format & ketersediaan model ke endpoint resmi /models provider
-      onSendMessage={async ({ message, activeKey, provider }) => {
-        if (!activeKey || !provider) {
-          return 'Klik ikon kunci lalu "+" untuk menambahkan API key Anda.';
-        }
-        return callProviderApi(provider.id, activeKey.apiKey, activeKey.model, message);
-      }}
-    />
+    // Pasang sekali di OriasProvider (atau langsung via prop chatBubbleSkin) agar bubble AI & balasan user memakai skin aktif
+    <OriasProvider chatBubbleSkin={userBubbleSkin}>
+      <OriasAiChatBubble
+        assistantName="Orias AI"
+        position="bottom-right"
+        storageKey="orias-byok-keys"
+        onSendMessage={async ({ message, activeKey, provider }) => {
+          if (!activeKey || !provider) {
+            return 'Klik ikon kunci lalu "+" untuk menambahkan API key Anda.';
+          }
+          return callProviderApi(provider.id, activeKey.apiKey, activeKey.model, message);
+        }}
+      />
+    </OriasProvider>
   );
 }`,
   },
@@ -160,6 +175,9 @@ export function AiByokSettings({ keys, activeKeyId, providers, setKeys, setActiv
 
 export function AiChat() {
   const [floatingDemo, setFloatingDemo] = useState(false);
+  const [activeBubbleSkin, setActiveBubbleSkin] = useState<OriasChatBubbleSkinId | 'none'>(
+    'arcane-rune'
+  );
 
   const [standaloneKeys, setStandaloneKeys] = useState<OriasAiApiKey[]>([
     ...DEMO_API_KEYS,
@@ -212,16 +230,29 @@ export function AiChat() {
         stageTone="ice"
         padding="lg"
         headerAction={
-          <OriasButton
-            variant={floatingDemo ? 'ice' : 'outline'}
-            size="sm"
-            onClick={() => setFloatingDemo((f) => !f)}
-            className="!h-9 !px-3.5"
-          >
-            <span>
-              {floatingDemo ? 'Matikan Floating Pojok' : 'Coba Floating di Pojok Layar'}
-            </span>
-          </OriasButton>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="w-[190px]">
+              <OriasDropDown
+                size="sm"
+                ariaLabel="Pilih skin chat bubble aktif"
+                value={activeBubbleSkin}
+                options={DEMO_BUBBLE_SKIN_OPTIONS}
+                onChange={(val) =>
+                  setActiveBubbleSkin(val as OriasChatBubbleSkinId | 'none')
+                }
+              />
+            </div>
+            <OriasButton
+              variant={floatingDemo ? 'ice' : 'outline'}
+              size="sm"
+              onClick={() => setFloatingDemo((f) => !f)}
+              className="!h-9 !px-3.5"
+            >
+              <span>
+                {floatingDemo ? 'Matikan Floating Pojok' : 'Coba Floating di Pojok Layar'}
+              </span>
+            </OriasButton>
+          </div>
         }
         testId="ai-chat-bubble-playground"
       >
@@ -230,6 +261,7 @@ export function AiChat() {
             floating={false}
             defaultOpen
             assistantName="Orias AI"
+            chatBubbleSkin={activeBubbleSkin}
             initialApiKeys={DEMO_API_KEYS}
             initialActiveKeyId={DEMO_API_KEYS[0].id}
             onVerifyModel={docsVerifyModel}
@@ -244,6 +276,7 @@ export function AiChat() {
           position="bottom-left"
           defaultOpen
           assistantName="Orias AI"
+          chatBubbleSkin={activeBubbleSkin}
           initialApiKeys={DEMO_API_KEYS}
           initialActiveKeyId={DEMO_API_KEYS[0].id}
           onVerifyModel={docsVerifyModel}

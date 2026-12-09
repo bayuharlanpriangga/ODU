@@ -7,7 +7,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { OriasBadge } from '../../AvatarTag/OriasBadge';
-import { OriasTag } from '../../AvatarTag/OriasTag';
+import { OriasTag } from '../../AvatarTag/Tag/OriasTag';
 import { OriasTooltip } from '../../Modals/OriasTooltip';
 import { filterActiveQuests } from '../../../lib/utils/TemplatePages/profileEcosystem';
 import {

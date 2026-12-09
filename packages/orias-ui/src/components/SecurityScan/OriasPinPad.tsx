@@ -7,6 +7,44 @@ import {
   removeLastPinDigit,
   type OriasPinStatus,
 } from '../../lib/utils/SecurityScan/securityScan';
+import {
+  useOriasSize,
+  type OriasGlobalSize,
+  type OriasScaleSize,
+} from '../../lib/context/OriasProvider';
+
+const PINPAD_SIZE_CFG: Record<
+  OriasScaleSize,
+  {
+    shell: string;
+    slot6: string;
+    slot4: string;
+    keypadGap: string;
+    keyText: string;
+  }
+> = {
+  sm: {
+    shell: 'max-w-[324px] px-4 pb-4 pt-3.5',
+    slot6: 'h-[40px] w-[36px]',
+    slot4: 'h-[44px] w-[42px]',
+    keypadGap: 'mt-3 gap-2',
+    keyText: 'text-[18px]',
+  },
+  md: {
+    shell: 'max-w-[368px] px-5 pb-5 pt-4',
+    slot6: 'h-[45px] w-[40px]',
+    slot4: 'h-[49px] w-[47px]',
+    keypadGap: 'mt-3.5 gap-2.5',
+    keyText: 'text-[20px]',
+  },
+  lg: {
+    shell: 'max-w-[396px] px-6 pb-6 pt-5',
+    slot6: 'h-[48px] w-[42px]',
+    slot4: 'h-[52px] w-[50px]',
+    keypadGap: 'mt-4 gap-3',
+    keyText: 'text-[21px]',
+  },
+};
 
 export interface OriasPinPadProps {
   /** Number of PIN digits (4 or 6) */
@@ -45,6 +83,8 @@ export interface OriasPinPadProps {
   open?: boolean;
   /** Optional cancel/close callback (shows close button when provided) */
   onCancel?: () => void;
+  /** Size preset (default follows OriasProvider, `'sm'`) */
+  size?: OriasGlobalSize;
   /** Optional custom footer content (e.g. "Lupa PIN?" link) */
   footerSlot?: React.ReactNode;
   className?: string;
@@ -102,11 +142,14 @@ export function OriasPinPad({
   enableKeyboard = true,
   surface = 'card',
   open = true,
+  size: rawSize,
   onCancel,
   footerSlot,
   className = '',
   testId,
 }: OriasPinPadProps) {
+  const resolvedSize = useOriasSize(rawSize);
+  const pinSz = PINPAD_SIZE_CFG[resolvedSize];
   const isControlled = value !== undefined;
   const [internalPin, setInternalPin] = useState(defaultValue.slice(0, length));
   const pin = isControlled ? value.slice(0, length) : internalPin;
@@ -235,7 +278,8 @@ export function OriasPinPad({
       data-testid={testId}
       data-pin-status={status}
       data-pin-length={length}
-      className={`orias-pin-shell w-full max-w-[388px] px-6 pb-6 pt-5 ${className}`}
+      data-size={resolvedSize}
+      className={`orias-pin-shell w-full ${pinSz.shell} ${className}`}
     >
       {/* Top Security Pill & Optional Cancel Button */}
       <div className="flex items-center justify-between gap-2">
@@ -379,7 +423,7 @@ export function OriasPinPad({
           const isFilled = Boolean(char);
           const isCurrent = index === pin.length && !isDisabled;
           const slotSizeClass =
-            length === 6 ? 'h-[48px] w-[42px]' : 'h-[52px] w-[50px]';
+            length === 6 ? pinSz.slot6 : pinSz.slot4;
 
           const slotStateClass =
             status === 'success'
@@ -490,7 +534,7 @@ export function OriasPinPad({
       <div
         role="group"
         aria-label="Tombol angka PIN"
-        className="mt-4 grid grid-cols-3 gap-3"
+        className={`grid grid-cols-3 ${pinSz.keypadGap}`}
       >
         {firstNine.map((digit) => {
           const isPressed = pressedKey === digit;
@@ -501,7 +545,7 @@ export function OriasPinPad({
               disabled={isDisabled}
               onClick={() => handleDigit(digit)}
               aria-label={`Angka ${digit}`}
-              className={`orias-pin-key text-[21px] ${
+              className={`orias-pin-key ${pinSz.keyText} ${
                 isPressed ? 'orias-pin-key-pressed' : ''
               }`}
             >
@@ -549,7 +593,7 @@ export function OriasPinPad({
           disabled={isDisabled}
           onClick={() => handleDigit(lastDigit)}
           aria-label={`Angka ${lastDigit}`}
-          className={`orias-pin-key text-[21px] ${
+          className={`orias-pin-key ${pinSz.keyText} ${
             pressedKey === lastDigit ? 'orias-pin-key-pressed' : ''
           }`}
         >
