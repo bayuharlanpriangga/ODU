@@ -442,7 +442,7 @@ export function OriasSideNavigation({
                       className={`relative w-full px-[12px] py-2.5 rounded-[13px] text-left text-sm flex items-center justify-between gap-2 whitespace-nowrap overflow-hidden transition-all duration-150 active:scale-[0.985] cursor-pointer ${
                         isActive
                           ? 'text-[#1A1429] font-semibold'
-                          : 'text-[#545A6E] font-medium hover:bg-[#EFEAFE]/55 hover:text-[#1A1429]'
+                          : 'orias-nav-item-hover text-[#545A6E] font-medium'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2.5 min-w-0">

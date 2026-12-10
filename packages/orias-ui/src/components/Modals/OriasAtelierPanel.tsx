@@ -12,11 +12,13 @@ import {
 import { createPortal } from 'react-dom';
 import { OriasBackground } from '../Backgrounds/OriasBackground';
 import { OriasButton } from '../Buttons/OriasButton';
-import { OriasClickEffect } from '../Effect/Click/OriasClickEffect';
-import { OriasCursorTrail } from '../Effect/Cursor/OriasCursorTrail';
 import { OriasDropDown, type OriasDropDownOption } from '../Dropdown/OriasDropDown';
+import { OriasClickEffect } from '../Effect/Click/OriasClickEffect';
+import { CURSOR_SKIN_MODULES, OriasCursorSkin } from '../Effect/Cursor/Skin/OriasCursorSkin';
+import { OriasCursorTrail } from '../Effect/Cursor/Trail/OriasCursorTrail';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasSlider } from '../Bars/OriasSlider';
+import { OriasTabs } from '../Tabs/OriasTabs';
 import { OriasTypingEffect } from '../Effect/Typing/OriasTypingEffect';
 import {
   OriasAtelierCauldron,
@@ -37,6 +39,7 @@ import {
   DEFAULT_ORIAS_BACKGROUND_SETTING,
   DEFAULT_ORIAS_EXPERIENCE_STATE,
   ORIAS_CLICK_EFFECT_CATALOG,
+  ORIAS_CURSOR_SKIN_CATALOG,
   ORIAS_CURSOR_TRAIL_CATALOG,
   ORIAS_TYPING_EFFECT_CATALOG,
   applyBackgroundChoice,
@@ -45,6 +48,7 @@ import {
   type OriasBackgroundSetting,
   type OriasClickEffectIntensity,
   type OriasClickEffectSelection,
+  type OriasCursorSkinSelection,
   type OriasCursorTrailSelection,
   type OriasExperienceState,
   type OriasTypingEffectSelection,
@@ -81,6 +85,7 @@ export interface OriasExperienceContextValue {
   setClickSound: (sound: OriasClickSoundStyle) => void;
   setSoundVolume: (volume: number) => void;
   setCursorTrail: (style: OriasCursorTrailSelection) => void;
+  setCursorSkin: (style: OriasCursorSkinSelection) => void;
   setCursorIntensity: (intensity: OriasClickEffectIntensity) => void;
   setTypingEffect: (style: OriasTypingEffectSelection) => void;
   setTypingSound: (sound: OriasTypingSoundStyle) => void;
@@ -97,12 +102,41 @@ export function useOriasExperience(): OriasExperienceContextValue | null {
   return useContext(OriasExperienceContext);
 }
 
-const ATELIER_CATEGORY_OPTIONS: readonly OriasDropDownOption[] = [
-  { value: 'background', label: 'Background (12 Style)' },
-  { value: 'click', label: 'Efek Klik (6 Style)' },
-  { value: 'sound', label: 'Suara Klik (4 Style)' },
-  { value: 'cursor', label: 'Trail Kursor (6 Style)' },
-  { value: 'typing', label: 'Efek Ketik (4 Style + Suara)' },
+type AtelierMainTab = 'background' | 'cursor' | 'typing';
+type AtelierCursorSubTab = 'trail' | 'skin' | 'click' | 'sound';
+
+const ATELIER_MAIN_OPTIONS: readonly OriasDropDownOption[] = [
+  {
+    value: 'background',
+    label: 'Background',
+    description: '12 latar sihir interaktif & polos',
+    iconId: 'spark-prism',
+  },
+  {
+    value: 'cursor',
+    label: 'Cursor',
+    description: 'Trail · Skin · Klik · Suara kursor',
+    iconId: 'wand',
+  },
+  {
+    value: 'typing',
+    label: 'Typing',
+    description: 'Efek visual & suara pengetikan',
+    iconId: 'layers',
+  },
+];
+
+const ATELIER_CURSOR_SUB_TABS: readonly { id: AtelierCursorSubTab; label: string }[] = [
+  { id: 'trail', label: 'Trail' },
+  { id: 'skin', label: 'Skin' },
+  { id: 'click', label: 'Click' },
+  { id: 'sound', label: 'Sound' },
+];
+
+const ATELIER_INTENSITY_TABS: readonly { id: OriasClickEffectIntensity; label: string }[] = [
+  { id: 'subtle', label: 'Halus' },
+  { id: 'medium', label: 'Sedang' },
+  { id: 'vivid', label: 'Meriah' },
 ];
 
 const PORTAL_STARS = [
@@ -288,7 +322,21 @@ export function OriasAtelierPanel({
   const [portalBurstKey, setPortalBurstKey] = useState(0);
   const closeTimerRef = useRef<number | null>(null);
 
-  const [category, setCategory] = useState<OriasAtelierCategory>(defaultCategory);
+  const initialMainTab: AtelierMainTab =
+    defaultCategory === 'background'
+      ? 'background'
+      : defaultCategory === 'typing'
+        ? 'typing'
+        : 'cursor';
+  const initialCursorSub: AtelierCursorSubTab =
+    defaultCategory === 'click'
+      ? 'click'
+      : defaultCategory === 'sound'
+        ? 'sound'
+        : 'trail';
+
+  const [mainTab, setMainTab] = useState<AtelierMainTab>(initialMainTab);
+  const [cursorSubTab, setCursorSubTab] = useState<AtelierCursorSubTab>(initialCursorSub);
   const [inspectingBg, setInspectingBg] = useState<OriasBackgroundMeta | null>(null);
   const [bgModalClosing, setBgModalClosing] = useState(false);
   const bgCloseTimerRef = useRef<number | null>(null);
@@ -296,11 +344,9 @@ export function OriasAtelierPanel({
   const [draftIntensity, setDraftIntensity] = useState<OriasBackgroundIntensity>('medium');
   const [draftAnimated, setDraftAnimated] = useState<boolean>(true);
   const [mascotMood, setMascotMood] = useState(
-    'Halo! Pilih kategori di dropdown untuk meracik suasana webmu ✦'
+    'Klik gaya mana saja — langsung aktif real-time di seluruh web ✦'
   );
   const [mascotExcited, setMascotExcited] = useState(false);
-  const [testTapCount, setTestTapCount] = useState(0);
-  const [testTypingText, setTestTypingText] = useState('');
 
   useEffect(() => {
     if (mode !== 'modal') return;
@@ -391,7 +437,7 @@ export function OriasAtelierPanel({
     const meta = ORIAS_CLICK_EFFECT_CATALOG.find((c) => c.id === style);
     pulseMascot(
       meta
-        ? `Efek klik "${meta.name}" aktif! Klik papan tes di bawah ✨`
+        ? `Efek klik "${meta.name}" aktif langsung di seluruh layar ✨`
         : 'Efek klik visual dimatikan ✦'
     );
   };
@@ -425,8 +471,19 @@ export function OriasAtelierPanel({
     const meta = ORIAS_CURSOR_TRAIL_CATALOG.find((c) => c.id === style);
     pulseMascot(
       meta
-        ? `Trail kursor "${meta.name}" aktif! Gerakkan kursor di papan tes ✨`
+        ? `Trail kursor "${meta.name}" aktif mengikuti kursor ✨`
         : 'Trail kursor dimatikan ✦'
+    );
+  };
+
+  const handleSelectCursorSkin = (style: OriasCursorSkinSelection) => {
+    if (ctx) ctx.setCursorSkin(style);
+    else setLocalState((prev) => ({ ...prev, cursorSkin: style }));
+    const meta = ORIAS_CURSOR_SKIN_CATALOG.find((c) => c.id === style);
+    pulseMascot(
+      meta
+        ? `Skin kursor "${meta.name}" aktif di seluruh layar ✨`
+        : 'Skin kursor dikembalikan ke bawaan OS ✦'
     );
   };
 
@@ -441,7 +498,7 @@ export function OriasAtelierPanel({
     const meta = ORIAS_TYPING_EFFECT_CATALOG.find((t) => t.id === style);
     pulseMascot(
       meta
-        ? `Efek ketik "${meta.name}" aktif! Coba ketik di kotak bawah ✨`
+        ? `Efek ketik "${meta.name}" aktif langsung di semua input ✨`
         : 'Efek visual pengetikan dimatikan ✦'
     );
   };
@@ -487,9 +544,6 @@ export function OriasAtelierPanel({
   }, [mode, originPoint]);
 
   if (mode === 'modal' && !mounted) return null;
-
-  const activeClickMeta = ORIAS_CLICK_EFFECT_CATALOG.find((c) => c.id === state.clickEffect);
-  const activeCursorMeta = ORIAS_CURSOR_TRAIL_CATALOG.find((c) => c.id === state.cursorTrail);
 
   const modalMotionClass =
     mode === 'modal'
@@ -595,28 +649,28 @@ export function OriasAtelierPanel({
             )}
           </div>
 
-          {/* Official OriasDropDown Category Selector (Scales across 5+ Effect Categories!) */}
-          <div className="relative z-10 mt-3" data-testid={`${testId}-category-dropdown`}>
+          {/* Main Category Dropdown: Background · Cursor · Typing */}
+          <div
+            data-testid={`${testId}-category-dropdown`}
+            className="relative z-10 mt-3.5"
+          >
             <OriasDropDown
+              ariaLabel="Kategori utama Orias Atelier"
               size="sm"
-              ariaLabel="Pilih kategori kustomisasi Orias Atelier"
-              value={category}
-              options={ATELIER_CATEGORY_OPTIONS}
-              onChange={(rawNext) => {
-                const next = rawNext as OriasAtelierCategory;
-                setCategory(next);
+              value={mainTab}
+              options={ATELIER_MAIN_OPTIONS}
+              onChange={(nextVal) => {
+                const next = nextVal as AtelierMainTab;
+                setMainTab(next);
                 setMascotMood(
                   next === 'background'
-                    ? 'Klik background mana saja untuk meracik suasana ke dalam tungku ✦'
-                    : next === 'click'
-                      ? 'Pilih percikan mantra klik lalu uji di papan tes! ✨'
-                      : next === 'sound'
-                        ? 'Pilih denting kristal favoritmu & atur volumenya ✦'
-                        : next === 'cursor'
-                          ? 'Pilih jejak sihir kursor lalu gerakkan mouse di papan tes! ✨'
-                          : 'Pilih efek pengetikan & suara tuts lalu ketik di kotak bawah! ✦'
+                    ? 'Pilih latar belakang untuk langsung meracik suasana web ✦'
+                    : next === 'cursor'
+                      ? 'Padukan Trail, Skin, Efek Klik & Suara Kursor secara langsung ✦'
+                      : 'Pilih gaya efek & suara ketikan — langsung aktif saat mengetik ✦'
                 );
               }}
+              className="w-full"
             />
           </div>
         </div>
@@ -627,8 +681,8 @@ export function OriasAtelierPanel({
             mode === 'modal' ? 'overflow-y-auto flex-1 min-h-0' : ''
           }`}
         >
-          {/* CATEGORY 1: BACKGROUND (12 Styles + Polos) */}
-          {category === 'background' && (
+          {/* TAB 1: BACKGROUND (12 Styles + Polos) */}
+          {mainTab === 'background' && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <button
                 type="button"
@@ -686,7 +740,7 @@ export function OriasAtelierPanel({
                       <span className="text-base drop-shadow-[0_1px_2px_rgba(26,20,41,0.45)]">
                         {bg.glyph}
                       </span>
-                      <span className="rounded-full bg-white/25 backdrop-blur-xs px-1.5 py-0.5 font-mono text-[8px] font-bold">
+                      <span className="rounded-[7px] bg-white/25 backdrop-blur-xs px-1.5 py-0.5 font-mono text-[8px] font-bold">
                         Atur
                       </span>
                     </div>
@@ -700,302 +754,313 @@ export function OriasAtelierPanel({
             </div>
           )}
 
-          {/* CATEGORY 2: CLICK EFFECT (6 Styles + Off) */}
-          {category === 'click' && (
+          {/* TAB 2: CURSOR UNIFIED HUB (Sub-Tabs: Trail · Skin · Click · Sound) */}
+          {mainTab === 'cursor' && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#DCE6F7] bg-[#F8FAFF] px-3.5 py-2">
-                <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
-                  Intensitas Partikel:
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {(
-                    [
-                      { id: 'subtle', label: 'Halus' },
-                      { id: 'medium', label: 'Sedang' },
-                      { id: 'vivid', label: 'Meriah ✦' },
-                    ] as const
-                  ).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectClickIntensity(item.id)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-                        state.clickIntensity === item.id
-                          ? 'bg-[#5227CC] text-white shadow-xs'
-                          : 'bg-white border border-[#DCE6F7] text-[#545A6E] hover:text-[#1A1429]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleSelectClickEffect('none')}
-                  className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
-                    state.clickEffect === 'none'
-                      ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
-                      : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
-                  }`}
-                >
-                  <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                    ○
-                  </span>
-                  <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
-                    Matikan Efek
-                  </p>
-                  <p className="text-[10px] text-[#6F7894]">Klik standar</p>
-                </button>
-
-                {ORIAS_CLICK_EFFECT_CATALOG.map((fx) => {
-                  const isActive = state.clickEffect === fx.id;
-                  return (
-                    <button
-                      key={fx.id}
-                      type="button"
-                      onClick={() => handleSelectClickEffect(fx.id)}
-                      data-testid={`${testId}-click-${fx.id}`}
-                      className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
-                        isActive
-                          ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F3F8FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
-                          : 'border-[#E2E8F5] bg-white hover:border-[#49A6F2]'
-                      }`}
-                    >
-                      {isActive && (
-                        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
-                          ✦
-                        </span>
-                      )}
-                      <div className="flex items-center justify-between">
-                        <span
-                          className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-white shadow-xs"
-                          style={{
-                            background: `linear-gradient(135deg, ${fx.swatches[0]}, ${fx.swatches[1]})`,
-                          }}
-                        >
-                          {fx.glyph}
-                        </span>
-                        <span className="flex items-center gap-0.5">
-                          {fx.swatches.map((c, idx) => (
-                            <span
-                              key={idx}
-                              className="w-2 h-2 rounded-full"
-                              style={{ backgroundColor: c }}
-                            />
-                          ))}
-                        </span>
-                      </div>
-                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
-                        {fx.name}
-                      </p>
-                      <p className="text-[10px] text-[#6F7894] truncate">{fx.tagline}</p>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <OriasClickEffect
-                scope="container"
-                variant={state.clickEffect === 'none' ? 'starlight-burst' : state.clickEffect}
-                intensity={state.clickIntensity}
-                sound={state.clickSound}
-                soundVolume={state.soundVolume}
-                onBurst={() => setTestTapCount((n) => n + 1)}
-                className="rounded-[18px] border-2 border-dashed border-[#B7CCF2] bg-gradient-to-r from-[#F7F4FF] via-[#FFFFFF] to-[#EEF7FF] py-5 px-4 text-center select-none cursor-pointer"
-                testId={`${testId}-click-pad`}
-              >
-                <p className="font-display text-xs font-extrabold text-[#5227CC]">
-                  ✦ Ketuk Papan Ini untuk Tes Efek (
-                  {activeClickMeta ? activeClickMeta.name : 'Preview Starlight'})!
-                </p>
-                <p className="font-mono text-[10px] text-[#6F7894] mt-1">
-                  {testTapCount > 0
-                    ? `${testTapCount}x percikan sihir tercipta!`
-                    : 'Setiap klik memunculkan partikel magis di posisi kursor.'}
-                </p>
-              </OriasClickEffect>
-            </div>
-          )}
-
-          {/* CATEGORY 3: CLICK SOUND (4 Synthesized Styles + Volume) */}
-          {category === 'sound' && (
-            <div className="space-y-4">
-              <div className="rounded-[16px] border border-[#DCE6F7] bg-[#F8FAFF] p-3.5">
-                <OriasSlider
-                  label="Volume Efek Suara"
-                  value={Math.round(state.soundVolume * 100)}
-                  min={0}
-                  max={100}
-                  step={5}
-                  size="sm"
-                  tone="prism"
-                  formatValue={(v) => `${v}%`}
-                  onChange={handleVolumeChange}
-                  testId={`${testId}-sound-volume`}
+              <div className="flex items-center justify-center">
+                <OriasTabs<AtelierCursorSubTab>
+                  tabs={ATELIER_CURSOR_SUB_TABS}
+                  value={cursorSubTab}
+                  onChange={setCursorSubTab}
+                  size="xs"
+                  ariaLabel="Sub-tab Kursor: Trail, Skin, Click, Sound"
                 />
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleSelectClickSound('none')}
-                  className={`rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
-                    state.clickSound === 'none'
-                      ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
-                      : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
-                  }`}
-                >
-                  <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                    🔇
-                  </span>
-                  <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
-                    Bisu
-                  </p>
-                  <p className="text-[10px] text-[#6F7894]">Tanpa suara klik</p>
-                </button>
+              {/* SUB-TAB 2A: TRAIL */}
+              {cursorSubTab === 'trail' && (
+                <div className="space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#DCE6F7] bg-[#F8FAFF] px-3 py-2">
+                    <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
+                      Kepadatan Trail
+                    </span>
+                    <OriasTabs<OriasClickEffectIntensity>
+                      tabs={ATELIER_INTENSITY_TABS}
+                      value={state.cursorIntensity}
+                      onChange={handleSelectCursorIntensity}
+                      size="xs"
+                      track="none"
+                      ariaLabel="Kepadatan trail kursor"
+                    />
+                  </div>
 
-                {ORIAS_CLICK_SOUND_CATALOG.map((snd) => {
-                  const isActive = state.clickSound === snd.id;
-                  return (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     <button
-                      key={snd.id}
                       type="button"
-                      onClick={() => handleSelectClickSound(snd.id)}
-                      className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
-                        isActive
-                          ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F7F3FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
-                          : 'border-[#E2E8F5] bg-white hover:border-[#7C5AF0]'
+                      onClick={() => handleSelectCursorTrail('none')}
+                      className={`rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                        state.cursorTrail === 'none'
+                          ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
+                          : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
                       }`}
                     >
-                      {isActive && (
-                        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
-                          ✦
-                        </span>
-                      )}
-                      <span
-                        className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-[#1A1429] shadow-xs"
-                        style={{ backgroundColor: `${snd.swatch}30`, color: '#5227CC' }}
-                      >
-                        {snd.glyph}
+                      <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
+                        ○
                       </span>
-                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
-                        {snd.name}
+                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
+                        Matikan Trail
                       </p>
-                      <p className="text-[10px] text-[#6F7894] truncate">{snd.tagline}</p>
+                      <p className="text-[10px] text-[#6F7894]">Kursor standar</p>
                     </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
-          {/* CATEGORY 4: CURSOR TRAIL (6 Styles + Off + Live Test Pad) */}
-          {category === 'cursor' && (
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#DCE6F7] bg-[#F8FAFF] px-3.5 py-2">
-                <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
-                  Kepadatan Trail:
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {(
-                    [
-                      { id: 'subtle', label: 'Halus' },
-                      { id: 'medium', label: 'Sedang' },
-                      { id: 'vivid', label: 'Meriah ✦' },
-                    ] as const
-                  ).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectCursorIntensity(item.id)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-                        state.cursorIntensity === item.id
-                          ? 'bg-[#5227CC] text-white shadow-xs'
-                          : 'bg-white border border-[#DCE6F7] text-[#545A6E] hover:text-[#1A1429]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
+                    {ORIAS_CURSOR_TRAIL_CATALOG.map((tr) => {
+                      const isActive = state.cursorTrail === tr.id;
+                      return (
+                        <button
+                          key={tr.id}
+                          type="button"
+                          onClick={() => handleSelectCursorTrail(tr.id)}
+                          className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                            isActive
+                              ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F3F8FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
+                              : 'border-[#E2E8F5] bg-white hover:border-[#49A6F2]'
+                          }`}
+                        >
+                          {isActive && (
+                            <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                              ✦
+                            </span>
+                          )}
+                          <span
+                            className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-white shadow-xs"
+                            style={{
+                              background: `linear-gradient(135deg, ${tr.swatches[0]}, ${tr.swatches[1]})`,
+                            }}
+                          >
+                            {tr.glyph}
+                          </span>
+                          <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
+                            {tr.name}
+                          </p>
+                          <p className="text-[10px] text-[#6F7894] truncate">{tr.tagline}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleSelectCursorTrail('none')}
-                  className={`rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
-                    state.cursorTrail === 'none'
-                      ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
-                      : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
-                  }`}
-                >
-                  <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                    ○
-                  </span>
-                  <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
-                    Matikan Trail
-                  </p>
-                  <p className="text-[10px] text-[#6F7894]">Kursor standar</p>
-                </button>
+              {/* SUB-TAB 2B: SKIN */}
+              {cursorSubTab === 'skin' && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectCursorSkin('none')}
+                    className={`rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                      state.cursorSkin === 'none'
+                        ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
+                        : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
+                    }`}
+                  >
+                    <span className="inline-flex w-9 h-9 rounded-[11px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
+                      ↖
+                    </span>
+                    <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
+                      Standar OS
+                    </p>
+                    <p className="text-[10px] text-[#6F7894]">Kursor bawaan</p>
+                  </button>
 
-                {ORIAS_CURSOR_TRAIL_CATALOG.map((tr) => {
-                  const isActive = state.cursorTrail === tr.id;
-                  return (
+                  {ORIAS_CURSOR_SKIN_CATALOG.map((sk) => {
+                    const isActive = state.cursorSkin === sk.id;
+                    const skinMod = CURSOR_SKIN_MODULES[sk.id];
+                    return (
+                      <button
+                        key={sk.id}
+                        type="button"
+                        onClick={() => handleSelectCursorSkin(sk.id)}
+                        className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                          isActive
+                            ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F3F8FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
+                            : 'border-[#E2E8F5] bg-white hover:border-[#49A6F2]'
+                        }`}
+                      >
+                        {isActive && (
+                          <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                            ✦
+                          </span>
+                        )}
+                        <span className="inline-flex w-9 h-9 rounded-[11px] bg-[#FAF8FF] border border-[#E5DDFD] items-center justify-center">
+                          {skinMod.render({
+                            hovering: false,
+                            pressed: false,
+                            dragging: false,
+                            dragTilt: 0,
+                            clickBurst: 0,
+                            scale: 0.65,
+                          })}
+                        </span>
+                        <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
+                          {sk.name}
+                        </p>
+                        <p className="text-[10px] text-[#6F7894] truncate">{sk.tagline}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* SUB-TAB 2C: CLICK EFFECT */}
+              {cursorSubTab === 'click' && (
+                <div className="space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#DCE6F7] bg-[#F8FAFF] px-3 py-2">
+                    <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
+                      Intensitas Partikel
+                    </span>
+                    <OriasTabs<OriasClickEffectIntensity>
+                      tabs={ATELIER_INTENSITY_TABS}
+                      value={state.clickIntensity}
+                      onChange={handleSelectClickIntensity}
+                      size="xs"
+                      track="none"
+                      ariaLabel="Intensitas partikel klik"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     <button
-                      key={tr.id}
                       type="button"
-                      onClick={() => handleSelectCursorTrail(tr.id)}
+                      onClick={() => handleSelectClickEffect('none')}
                       className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
-                        isActive
-                          ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F3F8FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
-                          : 'border-[#E2E8F5] bg-white hover:border-[#49A6F2]'
+                        state.clickEffect === 'none'
+                          ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
+                          : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
                       }`}
                     >
-                      {isActive && (
-                        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
-                          ✦
-                        </span>
-                      )}
-                      <span
-                        className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-white shadow-xs"
-                        style={{
-                          background: `linear-gradient(135deg, ${tr.swatches[0]}, ${tr.swatches[1]})`,
-                        }}
-                      >
-                        {tr.glyph}
+                      <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
+                        ○
                       </span>
-                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
-                        {tr.name}
+                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
+                        Matikan Efek
                       </p>
-                      <p className="text-[10px] text-[#6F7894] truncate">{tr.tagline}</p>
+                      <p className="text-[10px] text-[#6F7894]">Klik standar</p>
                     </button>
-                  );
-                })}
-              </div>
 
-              <OriasCursorTrail
-                scope="container"
-                variant={state.cursorTrail === 'none' ? 'comet-ribbon' : state.cursorTrail}
-                intensity={state.cursorIntensity}
-                className="rounded-[18px] border-2 border-dashed border-[#B7CCF2] bg-gradient-to-r from-[#EFF7FF] via-[#FFFFFF] to-[#F7F3FF] py-5 px-4 text-center select-none"
-                testId={`${testId}-cursor-pad`}
-              >
-                <p className="font-display text-xs font-extrabold text-[#5227CC]">
-                  ✦ Gerakkan Kursor di Area Ini ({activeCursorMeta ? activeCursorMeta.name : 'Preview Comet Ribbon'})
-                </p>
-                <p className="font-mono text-[10px] text-[#6F7894] mt-1">
-                  Jejak magis mengikuti gerakan pointer secara halus di 60fps.
-                </p>
-              </OriasCursorTrail>
+                    {ORIAS_CLICK_EFFECT_CATALOG.map((fx) => {
+                      const isActive = state.clickEffect === fx.id;
+                      return (
+                        <button
+                          key={fx.id}
+                          type="button"
+                          onClick={() => handleSelectClickEffect(fx.id)}
+                          data-testid={`${testId}-click-${fx.id}`}
+                          className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                            isActive
+                              ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F3F8FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
+                              : 'border-[#E2E8F5] bg-white hover:border-[#49A6F2]'
+                          }`}
+                        >
+                          {isActive && (
+                            <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                              ✦
+                            </span>
+                          )}
+                          <div className="flex items-center justify-between">
+                            <span
+                              className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-white shadow-xs"
+                              style={{
+                                background: `linear-gradient(135deg, ${fx.swatches[0]}, ${fx.swatches[1]})`,
+                              }}
+                            >
+                              {fx.glyph}
+                            </span>
+                            <span className="flex items-center gap-0.5">
+                              {fx.swatches.map((c, idx) => (
+                                <span
+                                  key={idx}
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ backgroundColor: c }}
+                                />
+                              ))}
+                            </span>
+                          </div>
+                          <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
+                            {fx.name}
+                          </p>
+                          <p className="text-[10px] text-[#6F7894] truncate">{fx.tagline}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* SUB-TAB 2D: CLICK SOUND */}
+              {cursorSubTab === 'sound' && (
+                <div className="space-y-3.5">
+                  <div className="rounded-[16px] border border-[#DCE6F7] bg-[#F8FAFF] p-3.5">
+                    <OriasSlider
+                      label="Volume Efek Suara"
+                      value={Math.round(state.soundVolume * 100)}
+                      min={0}
+                      max={100}
+                      step={5}
+                      size="sm"
+                      tone="prism"
+                      formatValue={(v) => `${v}%`}
+                      onChange={handleVolumeChange}
+                      testId={`${testId}-sound-volume`}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectClickSound('none')}
+                      className={`rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                        state.clickSound === 'none'
+                          ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
+                          : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
+                      }`}
+                    >
+                      <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
+                        🔇
+                      </span>
+                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
+                        Bisu
+                      </p>
+                      <p className="text-[10px] text-[#6F7894]">Tanpa suara klik</p>
+                    </button>
+
+                    {ORIAS_CLICK_SOUND_CATALOG.map((snd) => {
+                      const isActive = state.clickSound === snd.id;
+                      return (
+                        <button
+                          key={snd.id}
+                          type="button"
+                          onClick={() => handleSelectClickSound(snd.id)}
+                          className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                            isActive
+                              ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F7F3FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
+                              : 'border-[#E2E8F5] bg-white hover:border-[#7C5AF0]'
+                          }`}
+                        >
+                          {isActive && (
+                            <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                              ✦
+                            </span>
+                          )}
+                          <span
+                            className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-[#1A1429] shadow-xs"
+                            style={{ backgroundColor: `${snd.swatch}30`, color: '#5227CC' }}
+                          >
+                            {snd.glyph}
+                          </span>
+                          <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
+                            {snd.name}
+                          </p>
+                          <p className="text-[10px] text-[#6F7894] truncate">{snd.tagline}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {/* CATEGORY 5: TYPING EFFECT (4 Visual Styles + 3 Typing Sounds + Test Input) */}
-          {category === 'typing' && (
+          {/* TAB 3: TYPING EFFECT (4 Visual Styles + Typing Sound Selector) */}
+          {mainTab === 'typing' && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 <button
@@ -1051,57 +1116,25 @@ export function OriasAtelierPanel({
                 })}
               </div>
 
-              {/* Typing Sound Selector Pills */}
-              <div className="rounded-[14px] border border-[#DCE6F7] bg-[#F8FAFF] px-3.5 py-2.5 space-y-2">
-                <span className="block font-mono text-[10px] font-bold uppercase text-[#545A6E]">
-                  Suara Pengetikan:
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#DCE6F7] bg-[#F8FAFF] px-3 py-2">
+                <span className="font-mono text-[10px] font-bold uppercase text-[#545A6E]">
+                  Suara Ketik
                 </span>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTypingSound('none')}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-                      state.typingSound === 'none'
-                        ? 'bg-[#5227CC] text-white'
-                        : 'bg-white border border-[#DCE6F7] text-[#545A6E]'
-                    }`}
-                  >
-                    Bisu
-                  </button>
-                  {ORIAS_TYPING_SOUND_CATALOG.map((ts) => (
-                    <button
-                      key={ts.id}
-                      type="button"
-                      onClick={() => handleSelectTypingSound(ts.id)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
-                        state.typingSound === ts.id
-                          ? 'bg-[#5227CC] text-white'
-                          : 'bg-white border border-[#DCE6F7] text-[#545A6E]'
-                      }`}
-                    >
-                      {ts.glyph} {ts.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Live Typing Test Input */}
-              <OriasTypingEffect
-                scope="container"
-                variant={state.typingEffect === 'none' ? 'sparkle-caret' : state.typingEffect}
-                sound={state.typingSound}
-                soundVolume={state.soundVolume}
-                className="rounded-[16px]"
-              >
-                <input
-                  type="text"
-                  value={testTypingText}
-                  onChange={(e) => setTestTypingText(e.target.value)}
-                  placeholder="Coba ketik sesuatu di sini untuk tes efek ketik ✦..."
-                  aria-label="Kotak tes efek pengetikan"
-                  className="orias-input-prism w-full h-11 px-3.5 text-xs text-[#1A1429] placeholder:text-[#8A94AC]"
+                <OriasTabs<OriasTypingSoundStyle>
+                  tabs={[
+                    { id: 'none', label: 'Bisu' },
+                    ...ORIAS_TYPING_SOUND_CATALOG.map((ts) => ({
+                      id: ts.id,
+                      label: ts.name,
+                    })),
+                  ]}
+                  value={state.typingSound}
+                  onChange={handleSelectTypingSound}
+                  size="xs"
+                  track="none"
+                  ariaLabel="Pilih suara pengetikan"
                 />
-              </OriasTypingEffect>
+              </div>
             </div>
           )}
         </div>
@@ -1146,10 +1179,7 @@ export function OriasAtelierPanel({
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[9px] font-extrabold uppercase tracking-widest text-[#5227CC]">
-                    ✦ INFORMASI & PENERAPAN BACKGROUND
-                  </p>
-                  <h4 className="font-display text-lg font-extrabold text-[#1A1429] mt-0.5">
+                  <h4 className="font-display text-lg font-extrabold text-[#1A1429]">
                     {inspectingBg.glyph} {inspectingBg.name}
                   </h4>
                 </div>
@@ -1403,6 +1433,10 @@ export function OriasExperienceProvider({
     setState((prev) => ({ ...prev, cursorTrail }));
   }, []);
 
+  const setCursorSkin = useCallback((cursorSkin: OriasCursorSkinSelection) => {
+    setState((prev) => ({ ...prev, cursorSkin }));
+  }, []);
+
   const setCursorIntensity = useCallback((cursorIntensity: OriasClickEffectIntensity) => {
     setState((prev) => ({ ...prev, cursorIntensity }));
   }, []);
@@ -1435,6 +1469,7 @@ export function OriasExperienceProvider({
       setClickSound,
       setSoundVolume,
       setCursorTrail,
+      setCursorSkin,
       setCursorIntensity,
       setTypingEffect,
       setTypingSound,
@@ -1454,6 +1489,7 @@ export function OriasExperienceProvider({
       setClickSound,
       setSoundVolume,
       setCursorTrail,
+      setCursorSkin,
       setCursorIntensity,
       setTypingEffect,
       setTypingSound,
@@ -1466,6 +1502,7 @@ export function OriasExperienceProvider({
     state.clickEffect !== 'none' ||
     state.clickSound !== 'none' ||
     state.cursorTrail !== 'none' ||
+    state.cursorSkin !== 'none' ||
     state.typingEffect !== 'none' ||
     state.typingSound !== 'none';
 
@@ -1498,6 +1535,13 @@ export function OriasExperienceProvider({
         intensity={state.cursorIntensity}
         enabled={state.cursorTrail !== 'none'}
         testId="orias-experience-active-cursor-trail"
+      />
+
+      <OriasCursorSkin
+        scope="window"
+        variant={state.cursorSkin}
+        enabled={state.cursorSkin !== 'none'}
+        testId="orias-experience-active-cursor-skin"
       />
 
       <OriasTypingEffect

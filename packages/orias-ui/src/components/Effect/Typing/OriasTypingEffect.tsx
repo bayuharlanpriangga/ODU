@@ -12,7 +12,7 @@ import {
   playOriasTypingSound,
   type OriasTypingSoundStyle,
 } from '../../../lib/utils/Effect/sound';
-import { CometTypingEffect } from './CometTyping';
+import { CometTypingEffect } from './Comet';
 import { FloatingEchoEffect } from './FloatingEcho';
 import { PrismKeystrokeEffect } from './PrismKeystroke';
 import { SparkleCaretEffect } from './SparkleCaret';

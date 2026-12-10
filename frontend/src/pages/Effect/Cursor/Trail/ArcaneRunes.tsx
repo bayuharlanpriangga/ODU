@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasButton,
   OriasCursorTrail,
@@ -10,28 +10,28 @@ import {
 
 const CODE_TABS = [
   {
-    id: 'constellation-thread',
-    label: 'Constellation Thread',
-    title: 'OriasCursorTrail — Style Constellation Thread (Benang Rasi Bintang)',
+    id: 'arcane-runes-trail',
+    label: 'Arcane Runes',
+    title: 'OriasCursorTrail — Style Arcane Runes',
     code: `import { OriasCursorTrail } from '@bayuharlanpriangga/orias-ui';
 
-export function AppWithConstellationCursor() {
-  return <OriasCursorTrail variant="constellation-thread" intensity="medium" />;
+export function AppWithArcaneRunesCursor() {
+  return <OriasCursorTrail variant="arcane-runes-trail" intensity="medium" />;
 }`,
   },
 ] as const;
 
-export function ConstellationThread() {
+export function ArcaneRunes() {
   const [intensity, setIntensity] = useState<OriasClickEffectIntensity>('medium');
   const [darkStage, setDarkStage] = useState(false);
   const exp = useOriasExperience();
-  const isGlobalActive = exp?.state.cursorTrail === 'constellation-thread';
+  const isGlobalActive = exp?.state.cursorTrail === 'arcane-runes-trail';
 
   return (
-    <div className="space-y-10" data-testid="efek-cursor-constellation-thread">
+    <div className="space-y-10" data-testid="efek-cursor-arcane-runes-trail">
       <OriasPlaygroundCard
-        title="01. Constellation Thread"
-        testId="efek-cursor-constellation-thread-playground"
+        title="01. Arcane Runes"
+        testId="efek-cursor-arcane-runes-trail-playground"
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -66,7 +66,7 @@ export function ConstellationThread() {
                 iconId="wand"
                 onClick={() => {
                   exp.setCursorIntensity(intensity);
-                  exp.setCursorTrail(isGlobalActive ? 'none' : 'constellation-thread');
+                  exp.setCursorTrail(isGlobalActive ? 'none' : 'arcane-runes-trail');
                 }}
               >
                 <span>{isGlobalActive ? 'Aktif di Web ✦ (Matikan)' : 'Pasang di Seluruh Web'}</span>
@@ -76,21 +76,21 @@ export function ConstellationThread() {
 
           <OriasCursorTrail
             scope="container"
-            variant="constellation-thread"
+            variant="arcane-runes-trail"
             intensity={intensity}
             className={`h-[280px] rounded-[22px] border-2 border-dashed flex flex-col items-center justify-center text-center px-6 select-none transition-colors ${
               darkStage
-                ? 'border-[#93D2FF]/65 bg-gradient-to-br from-[#17153A] via-[#121D38] to-[#1D153A] text-white'
-                : 'border-[#C5D5F8] bg-gradient-to-br from-[#F4F9FF] via-[#FFFFFF] to-[#FBF5FF] text-[#1A1429]'
+                ? 'border-[#FFD426]/65 bg-gradient-to-br from-[#21134A] via-[#171130] to-[#12203E] text-white'
+                : 'border-[#C9B6FB] bg-gradient-to-br from-[#FBF8FF] via-[#FFFFFF] to-[#FFFDF0] text-[#1A1429]'
             }`}
-            testId="demo-cursor-constellation-thread"
+            testId="demo-cursor-arcane-runes-trail"
           >
-            <span className="text-4xl text-[#7C5AF0]">✧</span>
+            <span className="text-4xl text-[#5227CC]">☾</span>
             <p className="font-display text-lg font-extrabold mt-2">
-              Hubungkan Rasi Bintang di Sepanjang Gerak Kursor!
+              Lukis Mantra di Udara dengan Kursor!
             </p>
             <p className={`text-xs mt-1 ${darkStage ? 'text-[#C6D3F5]' : 'text-[#545A6E]'}`}>
-              Garis rasi tipis & titik bintang kecil tertinggal bersih tanpa membebani pointer
+              Rune bercahaya muncul perlahan di sepanjang jejak pointer
             </p>
           </OriasCursorTrail>
         </div>
@@ -98,7 +98,7 @@ export function ConstellationThread() {
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Constellation Thread
+          Spesifikasi Kode Arcane Runes Trail
         </h2>
         <CodeBlock tabs={CODE_TABS} />
       </section>

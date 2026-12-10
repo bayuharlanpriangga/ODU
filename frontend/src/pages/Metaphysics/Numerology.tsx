@@ -159,7 +159,6 @@ export function Numerology() {
           onClose={() => setSelected(null)}
           size="md"
           testId="numerology-detail-modal"
-          eyebrow={`${selected.group === 'master' ? 'Master Number' : 'Core Vibration'} · ${selected.planet}`}
           title={`Angka ${selected.id} · ${selected.archetypeId}`}
           subtitle={selected.archetype}
           footer={

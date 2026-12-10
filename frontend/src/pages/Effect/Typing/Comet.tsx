@@ -12,8 +12,8 @@ import {
 const CODE_TABS = [
   {
     id: 'comet-typing',
-    label: 'Comet Typing',
-    title: 'OriasTypingEffect — Style Comet Typing (Komet Mikro Tiap Karakter)',
+    label: 'Comet',
+    title: 'OriasTypingEffect — Style Comet',
     code: `import { OriasTypingEffect } from '@bayuharlanpriangga/orias-ui';
 
 export function AppWithCometTyping() {
@@ -27,7 +27,7 @@ export function AppWithCometTyping() {
   },
 ] as const;
 
-export function CometTyping() {
+export function Comet() {
   const [sound, setSound] = useState<OriasTypingSoundStyle>('crystal-keys');
   const [text, setText] = useState('');
   const [keys, setKeys] = useState(0);
@@ -37,7 +37,7 @@ export function CometTyping() {
   return (
     <div className="space-y-10" data-testid="efek-ketik-comet-typing">
       <OriasPlaygroundCard
-        title="01. Comet Typing"
+        title="01. Comet"
         testId="efek-ketik-comet-typing-playground"
       >
         <div className="space-y-4">

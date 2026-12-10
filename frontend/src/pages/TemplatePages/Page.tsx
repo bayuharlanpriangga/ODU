@@ -180,6 +180,7 @@ export function TemplatePages({ onEnterApp }: TemplatePagesProps) {
           <TesKepribadian />
         ) : activeSubPage === 'profil' ? (
           <Profil
+            bloopBalance={balance}
             bannerSkin={equipped.bannerSkin}
             avatarFrame={equipped.avatarFrame}
             nameSkin={equipped.nameSkin}

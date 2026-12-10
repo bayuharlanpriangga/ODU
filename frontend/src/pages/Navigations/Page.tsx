@@ -5,8 +5,15 @@ import { Mobile } from './Mobile';
 import { Paginasi } from './Pagination';
 import { Tahapan } from './Stepper';
 import { SearchBar } from './SearchBar';
+import { TreeView } from './TreeView';
 
-type NavigationSubPage = 'desktop' | 'mobile' | 'paginasi' | 'tahapan' | 'search-bar';
+type NavigationSubPage =
+  | 'desktop'
+  | 'mobile'
+  | 'paginasi'
+  | 'tahapan'
+  | 'search-bar'
+  | 'tree-view';
 
 const NAVIGATION_SUBPAGE_TABS: readonly { id: NavigationSubPage; label: string }[] = [
   { id: 'desktop', label: 'Desktop' },
@@ -14,6 +21,7 @@ const NAVIGATION_SUBPAGE_TABS: readonly { id: NavigationSubPage; label: string }
   { id: 'paginasi', label: 'Pagination' },
   { id: 'tahapan', label: 'Stepper' },
   { id: 'search-bar', label: 'Search Bar' },
+  { id: 'tree-view', label: 'Tree View' },
 ];
 
 export function NavigationPage() {
@@ -22,7 +30,6 @@ export function NavigationPage() {
 
   return (
     <div className="space-y-6">
-      {/* Standalone Page-Level Magic Wand Category Tabs (Closed by Default) */}
       <div
         data-testid="navigations-subpage-nav"
         className="flex flex-wrap items-center justify-between gap-3"
@@ -43,7 +50,6 @@ export function NavigationPage() {
         />
       </div>
 
-      {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
         {activeSubPage === 'desktop' ? (
           <Desktop />
@@ -53,8 +59,10 @@ export function NavigationPage() {
           <Paginasi />
         ) : activeSubPage === 'tahapan' ? (
           <Tahapan />
-        ) : (
+        ) : activeSubPage === 'search-bar' ? (
           <SearchBar />
+        ) : (
+          <TreeView />
         )}
       </OriasTabPanel>
     </div>

@@ -33,7 +33,6 @@ export function FilterDrawerDemo() {
         onClose={() => setOpen(false)}
         placement="right" // 'right' | 'left' | 'bottom' | 'top'
         size="md"         // 'sm' | 'md' | 'lg'
-        eyebrow="Keranjang"
         title="Ringkasan Pesanan"
         subtitle="Periksa item sebelum melanjutkan pembayaran."
         footer={
@@ -144,7 +143,6 @@ export function Drawer() {
           onClose={() => setOpen(false)}
           placement={placement}
           size={size}
-          eyebrow={placement === 'bottom' ? 'Bottom Sheet' : `Panel ${placement.toUpperCase()}`}
           title="Keranjang Pesanan"
           subtitle="3 item · Pengiriman Kilat"
           testId="demo-orias-drawer"

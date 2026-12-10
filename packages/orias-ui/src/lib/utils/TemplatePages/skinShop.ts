@@ -22,7 +22,7 @@ export type OriasSkinRarity = 'Standard' | 'Rare' | 'Epic' | 'Mythic';
 
 export interface OriasSkinPriceInfo {
   rarity: OriasSkinRarity;
-  /** Regular price in Orias currency (e.g. Kristal) */
+  /** Regular price in unified Orias currency (Bloop) */
   price: number;
   /** Original sum before discount (populated for 'bundle') */
   originalPrice?: number;

@@ -28,7 +28,6 @@ export function MobileFilterSheet() {
       <OriasBottomSheet
         open={open}
         onClose={() => setOpen(false)}
-        eyebrow="Filter Cepat"
         title="Saring Koleksi Artefak"
         subtitle="Tarik pegangan tongkat di atas ke bawah untuk menutup."
         height="auto"
@@ -98,7 +97,6 @@ export function BottomSheet() {
         open={open}
         onClose={() => setOpen(false)}
         height={height}
-        eyebrow="Mantra Cepat Mobile"
         title="Saring & Urutkan Katalog"
         subtitle="Tarik pegangan atas ke bawah atau klik backdrop untuk menutup."
         footer={

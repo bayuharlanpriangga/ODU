@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
 import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
+import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasChatBubbleSkin } from '../Skins/ChatBubble/OriasChatBubbleSkin';
 import { OriasEmptyState } from '../Notifications/OriasEmptyState';
 import { OriasModal } from '../Modals/OriasModal';
@@ -31,9 +32,9 @@ export interface OriasSkinPurchasePayload {
 }
 
 export interface OriasSkinShopLayoutProps {
-  /** User's current currency balance (e.g. Kristal) */
+  /** User's unified Bloop balance (`user_profiles.bloop_balance`) */
   balance?: number;
-  /** Display name of the Orias virtual currency (default `'Kristal'`) */
+  /** Display name of the Orias virtual currency (default `'Bloop'`) */
   currencyName?: string;
   /** User profile name shown inside live preview stage */
   previewName?: string;
@@ -77,42 +78,6 @@ const SLOT_LABELS: Record<OriasSkinShopSlot, string> = {
   transisi: 'Transisi',
 };
 
-function ShopCrystalCharm({ size = 34 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="22" cy="22" r="20" fill="#F3EEFF" stroke="#D7C8FA" strokeWidth="1.5" />
-      <path
-        d="M22 7.5L32.5 17.5L22 36.5L11.5 17.5L22 7.5Z"
-        fill="url(#orias-shop-charm)"
-        stroke="#1E1148"
-        strokeWidth="2.1"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M11.5 17.5H32.5M22 7.5L17.2 17.5L22 36.5L26.8 17.5L22 7.5Z"
-        stroke="#1E1148"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-        opacity="0.45"
-      />
-      <path d="M17.5 13L22 10L25 12.6" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" opacity="0.92" />
-      <path
-        d="M34.5 7.5L35.4 10.3L38.2 11.2L35.4 12.1L34.5 14.9L33.6 12.1L30.8 11.2L33.6 10.3L34.5 7.5Z"
-        fill="#FFD426"
-        stroke="#1E1148"
-        strokeWidth="0.9"
-      />
-      <defs>
-        <linearGradient id="orias-shop-charm" x1="11" y1="8" x2="33" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#93D2FF" />
-          <stop offset="50%" stopColor="#7C5CFF" />
-          <stop offset="100%" stopColor="#FFD426" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
-
 /**
  * OriasSkinShopLayout — Magical Playful Orias Skin Boutique
  * Uses Orias sculpted badges (cloud, crystal, ticket, ribbon), OriasSearchBar,
@@ -120,7 +85,7 @@ function ShopCrystalCharm({ size = 34 }: { size?: number }) {
  */
 export function OriasSkinShopLayout({
   balance = 1250,
-  currencyName = 'Kristal',
+  currencyName = 'Bloop',
   previewName = 'Bayu Harlan',
   previewAvatarSrc,
   initialSlot = 'bundle',
@@ -214,7 +179,7 @@ export function OriasSkinShopLayout({
 
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-2">
           <div className="flex items-center gap-3.5">
-            <ShopCrystalCharm size={42} />
+            <OriasBloopIcon size={44} medallion />
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-2xl font-extrabold text-[#1A1429] tracking-tight">
@@ -232,8 +197,13 @@ export function OriasSkinShopLayout({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div data-testid={`${testId}-balance`}>
-              <OriasBadge shape="crystal" tone="citrine" size="md" sparkle>
-                {balance.toLocaleString('id-ID')} {currencyName}
+              <OriasBadge shape="crystal" tone="citrine" size="md">
+                <span className="inline-flex items-center gap-1.5">
+                  <OriasBloopIcon size={16} />
+                  <span>
+                    {balance.toLocaleString('id-ID')} {currencyName}
+                  </span>
+                </span>
               </OriasBadge>
             </div>
 
@@ -410,15 +380,18 @@ export function OriasSkinShopLayout({
 
             {/* Tactile Price Strip */}
             <div className="rounded-[16px] bg-white border border-[#DCE5F5] px-4 py-3 flex items-center justify-between gap-2 shadow-[0_2.5px_0_rgba(212,219,230,0.65)]">
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-xl font-extrabold text-[#5227CC] tabular-nums">
-                  ✦ {selectedPricing.price.toLocaleString('id-ID')} {currencyName}
-                </span>
-                {selectedPricing.originalPrice && (
-                  <span className="font-mono text-xs font-bold text-[#94A3B8] line-through tabular-nums">
-                    {selectedPricing.originalPrice.toLocaleString('id-ID')}
+              <div className="flex items-center gap-2">
+                <OriasBloopIcon size={22} />
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-xl font-extrabold text-[#5227CC] tabular-nums">
+                    {selectedPricing.price.toLocaleString('id-ID')} {currencyName}
                   </span>
-                )}
+                  {selectedPricing.originalPrice && (
+                    <span className="font-mono text-xs font-bold text-[#94A3B8] line-through tabular-nums">
+                      {selectedPricing.originalPrice.toLocaleString('id-ID')}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <span className="font-mono text-[10px] font-extrabold uppercase text-[#64748B]">
@@ -452,14 +425,22 @@ export function OriasSkinShopLayout({
                   data-testid={`${testId}-buy-btn`}
                   className="w-full sm:w-auto"
                 >
-                  <span>
-                    Beli · {selectedPricing.price.toLocaleString('id-ID')} {currencyName}
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>Tukar ·</span>
+                    <OriasBloopIcon size={16} />
+                    <span>
+                      {selectedPricing.price.toLocaleString('id-ID')} {currencyName}
+                    </span>
                   </span>
                 </OriasButton>
               ) : (
                 <div className="w-full space-y-2">
-                  <p className="font-mono text-[11px] font-bold text-[#E11D48]">
-                    Kurang {(selectedPricing.price - balance).toLocaleString('id-ID')} {currencyName}
+                  <p className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#E11D48]">
+                    <span>Kurang</span>
+                    <OriasBloopIcon size={14} />
+                    <span>
+                      {(selectedPricing.price - balance).toLocaleString('id-ID')} {currencyName}
+                    </span>
                   </p>
                   {onOpenTopUp && (
                     <OriasButton
@@ -649,7 +630,10 @@ export function OriasSkinShopLayout({
                       </OriasBadge>
                     ) : (
                       <OriasBadge shape="cloud" tone="amethyst" size="sm">
-                        {pricing.price.toLocaleString('id-ID')}
+                        <span className="inline-flex items-center gap-1">
+                          <OriasBloopIcon size={13} />
+                          <span>{pricing.price.toLocaleString('id-ID')}</span>
+                        </span>
                       </OriasBadge>
                     )}
                   </div>
@@ -664,7 +648,7 @@ export function OriasSkinShopLayout({
       <OriasModal
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title={`Beli ${selectedMeta.name}`}
+        title={`Tukar ${selectedMeta.name}`}
         subtitle={`${SLOT_LABELS[slot]} · ${selectedPricing.rarity}`}
         size="sm"
         footer={
@@ -678,7 +662,11 @@ export function OriasSkinShopLayout({
               onClick={handleConfirmPurchase}
               data-testid={`${testId}-confirm-buy-btn`}
             >
-              <span>Bayar ✦ {selectedPricing.price.toLocaleString('id-ID')}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span>Tukar</span>
+                <OriasBloopIcon size={15} />
+                <span>{selectedPricing.price.toLocaleString('id-ID')}</span>
+              </span>
             </OriasButton>
           </div>
         }
@@ -686,20 +674,30 @@ export function OriasSkinShopLayout({
         <div className="rounded-[14px] bg-[#FAFBFD] border border-[#E4ECF8] p-3.5 space-y-2 font-mono text-xs">
           <div className="flex items-center justify-between">
             <span className="text-[#64748B]">Saldo</span>
-            <span className="font-bold text-[#1A1429]">
-              ✦ {balance.toLocaleString('id-ID')} {currencyName}
+            <span className="inline-flex items-center gap-1.5 font-bold text-[#1A1429]">
+              <OriasBloopIcon size={15} />
+              <span>
+                {balance.toLocaleString('id-ID')} {currencyName}
+              </span>
             </span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-[#64748B]">Harga</span>
-            <span className="font-bold text-[#E11D48]">
-              - ✦ {selectedPricing.price.toLocaleString('id-ID')} {currencyName}
+            <span className="inline-flex items-center gap-1.5 font-bold text-[#E11D48]">
+              <span>-</span>
+              <OriasBloopIcon size={15} />
+              <span>
+                {selectedPricing.price.toLocaleString('id-ID')} {currencyName}
+              </span>
             </span>
           </div>
           <div className="pt-2 border-t border-[#E4ECF8] flex items-center justify-between">
             <span className="font-bold text-[#1A1429]">Sisa</span>
-            <span className="font-extrabold text-[#5227CC]">
-              ✦ {Math.max(0, balance - selectedPricing.price).toLocaleString('id-ID')} {currencyName}
+            <span className="inline-flex items-center gap-1.5 font-extrabold text-[#5227CC]">
+              <OriasBloopIcon size={15} />
+              <span>
+                {Math.max(0, balance - selectedPricing.price).toLocaleString('id-ID')} {currencyName}
+              </span>
             </span>
           </div>
         </div>

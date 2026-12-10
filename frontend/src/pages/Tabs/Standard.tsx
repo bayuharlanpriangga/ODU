@@ -4,6 +4,7 @@ import {
   OriasPlaygroundCard,
   OriasTabPanel,
   OriasTabs,
+  type OriasTabsTrackStyle,
   type SlingshotBridge,
 } from '@orias/ui';
 
@@ -39,27 +40,41 @@ const DEMO_TABS: { id: DemoTabId; label: string; summary: string; metric: string
 const BIASA_CODE_TABS = [
   {
     id: 'style',
-    label: 'Style Tab Biasa',
-    title: 'OriasTabs.css — Desain Kapsul & Pil Prisma Aktif',
-    code: `/* Trek Kapsul Pembungkus Tab */
-.orias-tab-track {
-  padding: 6px;
-  border-radius: 14px;
-  background: rgba(234, 239, 247, 0.9);
-  border: 1px solid #D4DBE6;
-  box-shadow: inset 0 1px 2px rgba(82, 39, 204, 0.06);
+    label: 'Style & Hover',
+    title: 'OriasTabs.css — Jalur Prisma Sihir & Hover Global',
+    code: `/* Jalur Pembungkus Tab Bergaya Garis Luar Prisma Sihir (track="enchanted") */
+.orias-tabs-track-enchanted {
+  position: relative;
+  border-radius: 15px;
+  background: transparent;
 }
 
-/* Sorotan Tab Aktif Gradien 4 Warna Orias */
-.orias-tab-active {
-  border-radius: 11px;
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(125deg, #F6F2FF 0%, #EDF7FF 52%, #FFFBE3 100%) padding-box,
-    linear-gradient(100deg, #5227CC 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%) border-box;
-  box-shadow:
-    0 2.5px 0 0 rgba(147, 210, 255, 0.65),
-    0 8px 18px -8px rgba(82, 39, 204, 0.25);
+.orias-tabs-track-enchanted::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(105deg, rgba(82, 39, 204, 0.56) 0%, rgba(73, 166, 242, 0.72) 48%, rgba(147, 210, 255, 0.8) 74%, rgba(255, 212, 38, 0.86) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Tanpa Jalur Pembungkus (track="none") */
+.orias-tabs-track-none {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Efek Hover Playful Global (bisa dipasang di kartu/tombol mana pun) */
+.orias-hover-enchant:hover {
+  transform: translateY(-2px);
+  border-color: rgba(73, 166, 242, 0.62);
+  box-shadow: 0 3px 0 0 rgba(147, 210, 255, 0.62), 0 12px 24px -10px rgba(82, 39, 204, 0.28);
 }`,
   },
   {
@@ -74,7 +89,7 @@ const bridge = calculateSlingshotBridge(prevBox, nextBox, speedMultiplier);
   {
     id: 'komponen',
     label: 'Komponen Tab Biasa',
-    title: 'OriasTabs.tsx — Pemakaian React + Tailwind',
+    title: 'OriasTabs.tsx — Jalur Magis & Tanpa Jalur',
     code: `import { useState } from 'react';
 import { OriasTabs, OriasTabPanel } from '@bayuharlanpriangga/orias-ui';
 
@@ -84,8 +99,10 @@ export function ExampleTabs() {
 
   return (
     <div className="space-y-4">
+      {/* Default: track="enchanted" | Tanpa bungkus: track="none" */}
       <OriasTabs
         ariaLabel="Navigasi ruang kerja"
+        track="enchanted"
         value={active}
         onChange={(next, direction) => {
           setDir(direction);
@@ -108,12 +125,14 @@ export function ExampleTabs() {
 
 export function Biasa() {
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 2>(1);
+  const [trackStyle, setTrackStyle] = useState<OriasTabsTrackStyle>('enchanted');
   const [activeTab, setActiveTab] = useState<DemoTabId>('ringkasan');
   const [tabDir, setTabDir] = useState<1 | -1>(1);
   const [lastBridge, setLastBridge] = useState<SlingshotBridge | null>(null);
 
   const [sizeXsTab, setSizeXsTab] = useState<'harian' | 'mingguan' | 'bulanan'>('harian');
   const [sizeMdTab, setSizeMdTab] = useState<'profil' | 'keamanan' | 'integrasi'>('profil');
+  const [tracklessTab, setTracklessTab] = useState<'mantra' | 'ramuan' | 'artefak' | 'grimoire'>('mantra');
 
   const activeMeta = DEMO_TABS.find((t) => t.id === activeTab) ?? DEMO_TABS[0];
 
@@ -124,18 +143,33 @@ export function Biasa() {
         title="01. Tab Biasa"
         testId="tabs-slingshot-playground"
         headerAction={
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#545A6E]">Kecepatan:</span>
-            <OriasTabs<'1x' | '0.5x'>
-              ariaLabel="Kecepatan animasi tab"
-              value={speedMultiplier === 1 ? '1x' : '0.5x'}
-              onChange={(next) => setSpeedMultiplier(next === '1x' ? 1 : 2)}
-              size="xs"
-              tabs={[
-                { id: '1x', label: '1x Normal' },
-                { id: '0.5x', label: '0.5x Lambat' },
-              ]}
-            />
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-medium text-[#545A6E]">Jalur:</span>
+              <OriasTabs<OriasTabsTrackStyle>
+                ariaLabel="Gaya jalur tab"
+                value={trackStyle}
+                onChange={(next) => setTrackStyle(next)}
+                size="xs"
+                tabs={[
+                  { id: 'enchanted', label: 'Magis' },
+                  { id: 'none', label: 'Tanpa Jalur' },
+                ]}
+              />
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-medium text-[#545A6E]">Kecepatan:</span>
+              <OriasTabs<'1x' | '0.5x'>
+                ariaLabel="Kecepatan animasi tab"
+                value={speedMultiplier === 1 ? '1x' : '0.5x'}
+                onChange={(next) => setSpeedMultiplier(next === '1x' ? 1 : 2)}
+                size="xs"
+                tabs={[
+                  { id: '1x', label: '1x Normal' },
+                  { id: '0.5x', label: '0.5x Lambat' },
+                ]}
+              />
+            </div>
           </div>
         }
         bodyClassName="space-y-4"
@@ -144,6 +178,7 @@ export function Biasa() {
           <OriasTabs<DemoTabId>
             ariaLabel="Demo Chromatic Prism Slingshot"
             value={activeTab}
+            track={trackStyle}
             onChange={(next, dir) => {
               setTabDir(dir);
               setActiveTab(next);
@@ -233,6 +268,31 @@ export function Biasa() {
           </span>
         </OriasPlaygroundCard>
       </div>
+
+      {/* 3. Trackless Floating Standard Tabs */}
+      <OriasPlaygroundCard
+        title="04. Tab Tanpa Jalur"
+        bodyClassName="flex flex-col items-start justify-center gap-3"
+        testId="tabs-trackless-playground"
+      >
+        <OriasTabs<'mantra' | 'ramuan' | 'artefak' | 'grimoire'>
+          ariaLabel="Tab tanpa jalur pembungkus"
+          value={tracklessTab}
+          track="none"
+          onChange={(next) => setTracklessTab(next)}
+          speedMultiplier={speedMultiplier}
+          tabs={[
+            { id: 'mantra', label: 'Mantra' },
+            { id: 'ramuan', label: 'Ramuan' },
+            { id: 'artefak', label: 'Artefak' },
+            { id: 'grimoire', label: 'Grimoire' },
+          ]}
+        />
+        <span className="font-mono text-[11px] text-[#545A6E]">
+          Melayang bebas tanpa garis pembungkus · Tab aktif:{' '}
+          <strong className="text-[#5227CC]">{tracklessTab}</strong>
+        </span>
+      </OriasPlaygroundCard>
 
       {/* Code Block */}
       <section className="space-y-3">

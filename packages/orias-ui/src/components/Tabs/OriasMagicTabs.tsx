@@ -836,10 +836,8 @@ export function OriasMagicTabs<T extends string>({
                     onClick={() => handleSelect(tab.id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     style={animStyle}
-                    className={`relative z-10 shrink-0 px-3.5 py-2 rounded-[11px] text-xs font-semibold whitespace-nowrap cursor-pointer border border-transparent transition-colors duration-150 ${animClass} ${
-                      isActive
-                        ? 'text-[#1A1429]'
-                        : 'text-[#545A6E] hover:text-[#1A1429] hover:bg-white/75'
+                    className={`orias-tab-item relative z-10 shrink-0 px-3.5 py-2 rounded-[11px] text-xs font-semibold whitespace-nowrap cursor-pointer border border-transparent ${animClass} ${
+                      isActive ? 'text-[#1A1429]' : 'text-[#545A6E]'
                     }`}
                   >
                     {tab.label}

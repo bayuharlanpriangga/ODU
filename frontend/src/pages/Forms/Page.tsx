@@ -1,12 +1,20 @@
 import { useState } from 'react';
-import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
+import {
+  OriasMagicTabs,
+  OriasTabPanel,
+  OriasTabs,
+  type OriasRatingStyle,
+} from '@orias/ui';
 import { Input } from './Input';
 import { Combobox } from './Combobox';
 import { FileUpload } from './FileUpload';
 import { Otp } from './Otp';
 import { Number as NumberSubPage } from './Number';
+import { Stars } from './Rating/Stars';
+import { Crystal } from './Rating/Crystal';
+import { Potion } from './Rating/Potion';
 
-type FormSubPage = 'input' | 'combobox' | 'file-upload' | 'otp' | 'number';
+type FormSubPage = 'input' | 'combobox' | 'file-upload' | 'otp' | 'number' | 'rating';
 
 const FORM_SUBPAGE_TABS: readonly { id: FormSubPage; label: string }[] = [
   { id: 'input', label: 'Input' },
@@ -14,11 +22,33 @@ const FORM_SUBPAGE_TABS: readonly { id: FormSubPage; label: string }[] = [
   { id: 'file-upload', label: 'File Upload' },
   { id: 'otp', label: 'OTP' },
   { id: 'number', label: 'Number' },
+  { id: 'rating', label: 'Rating' },
+];
+
+const RATING_STYLE_SUB_TABS: readonly { id: OriasRatingStyle; label: string }[] = [
+  { id: 'stars', label: 'Stars' },
+  { id: 'crystal', label: 'Crystal' },
+  { id: 'potion', label: 'Potion' },
 ];
 
 export function FormsPage() {
   const [activeSubPage, setActiveSubPage] = useState<FormSubPage>('input');
   const [direction, setDirection] = useState<1 | -1>(1);
+
+  const [ratingStyle, setRatingStyle] = useState<OriasRatingStyle>('stars');
+  const [ratingDir, setRatingDir] = useState<1 | -1>(1);
+
+  const renderRatingStyle = () => {
+    switch (ratingStyle) {
+      case 'crystal':
+        return <Crystal />;
+      case 'potion':
+        return <Potion />;
+      case 'stars':
+      default:
+        return <Stars />;
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -53,8 +83,24 @@ export function FormsPage() {
           <FileUpload />
         ) : activeSubPage === 'otp' ? (
           <Otp />
-        ) : (
+        ) : activeSubPage === 'number' ? (
           <NumberSubPage />
+        ) : (
+          <div className="space-y-6" data-testid="forms-subpage-rating">
+            <OriasTabs<OriasRatingStyle>
+              tabs={RATING_STYLE_SUB_TABS}
+              value={ratingStyle}
+              size="sm"
+              ariaLabel="Sub-tab 3 style Rating Orias"
+              onChange={(next, dir) => {
+                setRatingDir(dir);
+                setRatingStyle(next);
+              }}
+            />
+            <OriasTabPanel panelKey={ratingStyle} direction={ratingDir}>
+              {renderRatingStyle()}
+            </OriasTabPanel>
+          </div>
         )}
       </OriasTabPanel>
     </div>

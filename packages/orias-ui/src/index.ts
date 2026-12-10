@@ -1,5 +1,5 @@
 // ============================================================================
-// @bayuharlanpriangga/orias-ui — Official Orias UI Design System (v1.7.0)
+// @bayuharlanpriangga/orias-ui — Official Orias UI Design System
 // Single source of truth for components, hooks, design tokens & motion physics.
 // Component folder structure mirrors `src/pages/` 1:1 by UI domain.
 // ============================================================================
@@ -16,6 +16,7 @@ export * from './components/AvatarTag/Tag/OriasTag';
 export * from './components/Backgrounds/OriasBackground';
 
 // Bars
+export * from './components/Bars/OriasDivider';
 export * from './components/Bars/OriasReadingProgressBar';
 export * from './components/Bars/OriasScrollBar';
 export * from './components/Bars/OriasSlider';
@@ -30,9 +31,13 @@ export * from './components/Buttons/OriasToggle';
 export * from './components/Cards/OriasAccordion';
 export * from './components/Cards/OriasArticleCard';
 export * from './components/Cards/OriasCard';
+export * from './components/Cards/OriasCarousel';
 export * from './components/Cards/OriasCodeBlock';
+export * from './components/Cards/OriasKanbanBoard';
 export * from './components/Cards/OriasPlaygroundCard';
 export * from './components/Cards/OriasProductCard';
+export * from './components/Cards/OriasStatCard';
+export * from './components/Cards/OriasTimeline';
 
 // Charts
 export * from './components/Charts/OriasAstrologyChart';
@@ -59,7 +64,8 @@ export * from './components/Dropdown/OriasDropDown';
 
 // Effect
 export * from './components/Effect/Click/OriasClickEffect';
-export * from './components/Effect/Cursor/OriasCursorTrail';
+export * from './components/Effect/Cursor/Trail/OriasCursorTrail';
+export * from './components/Effect/Cursor/Skin/OriasCursorSkin';
 export * from './components/Effect/Typing/OriasTypingEffect';
 
 // Forms
@@ -68,6 +74,7 @@ export * from './components/Forms/OriasCombobox';
 export * from './components/Forms/OriasFileUpload';
 export * from './components/Forms/OriasOtpInput';
 export * from './components/Forms/OriasNumberInput';
+export * from './components/Forms/Rating/OriasRating';
 
 // Home
 export * from './components/Home/OriasHomeLayout';
@@ -75,6 +82,7 @@ export * from './components/Home/OriasMagicWand';
 export * from './components/Home/OriasPageStage';
 
 // Icons
+export * from './components/Icons/UIIcons/OriasBloopIcon';
 export * from './components/Icons/UIIcons/OriasIcon';
 export * from './components/Icons/Astrology/OriasAstrologyIcon';
 export * from './components/Icons/HabitTracker/OriasHabitIcon';
@@ -99,8 +107,11 @@ export * from './components/Modals/OriasBottomSheet';
 export * from './components/Modals/OriasConfirmDialog';
 export * from './components/Modals/OriasDrawer';
 export * from './components/Modals/OriasGuideBookModal';
+export * from './components/Modals/OriasLightbox';
 export * from './components/Modals/OriasModal';
 export * from './components/Modals/OriasPopover';
+export * from './components/Modals/OriasQuestModal';
+export * from './components/Modals/OriasQuestScrollButton';
 export * from './components/Modals/OriasTooltip';
 
 // Navigations
@@ -111,6 +122,7 @@ export * from './components/Navigations/OriasPagination';
 export * from './components/Navigations/OriasSearchBar';
 export * from './components/Navigations/OriasSideNavigation';
 export * from './components/Navigations/OriasSwitchMenu';
+export * from './components/Navigations/OriasTreeView';
 
 // Notifications
 export * from './components/Notifications/OriasBanner';
@@ -188,6 +200,7 @@ export * from './lib/physics/Typology/mbtiRig';
 export * from './lib/utils/Backgrounds/background';
 export * from './lib/utils/Bars/slider';
 export * from './lib/utils/Cards/article';
+export * from './lib/utils/Cards/interactive';
 export * from './lib/utils/Cards/product';
 export * from './lib/utils/Charts/astrology';
 export * from './lib/utils/Charts/base';
@@ -201,6 +214,7 @@ export * from './lib/utils/Effect/sound';
 export * from './lib/utils/Forms/forms';
 export * from './lib/utils/Home/scrollReveal';
 export * from './lib/utils/Modals/aiChat';
+export * from './lib/utils/Modals/questScroll';
 export * from './lib/utils/Navigations/navigation';
 export * from './lib/utils/Navigations/pagination';
 export * from './lib/utils/SecurityScan/securityScan';
@@ -213,5 +227,3 @@ export * from './lib/utils/TemplatePages/skinShop';
 export * from './lib/utils/Timer/timer';
 export * from './lib/utils/Typology/mbtiArt';
 export * from './lib/utils/Spinner/spinner';
-
-

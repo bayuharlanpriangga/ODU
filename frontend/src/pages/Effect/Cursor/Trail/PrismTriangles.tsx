@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasButton,
   OriasCursorTrail,
@@ -10,28 +10,28 @@ import {
 
 const CODE_TABS = [
   {
-    id: 'bubble-beads',
-    label: 'Bubble Beads',
-    title: 'OriasCursorTrail — Style Bubble Beads (Gelembung Kristal Tertinggal)',
+    id: 'prism-triangles',
+    label: 'Prism Triangles',
+    title: 'OriasCursorTrail — Style Prism Triangles (Serpihan Prisma Melayang)',
     code: `import { OriasCursorTrail } from '@bayuharlanpriangga/orias-ui';
 
-export function AppWithBubbleCursor() {
-  return <OriasCursorTrail variant="bubble-beads" intensity="medium" />;
+export function AppWithPrismTrianglesCursor() {
+  return <OriasCursorTrail variant="prism-triangles" intensity="medium" />;
 }`,
   },
 ] as const;
 
-export function BubbleBeads() {
+export function PrismTriangles() {
   const [intensity, setIntensity] = useState<OriasClickEffectIntensity>('medium');
   const [darkStage, setDarkStage] = useState(false);
   const exp = useOriasExperience();
-  const isGlobalActive = exp?.state.cursorTrail === 'bubble-beads';
+  const isGlobalActive = exp?.state.cursorTrail === 'prism-triangles';
 
   return (
-    <div className="space-y-10" data-testid="efek-cursor-bubble-beads">
+    <div className="space-y-10" data-testid="efek-cursor-prism-triangles">
       <OriasPlaygroundCard
-        title="01. Bubble Beads"
-        testId="efek-cursor-bubble-beads-playground"
+        title="01. Prism Triangles"
+        testId="efek-cursor-prism-triangles-playground"
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -66,7 +66,7 @@ export function BubbleBeads() {
                 iconId="wand"
                 onClick={() => {
                   exp.setCursorIntensity(intensity);
-                  exp.setCursorTrail(isGlobalActive ? 'none' : 'bubble-beads');
+                  exp.setCursorTrail(isGlobalActive ? 'none' : 'prism-triangles');
                 }}
               >
                 <span>{isGlobalActive ? 'Aktif di Web ✦ (Matikan)' : 'Pasang di Seluruh Web'}</span>
@@ -76,21 +76,21 @@ export function BubbleBeads() {
 
           <OriasCursorTrail
             scope="container"
-            variant="bubble-beads"
+            variant="prism-triangles"
             intensity={intensity}
             className={`h-[280px] rounded-[22px] border-2 border-dashed flex flex-col items-center justify-center text-center px-6 select-none transition-colors ${
               darkStage
-                ? 'border-[#49A6F2]/65 bg-gradient-to-br from-[#122244] via-[#151332] to-[#1D1540] text-white'
-                : 'border-[#93D2FF] bg-gradient-to-br from-[#F2FAFF] via-[#FFFFFF] to-[#F5F2FF] text-[#1A1429]'
+                ? 'border-[#93D2FF]/65 bg-gradient-to-br from-[#191538] via-[#131832] to-[#0D2446] text-white'
+                : 'border-[#B5C6F0] bg-gradient-to-br from-[#F7F4FF] via-[#FFFFFF] to-[#EFF7FF] text-[#1A1429]'
             }`}
-            testId="demo-cursor-bubble-beads"
+            testId="demo-cursor-prism-triangles"
           >
-            <span className="text-4xl text-[#49A6F2]">○</span>
+            <span className="text-4xl text-[#7C5AF0]">△</span>
             <p className="font-display text-lg font-extrabold mt-2">
-              Geser Kursor untuk Meniup Gelembung Kristal!
+              Goreskan Kursor untuk Jejak Prisma Kristal!
             </p>
             <p className={`text-xs mt-1 ${darkStage ? 'text-[#C6D3F5]' : 'text-[#545A6E]'}`}>
-              Gelembung ringan tertinggal di belakang gerak mouse & hilang saat berhenti
+              Segitiga kristal geometris berputar ceria di sepanjang lintasan mouse
             </p>
           </OriasCursorTrail>
         </div>
@@ -98,7 +98,7 @@ export function BubbleBeads() {
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Bubble Beads
+          Spesifikasi Kode Prism Triangles
         </h2>
         <CodeBlock tabs={CODE_TABS} />
       </section>

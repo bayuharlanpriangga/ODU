@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasButton,
   OriasCursorTrail,
@@ -10,28 +10,28 @@ import {
 
 const CODE_TABS = [
   {
-    id: 'stardust-sprinkle',
-    label: 'Stardust Sprinkle',
-    title: 'OriasCursorTrail — Style Stardust Sprinkle (Taburan Debu Bintang)',
+    id: 'constellation-thread',
+    label: 'Constellation Thread',
+    title: 'OriasCursorTrail — Style Constellation Thread (Benang Rasi Bintang)',
     code: `import { OriasCursorTrail } from '@bayuharlanpriangga/orias-ui';
 
-export function AppWithStardustCursor() {
-  return <OriasCursorTrail variant="stardust-sprinkle" intensity="medium" />;
+export function AppWithConstellationCursor() {
+  return <OriasCursorTrail variant="constellation-thread" intensity="medium" />;
 }`,
   },
 ] as const;
 
-export function StardustSprinkle() {
+export function ConstellationThread() {
   const [intensity, setIntensity] = useState<OriasClickEffectIntensity>('medium');
   const [darkStage, setDarkStage] = useState(false);
   const exp = useOriasExperience();
-  const isGlobalActive = exp?.state.cursorTrail === 'stardust-sprinkle';
+  const isGlobalActive = exp?.state.cursorTrail === 'constellation-thread';
 
   return (
-    <div className="space-y-10" data-testid="efek-cursor-stardust-sprinkle">
+    <div className="space-y-10" data-testid="efek-cursor-constellation-thread">
       <OriasPlaygroundCard
-        title="01. Stardust Sprinkle"
-        testId="efek-cursor-stardust-sprinkle-playground"
+        title="01. Constellation Thread"
+        testId="efek-cursor-constellation-thread-playground"
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -66,7 +66,7 @@ export function StardustSprinkle() {
                 iconId="wand"
                 onClick={() => {
                   exp.setCursorIntensity(intensity);
-                  exp.setCursorTrail(isGlobalActive ? 'none' : 'stardust-sprinkle');
+                  exp.setCursorTrail(isGlobalActive ? 'none' : 'constellation-thread');
                 }}
               >
                 <span>{isGlobalActive ? 'Aktif di Web ✦ (Matikan)' : 'Pasang di Seluruh Web'}</span>
@@ -76,21 +76,21 @@ export function StardustSprinkle() {
 
           <OriasCursorTrail
             scope="container"
-            variant="stardust-sprinkle"
+            variant="constellation-thread"
             intensity={intensity}
             className={`h-[280px] rounded-[22px] border-2 border-dashed flex flex-col items-center justify-center text-center px-6 select-none transition-colors ${
               darkStage
-                ? 'border-[#FFD426]/65 bg-gradient-to-br from-[#201348] via-[#15122C] to-[#102242] text-white'
-                : 'border-[#FFD426] bg-gradient-to-br from-[#FFFDF2] via-[#FFFFFF] to-[#F5F2FF] text-[#1A1429]'
+                ? 'border-[#93D2FF]/65 bg-gradient-to-br from-[#17153A] via-[#121D38] to-[#1D153A] text-white'
+                : 'border-[#C5D5F8] bg-gradient-to-br from-[#F4F9FF] via-[#FFFFFF] to-[#FBF5FF] text-[#1A1429]'
             }`}
-            testId="demo-cursor-stardust-sprinkle"
+            testId="demo-cursor-constellation-thread"
           >
-            <span className="text-4xl text-[#FFD426] drop-shadow-[0_1px_2px_#1A1429]">✦</span>
+            <span className="text-4xl text-[#7C5AF0]">✧</span>
             <p className="font-display text-lg font-extrabold mt-2">
-              Ayunkan Kursor seperti Tongkat Sihir!
+              Hubungkan Rasi Bintang di Sepanjang Gerak Kursor!
             </p>
             <p className={`text-xs mt-1 ${darkStage ? 'text-[#C6D3F5]' : 'text-[#545A6E]'}`}>
-              Debu bintang emas & biru es akan berjatuhan lembut mengikuti pointer
+              Garis rasi tipis & titik bintang kecil tertinggal bersih tanpa membebani pointer
             </p>
           </OriasCursorTrail>
         </div>
@@ -98,7 +98,7 @@ export function StardustSprinkle() {
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Stardust Sprinkle
+          Spesifikasi Kode Constellation Thread
         </h2>
         <CodeBlock tabs={CODE_TABS} />
       </section>

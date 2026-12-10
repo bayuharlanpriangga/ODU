@@ -115,7 +115,6 @@ export function TransisiProfil() {
       <OriasModal
         open={Boolean(activeMeta)}
         onClose={() => setPreviewId(null)}
-        eyebrow="Transisi Profil"
         title={activeMeta?.name ?? ''}
         size="lg"
         testId="transisi-profil-preview-modal"

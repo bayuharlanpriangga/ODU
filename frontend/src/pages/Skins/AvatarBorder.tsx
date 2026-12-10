@@ -144,7 +144,6 @@ export function BorderAvatar() {
       <OriasModal
         open={Boolean(activeMeta)}
         onClose={() => setPreviewId(null)}
-        eyebrow="Border Avatar"
         title={activeMeta?.name ?? ''}
         size="lg"
         testId="border-avatar-preview-modal"

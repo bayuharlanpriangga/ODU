@@ -118,7 +118,6 @@ export function BannerProfil() {
       <OriasModal
         open={Boolean(activeMeta)}
         onClose={() => setPreviewId(null)}
-        eyebrow="Banner Profil"
         title={activeMeta?.name ?? ''}
         size="lg"
         testId="banner-profil-preview-modal"

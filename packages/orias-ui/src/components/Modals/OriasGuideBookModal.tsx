@@ -366,20 +366,17 @@ export function OriasGuideBookModal({
             <aside className="orias-grimoire-paper-left hidden lg:flex lg:col-span-5 flex-col p-6 border-r border-[#DCE3F1] min-h-0 overflow-hidden">
               {/* Book Cover Crest Header (Pinned Top) */}
               <div className="space-y-2 pb-4 border-b border-[#E3E9F4] shrink-0">
-                <div className="inline-flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#6237DC] to-[#5227CC] inline-flex items-center justify-center shadow-[0_3px_10px_rgba(82,39,204,0.35)]">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#6237DC] to-[#5227CC] inline-flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(82,39,204,0.35)]">
                     <FourPointStar size={14} color="#FFD426" stroke="#FFFFFF" />
                   </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#5227CC]">
-                    Grimoire Panduan
-                  </span>
+                  <h2
+                    id={titleId}
+                    className="font-display text-xl font-bold text-[#1A1429] tracking-[-0.02em]"
+                  >
+                    {bookTitle}
+                  </h2>
                 </div>
-                <h2
-                  id={titleId}
-                  className="font-display text-xl font-bold text-[#1A1429] tracking-[-0.02em]"
-                >
-                  {bookTitle}
-                </h2>
                 {bookSubtitle && (
                   <p className="text-xs text-[#545A6E] leading-relaxed">{bookSubtitle}</p>
                 )}
@@ -470,16 +467,16 @@ export function OriasGuideBookModal({
 
             {/* MOBILE HEADER (Compact Book Title + Chapter Pills) */}
             <div className="lg:hidden px-4 pt-4 pb-3 pr-14 border-b border-[#E3E9F4] bg-gradient-to-r from-[#FAF8FF] via-[#F4F9FF] to-[#FFFDF4] shrink-0 space-y-2.5">
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#5227CC]">
-                  Grimoire Panduan · Hal {pageIdx + 1}/{pages.length}
-                </p>
+              <div className="flex items-center justify-between gap-2">
                 <h2
                   id={`${titleId}-mobile`}
                   className="font-display text-base font-bold text-[#1A1429] truncate"
                 >
                   {bookTitle}
                 </h2>
+                <span className="font-mono text-[10px] font-bold text-[#5227CC] shrink-0">
+                  Hal {pageIdx + 1}/{pages.length}
+                </span>
               </div>
               <div className="flex items-center gap-1.5 overflow-x-auto orias-no-scrollbar pb-0.5">
                 {pages.map((pg, idx) => (

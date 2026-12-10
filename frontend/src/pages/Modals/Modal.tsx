@@ -78,7 +78,6 @@ export function ExampleModal() {
         open={open}
         onClose={() => setOpen(false)}
         size="md"
-        eyebrow="Ruang Kerja Baru"
         title="Buat Proyek Ekosistem"
         footer={
           <div className="ml-auto flex items-center gap-2.5">
@@ -234,7 +233,6 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
         onClose={() => setFormOpen(false)}
         size="md"
         testId="demo-form-modal"
-        eyebrow="Dialog Formulir Orias"
         title="Daftarkan Proyek Ekosistem"
         subtitle="Proyek baru akan langsung memakai token desain Putih Perak, Biru Ice, Ungu Royal, dan Kuning Cerah."
         footer={
@@ -287,7 +285,6 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
         onClose={() => setConfirmOpen(false)}
         size="sm"
         testId="demo-confirm-modal"
-        eyebrow="Konfirmasi Aksi"
         title="Terbitkan Versi Token v1.4?"
         footer={
           <div className="flex items-center justify-end gap-2.5 w-full">

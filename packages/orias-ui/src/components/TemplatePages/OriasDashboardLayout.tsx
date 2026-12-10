@@ -775,7 +775,6 @@ export function OriasDashboardLayout({
         onClose={() => setSelectedRecord(null)}
         placement="right"
         size="sm"
-        eyebrow={selectedRecord?.code}
         title={selectedRecord?.title ?? ''}
         subtitle={selectedRecord ? `${selectedRecord.category} · ${selectedRecord.date}` : undefined}
         testId={`${testId}-inspector-drawer`}
@@ -836,7 +835,6 @@ export function OriasDashboardLayout({
         onClose={() => setAddOpen(false)}
         placement="right"
         size="sm"
-        eyebrow={workspace}
         title={primaryActionLabel}
         testId={`${testId}-add-drawer`}
         footer={

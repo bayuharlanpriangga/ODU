@@ -186,11 +186,13 @@ export interface ProfilPageProps {
   ownedNameSkins?: readonly OriasNameSkinId[];
   ownedChatBubbles?: readonly OriasChatBubbleSkinId[];
   ownedEffects?: readonly OriasProfileSkinId[];
+  bloopBalance?: number;
   onSkinChange?: (selection: OriasProfileSkinSelection) => void;
   onOpenShop?: (slot?: OriasProfileSkinSlot) => void;
 }
 
 export function Profil({
+  bloopBalance = 1250,
   bannerSkin = 'prism-orbit',
   avatarFrame = 'prism-orbit',
   nameSkin = 'prism-orbit',
@@ -243,6 +245,7 @@ export function Profil({
       data-testid="template-subpage-profil"
     >
       <OriasProfileLayout
+        bloopBalance={bloopBalance}
         bannerSkin={bannerSkin}
         avatarFrame={avatarFrame}
         nameSkin={nameSkin}
@@ -276,7 +279,6 @@ export function Profil({
         onClose={() => setDmOpen(false)}
         placement="right"
         size="sm"
-        eyebrow="Pesan Langsung"
         title="Bayu Harlan"
         subtitle="@bayuharlan · Online"
         footer={

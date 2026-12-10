@@ -4,7 +4,9 @@ import { Biasa } from './Modal';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Drawer } from './Drawer';
 import { BottomSheet } from './BottomSheet';
+import { Lightbox } from './Lightbox';
 import { BukuPanduan } from './GuideBook';
+import { Quest } from './Quest';
 import { Tooltip } from './Tooltip';
 import { Popover } from './Popover';
 import { PanelKustomisasi } from './AtelierPanel';
@@ -19,7 +21,9 @@ type ModalSubPage =
   | 'confirm-dialog'
   | 'drawer'
   | 'bottom-sheet'
+  | 'lightbox'
   | 'buku-panduan'
+  | 'quest'
   | 'tooltip'
   | 'popover'
   | 'panel-kustomisasi'
@@ -30,7 +34,9 @@ const MODAL_SUBPAGE_TABS: readonly { id: ModalSubPage; label: string }[] = [
   { id: 'confirm-dialog', label: 'Confirm Dialog' },
   { id: 'drawer', label: 'Drawer' },
   { id: 'bottom-sheet', label: 'Bottom Sheet' },
+  { id: 'lightbox', label: 'Lightbox' },
   { id: 'buku-panduan', label: 'Guide Book' },
+  { id: 'quest', label: 'Quest' },
   { id: 'tooltip', label: 'Tooltip' },
   { id: 'popover', label: 'Popover' },
   { id: 'panel-kustomisasi', label: 'Atelier Panel' },
@@ -43,7 +49,6 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
 
   return (
     <div className="space-y-6">
-      {/* Standalone Page-Level Magic Wand Category Tabs (Closed by Default) */}
       <div
         data-testid="modals-subpage-nav"
         className="flex flex-wrap items-center justify-between gap-3"
@@ -64,7 +69,6 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
         />
       </div>
 
-      {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
         {activeSubPage === 'biasa' ? (
           <Biasa onOpenExport={onOpenExport} />
@@ -74,8 +78,12 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
           <Drawer />
         ) : activeSubPage === 'bottom-sheet' ? (
           <BottomSheet />
+        ) : activeSubPage === 'lightbox' ? (
+          <Lightbox />
         ) : activeSubPage === 'buku-panduan' ? (
           <BukuPanduan />
+        ) : activeSubPage === 'quest' ? (
+          <Quest />
         ) : activeSubPage === 'tooltip' ? (
           <Tooltip />
         ) : activeSubPage === 'popover' ? (

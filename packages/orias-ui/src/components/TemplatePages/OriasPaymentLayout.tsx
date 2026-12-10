@@ -12,6 +12,7 @@ import {
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
 import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
+import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasTabs } from '../Tabs/OriasTabs';
 import {
   DEFAULT_ORIAS_PAYMENT_METHODS,
@@ -50,7 +51,7 @@ export interface OriasPaymentLayoutProps {
   summary?: OriasTopUpCheckoutSummary;
   /** Available payment methods for in-page switching */
   paymentMethods?: readonly OriasTopUpPaymentMethod[];
-  /** Currency display label (default `'Kristal'`) */
+  /** Currency display label (default `'Bloop'`) */
   currencyName?: string;
   /** Recipient display name */
   accountName?: string;
@@ -322,7 +323,7 @@ export function OriasPaymentLayout({
   paymentMethod: propMethod,
   summary: propSummary,
   paymentMethods = DEFAULT_ORIAS_PAYMENT_METHODS,
-  currencyName = 'Kristal',
+  currencyName = 'Bloop',
   accountName = 'Bayu Harlan',
   accountHandle = '@bayuharlan',
   accountAvatarSrc,
@@ -560,7 +561,7 @@ export function OriasPaymentLayout({
   const stageHeadline: Record<OriasPaymentStatus, string> = {
     waiting: 'Selesaikan Pembayaran',
     received: 'Pembayaran Diterima',
-    processing: 'Memproses Saldo Kristal',
+    processing: `Memproses Saldo ${currencyName}`,
     success: 'Pembayaran Berhasil',
   };
 
@@ -1087,8 +1088,11 @@ export function OriasPaymentLayout({
 
                   <div className="rounded-[16px] bg-white/[0.08] border border-white/15 px-4 py-2.5 text-left sm:text-right">
                     <p className="font-mono text-[10.5px] text-white/65">Saldo Akun</p>
-                    <p className="font-display text-xl font-extrabold text-[#FFD426] tabular-nums">
-                      ✦ {balance.toLocaleString('id-ID')} {currencyName}
+                    <p className="inline-flex items-center gap-1.5 font-display text-xl font-extrabold text-[#FFD426] tabular-nums">
+                      <OriasBloopIcon size={20} />
+                      <span>
+                        {balance.toLocaleString('id-ID')} {currencyName}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -1188,23 +1192,34 @@ export function OriasPaymentLayout({
             <dl className="space-y-2.5">
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-[#64748B]">Paket {currencyName}</dt>
-                <dd className="font-mono font-bold text-[#1A1429] tabular-nums">
-                  ✦ {summary.baseAmount.toLocaleString('id-ID')} {currencyName}
+                <dd className="inline-flex items-center gap-1 font-mono font-bold text-[#1A1429] tabular-nums">
+                  <OriasBloopIcon size={14} />
+                  <span>
+                    {summary.baseAmount.toLocaleString('id-ID')} {currencyName}
+                  </span>
                 </dd>
               </div>
               {summary.packageBonus > 0 && (
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-[#64748B]">Bonus Paket</dt>
-                  <dd className="font-mono font-bold text-[#059669] tabular-nums">
-                    +✦ {summary.packageBonus.toLocaleString('id-ID')} {currencyName}
+                  <dd className="inline-flex items-center gap-1 font-mono font-bold text-[#059669] tabular-nums">
+                    <span>+</span>
+                    <OriasBloopIcon size={14} />
+                    <span>
+                      {summary.packageBonus.toLocaleString('id-ID')} {currencyName}
+                    </span>
                   </dd>
                 </div>
               )}
               {summary.promoBonus > 0 && (
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-[#64748B]">Bonus Promo</dt>
-                  <dd className="font-mono font-bold text-[#D97706] tabular-nums">
-                    +✦ {summary.promoBonus.toLocaleString('id-ID')} {currencyName}
+                  <dd className="inline-flex items-center gap-1 font-mono font-bold text-[#D97706] tabular-nums">
+                    <span>+</span>
+                    <OriasBloopIcon size={14} />
+                    <span>
+                      {summary.promoBonus.toLocaleString('id-ID')} {currencyName}
+                    </span>
                   </dd>
                 </div>
               )}
@@ -1263,7 +1278,7 @@ export function OriasPaymentLayout({
                 <span>
                   {currentStatus === 'received'
                     ? 'Memverifikasi Pembayaran...'
-                    : 'Memproses Saldo Kristal...'}
+                    : `Memproses Saldo ${currencyName}...`}
                 </span>
               </OriasButton>
             )}

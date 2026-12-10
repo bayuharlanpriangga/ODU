@@ -10,8 +10,8 @@ import {
   type OriasClickEffectIntensity,
   type OriasCursorTrailSelection,
   type OriasCursorTrailStyle,
-} from '../../../lib/utils/Effect/clickEffect';
-import { ArcaneRunesTrailEffect } from './ArcaneRunesTrail';
+} from '../../../../lib/utils/Effect/clickEffect';
+import { ArcaneRunesTrailEffect } from './ArcaneRunes';
 import { BubbleBeadsTrail } from './BubbleBeads';
 import { CometRibbonTrail } from './CometRibbon';
 import { ConstellationThreadTrail } from './ConstellationThread';

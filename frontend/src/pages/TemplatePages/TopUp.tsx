@@ -9,14 +9,14 @@ const TOPUP_CODE_TABS = [
   {
     id: 'topup',
     label: 'OriasTopUpLayout',
-    title: 'OriasTopUpLayout.tsx — Top Up Kristal, Metode Pembayaran & Promo',
+    title: 'OriasTopUpLayout.tsx — Top Up Bloop, Metode Pembayaran & Promo',
     code: `import { OriasTopUpLayout } from '@bayuharlanpriangga/orias-ui';
 
 export function TopUpPage({ user, onCreditBalance, goShop }) {
   return (
     <OriasTopUpLayout
-      balance={user.crystals}
-      currencyName="Kristal"
+      balance={user.bloop_balance}
+      currencyName="Bloop"
       accountName={user.name}
       accountHandle={user.handle}
       accountAvatarSrc={user.avatarUrl}
@@ -50,7 +50,7 @@ export function TopUp({
     >
       <OriasTopUpLayout
         balance={balance}
-        currencyName="Kristal"
+        currencyName="Bloop"
         accountName="Bayu Harlan"
         accountHandle="@bayuharlan"
         accountAvatarSrc={ORIAS_SAMPLE_PORTRAIT}

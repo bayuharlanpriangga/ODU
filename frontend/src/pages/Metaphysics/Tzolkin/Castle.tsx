@@ -114,7 +114,6 @@ export function Castle() {
           onClose={() => setSelectedCastle(null)}
           size="lg"
           testId="tzolkin-castle-detail-modal"
-          eyebrow={`Istana 0${selectedCastle.number} · ${selectedCastle.kinRange}`}
           title={selectedCastle.name}
           subtitle={`${selectedCastle.nameId} · ${selectedCastle.court}`}
           footer={

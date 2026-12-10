@@ -5,6 +5,7 @@ import {
   OriasButton,
   OriasCard,
   OriasPlaygroundCard,
+  OriasStatCard,
   OriasTabPanel,
   OriasTabs,
   useIconBursts,
@@ -89,6 +90,22 @@ const KPI_CARD_CODE_TABS = [
     />
   </div>
 </OriasCard>`,
+  },
+  {
+    id: 'stat-card',
+    label: 'OriasStatCard',
+    title: 'OriasStatCard.tsx — Kartu Metrik Siap Pakai + Sparkline & Tren',
+    code: `import { OriasStatCard } from '@bayuharlanpriangga/orias-ui';
+
+<OriasStatCard
+  label="Pendapatan Berulang"
+  value="Rp 194,6 jt"
+  tone="prism"
+  iconId="spark-prism"
+  trend={{ value: '+26,8%', direction: 'up', label: 'vs bulan lalu' }}
+  sparkline={[112, 128, 121, 146, 162, 178, 194]}
+  progress={82}
+/>`,
   },
   {
     id: 'ruang-uji',
@@ -276,6 +293,50 @@ export function Kpi() {
               </OriasCard>
             );
           })}
+        </div>
+      </OriasPlaygroundCard>
+
+      {/* 02. Ready-to-Use OriasStatCard Grid */}
+      <OriasPlaygroundCard
+        title="02. Stat Card"
+        padding="lg"
+        testId="cards-stat-card-playground"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <OriasStatCard
+            label="Pendapatan"
+            value={kpi.mrr}
+            tone="prism"
+            iconId="spark-prism"
+            trend={{ value: kpi.growth, direction: 'up', label: 'vs periode lalu' }}
+            sparkline={[42, 48, 45, 58, 66, 74, 86]}
+            progress={82}
+          />
+          <OriasStatCard
+            label="Pengguna Aktif"
+            value={kpi.activeUsers}
+            tone="ice"
+            iconId="globe"
+            trend={{ value: '+14,2%', direction: 'up', label: 'retensi harian' }}
+            sparkline={[18, 22, 24, 21, 29, 34, 39]}
+          />
+          <OriasStatCard
+            label="Tingkat Konversi"
+            value="4,86%"
+            tone="citrine"
+            iconId="wand"
+            trend={{ value: '+0,6%', direction: 'up', label: 'checkout lancar' }}
+            sparkline={[3.8, 4.1, 4.0, 4.3, 4.6, 4.7, 4.86]}
+            progress={68}
+          />
+          <OriasStatCard
+            label="Rasio Pembatalan"
+            value="1,24%"
+            tone="rose"
+            iconId="shield"
+            trend={{ value: '-0,4%', direction: 'down', label: 'lebih rendah' }}
+            sparkline={[2.1, 1.9, 1.8, 1.6, 1.5, 1.35, 1.24]}
+          />
         </div>
       </OriasPlaygroundCard>
 

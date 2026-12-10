@@ -17,6 +17,8 @@ export interface OriasTabOption<T extends string> {
   label: string;
 }
 
+export type OriasTabsTrackStyle = 'enchanted' | 'none';
+
 interface IndicatorBox {
   left: number;
   top: number;
@@ -31,6 +33,8 @@ interface OriasTabsProps<T extends string> {
   ariaLabel?: string;
   speedMultiplier?: 1 | 2;
   size?: 'xs' | 'sm' | 'md';
+  /** Gaya jalur pembungkus tab: `'enchanted'` (jalur prisma sihir, default) atau `'none'` (melayang tanpa jalur) */
+  track?: OriasTabsTrackStyle;
   fullWidth?: boolean;
   wrap?: boolean;
   uppercase?: boolean;
@@ -46,6 +50,7 @@ export function OriasTabs<T extends string>({
   ariaLabel = 'Navigasi tab',
   speedMultiplier = 1,
   size = 'sm',
+  track = 'enchanted',
   fullWidth = false,
   wrap = false,
   uppercase = false,
@@ -222,6 +227,10 @@ export function OriasTabs<T extends string>({
   const showChromaticTrails = phase !== 'idle' && trailBox !== null;
 
   const isScrollableRow = !fullWidth && !wrap;
+  const isTrackless = track === 'none';
+  const trackSurfaceClass = isTrackless
+    ? 'orias-tabs-track-none'
+    : 'orias-tabs-track-enchanted';
 
   const trackContent = (
     <div
@@ -229,10 +238,11 @@ export function OriasTabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       data-slingshot-phase={phase}
+      data-track={track}
       className={
         isScrollableRow
-          ? 'relative p-1.5 gap-1 inline-flex items-center shrink-0'
-          : `relative p-1.5 rounded-[14px] bg-[#EAEFF7]/90 border border-[#D4DBE6] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)] gap-1 max-w-full ${
+          ? `relative ${isTrackless ? 'p-1' : 'p-1.5'} gap-1 inline-flex items-center shrink-0`
+          : `relative ${isTrackless ? 'p-1' : 'p-1.5'} ${trackSurfaceClass} gap-1 max-w-full ${
               fullWidth ? 'grid w-full' : 'inline-flex flex-wrap items-center'
             } ${className}`
       }
@@ -242,6 +252,23 @@ export function OriasTabs<T extends string>({
           : undefined
       }
     >
+      {/* Subtle Archmage Starlight Corner Filigree inside Enchanted Track */}
+      {!isTrackless && (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1 left-1.5 z-0 text-[7px] leading-none text-[#7B57E8]/55 select-none"
+          >
+            ✦
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1 right-1.5 z-0 text-[7px] leading-none text-[#E5A800]/65 select-none"
+          >
+            ✦
+          </span>
+        </>
+      )}
       {/* 3-Channel Chromatic Prism Trails (Ungu Royal · Biru Ice · Kuning Cerah) */}
       {showChromaticTrails && trailBox && (
         <>
@@ -366,12 +393,10 @@ export function OriasTabs<T extends string>({
             tabIndex={isActive ? 0 : -1}
             onClick={() => handleSelect(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`relative z-10 ${paddingClass} rounded-[10px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer border border-transparent ${
+            className={`orias-tab-item relative z-10 ${paddingClass} rounded-[10px] font-semibold whitespace-nowrap cursor-pointer border border-transparent ${
               fullWidth ? 'w-full text-center' : 'shrink-0'
             } ${mono ? 'font-mono' : ''} ${uppercase ? 'uppercase' : ''} ${
-              isActive
-                ? 'text-[#1A1429]'
-                : 'text-[#545A6E] hover:text-[#1A1429] hover:bg-white/45'
+              isActive ? 'text-[#1A1429]' : 'text-[#545A6E]'
             }`}
           >
             {tab.label}
@@ -384,10 +409,15 @@ export function OriasTabs<T extends string>({
   if (isScrollableRow) {
     return (
       <div
-        ref={scrollContainerRef}
-        className={`inline-flex max-w-full overflow-x-auto orias-no-scrollbar rounded-[14px] bg-[#EAEFF7]/90 border border-[#D4DBE6] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)] ${className}`}
+        data-track={track}
+        className={`inline-flex max-w-full ${trackSurfaceClass} ${className}`}
       >
-        {trackContent}
+        <div
+          ref={scrollContainerRef}
+          className="inline-flex max-w-full overflow-x-auto orias-no-scrollbar"
+        >
+          {trackContent}
+        </div>
       </div>
     );
   }

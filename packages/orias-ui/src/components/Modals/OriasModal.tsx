@@ -8,7 +8,6 @@ export type OriasModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export interface OriasModalProps {
   open: boolean;
   onClose: () => void;
-  eyebrow?: string;
   title: string;
   subtitle?: string;
   /** Modal size preset (default follows OriasProvider, which defaults to `'sm'`) */
@@ -116,7 +115,6 @@ function ModalCornerStar({ size = 14 }: { size?: number }) {
 export function OriasModal({
   open,
   onClose,
-  eyebrow,
   title,
   subtitle,
   size,
@@ -170,14 +168,9 @@ export function OriasModal({
         {/* Crystal Header */}
         <div className={`${cfg.headerPad} border-b border-[#E5EAF4] flex items-start justify-between shrink-0`}>
           <div className="min-w-0">
-            {eyebrow && (
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#5227CC]">
-                {eyebrow}
-              </p>
-            )}
             <h2
               id={titleId}
-              className={`mt-0.5 font-display ${cfg.titleText} font-bold text-[#1A1429] tracking-[-0.02em] leading-snug`}
+              className={`font-display ${cfg.titleText} font-bold text-[#1A1429] tracking-[-0.02em] leading-snug`}
             >
               {title}
             </h2>

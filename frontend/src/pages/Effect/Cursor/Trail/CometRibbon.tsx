@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasButton,
   OriasCursorTrail,
@@ -10,28 +10,28 @@ import {
 
 const CODE_TABS = [
   {
-    id: 'prism-triangles',
-    label: 'Prism Triangles',
-    title: 'OriasCursorTrail — Style Prism Triangles (Serpihan Prisma Melayang)',
+    id: 'comet-ribbon',
+    label: 'Comet Ribbon',
+    title: 'OriasCursorTrail — Style Comet Ribbon (Pita Ekor Komet 4 Warna)',
     code: `import { OriasCursorTrail } from '@bayuharlanpriangga/orias-ui';
 
-export function AppWithPrismTrianglesCursor() {
-  return <OriasCursorTrail variant="prism-triangles" intensity="medium" />;
+export function AppWithCometCursor() {
+  return <OriasCursorTrail variant="comet-ribbon" intensity="medium" />;
 }`,
   },
 ] as const;
 
-export function PrismTriangles() {
+export function CometRibbon() {
   const [intensity, setIntensity] = useState<OriasClickEffectIntensity>('medium');
   const [darkStage, setDarkStage] = useState(false);
   const exp = useOriasExperience();
-  const isGlobalActive = exp?.state.cursorTrail === 'prism-triangles';
+  const isGlobalActive = exp?.state.cursorTrail === 'comet-ribbon';
 
   return (
-    <div className="space-y-10" data-testid="efek-cursor-prism-triangles">
+    <div className="space-y-10" data-testid="efek-cursor-comet-ribbon">
       <OriasPlaygroundCard
-        title="01. Prism Triangles"
-        testId="efek-cursor-prism-triangles-playground"
+        title="01. Comet Ribbon"
+        testId="efek-cursor-comet-ribbon-playground"
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -66,7 +66,7 @@ export function PrismTriangles() {
                 iconId="wand"
                 onClick={() => {
                   exp.setCursorIntensity(intensity);
-                  exp.setCursorTrail(isGlobalActive ? 'none' : 'prism-triangles');
+                  exp.setCursorTrail(isGlobalActive ? 'none' : 'comet-ribbon');
                 }}
               >
                 <span>{isGlobalActive ? 'Aktif di Web ✦ (Matikan)' : 'Pasang di Seluruh Web'}</span>
@@ -76,21 +76,21 @@ export function PrismTriangles() {
 
           <OriasCursorTrail
             scope="container"
-            variant="prism-triangles"
+            variant="comet-ribbon"
             intensity={intensity}
             className={`h-[280px] rounded-[22px] border-2 border-dashed flex flex-col items-center justify-center text-center px-6 select-none transition-colors ${
               darkStage
-                ? 'border-[#93D2FF]/65 bg-gradient-to-br from-[#191538] via-[#131832] to-[#0D2446] text-white'
-                : 'border-[#B5C6F0] bg-gradient-to-br from-[#F7F4FF] via-[#FFFFFF] to-[#EFF7FF] text-[#1A1429]'
+                ? 'border-[#7C5AF0]/65 bg-gradient-to-br from-[#1C1438] via-[#151128] to-[#0F2140] text-white'
+                : 'border-[#B8CEF2] bg-gradient-to-br from-[#FFFFFF] via-[#F9F7FF] to-[#EEF7FF] text-[#1A1429]'
             }`}
-            testId="demo-cursor-prism-triangles"
+            testId="demo-cursor-comet-ribbon"
           >
-            <span className="text-4xl text-[#7C5AF0]">△</span>
+            <span className="text-4xl text-[#5227CC]">☄</span>
             <p className="font-display text-lg font-extrabold mt-2">
-              Goreskan Kursor untuk Jejak Prisma Kristal!
+              Gerakkan Kursor Melingkar di Area Ini!
             </p>
             <p className={`text-xs mt-1 ${darkStage ? 'text-[#C6D3F5]' : 'text-[#545A6E]'}`}>
-              Segitiga kristal geometris berputar ceria di sepanjang lintasan mouse
+              Pita komet 4 warna akan melukis lintasan gerak kursor secara mulus
             </p>
           </OriasCursorTrail>
         </div>
@@ -98,7 +98,7 @@ export function PrismTriangles() {
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Prism Triangles
+          Spesifikasi Kode Comet Ribbon
         </h2>
         <CodeBlock tabs={CODE_TABS} />
       </section>

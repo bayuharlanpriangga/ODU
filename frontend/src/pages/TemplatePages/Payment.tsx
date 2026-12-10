@@ -23,7 +23,7 @@ export function CheckoutPaymentPage({ order, user, onPaid, onBack, onShop }) {
       accountName={user.name}
       accountHandle={user.handle}
       accountAvatarSrc={user.avatarUrl}
-      balance={user.crystals}
+      balance={user.bloop_balance}
       onStatusChange={(status) => console.log('Realtime stage:', status)}
       onPaymentSuccess={(payload) => onPaid(payload)}
       onBackToTopUp={onBack}
@@ -87,7 +87,7 @@ export function Pembayaran({
         paymentMethod={order?.paymentMethod}
         summary={order?.summary}
         balance={balance}
-        currencyName="Kristal"
+        currencyName="Bloop"
         accountName="Bayu Harlan"
         accountHandle="@bayuharlan"
         accountAvatarSrc={ORIAS_SAMPLE_PORTRAIT}

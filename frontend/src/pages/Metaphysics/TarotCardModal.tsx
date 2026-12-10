@@ -49,7 +49,6 @@ export function TarotCardModal({
       onClose={onClose}
       size="lg"
       testId="tarot-card-detail-modal"
-      eyebrow={`${meta.label} · Elemen ${card.element}`}
       title={`${card.roman} · ${card.name}`}
       subtitle={card.nameId}
       footer={

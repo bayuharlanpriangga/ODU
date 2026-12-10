@@ -34,6 +34,16 @@ export type OriasCursorTrailStyle =
 
 export type OriasCursorTrailSelection = OriasCursorTrailStyle | 'none';
 
+export type OriasCursorSkinStyle =
+  | 'archmage-wand'
+  | 'prism-arrow'
+  | 'starlight-quill'
+  | 'astral-key'
+  | 'crescent-broom'
+  | 'witch-paw';
+
+export type OriasCursorSkinSelection = OriasCursorSkinStyle | 'none';
+
 export type OriasTypingEffectStyle =
   | 'sparkle-caret'
   | 'floating-echo'
@@ -53,6 +63,7 @@ export interface OriasEffectMeta<T extends string> {
 
 export type OriasClickEffectMeta = OriasEffectMeta<OriasClickEffectStyle>;
 export type OriasCursorTrailMeta = OriasEffectMeta<OriasCursorTrailStyle>;
+export type OriasCursorSkinMeta = OriasEffectMeta<OriasCursorSkinStyle>;
 export type OriasTypingEffectMeta = OriasEffectMeta<OriasTypingEffectStyle>;
 
 export const ORIAS_CLICK_EFFECT_CATALOG: readonly OriasClickEffectMeta[] = [
@@ -160,12 +171,69 @@ export const ORIAS_CURSOR_TRAIL_CATALOG: readonly OriasCursorTrailMeta[] = [
   },
   {
     id: 'arcane-runes-trail',
-    name: 'Arcane Runes Trail',
+    name: 'Arcane Runes',
     tagline: 'Jejak Simbol Rune Melayang',
     description:
       'Simbol mistis bintang dan bulan (✦ ☾ ✧ ◈) muncul di belakang kursor lalu melayang naik perlahan.',
     glyph: '☾',
     swatches: ['#5227CC', '#FFD426', '#93D2FF'],
+  },
+] as const;
+
+export const ORIAS_CURSOR_SKIN_CATALOG: readonly OriasCursorSkinMeta[] = [
+  {
+    id: 'archmage-wand',
+    name: 'Archmage Wand',
+    tagline: 'Tongkat Sihir Bintang Citrine',
+    description:
+      'Tongkat penyihir ungu royal yang menyala saat hover tombol, memercikkan kilat bintang saat klik, dan menarik pita cahaya saat diseret.',
+    glyph: '✦',
+    swatches: ['#FFD426', '#5227CC', '#93D2FF'],
+  },
+  {
+    id: 'prism-arrow',
+    name: 'Prism Arrow',
+    tagline: 'Panah Kristal & Tangan Penyihir',
+    description:
+      'Panah kristal tajam yang berubah menjadi jari sarung tangan penyihir saat hover elemen klik dan menggenggam saat menyeret.',
+    glyph: '➤',
+    swatches: ['#5227CC', '#49A6F2', '#FFD426'],
+  },
+  {
+    id: 'starlight-quill',
+    name: 'Starlight Quill',
+    tagline: 'Pena Bulu Tinta Bintang',
+    description:
+      'Pena bulu langit berujung emas yang meneteskan tinta cahaya saat hover, mencipratkan kaligrafi saat klik, dan menggores saat diseret.',
+    glyph: '✒',
+    swatches: ['#93D2FF', '#7C5AF0', '#FFD426'],
+  },
+  {
+    id: 'astral-key',
+    name: 'Astral Key',
+    tagline: 'Kunci Kristal Pembuka Segel',
+    description:
+      'Kunci emas penyihir yang memunculkan cincin lubang kunci saat hover tombol dan berputar membuka segel berkilau saat diklik.',
+    glyph: '⚷',
+    swatches: ['#FFD426', '#49A6F2', '#5227CC'],
+  },
+  {
+    id: 'crescent-broom',
+    name: 'Crescent Broom',
+    tagline: 'Sapu Terbang & Bulan Sabit',
+    description:
+      'Sapu sihir mungil yang bersiap lepas landas saat hover, meletupkan awan bintang saat klik, dan melesat miring saat diseret.',
+    glyph: '☾',
+    swatches: ['#FFD426', '#7C5AF0', '#49A6F2'],
+  },
+  {
+    id: 'witch-paw',
+    name: 'Witch Paw',
+    tagline: 'Cakar Kucing Familiar Penyihir',
+    description:
+      'Telapak kucing familiar menggemaskan yang menjulurkan jari bintang saat hover, memantul boop saat klik, dan mencengkeram saat diseret.',
+    glyph: '🐾',
+    swatches: ['#7C5AF0', '#FFD426', '#93D2FF'],
   },
 ] as const;
 
@@ -199,7 +267,7 @@ export const ORIAS_TYPING_EFFECT_CATALOG: readonly OriasTypingEffectMeta[] = [
   },
   {
     id: 'comet-typing',
-    name: 'Comet Typing',
+    name: 'Comet',
     tagline: 'Komet Mikro Tiap Karakter',
     description:
       'Percikan komet berekor cepat melesat ke atas dari posisi huruf yang baru diketik — makin cepat mengetik, makin meriah!',
@@ -224,6 +292,7 @@ export interface OriasExperienceState {
   clickSound: OriasClickSoundStyle;
   soundVolume: number;
   cursorTrail: OriasCursorTrailSelection;
+  cursorSkin: OriasCursorSkinSelection;
   cursorIntensity: OriasClickEffectIntensity;
   typingEffect: OriasTypingEffectSelection;
   typingSound: OriasTypingSoundStyle;
@@ -243,6 +312,7 @@ export const DEFAULT_ORIAS_EXPERIENCE_STATE: OriasExperienceState = {
   clickSound: 'none',
   soundVolume: 0.45,
   cursorTrail: 'none',
+  cursorSkin: 'none',
   cursorIntensity: 'medium',
   typingEffect: 'none',
   typingSound: 'none',

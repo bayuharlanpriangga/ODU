@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasButton,
   OriasCursorTrail,
@@ -10,28 +10,28 @@ import {
 
 const CODE_TABS = [
   {
-    id: 'comet-ribbon',
-    label: 'Comet Ribbon',
-    title: 'OriasCursorTrail — Style Comet Ribbon (Pita Ekor Komet 4 Warna)',
+    id: 'bubble-beads',
+    label: 'Bubble Beads',
+    title: 'OriasCursorTrail — Style Bubble Beads (Gelembung Kristal Tertinggal)',
     code: `import { OriasCursorTrail } from '@bayuharlanpriangga/orias-ui';
 
-export function AppWithCometCursor() {
-  return <OriasCursorTrail variant="comet-ribbon" intensity="medium" />;
+export function AppWithBubbleCursor() {
+  return <OriasCursorTrail variant="bubble-beads" intensity="medium" />;
 }`,
   },
 ] as const;
 
-export function CometRibbon() {
+export function BubbleBeads() {
   const [intensity, setIntensity] = useState<OriasClickEffectIntensity>('medium');
   const [darkStage, setDarkStage] = useState(false);
   const exp = useOriasExperience();
-  const isGlobalActive = exp?.state.cursorTrail === 'comet-ribbon';
+  const isGlobalActive = exp?.state.cursorTrail === 'bubble-beads';
 
   return (
-    <div className="space-y-10" data-testid="efek-cursor-comet-ribbon">
+    <div className="space-y-10" data-testid="efek-cursor-bubble-beads">
       <OriasPlaygroundCard
-        title="01. Comet Ribbon"
-        testId="efek-cursor-comet-ribbon-playground"
+        title="01. Bubble Beads"
+        testId="efek-cursor-bubble-beads-playground"
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -66,7 +66,7 @@ export function CometRibbon() {
                 iconId="wand"
                 onClick={() => {
                   exp.setCursorIntensity(intensity);
-                  exp.setCursorTrail(isGlobalActive ? 'none' : 'comet-ribbon');
+                  exp.setCursorTrail(isGlobalActive ? 'none' : 'bubble-beads');
                 }}
               >
                 <span>{isGlobalActive ? 'Aktif di Web ✦ (Matikan)' : 'Pasang di Seluruh Web'}</span>
@@ -76,21 +76,21 @@ export function CometRibbon() {
 
           <OriasCursorTrail
             scope="container"
-            variant="comet-ribbon"
+            variant="bubble-beads"
             intensity={intensity}
             className={`h-[280px] rounded-[22px] border-2 border-dashed flex flex-col items-center justify-center text-center px-6 select-none transition-colors ${
               darkStage
-                ? 'border-[#7C5AF0]/65 bg-gradient-to-br from-[#1C1438] via-[#151128] to-[#0F2140] text-white'
-                : 'border-[#B8CEF2] bg-gradient-to-br from-[#FFFFFF] via-[#F9F7FF] to-[#EEF7FF] text-[#1A1429]'
+                ? 'border-[#49A6F2]/65 bg-gradient-to-br from-[#122244] via-[#151332] to-[#1D1540] text-white'
+                : 'border-[#93D2FF] bg-gradient-to-br from-[#F2FAFF] via-[#FFFFFF] to-[#F5F2FF] text-[#1A1429]'
             }`}
-            testId="demo-cursor-comet-ribbon"
+            testId="demo-cursor-bubble-beads"
           >
-            <span className="text-4xl text-[#5227CC]">☄</span>
+            <span className="text-4xl text-[#49A6F2]">○</span>
             <p className="font-display text-lg font-extrabold mt-2">
-              Gerakkan Kursor Melingkar di Area Ini!
+              Geser Kursor untuk Meniup Gelembung Kristal!
             </p>
             <p className={`text-xs mt-1 ${darkStage ? 'text-[#C6D3F5]' : 'text-[#545A6E]'}`}>
-              Pita komet 4 warna akan melukis lintasan gerak kursor secara mulus
+              Gelembung ringan tertinggal di belakang gerak mouse & hilang saat berhenti
             </p>
           </OriasCursorTrail>
         </div>
@@ -98,7 +98,7 @@ export function CometRibbon() {
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Comet Ribbon
+          Spesifikasi Kode Bubble Beads
         </h2>
         <CodeBlock tabs={CODE_TABS} />
       </section>

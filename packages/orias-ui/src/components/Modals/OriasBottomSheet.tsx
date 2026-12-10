@@ -14,7 +14,6 @@ export type OriasBottomSheetHeight = 'auto' | 'half' | 'tall' | 'full';
 export interface OriasBottomSheetProps {
   open: boolean;
   onClose: () => void;
-  eyebrow?: string;
   title?: string;
   subtitle?: string;
   /** Sheet snap height preset: `'auto'` (default), `'half'` (55vh), `'tall'` (80vh), `'full'` (92vh) */
@@ -45,7 +44,6 @@ const SHEET_HEIGHT_CLASS: Record<OriasBottomSheetHeight, string> = {
 export function OriasBottomSheet({
   open,
   onClose,
-  eyebrow,
   title,
   subtitle,
   height = 'auto',
@@ -209,22 +207,15 @@ export function OriasBottomSheet({
                 </div>
               </div>
 
-              {(title || eyebrow) && (
+              {title && (
                 <div className="px-5 pt-1 pb-3 border-b border-[#E6ECF8] flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    {eyebrow && (
-                      <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#5227CC]">
-                        ✦ {eyebrow}
-                      </p>
-                    )}
-                    {title && (
-                      <h3
-                        id={titleId}
-                        className="font-display text-base sm:text-lg font-extrabold text-[#1A1429] leading-snug"
-                      >
-                        {title}
-                      </h3>
-                    )}
+                    <h3
+                      id={titleId}
+                      className="font-display text-base sm:text-lg font-extrabold text-[#1A1429] leading-snug"
+                    >
+                      {title}
+                    </h3>
                     {subtitle && (
                       <p className="text-xs text-[#545A6E] mt-0.5 leading-snug">
                         {subtitle}

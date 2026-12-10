@@ -132,7 +132,6 @@ export function Bazi() {
           onClose={() => setSelectedSymbol(null)}
           size="md"
           testId="bazi-detail-modal"
-          eyebrow={`${selectedSymbol.kind === 'stem' ? 'Heavenly Stem' : 'Earthly Branch'} · ${selectedMeta.label}`}
           title={`${selectedSymbol.hanzi} · ${selectedSymbol.pinyin}`}
           subtitle={selectedSymbol.label}
           footer={

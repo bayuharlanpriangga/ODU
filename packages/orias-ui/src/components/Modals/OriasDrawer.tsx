@@ -15,8 +15,6 @@ export interface OriasDrawerProps {
   placement?: OriasDrawerPlacement;
   /** Width (for left/right) or max height (for top/bottom) preset (default follows OriasProvider, `'sm'`) */
   size?: OriasGlobalSize;
-  /** Optional eyebrow label above the title */
-  eyebrow?: string;
   /** Drawer heading title */
   title: string;
   /** Optional short subtitle under the title */
@@ -95,7 +93,6 @@ export function OriasDrawer({
   onClose,
   placement = 'right',
   size,
-  eyebrow,
   title,
   subtitle,
   footer,
@@ -204,11 +201,6 @@ export function OriasDrawer({
         {/* Header */}
         <div className={`${padCfg.header} border-b border-[#E7EDF7] flex items-start justify-between shrink-0`}>
           <div className="min-w-0">
-            {eyebrow && (
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5227CC] mb-1">
-                ✦ {eyebrow}
-              </p>
-            )}
             <h2
               id={titleId}
               className={`font-display ${padCfg.title} font-extrabold text-[#1A1429] leading-snug`}

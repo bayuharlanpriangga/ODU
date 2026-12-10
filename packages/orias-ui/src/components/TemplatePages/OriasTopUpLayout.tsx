@@ -1,7 +1,8 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
 import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
+import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasInput } from '../Forms/OriasInput';
 import { OriasModal } from '../Modals/OriasModal';
 import { OriasTabs } from '../Tabs/OriasTabs';
@@ -27,7 +28,7 @@ export interface OriasTopUpCompletePayload {
 export interface OriasTopUpLayoutProps {
   /** Current currency balance */
   balance?: number;
-  /** Currency display name (default `'Kristal'`) */
+  /** Currency display name (default `'Bloop'`) */
   currencyName?: string;
   /** Target account display name */
   accountName?: string;
@@ -47,124 +48,6 @@ export interface OriasTopUpLayoutProps {
   onOpenShop?: () => void;
   className?: string;
   testId?: string;
-}
-
-const INK = '#1E1148';
-
-/** Progressive Orias magical charm crystal illustrations across 6 top-up tiers */
-function CrystalTierCharm({ tier, size = 48 }: { tier: number; size?: number }) {
-  const uid = useId().replace(/:/g, '');
-  const clamped = Math.max(0, Math.min(5, tier));
-
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0">
-      <defs>
-        <radialGradient id={`${uid}-aura`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={clamped >= 4 ? '#FDE047' : '#A78BFA'} stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#6F44EB" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${uid}-gem`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#93D2FF" />
-          <stop offset="48%" stopColor="#7C5CFF" />
-          <stop offset="100%" stopColor="#4C1D95" />
-        </linearGradient>
-        <linearGradient id={`${uid}-gold`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FEF08A" />
-          <stop offset="55%" stopColor="#FACC15" />
-          <stop offset="100%" stopColor="#D97706" />
-        </linearGradient>
-        <linearGradient id={`${uid}-ice`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#BAE6FD" />
-          <stop offset="60%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#0284C7" />
-        </linearGradient>
-      </defs>
-
-      <circle cx="32" cy="34" r="25" fill={`url(#${uid}-aura)`} />
-      <ellipse cx="32" cy="55" rx="16" ry="3.2" fill={INK} opacity="0.14" />
-
-      {clamped === 0 && (
-        <g>
-          <path d="M32 10L44 26L32 53L20 26L32 10Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
-          <path d="M20 26H44M32 10L26.5 26L32 53L37.5 26L32 10Z" stroke={INK} strokeWidth="1.4" opacity="0.4" />
-          <path d="M26 21L32 14" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.9" />
-        </g>
-      )}
-
-      {clamped === 1 && (
-        <g>
-          <g transform="rotate(-14 23 36)">
-            <path d="M23 18L31 30L23 50L15 30L23 18Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-          </g>
-          <g transform="rotate(8 38 33)">
-            <path d="M38 11L48 26L38 52L28 26L38 11Z" fill={`url(#${uid}-gem)`} stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
-            <path d="M33 22L38 15" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" opacity="0.9" />
-          </g>
-        </g>
-      )}
-
-      {clamped === 2 && (
-        <g>
-          <g transform="rotate(-22 18 39)">
-            <path d="M18 22L25 33L18 50L11 33L18 22Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
-          </g>
-          <g transform="rotate(22 46 39)">
-            <path d="M46 22L53 33L46 50L39 33L46 22Z" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
-          </g>
-          <path d="M32 10L44 26L32 52L20 26L32 10Z" fill={`url(#${uid}-gem)`} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-          <path d="M25.5 22L32 14" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.92" />
-        </g>
-      )}
-
-      {clamped === 3 && (
-        <g>
-          <g transform="rotate(-24 16 38)">
-            <path d="M16 20L24 32L16 50L8 32L16 20Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
-          </g>
-          <g transform="rotate(24 48 38)">
-            <path d="M48 20L56 32L48 50L40 32L48 20Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
-          </g>
-          <path d="M32 11L45 27L32 53L19 27L32 11Z" fill={`url(#${uid}-gem)`} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-          <path d="M32 18L38 27L32 42L26 27L32 18Z" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M24 22L30 15" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity="0.92" />
-        </g>
-      )}
-
-      {clamped === 4 && (
-        <g>
-          {/* Bursting gems above pouch */}
-          <path d="M23 14L29 24L23 34L17 24L23 14Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
-          <path d="M41 13L47 23L41 33L35 23L41 13Z" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="2.1" strokeLinejoin="round" />
-          <path d="M32 9L40 22L32 35L24 22L32 9Z" fill={`url(#${uid}-gem)`} stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
-          {/* Plush crystal satchel */}
-          <path d="M18 28H46L51 44C51 50 44 53 32 53C20 53 13 50 13 44L18 28Z" fill={`url(#${uid}-gem)`} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-          <rect x="17" y="25" width="30" height="6" rx="3" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="2" />
-          <circle cx="32" cy="40" r="4.5" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="1.8" />
-        </g>
-      )}
-
-      {clamped === 5 && (
-        <g>
-          {/* Overflowing royal crystal chest */}
-          <path d="M22 14L28 24L22 33L16 24L22 14Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M42 14L48 24L42 33L36 24L42 14Z" fill={`url(#${uid}-ice)`} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M32 8L40 21L32 33L24 21L32 8Z" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="2.3" strokeLinejoin="round" />
-          <rect x="12" y="27" width="40" height="25" rx="6" fill={`url(#${uid}-gem)`} stroke={INK} strokeWidth="2.4" />
-          <rect x="11" y="25" width="42" height="7" rx="3.5" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="2.2" />
-          <rect x="27.5" y="27" width="9" height="12" rx="3" fill={`url(#${uid}-gold)`} stroke={INK} strokeWidth="2" />
-          <circle cx="32" cy="34" r="2" fill={INK} />
-        </g>
-      )}
-
-      {/* Twinkling magical star accent */}
-      <path
-        d="M52 10L53.2 13.6L56.8 14.8L53.2 16L52 19.6L50.8 16L47.2 14.8L50.8 13.6L52 10Z"
-        fill="#FFD426"
-        stroke={INK}
-        strokeWidth="1"
-      />
-    </svg>
-  );
 }
 
 /** Tactile color-coded payment emblem badge */
@@ -206,7 +89,7 @@ type PaymentGroupFilter = 'all' | OriasPaymentGroup;
  */
 export function OriasTopUpLayout({
   balance = 1250,
-  currencyName = 'Kristal',
+  currencyName = 'Bloop',
   accountName = 'Bayu Harlan',
   accountHandle = '@bayuharlan',
   accountAvatarSrc,
@@ -306,13 +189,13 @@ export function OriasTopUpLayout({
 
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-2">
           <div className="flex items-center gap-3.5">
-            <CrystalTierCharm tier={3} size={46} />
+            <OriasBloopIcon tier={3} size={48} medallion />
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-2xl font-extrabold text-[#1A1429] tracking-tight">
                   Top Up {currencyName}
                 </h2>
-                <OriasBadge shape="cloud" tone="citrine" size="sm" sparkle>
+                <OriasBadge shape="cloud" tone="citrine" size="sm">
                   Instan
                 </OriasBadge>
               </div>
@@ -330,8 +213,11 @@ export function OriasTopUpLayout({
                 {accountHandle}
               </span>
               <span data-testid={`${testId}-balance`}>
-                <OriasBadge shape="crystal" tone="citrine" size="sm" sparkle>
-                  {balance.toLocaleString('id-ID')}
+                <OriasBadge shape="crystal" tone="citrine" size="sm">
+                  <span className="inline-flex items-center gap-1">
+                    <OriasBloopIcon size={15} />
+                    <span>{balance.toLocaleString('id-ID')}</span>
+                  </span>
                 </OriasBadge>
               </span>
             </div>
@@ -391,7 +277,11 @@ export function OriasTopUpLayout({
                     )}
 
                     <div className="flex items-center gap-2.5 pt-1">
-                      <CrystalTierCharm tier={idx} size={50} />
+                      <OriasBloopIcon
+                        tier={idx <= 1 ? 1 : idx <= 3 ? 2 : 3}
+                        size={46}
+                        medallion
+                      />
                       <div className="min-w-0">
                         <p className="font-display text-xl font-extrabold text-[#1A1429] tabular-nums leading-none">
                           {pkg.amount.toLocaleString('id-ID')}
@@ -508,10 +398,17 @@ export function OriasTopUpLayout({
 
           {/* Selected Tier Preview Chip */}
           <div className="relative z-10 rounded-[16px] bg-white border border-[#DCE5F5] p-3 flex items-center gap-3 shadow-[0_2.5px_0_rgba(212,219,230,0.65)]">
-            <CrystalTierCharm tier={selectedPkgIndex} size={44} />
+            <OriasBloopIcon
+              tier={selectedPkgIndex <= 1 ? 1 : selectedPkgIndex <= 3 ? 2 : 3}
+              size={44}
+              medallion
+            />
             <div className="min-w-0">
-              <p className="font-display text-base font-extrabold text-[#5227CC] tabular-nums leading-tight">
-                ✦ {summary.totalCurrency.toLocaleString('id-ID')} {currencyName}
+              <p className="inline-flex items-center gap-1.5 font-display text-base font-extrabold text-[#5227CC] tabular-nums leading-tight">
+                <OriasBloopIcon size={17} />
+                <span>
+                  {summary.totalCurrency.toLocaleString('id-ID')} {currencyName}
+                </span>
               </p>
               <p className="font-mono text-[10px] font-bold text-[#64748B] truncate mt-0.5">
                 {selectedMethod.name}
@@ -548,23 +445,28 @@ export function OriasTopUpLayout({
           <div className="relative z-10 rounded-[16px] bg-white border border-[#E4ECF8] p-4 space-y-2 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-[#64748B]">Paket</span>
-              <span className="font-mono font-bold text-[#1A1429] tabular-nums">
-                ✦ {summary.baseAmount.toLocaleString('id-ID')}
+              <span className="inline-flex items-center gap-1 font-mono font-bold text-[#1A1429] tabular-nums">
+                <OriasBloopIcon size={14} />
+                <span>{summary.baseAmount.toLocaleString('id-ID')}</span>
               </span>
             </div>
             {summary.packageBonus > 0 && (
               <div className="flex items-center justify-between">
                 <span className="text-[#64748B]">Bonus</span>
-                <span className="font-mono font-bold text-[#047857] tabular-nums">
-                  +✦ {summary.packageBonus.toLocaleString('id-ID')}
+                <span className="inline-flex items-center gap-1 font-mono font-bold text-[#047857] tabular-nums">
+                  <span>+</span>
+                  <OriasBloopIcon size={14} />
+                  <span>{summary.packageBonus.toLocaleString('id-ID')}</span>
                 </span>
               </div>
             )}
             {summary.promoBonus > 0 && (
               <div className="flex items-center justify-between">
                 <span className="text-[#64748B]">Promo</span>
-                <span className="font-mono font-bold text-[#D97706] tabular-nums">
-                  +✦ {summary.promoBonus.toLocaleString('id-ID')}
+                <span className="inline-flex items-center gap-1 font-mono font-bold text-[#D97706] tabular-nums">
+                  <span>+</span>
+                  <OriasBloopIcon size={14} />
+                  <span>{summary.promoBonus.toLocaleString('id-ID')}</span>
                 </span>
               </div>
             )}
@@ -616,7 +518,7 @@ export function OriasTopUpLayout({
         open={checkoutModalOpen}
         onClose={() => setCheckoutModalOpen(false)}
         title={selectedMethod.name}
-        subtitle={`${formatRupiah(summary.totalIdr)} · ✦ ${summary.totalCurrency.toLocaleString('id-ID')} ${currencyName}`}
+        subtitle={`${formatRupiah(summary.totalIdr)} · ${summary.totalCurrency.toLocaleString('id-ID')} ${currencyName}`}
         size="sm"
         footer={
           <div className="flex items-center justify-end gap-2">
@@ -635,9 +537,17 @@ export function OriasTopUpLayout({
         }
       >
         <div className="rounded-[18px] bg-[#FAFBFD] border border-[#E4ECF8] p-5 flex flex-col items-center gap-2 text-center orias-draft-grid">
-          <CrystalTierCharm tier={selectedPkgIndex} size={58} />
-          <p className="font-display text-xl font-extrabold text-[#5227CC] tabular-nums">
-            +✦ {summary.totalCurrency.toLocaleString('id-ID')} {currencyName}
+          <OriasBloopIcon
+            tier={selectedPkgIndex <= 1 ? 1 : selectedPkgIndex <= 3 ? 2 : 3}
+            size={56}
+            medallion
+          />
+          <p className="inline-flex items-center gap-1.5 font-display text-xl font-extrabold text-[#5227CC] tabular-nums">
+            <span>+</span>
+            <OriasBloopIcon size={20} />
+            <span>
+              {summary.totalCurrency.toLocaleString('id-ID')} {currencyName}
+            </span>
           </p>
           <p className="font-mono text-[11px] font-bold text-[#64748B]">
             {accountName} ({accountHandle})
@@ -674,14 +584,22 @@ export function OriasTopUpLayout({
       >
         {receipt && (
           <div className="rounded-[16px] bg-[#ECFDF5] border border-[#A7F3D0] p-4 space-y-1.5 text-xs text-[#065F46]">
-            <p className="font-display text-base font-extrabold">
-              +✦ {receipt.summary.totalCurrency.toLocaleString('id-ID')} {currencyName}
+            <p className="inline-flex items-center gap-1.5 font-display text-base font-extrabold">
+              <span>+</span>
+              <OriasBloopIcon size={18} />
+              <span>
+                {receipt.summary.totalCurrency.toLocaleString('id-ID')} {currencyName}
+              </span>
             </p>
             <p className="font-mono text-[11px]">
               {receipt.paymentMethod.name} · {formatRupiah(receipt.summary.totalIdr)}
             </p>
-            <p className="font-mono text-[11px] font-bold">
-              Saldo: ✦ {balance.toLocaleString('id-ID')} {currencyName}
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold">
+              <span>Saldo:</span>
+              <OriasBloopIcon size={14} />
+              <span>
+                {balance.toLocaleString('id-ID')} {currencyName}
+              </span>
             </p>
           </div>
         )}

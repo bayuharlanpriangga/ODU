@@ -132,7 +132,6 @@ export function Nawal() {
           onClose={() => setSelectedNawal(null)}
           size="lg"
           testId="tzolkin-nawal-detail-modal"
-          eyebrow={`Tzolkin Nawal #${String(selectedNawal.number).padStart(2, '0')} · ${selectedMeta.labelId}`}
           title={`${selectedNawal.name} · ${selectedNawal.mayanName}`}
           subtitle={selectedNawal.nameId}
           footer={

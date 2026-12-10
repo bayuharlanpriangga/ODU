@@ -17,8 +17,8 @@ const SHOP_CODE_TABS = [
 export function SkinShopPage({ user, onBuy, onEquip, goTopUp, goProfile }) {
   return (
     <OriasSkinShopLayout
-      balance={user.crystals}
-      currencyName="Kristal"
+      balance={user.bloop_balance}
+      currencyName="Bloop"
       previewName={user.name}
       previewAvatarSrc={user.avatarUrl}
       ownedBanners={user.ownedBanners}
@@ -70,7 +70,7 @@ export function TokoSkin({
     >
       <OriasSkinShopLayout
         balance={balance}
-        currencyName="Kristal"
+        currencyName="Bloop"
         previewName="Bayu Harlan"
         previewAvatarSrc={ORIAS_SAMPLE_PORTRAIT}
         initialSlot={initialSlot}

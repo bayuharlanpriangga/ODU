@@ -11,6 +11,7 @@ import {
 } from '../../AvatarTag/OriasAvatar';
 import { OriasBadge } from '../../AvatarTag/OriasBadge';
 import { OriasButton } from '../../Buttons/OriasButton';
+import { OriasBloopIcon } from '../../Icons/UIIcons/OriasBloopIcon';
 import {
   OriasChatBubbleSkin,
   type OriasChatBubbleSkinId,
@@ -113,6 +114,8 @@ export interface OriasProfileLayoutProps {
   badges?: readonly string[];
   followerCount?: number;
   followingCount?: number;
+  /** Optional unified Bloop currency balance (`user_profiles.bloop_balance`) */
+  bloopBalance?: number;
   /** Optional extra account-wide EXP outside listed ecosystems */
   bonusExp?: number;
   /** Optional manual level text override (when omitted, auto-computed from combined ecosystem EXP) */
@@ -204,6 +207,7 @@ export function OriasProfileLayout({
   badges = ['Product Designer', 'Creator', 'Pro'],
   followerCount = 1284,
   followingCount = 196,
+  bloopBalance,
   bonusExp = 0,
   levelLabel,
   ecosystems: ecosystemsProp,
@@ -648,6 +652,18 @@ export function OriasProfileLayout({
               </p>
             </button>
 
+            {bloopBalance !== undefined && (
+              <div data-testid={`${testId}-bloop-balance`}>
+                <p className="inline-flex items-center gap-1.5 font-display text-lg font-extrabold text-[#5227CC] tabular-nums leading-tight">
+                  <OriasBloopIcon size={19} />
+                  <span>{bloopBalance.toLocaleString('id-ID')}</span>
+                </p>
+                <p className="font-mono text-[10px] font-bold uppercase text-[#64748B] mt-0.5">
+                  Bloop
+                </p>
+              </div>
+            )}
+
             <div className="min-w-[156px]">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="font-display text-lg font-extrabold text-[#5227CC] tabular-nums leading-tight">
@@ -700,7 +716,6 @@ export function OriasProfileLayout({
           onClose={() => setStyleOpen(false)}
           placement="right"
           size="md"
-          eyebrow="Kustomisasi"
           title="Style Profil"
           testId={`${testId}-style-drawer`}
           footer={
@@ -946,7 +961,6 @@ export function OriasProfileLayout({
         onClose={() => setSkinCollectionOpen(false)}
         placement="right"
         size="md"
-        eyebrow="Inventaris Profil"
         title="Koleksi Skin"
         subtitle={`${totalOwnedSkins} skin dimiliki oleh ${profileData.name}`}
         testId={`${testId}-skin-collection-drawer`}
