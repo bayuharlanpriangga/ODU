@@ -17,6 +17,7 @@ import {
   type OriasChatBubbleSkinId,
 } from '../Skins/ChatBubble/OriasChatBubbleSkin';
 import { useOriasChatBubbleSkin } from '../../lib/context/OriasProvider';
+import { OriasMarkdownContent } from './OriasMarkdownContent';
 import { OriasTooltip } from './OriasTooltip';
 import {
   ORIAS_AI_PROVIDERS,
@@ -1804,6 +1805,8 @@ export interface OriasAiChatBubbleProps {
   chatBubbleSkin?: OriasChatBubbleSkinId | 'none';
   /** Optional separate bubble skin for AI responses (defaults to `chatBubbleSkin` so both sides match the user's equipped skin) */
   assistantBubbleSkin?: OriasChatBubbleSkinId | 'none';
+  /** Render Markdown formatting (headings, bold, lists, tables, code blocks) in AI replies (default true) */
+  renderMarkdown?: boolean;
   /** Optional custom async provider detector for BYOK input modal */
   onDetectProvider?: OriasAiKeyFormProps['onDetectProvider'];
   /** Optional custom model availability verifier (defaults to official provider `/models` check) */
@@ -1857,6 +1860,7 @@ export function OriasAiChatBubble({
   starterPrompts = DEFAULT_STARTER_PROMPTS,
   chatBubbleSkin: chatBubbleSkinProp,
   assistantBubbleSkin: assistantBubbleSkinProp,
+  renderMarkdown = true,
   onDetectProvider,
   onVerifyModel,
   onSendMessage,
@@ -2375,9 +2379,13 @@ export function OriasAiChatBubble({
                       animated
                       className="max-w-[90%]"
                     >
-                      <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed">
-                        {msg.content}
-                      </p>
+                      {!isUser && renderMarkdown ? (
+                        <OriasMarkdownContent content={msg.content} />
+                      ) : (
+                        <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed">
+                          {msg.content}
+                        </p>
+                      )}
                     </OriasChatBubbleSkin>
                   ) : (
                     <div
@@ -2394,7 +2402,11 @@ export function OriasAiChatBubble({
                           className="pointer-events-none absolute -top-1 -right-1 opacity-85"
                         />
                       )}
-                      <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                      {!isUser && renderMarkdown ? (
+                        <OriasMarkdownContent content={msg.content} />
+                      ) : (
+                        <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                      )}
                     </div>
                   )}
                   <div className="flex items-center gap-1.5 mt-1.5 px-1">

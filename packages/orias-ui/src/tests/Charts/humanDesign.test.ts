@@ -8,6 +8,7 @@ import {
   ORIAS_HD_GATE_POSITIONS,
   buildChannelHalves,
   computeHumanDesignChart,
+  computeHumanDesignSynastry,
   type OriasHdActivation,
 } from '../../lib/utils/Charts/humanDesign';
 
@@ -213,5 +214,49 @@ describe('humanDesignUtils', () => {
     assert.equal(res.authority, 'Splenic');
     assert.equal(res.definition, 'Single Definition');
     assert.equal(res.profile, '4/6');
+  });
+
+  it('classifies Human Design synastry dynamics (Electromagnetic, Companionship, Dominance, Compromise) and connection theme', () => {
+    const personA = {
+      name: 'Bayu',
+      designActivations: [
+        { planet: 'sun' as const, gate: 64, line: 1 }, // Electromagnetic partner to B's 47 (Head-Ajna)
+        { planet: 'earth' as const, gate: 20, line: 2 },
+        { planet: 'moon' as const, gate: 34, line: 2 }, // Full 20-34 -> Companionship with B
+        { planet: 'mars' as const, gate: 40, line: 3 },
+        { planet: 'venus' as const, gate: 37, line: 3 }, // Full 40-37 -> Dominance (B has neither)
+        { planet: 'jupiter' as const, gate: 42, line: 4 },
+        { planet: 'saturn' as const, gate: 53, line: 4 }, // Full 42-53 -> Compromise (B has 53 only)
+      ],
+      personalityActivations: [{ planet: 'sun' as const, gate: 34, line: 3 }],
+    };
+
+    const personB = {
+      name: 'Willy',
+      designActivations: [
+        { planet: 'sun' as const, gate: 47, line: 2 }, // Completes 64-47 Electromagnetically!
+        { planet: 'earth' as const, gate: 20, line: 4 },
+        { planet: 'moon' as const, gate: 34, line: 4 }, // Full 20-34 -> Companionship
+        { planet: 'mars' as const, gate: 53, line: 5 }, // Holds 1 gate of A's 42-53 -> Compromise
+      ],
+      personalityActivations: [{ planet: 'sun' as const, gate: 47, line: 6 }],
+    };
+
+    const syn = computeHumanDesignSynastry(personA, personB);
+    assert.equal(syn.electromagneticChannels.length, 1);
+    assert.equal(syn.electromagneticChannels[0].channel.id, '64-47');
+    assert.equal(syn.gateOwners.get(64), 'a');
+    assert.equal(syn.gateOwners.get(47), 'b');
+    assert.equal(syn.gateOwners.get(34), 'both');
+
+    assert.ok(syn.companionshipChannels.some((c) => c.channel.id === '20-34'));
+    assert.ok(
+      syn.dominanceChannels.some((c) => c.channel.id === '40-37' && c.dominantOwner === 'a')
+    );
+    assert.ok(
+      syn.compromiseChannels.some((c) => c.channel.id === '42-53' && c.dominantOwner === 'a')
+    );
+    assert.equal(syn.theme.definedCount, syn.combinedDefinedCenters.size);
+    assert.equal(syn.theme.definedCount + syn.theme.openCount, 9);
   });
 });

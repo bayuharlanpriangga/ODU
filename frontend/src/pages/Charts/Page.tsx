@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
+import { OriasMagicTabs, OriasTabPanel, OriasTabs } from '@orias/ui';
 import { Diagram } from './Diagram';
 import { Batang } from './Bar';
 import { Donut } from './Donut';
 import { Sparkline } from './Sparkline';
-import { Astrology } from './Astrology';
-import { HumanDesign } from './HumanDesign';
+import { Natal as AstrologyNatal } from './Astrology/Natal';
+import { Synastry as AstrologySynastry } from './Astrology/Synastry';
+import { Natal as HumanDesignNatal } from './HumanDesign/Natal';
+import { Synastry as HumanDesignSynastry } from './HumanDesign/Synastry';
 import { Histogram } from './Histogram';
 import { BoxPlot } from './BoxPlot';
 import { Scatter } from './Scatter';
@@ -39,9 +41,20 @@ const CHART_SUBPAGE_TABS: readonly { id: ChartSubPage; label: string }[] = [
   { id: 'qqplot', label: 'Q-Q Plot' },
 ];
 
+type MetaphysicsChartModeTab = 'natal' | 'synastry';
+
+const METAPHYSICS_MODE_TABS: readonly { id: MetaphysicsChartModeTab; label: string }[] = [
+  { id: 'natal', label: 'Natal' },
+  { id: 'synastry', label: 'Synastry' },
+];
+
 export function ChartsPage() {
   const [activeSubPage, setActiveSubPage] = useState<ChartSubPage>('diagram');
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [astrologyTab, setAstrologyTab] = useState<MetaphysicsChartModeTab>('natal');
+  const [astrologyDir, setAstrologyDir] = useState<1 | -1>(1);
+  const [hdTab, setHdTab] = useState<MetaphysicsChartModeTab>('natal');
+  const [hdDir, setHdDir] = useState<1 | -1>(1);
 
   const renderActiveChart = () => {
     switch (activeSubPage) {
@@ -54,9 +67,41 @@ export function ChartsPage() {
       case 'sparkline':
         return <Sparkline />;
       case 'astrology':
-        return <Astrology />;
+        return (
+          <div className="space-y-6" data-testid="charts-subpage-astrology">
+            <OriasTabs<MetaphysicsChartModeTab>
+              tabs={METAPHYSICS_MODE_TABS}
+              value={astrologyTab}
+              size="sm"
+              ariaLabel="Sub-tab Astrology Orias"
+              onChange={(next, dir) => {
+                setAstrologyDir(dir);
+                setAstrologyTab(next);
+              }}
+            />
+            <OriasTabPanel panelKey={astrologyTab} direction={astrologyDir}>
+              {astrologyTab === 'natal' ? <AstrologyNatal /> : <AstrologySynastry />}
+            </OriasTabPanel>
+          </div>
+        );
       case 'human-design':
-        return <HumanDesign />;
+        return (
+          <div className="space-y-6" data-testid="charts-subpage-human-design">
+            <OriasTabs<MetaphysicsChartModeTab>
+              tabs={METAPHYSICS_MODE_TABS}
+              value={hdTab}
+              size="sm"
+              ariaLabel="Sub-tab Human Design Orias"
+              onChange={(next, dir) => {
+                setHdDir(dir);
+                setHdTab(next);
+              }}
+            />
+            <OriasTabPanel panelKey={hdTab} direction={hdDir}>
+              {hdTab === 'natal' ? <HumanDesignNatal /> : <HumanDesignSynastry />}
+            </OriasTabPanel>
+          </div>
+        );
       case 'histogram':
         return <Histogram />;
       case 'boxplot':

@@ -85,7 +85,7 @@ export const ICON_CATALOG: OriasIconMeta[] = [
   { id: 'cursor-click', name: 'OriasCursorClick', label: 'Klik Tombol', category: 'aksi', categoryLabel: 'Aksi', usage: 'Interaksi tombol, CTA, dan aksi klik', motionNote: 'Kursor menekan mantap sambil percikan klik emas muncul' },
   { id: 'form-input', name: 'OriasFormInput', label: 'Input Teks', category: 'aksi', categoryLabel: 'Aksi', usage: 'Formulir isian, kolom teks, validasi input', motionNote: 'Garis label meluncur & kursor ketik emas menyala' },
 
-  /* ==================== 3. MAGIS (12) ==================== */
+  /* ==================== 3. MAGIS (20) ==================== */
   { id: 'spark-prism', name: 'OriasSparkAI', label: 'AI & Sihir', category: 'magis', categoryLabel: 'Magis', usage: 'Asisten AI, refraksi gaya, efek otomatis', motionNote: 'Prisma bintang mekar berotasi diikuti dua kilau samping' },
   { id: 'ai-bot', name: 'OriasAiBot', label: 'Bot AI', category: 'magis', categoryLabel: 'Magis', usage: 'Asisten AI, chatbot, agen cerdas', motionNote: 'Antena berpendar & dua mata bot berkedip aktif' },
   { id: 'wand', name: 'OriasWand', label: 'Tongkat Sihir', category: 'magis', categoryLabel: 'Magis', usage: 'Aksi otomatis, tab sihir, kustomisasi cepat', motionNote: 'Tongkat mengayun halus sambil bintang ujung mekar' },
@@ -100,6 +100,12 @@ export const ICON_CATALOG: OriasIconMeta[] = [
   { id: 'stars', name: 'OriasStars', label: 'Rasi Bintang', category: 'magis', categoryLabel: 'Magis', usage: 'Efek spesial, pencapaian langka, koleksi', motionNote: 'Tiga bintang bermunculan berurutan membentuk rasi' },
   { id: 'magic-orb', name: 'OriasMagicOrb', label: 'Lentera Sihir', category: 'magis', categoryLabel: 'Magis', usage: 'Metafisika, ramalan tarot, bola kristal sihir', motionNote: 'Bola lentera sihir berpendar sambil bintang inti mekar' },
   { id: 'lucky-wheel', name: 'OriasLuckyWheel', label: 'Roda Undian', category: 'magis', categoryLabel: 'Magis', usage: 'Undian acak, spinner gacha, doorprize', motionNote: 'Roda undian berputar cepat & penunjuk emas mengunci hadiah' },
+  { id: 'astrology', name: 'OriasAstrology', label: 'Astrology', category: 'magis', categoryLabel: 'Magis', usage: 'Ikon sistem universal Astrologi, roda zodiak & astrolab', motionNote: 'Cincin astrolab berputar presisi sambil bintang pusat & planet mengorbit' },
+  { id: 'bazi', name: 'OriasBazi', label: 'BaZi', category: 'magis', categoryLabel: 'Magis', usage: 'Ikon sistem universal BaZi (Empat Pilar Takdir / Four Pillars)', motionNote: 'Empat pilar takdir mengunci stabil dengan mutiara puncak bercahaya' },
+  { id: 'numerology', name: 'OriasNumerology', label: 'Numerology', category: 'magis', categoryLabel: 'Magis', usage: 'Ikon sistem universal Numerologi & geometri sakral Pythagoras', motionNote: 'Segitiga sakral menyala sambil tiga simpul angka & bintang inti muncul' },
+  { id: 'human-design', name: 'OriasHumanDesign', label: 'Human Design', category: 'magis', categoryLabel: 'Magis', usage: 'Ikon sistem universal Human Design & peta energi BodyGraph', motionNote: 'Siluet BodyGraph mengunci padat & pusat G-Center berpendar emas' },
+  { id: 'zi-wei-dou-shu', name: 'OriasZiWeiDouShu', label: 'Zi Wei Dou Shu', category: 'magis', categoryLabel: 'Magis', usage: 'Ikon sistem universal Zi Wei Dou Shu (Bintang Kaisar & 12 Istana)', motionNote: 'Bingkai istana langit mengunci & rasi Biduk Bintang Kaisar menyala' },
+  { id: 'tzolkin', name: 'OriasTzolkin', label: "Tzolk'in", category: 'magis', categoryLabel: 'Magis', usage: "Ikon sistem universal kalender sakral Maya Tzolk'in (13×20)", motionNote: 'Batu surya Maya berputar mengunci sambil glif titik-batang menyala' },
 
   /* ==================== 4. SOSIAL (16) ==================== */
   { id: 'user', name: 'OriasUser', label: 'Profil', category: 'sosial', categoryLabel: 'Sosial', usage: 'Akun pribadi, avatar pengguna, info penulis', motionNote: 'Kepala & bahu profil naik mengunci dengan aksen kerah' },

@@ -4,6 +4,8 @@ import {
   angularDistance,
   buildEqualHouseCusps,
   computeBirthChartAspects,
+  computeSynastryAspects,
+  computeSynastryHouseOverlays,
   eclipticToWheelPoint,
   longitudeToSignDegree,
   resolveHouseNumber,
@@ -81,4 +83,58 @@ test('computeBirthChartAspects detects classical aspects accurately and skips no
   assert.ok(aspects.some((a) => a.from === 'sun' && a.to === 'jupiter' && a.type === 'opposition'));
   assert.ok(aspects.some((a) => a.from === 'moon' && a.to === 'jupiter' && a.type === 'sextile'));
   assert.ok(!aspects.some((a) => a.from === 'north-node' && a.to === 'south-node'));
+});
+
+test('computeSynastryAspects detects strictly cross-chart aspects sorted by tightest orb', () => {
+  const personA = [
+    { id: 'sun' as const, longitude: 10 },
+    { id: 'venus' as const, longitude: 100 },
+  ];
+  const personB = [
+    { id: 'moon' as const, longitude: 11.2 }, // Conjunction to A Sun (orb 1.2°)
+    { id: 'mars' as const, longitude: 133 }, // Trine to A Sun (orb 3.0°)
+    { id: 'saturn' as const, longitude: 192.5 }, // Opposition to A Sun (orb 2.5°), Square to A Venus (orb 2.5°)
+  ];
+
+  const aspects = computeSynastryAspects(personA, personB, 0.85);
+  assert.ok(aspects.length >= 3);
+  // Sorted tightest orb first
+  assert.equal(aspects[0].fromA, 'sun');
+  assert.equal(aspects[0].toB, 'moon');
+  assert.equal(aspects[0].type, 'conjunction');
+  assert.equal(aspects[0].nature, 'fusion');
+
+  assert.ok(
+    aspects.some(
+      (a) =>
+        a.fromA === 'sun' &&
+        a.toB === 'mars' &&
+        a.type === 'trine' &&
+        a.nature === 'harmonious'
+    )
+  );
+  assert.ok(
+    aspects.some(
+      (a) =>
+        a.fromA === 'sun' &&
+        a.toB === 'saturn' &&
+        a.type === 'opposition' &&
+        a.nature === 'challenging'
+    )
+  );
+});
+
+test('computeSynastryHouseOverlays resolves which inner house each partner planet falls into', () => {
+  const cuspsA = buildEqualHouseCusps(120); // 0° Leo Rising -> House 1 = 120..150, House 7 = 300..330
+  const overlays = computeSynastryHouseOverlays(
+    [
+      { id: 'sun', longitude: 135 }, // House 1 of A
+      { id: 'venus', longitude: 315 }, // House 7 of A
+    ],
+    cuspsA
+  );
+
+  assert.equal(overlays.length, 2);
+  assert.equal(overlays[0].houseInPartner, 1);
+  assert.equal(overlays[1].houseInPartner, 7);
 });

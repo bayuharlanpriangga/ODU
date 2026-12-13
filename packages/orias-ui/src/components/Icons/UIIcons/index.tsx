@@ -34,6 +34,9 @@ export const ORIAS_ICON_V2_MAP: Record<string, IconGlyphFn> = {
   'palette-prism': MEDIA_ICONS['palette'],
   reset: AKSI_ICONS['refresh'],
   'arrow-up-right': NAVIGASI_ICONS['arrow-chamfer'],
+  humandesign: MAGIS_ICONS['human-design'],
+  ziweidoushu: MAGIS_ICONS['zi-wei-dou-shu'],
+  ziwei: MAGIS_ICONS['zi-wei-dou-shu'],
 };
 
 export function hasOriasV2Icon(id: string): boolean {

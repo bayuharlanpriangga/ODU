@@ -25,6 +25,12 @@ import {
   type OriasAtelierCauldronProps,
 } from './OriasAtelierCauldron';
 import {
+  AtelierBackgroundPreview,
+  AtelierClickPreview,
+  AtelierTrailPreview,
+  AtelierTypingPreview,
+} from './OriasAtelierPreviews';
+import {
   useOriasSize,
   type OriasGlobalSize,
   type OriasScaleSize,
@@ -703,7 +709,7 @@ export function OriasAtelierPanel({
                     ✦
                   </span>
                 )}
-                <div className="h-10 rounded-[10px] border border-dashed border-[#CBD6EA] bg-[#F8FAFD] flex items-center justify-center text-xs font-mono font-bold text-[#8A94AC]">
+                <div className="h-12 rounded-[10px] border border-dashed border-[#CBD6EA] bg-[#F8FAFD] flex items-center justify-center text-xs font-mono font-bold text-[#8A94AC]">
                   Polos
                 </div>
                 <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
@@ -727,23 +733,11 @@ export function OriasAtelierPanel({
                     }`}
                   >
                     {isActive && (
-                      <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429] shadow-xs">
+                      <span className="absolute -top-2 -right-2 z-10 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429] shadow-xs">
                         ✦
                       </span>
                     )}
-                    <div
-                      className="h-10 rounded-[10px] flex items-center justify-between px-2.5 text-white shadow-inner"
-                      style={{
-                        background: `linear-gradient(135deg, ${bg.swatches[0]} 0%, ${bg.swatches[1]} 58%, ${bg.swatches[2]} 100%)`,
-                      }}
-                    >
-                      <span className="text-base drop-shadow-[0_1px_2px_rgba(26,20,41,0.45)]">
-                        {bg.glyph}
-                      </span>
-                      <span className="rounded-[7px] bg-white/25 backdrop-blur-xs px-1.5 py-0.5 font-mono text-[8px] font-bold">
-                        Atur
-                      </span>
-                    </div>
+                    <AtelierBackgroundPreview variant={bg.id} />
                     <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
                       {bg.name}
                     </p>
@@ -794,9 +788,9 @@ export function OriasAtelierPanel({
                           : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
                       }`}
                     >
-                      <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                        ○
-                      </span>
+                      <div className="h-10 rounded-[10px] border border-dashed border-[#CBD6EA] bg-[#F8FAFD] flex items-center justify-center text-xs font-mono font-bold text-[#8A94AC]">
+                        Polos
+                      </div>
                       <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
                         Matikan Trail
                       </p>
@@ -817,18 +811,11 @@ export function OriasAtelierPanel({
                           }`}
                         >
                           {isActive && (
-                            <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                            <span className="absolute -top-2 -right-2 z-10 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
                               ✦
                             </span>
                           )}
-                          <span
-                            className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-white shadow-xs"
-                            style={{
-                              background: `linear-gradient(135deg, ${tr.swatches[0]}, ${tr.swatches[1]})`,
-                            }}
-                          >
-                            {tr.glyph}
-                          </span>
+                          <AtelierTrailPreview style={tr.id} />
                           <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
                             {tr.name}
                           </p>
@@ -927,9 +914,9 @@ export function OriasAtelierPanel({
                           : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
                       }`}
                     >
-                      <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                        ○
-                      </span>
+                      <div className="h-10 rounded-[10px] border border-dashed border-[#CBD6EA] bg-[#F8FAFD] flex items-center justify-center text-xs font-mono font-bold text-[#8A94AC]">
+                        Polos
+                      </div>
                       <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
                         Matikan Efek
                       </p>
@@ -951,29 +938,11 @@ export function OriasAtelierPanel({
                           }`}
                         >
                           {isActive && (
-                            <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                            <span className="absolute -top-2 -right-2 z-10 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
                               ✦
                             </span>
                           )}
-                          <div className="flex items-center justify-between">
-                            <span
-                              className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-white shadow-xs"
-                              style={{
-                                background: `linear-gradient(135deg, ${fx.swatches[0]}, ${fx.swatches[1]})`,
-                              }}
-                            >
-                              {fx.glyph}
-                            </span>
-                            <span className="flex items-center gap-0.5">
-                              {fx.swatches.map((c, idx) => (
-                                <span
-                                  key={idx}
-                                  className="w-2 h-2 rounded-full"
-                                  style={{ backgroundColor: c }}
-                                />
-                              ))}
-                            </span>
-                          </div>
+                          <AtelierClickPreview style={fx.id} />
                           <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
                             {fx.name}
                           </p>
@@ -1007,19 +976,16 @@ export function OriasAtelierPanel({
                     <button
                       type="button"
                       onClick={() => handleSelectClickSound('none')}
-                      className={`rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                      className={`rounded-[16px] border-2 px-3 py-3 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
                         state.clickSound === 'none'
                           ? 'border-[#5227CC] bg-[#FAF8FF] shadow-[0_4px_0_rgba(82,39,204,0.22)]'
                           : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
                       }`}
                     >
-                      <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                        🔇
-                      </span>
-                      <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
+                      <p className="font-display text-xs font-extrabold text-[#1A1429]">
                         Bisu
                       </p>
-                      <p className="text-[10px] text-[#6F7894]">Tanpa suara klik</p>
+                      <p className="text-[10px] text-[#6F7894] mt-0.5">Tanpa suara klik</p>
                     </button>
 
                     {ORIAS_CLICK_SOUND_CATALOG.map((snd) => {
@@ -1029,27 +995,21 @@ export function OriasAtelierPanel({
                           key={snd.id}
                           type="button"
                           onClick={() => handleSelectClickSound(snd.id)}
-                          className={`relative rounded-[16px] border-2 p-2.5 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
+                          className={`relative rounded-[16px] border-2 px-3 py-3 text-left transition-all cursor-pointer hover:-translate-y-0.5 ${
                             isActive
                               ? 'border-[#FFD426] bg-gradient-to-b from-[#FFFDF2] to-[#F7F3FF] shadow-[0_4px_0_rgba(255,212,38,0.5)]'
                               : 'border-[#E2E8F5] bg-white hover:border-[#7C5AF0]'
                           }`}
                         >
                           {isActive && (
-                            <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                            <span className="absolute -top-2 -right-2 z-10 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
                               ✦
                             </span>
                           )}
-                          <span
-                            className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-base text-[#1A1429] shadow-xs"
-                            style={{ backgroundColor: `${snd.swatch}30`, color: '#5227CC' }}
-                          >
-                            {snd.glyph}
-                          </span>
-                          <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
+                          <p className="font-display text-xs font-extrabold text-[#1A1429] truncate">
                             {snd.name}
                           </p>
-                          <p className="text-[10px] text-[#6F7894] truncate">{snd.tagline}</p>
+                          <p className="text-[10px] text-[#6F7894] mt-0.5 truncate">{snd.tagline}</p>
                         </button>
                       );
                     })}
@@ -1072,9 +1032,9 @@ export function OriasAtelierPanel({
                       : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
                   }`}
                 >
-                  <span className="inline-flex w-8 h-8 rounded-[10px] bg-[#F1F5FD] items-center justify-center text-sm text-[#8A94AC]">
-                    ○
-                  </span>
+                  <div className="h-10 rounded-[10px] border border-dashed border-[#CBD6EA] bg-[#F8FAFD] flex items-center justify-center text-xs font-mono font-bold text-[#8A94AC]">
+                    Polos
+                  </div>
                   <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2">
                     Matikan Visual
                   </p>
@@ -1095,18 +1055,11 @@ export function OriasAtelierPanel({
                       }`}
                     >
                       {isActive && (
-                        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
+                        <span className="absolute -top-2 -right-2 z-10 w-5 h-5 rounded-full bg-[#FFD426] border-[1.8px] border-[#1A1429] text-[10px] flex items-center justify-center font-bold text-[#1A1429]">
                           ✦
                         </span>
                       )}
-                      <span
-                        className="inline-flex w-8 h-8 rounded-[10px] items-center justify-center text-xs font-extrabold text-white shadow-xs"
-                        style={{
-                          background: `linear-gradient(135deg, ${tp.swatches[0]}, ${tp.swatches[1]})`,
-                        }}
-                      >
-                        {tp.glyph}
-                      </span>
+                      <AtelierTypingPreview style={tp.id} />
                       <p className="font-display text-xs font-extrabold text-[#1A1429] mt-2 truncate">
                         {tp.name}
                       </p>

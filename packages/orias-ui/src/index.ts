@@ -41,6 +41,7 @@ export * from './components/Cards/OriasTimeline';
 
 // Charts
 export * from './components/Charts/OriasAstrologyChart';
+export * from './components/Charts/OriasAstrologySynastryChart';
 export * from './components/Charts/OriasBarChart';
 export * from './components/Charts/OriasDiagramChart';
 export * from './components/Charts/OriasBoxPlotChart';
@@ -48,6 +49,7 @@ export * from './components/Charts/OriasDonutChart';
 export * from './components/Charts/OriasHeatmapChart';
 export * from './components/Charts/OriasHistogramChart';
 export * from './components/Charts/OriasHumanDesignChart';
+export * from './components/Charts/OriasHumanDesignSynastryChart';
 export * from './components/Charts/OriasQQPlotChart';
 export * from './components/Charts/OriasScatterChart';
 export * from './components/Charts/OriasSparkline';
@@ -102,6 +104,7 @@ export * from './components/Metaphysics/OriasTzolkinCard';
 
 // Modals
 export * from './components/Modals/OriasAiChatBubble';
+export * from './components/Modals/OriasMarkdownContent';
 export * from './components/Modals/OriasAtelierPanel';
 export * from './components/Modals/OriasBottomSheet';
 export * from './components/Modals/OriasConfirmDialog';
@@ -214,6 +217,7 @@ export * from './lib/utils/Effect/sound';
 export * from './lib/utils/Forms/forms';
 export * from './lib/utils/Home/scrollReveal';
 export * from './lib/utils/Modals/aiChat';
+export * from './lib/utils/Modals/aiChatMarkdown';
 export * from './lib/utils/Modals/questScroll';
 export * from './lib/utils/Navigations/navigation';
 export * from './lib/utils/Navigations/pagination';

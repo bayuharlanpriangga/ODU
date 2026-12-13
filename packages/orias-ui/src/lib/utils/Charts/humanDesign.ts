@@ -771,3 +771,224 @@ export function computeHumanDesignChart(
     incarnationCrossGates,
   };
 }
+
+// ============================================================================
+// Human Design Synastry (Composite / Connection BodyGraph) Engine
+// ============================================================================
+
+export type OriasHdGateOwner = 'a' | 'b' | 'both' | 'none';
+
+export type OriasHdConnectionDynamic =
+  | 'electromagnetic'
+  | 'companionship'
+  | 'dominance'
+  | 'compromise';
+
+export interface OriasHdSynastryPerson {
+  /** Display name (e.g., "Bayu", "Willy") */
+  name: string;
+  /** Optional subtitle */
+  subtitle?: string;
+  /** 13 Unconscious / Body activations (Design) */
+  designActivations: readonly OriasHdActivation[];
+  /** 13 Conscious / Mind activations (Personality) */
+  personalityActivations: readonly OriasHdActivation[];
+}
+
+export interface OriasHdConnectionChannel {
+  channel: OriasHdChannelMeta;
+  dynamic: OriasHdConnectionDynamic;
+  gateAOwner: OriasHdGateOwner;
+  gateBOwner: OriasHdGateOwner;
+  /** Which person owns the full channel in dominance/compromise dynamics */
+  dominantOwner?: 'a' | 'b';
+}
+
+export interface OriasHdConnectionTheme {
+  definedCount: number;
+  openCount: number;
+  ratio: string;
+  label: string;
+  description: string;
+}
+
+export interface OriasHdComputedSynastry {
+  chartA: OriasHdComputedChart;
+  chartB: OriasHdComputedChart;
+  combinedDefinedCenters: Set<OriasHdCenterId>;
+  /** Maps every gate 1..64 to 'a' | 'b' | 'both' | 'none' */
+  gateOwners: Map<number, OriasHdGateOwner>;
+  /** All channels active in the combined Connection BodyGraph with their official dynamic */
+  connectionChannels: OriasHdConnectionChannel[];
+  electromagneticChannels: OriasHdConnectionChannel[];
+  companionshipChannels: OriasHdConnectionChannel[];
+  dominanceChannels: OriasHdConnectionChannel[];
+  compromiseChannels: OriasHdConnectionChannel[];
+  theme: OriasHdConnectionTheme;
+}
+
+export const HD_CONNECTION_DYNAMIC_META: Record<
+  OriasHdConnectionDynamic,
+  { label: string; badgeTone: 'citrine' | 'emerald' | 'amethyst' | 'rose'; summary: string }
+> = {
+  electromagnetic: {
+    label: 'Electromagnetic',
+    badgeTone: 'citrine',
+    summary: 'Masing-masing membawa 1 gate dan saling melengkapi menciptakan percikan energi baru.',
+  },
+  companionship: {
+    label: 'Companionship',
+    badgeTone: 'emerald',
+    summary: 'Keduanya memiliki kanal penuh yang sama — mudah sepemahaman dan nyaman bersama.',
+  },
+  dominance: {
+    label: 'Dominance',
+    badgeTone: 'amethyst',
+    summary: 'Salah satu memiliki kanal penuh sementara pasangan terbuka — dinamika belajar & pengaruh.',
+  },
+  compromise: {
+    label: 'Compromise',
+    badgeTone: 'rose',
+    summary: 'Salah satu memiliki kanal penuh sementara pasangan memegang 1 gate — perlu ruang kompromi.',
+  },
+};
+
+function resolveConnectionTheme(definedCount: number): OriasHdConnectionTheme {
+  const openCount = Math.max(0, 9 - definedCount);
+  const ratio = `${definedCount}-${openCount}`;
+  switch (ratio) {
+    case '9-0':
+      return {
+        definedCount,
+        openCount,
+        ratio,
+        label: 'Nowhere to Go',
+        description: 'Seluruh 9 pusat aktif bersama — koneksi intens, mandiri, dan sangat fokus ke dalam.',
+      };
+    case '8-1':
+      return {
+        definedCount,
+        openCount,
+        ratio,
+        label: 'Have Some Fun',
+        description: 'Koneksi solid dengan 1 pusat terbuka sebagai jendela eksplorasi bersama.',
+      };
+    case '7-2':
+      return {
+        definedCount,
+        openCount,
+        ratio,
+        label: 'Work to Do',
+        description: 'Keseimbangan dinamis antara kestabilan bersama dan 2 ruang pertumbuhan.',
+      };
+    case '6-3':
+      return {
+        definedCount,
+        openCount,
+        ratio,
+        label: 'Better to Be Free',
+        description: 'Ruang kebebasan luas — sangat sehat bila masing-masing tetap punya aktivitas mandiri.',
+      };
+    case '5-4':
+      return {
+        definedCount,
+        openCount,
+        ratio,
+        label: 'Plenty of Room',
+        description: 'Koneksi ringan dan fleksibel dengan ruang napas individu yang lega.',
+      };
+    default:
+      return {
+        definedCount,
+        openCount,
+        ratio,
+        label: 'Ruang Terbuka',
+        description: 'Banyak pusat terbuka yang memberi fleksibilitas tinggi terhadap lingkungan.',
+      };
+  }
+}
+
+/**
+ * Computes a complete Human Design Connection / Synastry BodyGraph between Person A & Person B.
+ * Classifies every combined channel into Electromagnetic, Companionship, Dominance, or Compromise
+ * and derives the composite Connection Theme (9-0, 8-1, 7-2, 6-3, 5-4).
+ */
+export function computeHumanDesignSynastry(
+  personA: OriasHdSynastryPerson,
+  personB: OriasHdSynastryPerson
+): OriasHdComputedSynastry {
+  const chartA = computeHumanDesignChart(personA.designActivations, personA.personalityActivations);
+  const chartB = computeHumanDesignChart(personB.designActivations, personB.personalityActivations);
+
+  const gateOwners = new Map<number, OriasHdGateOwner>();
+  for (let g = 1; g <= 64; g += 1) {
+    const hasA = chartA.activeGates.has(g);
+    const hasB = chartB.activeGates.has(g);
+    gateOwners.set(g, hasA && hasB ? 'both' : hasA ? 'a' : hasB ? 'b' : 'none');
+  }
+
+  const connectionChannels: OriasHdConnectionChannel[] = [];
+  const electromagneticChannels: OriasHdConnectionChannel[] = [];
+  const companionshipChannels: OriasHdConnectionChannel[] = [];
+  const dominanceChannels: OriasHdConnectionChannel[] = [];
+  const compromiseChannels: OriasHdConnectionChannel[] = [];
+  const combinedDefinedCenters = new Set<OriasHdCenterId>();
+
+  for (const ch of ORIAS_HD_CHANNELS) {
+    const [g1, g2] = ch.gates;
+    const a1 = chartA.activeGates.has(g1);
+    const a2 = chartA.activeGates.has(g2);
+    const b1 = chartB.activeGates.has(g1);
+    const b2 = chartB.activeGates.has(g2);
+
+    const aFull = a1 && a2;
+    const bFull = b1 && b2;
+    const combinedFull = (a1 || b1) && (a2 || b2);
+    if (!combinedFull) continue;
+
+    combinedDefinedCenters.add(ch.centers[0]);
+    combinedDefinedCenters.add(ch.centers[1]);
+
+    let dynamic: OriasHdConnectionDynamic;
+    let dominantOwner: 'a' | 'b' | undefined;
+
+    if (aFull && bFull) {
+      dynamic = 'companionship';
+    } else if (aFull && !bFull) {
+      dominantOwner = 'a';
+      dynamic = b1 || b2 ? 'compromise' : 'dominance';
+    } else if (bFull && !aFull) {
+      dominantOwner = 'b';
+      dynamic = a1 || a2 ? 'compromise' : 'dominance';
+    } else {
+      dynamic = 'electromagnetic';
+    }
+
+    const entry: OriasHdConnectionChannel = {
+      channel: ch,
+      dynamic,
+      gateAOwner: gateOwners.get(g1) ?? 'none',
+      gateBOwner: gateOwners.get(g2) ?? 'none',
+      dominantOwner,
+    };
+
+    connectionChannels.push(entry);
+    if (dynamic === 'electromagnetic') electromagneticChannels.push(entry);
+    else if (dynamic === 'companionship') companionshipChannels.push(entry);
+    else if (dynamic === 'dominance') dominanceChannels.push(entry);
+    else compromiseChannels.push(entry);
+  }
+
+  return {
+    chartA,
+    chartB,
+    combinedDefinedCenters,
+    gateOwners,
+    connectionChannels,
+    electromagneticChannels,
+    companionshipChannels,
+    dominanceChannels,
+    compromiseChannels,
+    theme: resolveConnectionTheme(combinedDefinedCenters.size),
+  };
+}

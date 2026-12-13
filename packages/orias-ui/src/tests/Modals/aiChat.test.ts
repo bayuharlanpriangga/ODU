@@ -13,6 +13,11 @@ import {
   verifyProviderModelAvailability,
   type OriasAiApiKey,
 } from '../../lib/utils/Modals/aiChat.ts';
+import {
+  isSafeMarkdownHref,
+  parseAiChatMarkdown,
+  parseMarkdownInline,
+} from '../../lib/utils/Modals/aiChatMarkdown.ts';
 
 function createMockResponse(status: number, body: unknown = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -242,5 +247,100 @@ describe('aiChatUtils', () => {
     });
     assert.equal(netFail.available, false);
     assert.equal(netFail.status, 'network_error');
+  });
+});
+
+describe('aiChatMarkdown', () => {
+  it('parses LLM headings, bullet lists, and bold emphasis cleanly without raw symbols', () => {
+    const sample = [
+      'Karena berada di rumah 10, identitasnya kuat.',
+      '- **Kekuatan:** Inisiatif dan semangat kompetitif.',
+      '- **Tantangan:** Kesabaran yang terbatas.',
+      '',
+      '### 2. Penampilan & Cara Menyapa Dunia – **Ascendant Cancer**',
+    ].join('\n');
+
+    const blocks = parseAiChatMarkdown(sample);
+    assert.equal(blocks.length, 3);
+
+    assert.equal(blocks[0].type, 'paragraph');
+    assert.equal(blocks[1].type, 'unordered-list');
+    if (blocks[1].type === 'unordered-list') {
+      assert.equal(blocks[1].items.length, 2);
+      assert.equal(blocks[1].items[0].children[0].type, 'bold');
+      if (blocks[1].items[0].children[0].type === 'bold') {
+        assert.deepEqual(blocks[1].items[0].children[0].children, [
+          { type: 'text', value: 'Kekuatan:' },
+        ]);
+      }
+    }
+
+    assert.equal(blocks[2].type, 'heading');
+    if (blocks[2].type === 'heading') {
+      assert.equal(blocks[2].level, 3);
+      assert.equal(blocks[2].children[0].type, 'text');
+      assert.equal(blocks[2].children[1].type, 'bold');
+    }
+  });
+
+  it('parses fenced code blocks, tables, ordered lists, blockquotes, and dividers', () => {
+    const sample = [
+      '1. Pertama *miring* dan `inline()`',
+      '2. Kedua ~~coret~~ dan ***tebal miring***',
+      '',
+      '> Kutipan bijak penyihir.',
+      '',
+      '---',
+      '',
+      '| Planet | Zodiak |',
+      '| --- | --- |',
+      '| Matahari | **Aries** |',
+      '',
+      '```ts',
+      'const x = 42;',
+      '```',
+    ].join('\n');
+
+    const blocks = parseAiChatMarkdown(sample);
+    assert.deepEqual(
+      blocks.map((b) => b.type),
+      ['ordered-list', 'blockquote', 'hr', 'table', 'code-block']
+    );
+
+    const table = blocks[3];
+    if (table.type === 'table') {
+      assert.equal(table.headers.length, 2);
+      assert.equal(table.rows.length, 1);
+      assert.equal(table.rows[0][1][0].type, 'bold');
+    }
+
+    const code = blocks[4];
+    if (code.type === 'code-block') {
+      assert.equal(code.language, 'ts');
+      assert.equal(code.code, 'const x = 42;');
+    }
+  });
+
+  it('allows safe http/https/mailto links and strips unsafe javascript: links', () => {
+    assert.equal(isSafeMarkdownHref('https://orias.my.id'), true);
+    assert.equal(isSafeMarkdownHref('mailto:halo@orias.my.id'), true);
+    assert.equal(isSafeMarkdownHref('javascript:alert(1)'), false);
+
+    const tokens = parseMarkdownInline(
+      'Buka [Orias](https://orias.my.id) dan [Jahat](javascript:alert(1))'
+    );
+    const linkToken = tokens.find((t) => t.type === 'link');
+    assert.ok(linkToken && linkToken.type === 'link');
+    assert.equal(linkToken.href, 'https://orias.my.id');
+
+    // Unsafe link downgraded safely to plain text
+    assert.equal(
+      tokens.some((t) => t.type === 'link' && t.href.startsWith('javascript:')),
+      false
+    );
+    assert.equal(
+      tokens.some((t) => t.type === 'text' && t.value === 'Jahat'),
+      true
+    );
   });
 });

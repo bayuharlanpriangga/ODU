@@ -323,3 +323,112 @@ export function buildWedgePath(
     'Z',
   ].join(' ');
 }
+
+// ============================================================================
+// Synastry (Bi-Wheel) Cross-Chart Math Engine
+// ============================================================================
+
+export type OriasSynastryAspectNature = 'fusion' | 'harmonious' | 'challenging';
+
+export interface OriasSynastryPerson {
+  /** Display name of this chart owner (e.g., "Bayu", "Rina") */
+  name: string;
+  /** Optional subtitle (e.g., "Leo Rising · Matahari Pisces") */
+  subtitle?: string;
+  /** Planet & celestial point placements */
+  placements: readonly OriasBirthChartPlacement[];
+  /** Ascendant (AC) ecliptic longitude in degrees [0, 360) */
+  ascendant?: number;
+  /** Optional Midheaven (MC) ecliptic longitude */
+  midheaven?: number;
+  /** Optional custom 12 house cusp longitudes; defaults to Equal Houses from ascendant */
+  houseCusps?: readonly number[];
+}
+
+export interface OriasSynastryAspect {
+  id: string;
+  /** Planet belonging to the inner wheel (Person A) */
+  fromA: OriasAstrologyPlanetId;
+  /** Planet belonging to the outer wheel (Person B) */
+  toB: OriasAstrologyPlanetId;
+  type: OriasBirthChartAspectType;
+  nature: OriasSynastryAspectNature;
+  label: string;
+  symbol: string;
+  angle: number;
+  orb: number;
+  color: string;
+  dashed: boolean;
+}
+
+export interface OriasSynastryHouseOverlay {
+  planetId: OriasAstrologyPlanetId;
+  longitude: number;
+  houseInPartner: number;
+  signPos: SignDegreePosition;
+}
+
+function classifyAspectNature(type: OriasBirthChartAspectType): OriasSynastryAspectNature {
+  if (type === 'conjunction') return 'fusion';
+  if (type === 'trine' || type === 'sextile') return 'harmonious';
+  return 'challenging';
+}
+
+/**
+ * Computes classical Ptolemaic cross-aspects strictly between Person A (inner wheel)
+ * and Person B (outer wheel), sorted from tightest orb to widest orb.
+ */
+export function computeSynastryAspects(
+  placementsA: readonly OriasBirthChartPlacement[],
+  placementsB: readonly OriasBirthChartPlacement[],
+  orbScale = 0.85
+): OriasSynastryAspect[] {
+  const aspects: OriasSynastryAspect[] = [];
+  const scale = Math.max(0.25, Math.min(1.5, orbScale));
+
+  for (const a of placementsA) {
+    for (const b of placementsB) {
+      const dist = angularDistance(a.longitude, b.longitude);
+      for (const def of BIRTH_CHART_ASPECT_DEFINITIONS) {
+        const maxOrb = def.maxOrb * scale;
+        const orb = Math.abs(dist - def.targetAngle);
+        if (orb <= maxOrb) {
+          aspects.push({
+            id: `A:${a.id}-B:${b.id}-${def.type}`,
+            fromA: a.id,
+            toB: b.id,
+            type: def.type,
+            nature: classifyAspectNature(def.type),
+            label: def.label,
+            symbol: def.symbol,
+            angle: Math.round(dist * 10) / 10,
+            orb: Math.round(orb * 10) / 10,
+            color: def.color,
+            dashed: def.dashed,
+          });
+          break;
+        }
+      }
+    }
+  }
+
+  return aspects.sort((x, y) => x.orb - y.orb);
+}
+
+/**
+ * Resolves which house (1–12) of the inner wheel each outer partner planet falls into.
+ */
+export function computeSynastryHouseOverlays(
+  outerPlacements: readonly OriasBirthChartPlacement[],
+  innerHouseCusps: readonly number[]
+): OriasSynastryHouseOverlay[] {
+  return outerPlacements.map((p) => {
+    const lon = normalizeLongitude(p.longitude);
+    return {
+      planetId: p.id,
+      longitude: lon,
+      houseInPartner: resolveHouseNumber(lon, innerHouseCusps),
+      signPos: longitudeToSignDegree(lon),
+    };
+  });
+}
