@@ -48,6 +48,14 @@ export interface OriasAiChatMessage {
   model?: string;
 }
 
+export interface OriasAiChatThread {
+  id: string;
+  title: string;
+  messages: readonly OriasAiChatMessage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface OriasAiKeyValidationResult {
   valid: boolean;
   error?: string;
@@ -648,4 +656,80 @@ export function groupApiKeysByProvider(
   }
 
   return result;
+}
+
+/**
+ * Derives a clean, concise thread title from the first user message in a conversation.
+ */
+export function deriveAiThreadTitle(
+  messages: readonly OriasAiChatMessage[],
+  fallback = 'Obrolan Baru',
+  maxLength = 44
+): string {
+  const firstUser = messages.find((m) => m.role === 'user' && m.content.trim().length > 0);
+  if (!firstUser) return fallback;
+  const compact = firstUser.content.replace(/\s+/g, ' ').trim();
+  if (compact.length <= maxLength) return compact;
+  return `${compact.slice(0, Math.max(8, maxLength - 1)).trimEnd()}…`;
+}
+
+/**
+ * Builds a clean single-line preview snippet from the latest message in a thread,
+ * stripping common Markdown punctuation so thread cards stay legible.
+ */
+export function getAiThreadPreview(
+  messages: readonly OriasAiChatMessage[],
+  maxLength = 74
+): string {
+  const last = messages[messages.length - 1];
+  if (!last) return '';
+  const plain = last.content
+    .replace(/```[\s\S]*?```/g, ' [kode] ')
+    .replace(/[#*_`>~]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!plain) return '';
+  if (plain.length <= maxLength) return plain;
+  return `${plain.slice(0, Math.max(12, maxLength - 1)).trimEnd()}…`;
+}
+
+/**
+ * Creates a fresh isolated Orias AI chat thread.
+ * Starts cleanly empty by default so no unsolicited greeting pollutes the context window.
+ */
+export function createAiChatThread(options?: {
+  id?: string;
+  title?: string;
+  initialMessages?: readonly OriasAiChatMessage[];
+  nowLabel?: string;
+}): OriasAiChatThread {
+  const nowLabel = options?.nowLabel ?? 'Sekarang';
+  const id =
+    options?.id ?? `thread-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const messages: OriasAiChatMessage[] = options?.initialMessages
+    ? [...options.initialMessages]
+    : [];
+
+  return {
+    id,
+    title: options?.title ?? deriveAiThreadTitle(messages),
+    messages,
+    createdAt: nowLabel,
+    updatedAt: nowLabel,
+  };
+}
+
+/**
+ * Slices a thread's message history to the newest `maxMessages` entries when a context
+ * window cap is configured, keeping API payloads lean without removing messages from the UI.
+ */
+export function sliceAiContextHistory(
+  messages: readonly OriasAiChatMessage[],
+  maxContextMessages?: number
+): readonly OriasAiChatMessage[] {
+  if (!maxContextMessages || maxContextMessages <= 0 || messages.length <= maxContextMessages) {
+    return messages;
+  }
+  return messages.slice(messages.length - maxContextMessages);
 }

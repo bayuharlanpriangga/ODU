@@ -3,11 +3,15 @@ import { describe, it } from 'node:test';
 import {
   ORIAS_AI_PROVIDERS,
   buildProviderModelCheckRequest,
+  createAiChatThread,
+  deriveAiThreadTitle,
   detectProviderFromApiKey,
   formatAiModelDisplayName,
   getAiProviderById,
+  getAiThreadPreview,
   groupApiKeysByProvider,
   maskApiKey,
+  sliceAiContextHistory,
   validateProviderApiKey,
   validateProviderModelFormat,
   verifyProviderModelAvailability,
@@ -342,5 +346,51 @@ describe('aiChatMarkdown', () => {
       tokens.some((t) => t.type === 'text' && t.value === 'Jahat'),
       true
     );
+  });
+});
+
+describe('aiChat multi-thread helpers', () => {
+  it('derives concise thread titles from the first user message and strips markdown in previews', () => {
+    const emptyThread = createAiChatThread({ id: 't-1', nowLabel: '10:00' });
+    assert.equal(emptyThread.title, 'Obrolan Baru');
+    assert.equal(emptyThread.messages.length, 0);
+    assert.equal(getAiThreadPreview(emptyThread.messages), '');
+
+    const msgs = [
+      ...emptyThread.messages,
+      {
+        id: 'u1',
+        role: 'user' as const,
+        content: 'Tolong jelaskan arti Ascendant Cancer pada chart synastry ini secara detail',
+      },
+      {
+        id: 'a1',
+        role: 'assistant' as const,
+        content: '### Ascendant Cancer\n- **Kekuatan:** Hangat dan intuitif.',
+      },
+    ];
+
+    const title = deriveAiThreadTitle(msgs, 'Obrolan Baru', 36);
+    assert.ok(title.endsWith('…'));
+    assert.ok(title.length <= 36);
+
+    const preview = getAiThreadPreview(msgs);
+    assert.equal(preview.includes('###'), false);
+    assert.equal(preview.includes('**'), false);
+    assert.ok(preview.includes('Ascendant Cancer'));
+  });
+
+  it('slices context history cleanly when maxContextMessages is configured', () => {
+    const history = Array.from({ length: 10 }, (_, idx) => ({
+      id: `m-${idx}`,
+      role: (idx % 2 === 0 ? 'user' : 'assistant') as 'user' | 'assistant',
+      content: `Pesan ${idx}`,
+    }));
+
+    assert.equal(sliceAiContextHistory(history).length, 10);
+    const trimmed = sliceAiContextHistory(history, 4);
+    assert.equal(trimmed.length, 4);
+    assert.equal(trimmed[0].id, 'm-6');
+    assert.equal(trimmed[3].id, 'm-9');
   });
 });

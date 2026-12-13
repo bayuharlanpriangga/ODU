@@ -110,9 +110,12 @@ export function OriasSideNavigation({
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed);
   const isControlledCollapsed = collapsed !== undefined;
   const railCollapsed = isControlledCollapsed ? collapsed : internalCollapsed;
+  const [brandSlotHovered, setBrandSlotHovered] = useState(false);
+  const [isTucking, setIsTucking] = useState(false);
 
   const handleToggleCollapse = () => {
     const next = !railCollapsed;
+    setBrandSlotHovered(false);
     triggerBurst('rail-toggle');
     if (!isControlledCollapsed) {
       setInternalCollapsed(next);
@@ -251,8 +254,17 @@ export function OriasSideNavigation({
 
   useEffect(() => {
     if (prevCollapsedRef.current !== railCollapsed) {
+      const collapsing = railCollapsed;
       prevCollapsedRef.current = railCollapsed;
       setRailPulseKey((k) => k + 1);
+      setBrandSlotHovered(false);
+
+      if (collapsing) {
+        setIsTucking(true);
+        const timer = window.setTimeout(() => setIsTucking(false), 320);
+        return () => window.clearTimeout(timer);
+      }
+      setIsTucking(false);
     }
   }, [railCollapsed]);
 
@@ -326,20 +338,28 @@ export function OriasSideNavigation({
         )}
 
         <div className="flex flex-col h-full">
-          {/* Header with Locked Crystal Brand Gem + Continuously Gliding & Spinning Bare Arrow */}
-          <div
-            className={`relative shrink-0 transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              railCollapsed ? 'h-[100px]' : 'h-16'
-            }`}
-          >
+          {/* Header with Locked Crystal Brand Gem + Icon-Tucked Gliding Arrow Toggle */}
+          <div className="relative shrink-0 h-16">
             {/* Brand mark locked at x = 22px (22 + 24 + 22 = 68px exact center when collapsed) */}
             <button
               type="button"
               onClick={brand.onClick}
+              tabIndex={railCollapsed ? -1 : 0}
+              aria-hidden={railCollapsed ? true : undefined}
               aria-label={brand.ariaLabel ?? brand.title}
-              className="group absolute left-[22px] top-[20px] inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.03em] text-[#1A1429] active:scale-[0.98] transition-transform whitespace-nowrap cursor-pointer"
+              className={`group absolute left-[22px] top-[20px] inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.03em] text-[#1A1429] active:scale-[0.98] transition-transform whitespace-nowrap ${
+                railCollapsed ? 'pointer-events-none' : 'cursor-pointer'
+              }`}
             >
-              {renderBrandGem('desktop')}
+              <span
+                className={`inline-flex items-center justify-center transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  railCollapsed && brandSlotHovered
+                    ? 'opacity-0 scale-75 -rotate-12'
+                    : 'opacity-100 scale-100 rotate-0'
+                }`}
+              >
+                {renderBrandGem('desktop')}
+              </span>
               <span
                 className={`transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   railCollapsed
@@ -351,41 +371,60 @@ export function OriasSideNavigation({
               </span>
             </button>
 
-            {/* Bare Cardless Arrow Toggle: smoothly glides & rotates 180° with spring curve */}
-            <button
-              type="button"
-              onClick={handleToggleCollapse}
-              aria-label={railCollapsed ? expandLabel : collapseLabel}
-              title={railCollapsed ? expandLabel : collapseLabel}
-              data-testid={
-                railCollapsed ? 'sidebar-expand-btn' : 'sidebar-collapse-btn'
-              }
-              data-arrow-direction={railCollapsed ? 'expand' : 'collapse'}
-              style={{
-                left: railCollapsed ? '18px' : '212px',
-                top: railCollapsed ? '58px' : '16px',
-                transition:
-                  'left 300ms cubic-bezier(0.22, 1, 0.36, 1), top 300ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease',
-              }}
-              className="absolute w-8 h-8 inline-flex items-center justify-center text-[#545A6E] hover:text-[#5227CC] cursor-pointer"
-            >
-              <span
-                style={{
-                  transform: railCollapsed ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 340ms cubic-bezier(0.34, 1.4, 0.64, 1)',
-                }}
-                className="inline-flex items-center justify-center will-change-transform"
-              >
-                <OriasAnimatedIcon
-                  iconId="arrow-left"
-                  size={18}
-                  strokeWidth={1.85}
-                  variant="duotone-purple"
-                  burstKey={bursts['rail-toggle'] ?? 0}
-                  compact
-                />
-              </span>
-            </button>
+            {/* Cardless Arrow Toggle: tucks invisibly behind brand icon when collapsed, reveals on hover, and glides horizontally back to right on expand */}
+            {(() => {
+              const arrowVisible = !railCollapsed || brandSlotHovered;
+              const tuckTransition =
+                isTucking && !arrowVisible
+                  ? 'left 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 170ms ease 110ms, transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, color 150ms ease'
+                  : 'left 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 170ms ease, transform 230ms cubic-bezier(0.34, 1.4, 0.64, 1), color 150ms ease';
+
+              return (
+                <button
+                  type="button"
+                  onClick={handleToggleCollapse}
+                  onMouseEnter={() => {
+                    if (railCollapsed) setBrandSlotHovered(true);
+                  }}
+                  onMouseLeave={() => setBrandSlotHovered(false)}
+                  onFocus={() => {
+                    if (railCollapsed) setBrandSlotHovered(true);
+                  }}
+                  onBlur={() => setBrandSlotHovered(false)}
+                  aria-label={railCollapsed ? expandLabel : collapseLabel}
+                  title={railCollapsed ? expandLabel : collapseLabel}
+                  data-testid={
+                    railCollapsed ? 'sidebar-expand-btn' : 'sidebar-collapse-btn'
+                  }
+                  data-arrow-direction={railCollapsed ? 'expand' : 'collapse'}
+                  style={{
+                    left: railCollapsed ? '18px' : '212px',
+                    top: '16px',
+                    opacity: arrowVisible ? 1 : 0,
+                    transform: arrowVisible ? 'scale(1)' : 'scale(0.72)',
+                    transition: tuckTransition,
+                  }}
+                  className="absolute z-20 w-8 h-8 inline-flex items-center justify-center rounded-[10px] text-[#545A6E] hover:text-[#5227CC] cursor-pointer will-change-transform"
+                >
+                  <span
+                    style={{
+                      transform: railCollapsed ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 340ms cubic-bezier(0.34, 1.4, 0.64, 1)',
+                    }}
+                    className="inline-flex items-center justify-center will-change-transform"
+                  >
+                    <OriasAnimatedIcon
+                      iconId="arrow-left"
+                      size={18}
+                      strokeWidth={1.85}
+                      variant="duotone-purple"
+                      burstKey={bursts['rail-toggle'] ?? 0}
+                      compact
+                    />
+                  </span>
+                </button>
+              );
+            })()}
           </div>
 
           {/* Unified Seamless Navigation List with Zero-Jump Locked Icon Column & Floating Comet Ribbon Pill */}

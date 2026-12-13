@@ -8,6 +8,7 @@ export type DocPageId =
   | 'icons'
   | 'backgrounds'
   | 'effect'
+  | 'motion'
   | 'buttons'
   | 'cards'
   | 'avatar-tag'
@@ -111,6 +112,15 @@ export const DOC_PAGES: DocPageMeta[] = [
     description:
       'Koleksi efek interaksi 60fps & audio sintetis Orias: Click (6 style partikel + 4 suara klik), Cursor (6 style trail kursor), dan Typing (4 style percikan pengetikan + 3 suara tuts).',
     keywords: ['effect', 'effects', 'efek', 'click', 'klik', 'suara', 'sound', 'audio', 'cursor', 'kursor', 'trail', 'typing', 'ketik', 'keyboard', 'partikel', 'starlight', 'ripple', 'rune', 'shards', 'comet', 'aurora', 'orbit', 'caret'],
+  },
+  {
+    id: 'motion',
+    group: 'Foundations',
+    title: 'Motion',
+    shortTitle: 'Motion',
+    description:
+      '6 primitif motion khas Orias (zero-dependency GPU & spring physics): Portal Reveal, Levitate 3D Magnetic Tilt, Spell Stagger, Alchemical Number odometer, Whisper Text mantra, serta Presence mount/exit.',
+    keywords: ['motion', 'animasi', 'animation', 'portal', 'reveal', 'levitate', 'tilt', '3d', 'magnetic', 'stagger', 'radial', 'number', 'counter', 'odometer', 'whisper', 'text', 'decode', 'rune', 'presence', 'exit', 'spring'],
   },
   {
     id: 'buttons',
@@ -309,6 +319,7 @@ export const DOC_PAGE_ICON_MAP: Record<DocPageId, string> = {
   icons: 'shapes',
   backgrounds: 'wallpaper',
   effect: 'wand',
+  motion: 'spark-prism',
   buttons: 'cursor-click',
   cards: 'cards-stack',
   'avatar-tag': 'badge-user',

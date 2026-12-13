@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasNumberInput } from '../Forms/OriasNumberInput';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 
 export interface OriasLightboxItem {
@@ -42,44 +43,49 @@ export interface OriasLightboxProps {
   testId?: string;
 }
 
-const ZOOM_STEPS = [1, 1.5, 2.25, 3] as const;
+const ZOOM_MIN_PERCENT = 100;
+const ZOOM_MAX_PERCENT = 300;
+const ZOOM_STEP_PERCENT = 25;
 
 /** Ambient Astrolabe Celestial Observatory Backdrop Rings behind the Scrying Mirror */
 function ScryingObservatoryBackdrop() {
+  const uid = useId().replace(/:/g, '');
+  const auraGrad = `orias-lb-aura-${uid}`;
   return (
     <svg
       viewBox="0 0 1200 800"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55"
+      className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-80"
     >
       <defs>
-        <radialGradient id="orias-lb-nebula" cx="50%" cy="48%" r="54%">
-          <stop offset="0%" stopColor="#5227CC" stopOpacity="0.42" />
-          <stop offset="48%" stopColor="#2563EB" stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#0D0722" stopOpacity="0" />
+        <radialGradient id={auraGrad} cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stopColor="#7C5AF0" stopOpacity="0.18" />
+          <stop offset="48%" stopColor="#49A6F2" stopOpacity="0.12" />
+          <stop offset="82%" stopColor="#FFD426" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#F4F5F8" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="1200" height="800" fill="url(#orias-lb-nebula)" />
+      <rect width="1200" height="800" fill={`url(#${auraGrad})`} />
 
       {/* Concentric Celestial Astrolabe Orbit Rings */}
-      <circle cx="600" cy="400" r="340" stroke="#93D2FF" strokeOpacity="0.18" strokeWidth="1.4" strokeDasharray="8 10" />
-      <circle cx="600" cy="400" r="272" stroke="#FFD426" strokeOpacity="0.22" strokeWidth="1.2" />
-      <circle cx="600" cy="400" r="420" stroke="#C4B5FD" strokeOpacity="0.12" strokeWidth="1.1" strokeDasharray="3 9" />
+      <circle cx="600" cy="400" r="340" stroke="#49A6F2" strokeOpacity="0.28" strokeWidth="1.4" strokeDasharray="8 10" />
+      <circle cx="600" cy="400" r="272" stroke="#E5B800" strokeOpacity="0.34" strokeWidth="1.2" />
+      <circle cx="600" cy="400" r="420" stroke="#5227CC" strokeOpacity="0.16" strokeWidth="1.1" strokeDasharray="3 9" />
 
       {/* Cardinal Starlight Compass Points */}
-      <path d="M600 44 L604 56 L616 60 L604 64 L600 76 L596 64 L584 60 L596 56 Z" fill="#FFD426" opacity="0.7" />
-      <path d="M600 724 L603 734 L613 737 L603 740 L600 750 L597 740 L587 737 L597 734 Z" fill="#93D2FF" opacity="0.65" />
-      <path d="M244 396 L248 406 L258 410 L248 414 L244 424 L240 414 L230 410 L240 406 Z" fill="#FFD426" opacity="0.55" />
-      <path d="M956 396 L960 406 L970 410 L960 414 L956 424 L952 414 L942 410 L952 406 Z" fill="#93D2FF" opacity="0.55" />
+      <path d="M600 44 L604 56 L616 60 L604 64 L600 76 L596 64 L584 60 L596 56 Z" fill="#FFD426" stroke="#5227CC" strokeWidth="0.8" opacity="0.85" />
+      <path d="M600 724 L603 734 L613 737 L603 740 L600 750 L597 740 L587 737 L597 734 Z" fill="#49A6F2" opacity="0.72" />
+      <path d="M244 396 L248 406 L258 410 L248 414 L244 424 L240 414 L230 410 L240 406 Z" fill="#FFD426" stroke="#5227CC" strokeWidth="0.7" opacity="0.72" />
+      <path d="M956 396 L960 406 L970 410 L960 414 L956 424 L952 414 L942 410 L952 406 Z" fill="#49A6F2" opacity="0.72" />
 
       {/* Scattered Twinkling Stardust */}
-      <circle cx="170" cy="180" r="2.2" fill="#FFD426" opacity="0.7" />
-      <circle cx="1020" cy="165" r="2.4" fill="#93D2FF" opacity="0.75" />
-      <circle cx="145" cy="610" r="2" fill="#C4B5FD" opacity="0.6" />
-      <circle cx="1060" cy="625" r="2.5" fill="#FFD426" opacity="0.65" />
-      <circle cx="320" cy="140" r="1.6" fill="#FFFFFF" opacity="0.5" />
-      <circle cx="885" cy="665" r="1.8" fill="#FFFFFF" opacity="0.5" />
+      <circle cx="170" cy="180" r="2.6" fill="#FFD426" opacity="0.82" />
+      <circle cx="1020" cy="165" r="2.6" fill="#49A6F2" opacity="0.78" />
+      <circle cx="145" cy="610" r="2.3" fill="#7C5AF0" opacity="0.62" />
+      <circle cx="1060" cy="625" r="2.6" fill="#FFD426" opacity="0.75" />
+      <circle cx="320" cy="140" r="1.9" fill="#5227CC" opacity="0.45" />
+      <circle cx="885" cy="665" r="2" fill="#49A6F2" opacity="0.55" />
     </svg>
   );
 }
@@ -237,22 +243,39 @@ export function OriasLightbox({
     [count, loop, isControlled, onIndexChange, resetTransform]
   );
 
+  const setZoomFromPercent = useCallback((percent: number) => {
+    const clamped = Math.max(ZOOM_MIN_PERCENT, Math.min(ZOOM_MAX_PERCENT, Math.round(percent)));
+    const nextZoom = clamped / 100;
+    setZoom(nextZoom);
+    if (nextZoom <= 1) {
+      setPan({ x: 0, y: 0 });
+    }
+  }, []);
+
   const zoomIn = useCallback(() => {
-    setZoom((prev) => ZOOM_STEPS.find((s) => s > prev + 0.05) ?? ZOOM_STEPS[ZOOM_STEPS.length - 1]);
+    setZoom((prev) => {
+      const nextPercent = Math.min(
+        ZOOM_MAX_PERCENT,
+        Math.round(prev * 100) + ZOOM_STEP_PERCENT
+      );
+      return nextPercent / 100;
+    });
   }, []);
 
   const zoomOut = useCallback(() => {
     setZoom((prev) => {
-      const reversed = [...ZOOM_STEPS].reverse();
-      const next = reversed.find((s) => s < prev - 0.05) ?? 1;
-      if (next <= 1) setPan({ x: 0, y: 0 });
-      return next;
+      const nextPercent = Math.max(
+        ZOOM_MIN_PERCENT,
+        Math.round(prev * 100) - ZOOM_STEP_PERCENT
+      );
+      if (nextPercent <= 100) setPan({ x: 0, y: 0 });
+      return nextPercent / 100;
     });
   }, []);
 
   const toggleDoubleClickZoom = () => {
     if (zoom > 1.1) resetTransform();
-    else setZoom(2.25);
+    else setZoom(2);
   };
 
   useEffect(() => {
@@ -264,8 +287,14 @@ export function OriasLightbox({
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowRight') {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         goTo(safeIndex + 1);
       } else if (e.key === 'ArrowLeft') {
@@ -330,79 +359,74 @@ export function OriasLightbox({
   const canPrev = loop || safeIndex > 0;
   const canNext = loop || safeIndex < count - 1;
 
+  const zoomPercent = Math.round(zoom * 100);
+
   const node = (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={current.title ?? current.alt}
       data-testid={testId}
-      className="fixed inset-0 z-[85] flex flex-col bg-[#0D0722]/94 backdrop-blur-lg text-white orias-atelier-backdrop-in select-none overflow-hidden"
+      className="fixed inset-0 z-[85] flex flex-col bg-gradient-to-br from-[#F3EFFF]/92 via-[#ECF5FF]/90 to-[#FFFDF4]/92 backdrop-blur-xl text-[#1A1429] orias-atelier-backdrop-in select-none overflow-hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      {/* Living Astrolabe Observatory Starfield */}
+      {/* Living Luminous Astrolabe Observatory Backdrop */}
       <ScryingObservatoryBackdrop />
 
-      {/* Floating Celestial Top Dock */}
+      {/* Floating Luminous Crystal Top Dock (harmonized with OriasNumberInput) */}
       <div className="relative z-20 px-4 sm:px-6 pt-4 flex justify-center">
-        <div className="w-full max-w-5xl rounded-[18px] border border-[#93D2FF]/30 bg-[#1B1046]/80 backdrop-blur-xl px-4 py-2.5 shadow-[0_12px_34px_rgba(6,3,22,0.55)] flex items-center justify-between gap-3">
+        <div className="relative overflow-visible w-full max-w-5xl rounded-[20px] border-[1.75px] border-[#D4C7FA] bg-gradient-to-r from-[#FAF8FF]/95 via-white/95 to-[#F2F8FF]/95 backdrop-blur-xl px-4 py-2.5 shadow-[0_4px_0_rgba(147,210,255,0.45),0_18px_40px_-18px_rgba(82,39,204,0.28)] flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+          {/* 4-Color Orias Top Prism Accent Hairline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 top-0 h-[2.5px] rounded-full"
+            style={{
+              background: 'linear-gradient(90deg, #5227CC 0%, #49A6F2 55%, #FFD426 100%)',
+            }}
+          />
+
           <div className="flex items-center gap-2.5 min-w-0">
-            <OriasBadge shape="crystal" tone="glass" size="sm" sparkle>
+            <OriasBadge shape="crystal" tone="amethyst" size="sm" sparkle>
               {safeIndex + 1} / {count}
             </OriasBadge>
             {current.title && (
-              <p className="font-display text-sm sm:text-base font-extrabold text-white truncate">
+              <p className="font-display text-sm sm:text-base font-extrabold text-[#1A1429] truncate">
                 {current.title}
               </p>
             )}
             {current.tag && (
-              <span className="hidden sm:inline-flex">
-                <OriasBadge shape="cloud" tone="glass" size="sm">
+              <span className="hidden md:inline-flex">
+                <OriasBadge shape="cloud" tone="ice" size="sm">
                   {current.tag}
                 </OriasBadge>
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <div className="inline-flex items-center gap-1 p-1 rounded-[12px] bg-[#110830]/80 border border-white/15">
-              <button
-                type="button"
-                onClick={zoomOut}
-                disabled={zoom <= 1}
-                aria-label="Perkecil"
-                className="w-7 h-7 rounded-[8px] hover:bg-[#5227CC]/75 disabled:opacity-35 inline-flex items-center justify-center font-mono text-sm font-extrabold transition cursor-pointer"
-              >
-                −
-              </button>
-              <button
-                type="button"
-                onClick={resetTransform}
-                aria-label="Reset zoom"
-                className="h-7 px-2 rounded-[8px] hover:bg-white/12 font-mono text-[11px] font-extrabold text-[#FFD426] tabular-nums transition cursor-pointer"
-              >
-                {Math.round(zoom * 100)}%
-              </button>
-              <button
-                type="button"
-                onClick={zoomIn}
-                disabled={zoom >= ZOOM_STEPS[ZOOM_STEPS.length - 1]}
-                aria-label="Perbesar"
-                className="w-7 h-7 rounded-[8px] hover:bg-[#5227CC]/75 disabled:opacity-35 inline-flex items-center justify-center font-mono text-sm font-extrabold transition cursor-pointer"
-              >
-                +
-              </button>
-            </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Native OriasNumberInput Zoom Stepper */}
+            <OriasNumberInput
+              value={zoomPercent}
+              onChange={setZoomFromPercent}
+              min={ZOOM_MIN_PERCENT}
+              max={ZOOM_MAX_PERCENT}
+              step={ZOOM_STEP_PERCENT}
+              format="percent"
+              size="sm"
+              containerClassName="w-[144px] !space-y-0"
+              testId={`${testId}-zoom-stepper`}
+            />
 
             <button
               type="button"
               onClick={onClose}
               aria-label="Tutup Lightbox"
               data-testid={`${testId}-close`}
-              className="ml-1.5 w-9 h-9 rounded-[12px] border-[1.75px] border-[#FFD426]/70 bg-gradient-to-br from-[#6D4AFF] via-[#5227CC] to-[#2A116B] hover:brightness-115 text-[#FFD426] inline-flex items-center justify-center transition-all hover:rotate-90 active:scale-95 cursor-pointer shadow-[0_3px_0_rgba(12,6,34,0.7),0_0_16px_rgba(255,212,38,0.28)]"
+              className="w-10 h-10 rounded-[14px] border-[1.75px] border-[#C9BAF5] bg-gradient-to-b from-[#FAF7FF] via-white to-[#EFF7FF] hover:border-[#5227CC] hover:from-[#F1EAFF] hover:to-[#E5F2FF] text-[#5227CC] inline-flex items-center justify-center transition-all hover:rotate-90 active:scale-95 cursor-pointer shadow-[0_3px_0_rgba(82,39,204,0.18),inset_0_1px_0_rgba(255,255,255,0.95)]"
             >
-              <OriasAnimatedIcon iconId="close" size={14} variant="inverse" compact />
+              <OriasAnimatedIcon iconId="close" size={14} variant="duotone-purple" compact />
             </button>
           </div>
         </div>
@@ -416,18 +440,18 @@ export function OriasLightbox({
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        {/* Sculpted Left Crescent-Star Medallion Arrow */}
+        {/* Sculpted Left Luminous Crystal Medallion Arrow */}
         {count > 1 && canPrev && (
           <button
             type="button"
             onClick={() => goTo(safeIndex - 1)}
             aria-label="Media sebelumnya"
             data-testid={`${testId}-prev`}
-            className="group absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-[16px] border-[1.8px] border-[#93D2FF]/55 bg-gradient-to-br from-[#2B176D]/90 to-[#140A38]/95 hover:border-[#FFD426] hover:from-[#5227CC] hover:to-[#3B55E6] text-white inline-flex items-center justify-center shadow-[0_4px_0_rgba(8,4,22,0.75),0_0_24px_rgba(82,39,204,0.45)] transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            className="group absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-[16px] border-[1.75px] border-[#C9BAF5] bg-gradient-to-b from-[#FAF7FF] via-white to-[#EFF7FF] hover:border-[#5227CC] hover:from-[#6D4AFF] hover:to-[#5227CC] text-[#5227CC] hover:text-white inline-flex items-center justify-center shadow-[0_4px_0_rgba(82,39,204,0.18),0_14px_26px_-12px_rgba(82,39,204,0.3)] transition-all hover:scale-110 active:scale-95 cursor-pointer"
           >
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform">
               <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="14.5" cy="10" r="1.6" fill="#FFD426" />
+              <circle cx="14.5" cy="10" r="1.7" fill="#FFD426" />
             </svg>
           </button>
         )}
@@ -454,13 +478,13 @@ export function OriasLightbox({
             </div>
 
             {/* Ornate Double-Bezel Crystal Mirror Frame */}
-            <div className="relative p-[2.5px] rounded-[26px] bg-gradient-to-br from-[#FFD426] via-[#93D2FF] to-[#7C5AF0] shadow-[0_0_70px_-14px_rgba(82,39,204,0.75),0_26px_64px_rgba(0,0,0,0.65)]">
+            <div className="relative p-[2.5px] rounded-[26px] bg-gradient-to-br from-[#5227CC] via-[#49A6F2] to-[#FFD426] shadow-[0_10px_0_rgba(147,210,255,0.34),0_28px_60px_-20px_rgba(82,39,204,0.36)]">
               <MirrorCornerClasp pos="tl" />
               <MirrorCornerClasp pos="tr" />
               <MirrorCornerClasp pos="bl" />
               <MirrorCornerClasp pos="br" />
 
-              <div className="rounded-[23.5px] overflow-hidden bg-[#140D30] ring-1 ring-inset ring-white/25 flex items-center justify-center">
+              <div className="rounded-[23.5px] overflow-hidden bg-white ring-1 ring-inset ring-white/80 flex items-center justify-center">
                 {current.content ? (
                   <div className="max-w-[82vw] max-h-[58vh] flex items-center justify-center">
                     {current.content}
@@ -478,33 +502,33 @@ export function OriasLightbox({
           </div>
         </div>
 
-        {/* Sculpted Right Crescent-Star Medallion Arrow */}
+        {/* Sculpted Right Luminous Crystal Medallion Arrow */}
         {count > 1 && canNext && (
           <button
             type="button"
             onClick={() => goTo(safeIndex + 1)}
             aria-label="Media berikutnya"
             data-testid={`${testId}-next`}
-            className="group absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-[16px] border-[1.8px] border-[#93D2FF]/55 bg-gradient-to-br from-[#2B176D]/90 to-[#140A38]/95 hover:border-[#FFD426] hover:from-[#5227CC] hover:to-[#3B55E6] text-white inline-flex items-center justify-center shadow-[0_4px_0_rgba(8,4,22,0.75),0_0_24px_rgba(82,39,204,0.45)] transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            className="group absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-[16px] border-[1.75px] border-[#C9BAF5] bg-gradient-to-b from-[#FAF7FF] via-white to-[#EFF7FF] hover:border-[#5227CC] hover:from-[#6D4AFF] hover:to-[#5227CC] text-[#5227CC] hover:text-white inline-flex items-center justify-center shadow-[0_4px_0_rgba(82,39,204,0.18),0_14px_26px_-12px_rgba(82,39,204,0.3)] transition-all hover:scale-110 active:scale-95 cursor-pointer"
           >
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform">
               <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="5.5" cy="10" r="1.6" fill="#FFD426" />
+              <circle cx="5.5" cy="10" r="1.7" fill="#FFD426" />
             </svg>
           </button>
         )}
       </div>
 
-      {/* Floating Bottom Caption & Star-Pointed Filmstrip Tray */}
+      {/* Floating Bottom Caption & Luminous Crystal Filmstrip Tray */}
       <div className="relative z-20 px-4 sm:px-6 pb-4 flex flex-col items-center gap-2.5">
         {current.caption && (
-          <p className="text-xs sm:text-sm text-[#DDE6FF] text-center max-w-2xl drop-shadow">
+          <p className="text-xs sm:text-sm font-medium text-[#3E3756] text-center max-w-2xl px-3.5 py-1 rounded-[12px] bg-white/75 backdrop-blur-md border border-[#E2DAF8]">
             {current.caption}
           </p>
         )}
 
         {showThumbnails && count > 1 && (
-          <div className="inline-flex items-center justify-center gap-2.5 px-3.5 py-2 rounded-[18px] border border-[#93D2FF]/25 bg-[#1B1046]/80 backdrop-blur-xl shadow-[0_10px_28px_rgba(6,3,22,0.55)] overflow-x-auto max-w-full">
+          <div className="inline-flex items-center justify-center gap-2.5 px-3.5 py-2 rounded-[20px] border-[1.75px] border-[#D4C7FA] bg-gradient-to-r from-[#FAF8FF]/95 via-white/95 to-[#F2F8FF]/95 backdrop-blur-xl shadow-[0_4px_0_rgba(147,210,255,0.42),0_16px_34px_-16px_rgba(82,39,204,0.24)] overflow-x-auto max-w-full">
             {items.map((item, idx) => {
               const active = idx === safeIndex;
               return (
@@ -520,7 +544,7 @@ export function OriasLightbox({
                     aria-hidden="true"
                     className={`absolute -top-0.5 text-[10px] leading-none transition-all duration-200 ${
                       active
-                        ? 'text-[#FFD426] opacity-100 scale-110 drop-shadow-[0_0_6px_rgba(255,212,38,0.85)]'
+                        ? 'text-[#E5B800] opacity-100 scale-110 drop-shadow-[0_0_5px_rgba(255,212,38,0.85)]'
                         : 'opacity-0 scale-50'
                     }`}
                   >
@@ -528,20 +552,20 @@ export function OriasLightbox({
                   </span>
 
                   <span
-                    className={`relative block w-14 h-10 sm:w-16 sm:h-11 rounded-[11px] overflow-hidden border-2 transition-all ${
+                    className={`relative block w-14 h-10 sm:w-16 sm:h-11 rounded-[12px] overflow-hidden border-2 transition-all ${
                       active
-                        ? 'border-[#FFD426] scale-105 shadow-[0_0_18px_rgba(255,212,38,0.45)]'
-                        : 'border-white/20 opacity-60 group-hover:opacity-100 group-hover:border-[#93D2FF]'
+                        ? 'border-[#5227CC] scale-105 shadow-[0_3px_0_rgba(82,39,204,0.28),0_0_0_2px_rgba(255,212,38,0.55)]'
+                        : 'border-[#DCE5F5] opacity-70 group-hover:opacity-100 group-hover:border-[#49A6F2]'
                     }`}
                   >
                     {item.thumbnail ? (
-                      <span className="w-full h-full flex items-center justify-center bg-[#241659]">
+                      <span className="w-full h-full flex items-center justify-center bg-[#F5F1FF]">
                         {item.thumbnail}
                       </span>
                     ) : item.src ? (
                       <img src={item.src} alt={item.alt} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="w-full h-full flex items-center justify-center bg-[#241659] text-[10px] font-mono text-[#93D2FF]">
+                      <span className="w-full h-full flex items-center justify-center bg-[#F5F1FF] text-[10px] font-mono font-bold text-[#5227CC]">
                         ✦ {idx + 1}
                       </span>
                     )}

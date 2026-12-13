@@ -91,8 +91,15 @@ function NavStar({ size = 11 }: { size?: number }) {
 
 export function Desktop() {
   const [miniCollapsed, setMiniCollapsed] = useState(false);
+  const [miniBrandHover, setMiniBrandHover] = useState(false);
   const [activeDesktop, setActiveDesktop] = useState<string>('navigasi');
   const { bursts, triggerBurst } = useIconBursts();
+
+  const toggleMiniCollapsed = () => {
+    setMiniBrandHover(false);
+    triggerBurst('mini-rail-toggle');
+    setMiniCollapsed((c) => !c);
+  };
 
   const activeDesktopMeta =
     DESKTOP_ITEMS.find((item) => item.id === activeDesktop) ?? DESKTOP_ITEMS[0];
@@ -108,7 +115,7 @@ export function Desktop() {
             variant="outline"
             size="sm"
             iconId="sidebar"
-            onClick={() => setMiniCollapsed((c) => !c)}
+            onClick={toggleMiniCollapsed}
             aria-label={miniCollapsed ? 'Bentangkan sidebar desktop' : 'Ringkas sidebar desktop'}
             className="!h-8 !px-3"
           >
@@ -120,23 +127,70 @@ export function Desktop() {
           <div className="flex min-w-[540px] min-h-[296px]">
           {/* Desktop Sidebar Frame */}
           <aside
-            className={`border-r border-[#E2E8F2] bg-gradient-to-b from-[#FAFBFD] via-[#F7FAFF] to-[#FFFDF5] p-3 transition-all duration-200 flex flex-col gap-1.5 shrink-0 ${
-              miniCollapsed ? 'w-[72px] items-center' : 'w-56'
+            className={`border-r border-[#E2E8F2] bg-gradient-to-b from-[#FAFBFD] via-[#F7FAFF] to-[#FFFDF5] p-3 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col gap-1.5 shrink-0 overflow-hidden ${
+              miniCollapsed ? 'w-[72px]' : 'w-56'
             }`}
           >
-            <div
-              className={`h-9 flex items-center ${
-                miniCollapsed ? 'justify-center' : 'justify-between px-2'
-              } mb-1`}
-            >
-              <span className="inline-flex items-center gap-2">
-                <span className="w-6 h-6 rounded-[8px] bg-[#5227CC] inline-flex items-center justify-center shrink-0">
+            <div className="relative h-9 mb-1 shrink-0">
+              <span className="absolute left-[11px] top-[6px] inline-flex items-center gap-2 pointer-events-none whitespace-nowrap">
+                <span
+                  className={`w-6 h-6 rounded-[8px] bg-[#5227CC] inline-flex items-center justify-center shrink-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    miniCollapsed && miniBrandHover
+                      ? 'opacity-0 scale-75 -rotate-12'
+                      : 'opacity-100 scale-100 rotate-0'
+                  }`}
+                >
                   <NavStar size={11} />
                 </span>
-                {!miniCollapsed && (
-                  <span className="font-display text-sm font-bold text-[#1A1429]">Orias</span>
-                )}
+                <span
+                  className={`font-display text-sm font-bold text-[#1A1429] transition-all duration-200 ${
+                    miniCollapsed ? 'opacity-0 -translate-x-2' : 'opacity-100 translate-x-0 delay-75'
+                  }`}
+                >
+                  Orias
+                </span>
               </span>
+
+              <button
+                type="button"
+                onClick={toggleMiniCollapsed}
+                onMouseEnter={() => {
+                  if (miniCollapsed) setMiniBrandHover(true);
+                }}
+                onMouseLeave={() => setMiniBrandHover(false)}
+                onFocus={() => {
+                  if (miniCollapsed) setMiniBrandHover(true);
+                }}
+                onBlur={() => setMiniBrandHover(false)}
+                aria-label={miniCollapsed ? 'Bentangkan sidebar mini' : 'Ringkas sidebar mini'}
+                title={miniCollapsed ? 'Bentangkan sidebar' : 'Ringkas sidebar'}
+                style={{
+                  left: miniCollapsed ? '9px' : '168px',
+                  top: '4px',
+                  opacity: !miniCollapsed || miniBrandHover ? 1 : 0,
+                  transform: !miniCollapsed || miniBrandHover ? 'scale(1)' : 'scale(0.72)',
+                  transition:
+                    'left 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 170ms ease, transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1)',
+                }}
+                className="absolute z-10 w-7 h-7 inline-flex items-center justify-center rounded-[8px] text-[#545A6E] hover:text-[#5227CC] cursor-pointer"
+              >
+                <span
+                  style={{
+                    transform: miniCollapsed ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 340ms cubic-bezier(0.34, 1.4, 0.64, 1)',
+                  }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <OriasAnimatedIcon
+                    iconId="arrow-left"
+                    size={16}
+                    strokeWidth={1.85}
+                    variant="duotone-purple"
+                    burstKey={bursts['mini-rail-toggle'] ?? 0}
+                    compact
+                  />
+                </span>
+              </button>
             </div>
 
             {DESKTOP_ITEMS.map(({ id, label, iconId }) => {

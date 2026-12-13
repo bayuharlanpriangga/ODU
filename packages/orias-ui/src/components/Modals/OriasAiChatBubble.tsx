@@ -21,15 +21,20 @@ import { OriasMarkdownContent } from './OriasMarkdownContent';
 import { OriasTooltip } from './OriasTooltip';
 import {
   ORIAS_AI_PROVIDERS,
+  createAiChatThread,
+  deriveAiThreadTitle,
   detectProviderFromApiKey,
   formatAiModelDisplayName,
   getAiProviderById,
+  getAiThreadPreview,
   groupApiKeysByProvider,
   maskApiKey,
+  sliceAiContextHistory,
   validateProviderModelFormat,
   verifyProviderModelAvailability,
   type OriasAiApiKey,
   type OriasAiChatMessage,
+  type OriasAiChatThread,
   type OriasAiModelVerifyResult,
   type OriasAiProvider,
   type OriasAiProviderId,
@@ -48,6 +53,8 @@ export interface OriasAiSendPayload {
   activeKey: OriasAiApiKey | null;
   provider: OriasAiProvider | null;
   history: readonly OriasAiChatMessage[];
+  /** Active conversation thread ID so backends can isolate context per thread */
+  threadId: string;
 }
 
 export interface OriasAiDetectOverrideResult {
@@ -176,6 +183,25 @@ function Star4Glint({ size = 11, color = '#FFD426', className = '' }: { size?: n
       <path
         d="M8 0.6L9.8 6.2L15.4 8L9.8 9.8L8 15.4L6.2 9.8L0.6 8L6.2 6.2L8 0.6Z"
         fill={color}
+      />
+    </svg>
+  );
+}
+
+function ChatBubbleListIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M4.2 5.4C4.2 4.3 5.1 3.4 6.2 3.4H13.8C14.9 3.4 15.8 4.3 15.8 5.4V11.2C15.8 12.3 14.9 13.2 13.8 13.2H9.2L5.6 16.2C5 16.7 4.2 16.3 4.2 15.5V5.4Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.3 7.2H12.7M7.3 9.9H10.7"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -1797,8 +1823,16 @@ export interface OriasAiChatBubbleProps {
   initialActiveKeyId?: string | null;
   /** Optional localStorage key to persist user's BYOK keys automatically */
   storageKey?: string;
-  /** Initial chat conversation messages */
+  /** Initial chat conversation messages (seeds the first thread when `initialThreads` is omitted) */
   initialMessages?: readonly OriasAiChatMessage[];
+  /** Optional initial multi-thread list for cross-conversation switching */
+  initialThreads?: readonly OriasAiChatThread[];
+  /** Optional controlled thread list */
+  threads?: readonly OriasAiChatThread[];
+  /** Optional controlled active thread ID */
+  activeThreadId?: string | null;
+  /** Optional maximum number of recent messages forwarded in `payload.history` to keep context windows lean */
+  maxContextMessages?: number;
   /** Quick prompt suggestions shown when chat has no user messages yet */
   starterPrompts?: readonly string[];
   /** Equipped user Chat Bubble Skin applied to both user & AI bubbles (inherits from OriasProvider when omitted) */
@@ -1816,8 +1850,27 @@ export interface OriasAiChatBubbleProps {
   onKeysChange?: (keys: readonly OriasAiApiKey[]) => void;
   onActiveKeyChange?: (activeKey: OriasAiApiKey | null) => void;
   onProviderModelsChange?: (providerId: OriasAiProviderId, models: readonly string[]) => void;
+  onThreadsChange?: (threads: readonly OriasAiChatThread[]) => void;
+  onActiveThreadChange?: (threadId: string) => void;
   className?: string;
   testId?: string;
+}
+
+function readStoredThreads(storageKey?: string): OriasAiChatThread[] | null {
+  if (!storageKey || typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(`${storageKey}:threads`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    // Only keep threads that actually contain at least one sent user message
+    const valid = (parsed as OriasAiChatThread[]).filter(
+      (t) => Array.isArray(t?.messages) && t.messages.some((m) => m.role === 'user')
+    );
+    return valid;
+  } catch {
+    return null;
+  }
 }
 
 function readStoredKeys(storageKey?: string): OriasAiApiKey[] | null {
@@ -1857,6 +1910,10 @@ export function OriasAiChatBubble({
   initialActiveKeyId,
   storageKey,
   initialMessages,
+  initialThreads,
+  threads: controlledThreads,
+  activeThreadId: controlledActiveThreadId,
+  maxContextMessages,
   starterPrompts = DEFAULT_STARTER_PROMPTS,
   chatBubbleSkin: chatBubbleSkinProp,
   assistantBubbleSkin: assistantBubbleSkinProp,
@@ -1867,10 +1924,13 @@ export function OriasAiChatBubble({
   onKeysChange,
   onActiveKeyChange,
   onProviderModelsChange,
+  onThreadsChange,
+  onActiveThreadChange,
   className = '',
   testId = 'orias-ai-chat-bubble',
 }: OriasAiChatBubbleProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const [panelView, setPanelView] = useState<'chat' | 'threads'>('chat');
   const activeUserBubbleSkin = useOriasChatBubbleSkin(chatBubbleSkinProp);
   const activeAiBubbleSkin =
     assistantBubbleSkinProp !== undefined ? assistantBubbleSkinProp : activeUserBubbleSkin;
@@ -1925,20 +1985,93 @@ export function OriasAiChatBubble({
     return seed[0]?.id ?? null;
   });
 
-  const [messages, setMessages] = useState<OriasAiChatMessage[]>(
+  const isControlledThreads = controlledThreads !== undefined;
+  const [internalThreads, setInternalThreads] = useState<OriasAiChatThread[]>(() => {
+    const stored = readStoredThreads(storageKey);
+    if (stored) return stored;
+    if (initialThreads && initialThreads.length > 0) return [...initialThreads];
+    if (initialMessages && initialMessages.length > 0) {
+      return [
+        createAiChatThread({
+          id: 'thread-initial',
+          initialMessages,
+        }),
+      ];
+    }
+    return [];
+  });
+
+  const threads: readonly OriasAiChatThread[] = isControlledThreads
+    ? controlledThreads
+    : internalThreads;
+
+  const isControlledActiveThread = controlledActiveThreadId !== undefined;
+  const [internalActiveThreadId, setInternalActiveThreadId] = useState<string | null>(() => {
+    const stored = readStoredThreads(storageKey);
+    if (stored && stored.length > 0) return stored[0].id;
+    if (initialThreads && initialThreads.length > 0) return initialThreads[0].id;
+    if (initialMessages && initialMessages.length > 0) return 'thread-initial';
+    return null;
+  });
+
+  const resolvedActiveThreadId: string | null = isControlledActiveThread
+    ? (controlledActiveThreadId ?? null)
+    : internalActiveThreadId && threads.some((t) => t.id === internalActiveThreadId)
+      ? internalActiveThreadId
+      : null;
+
+  const activeThread = useMemo(
     () =>
-      initialMessages
-        ? [...initialMessages]
-        : [
-            {
-              id: 'welcome',
-              role: 'assistant',
-              content:
-                'Halo! Saya siap membantu lintas ekosistem Anda. Klik ikon kunci di pojok kanan atas untuk mengelola provider & API key.',
-              timestamp: 'Sekarang',
-            },
-          ]
+      resolvedActiveThreadId
+        ? (threads.find((t) => t.id === resolvedActiveThreadId) ?? null)
+        : null,
+    [threads, resolvedActiveThreadId]
   );
+
+  const messages: readonly OriasAiChatMessage[] = activeThread?.messages ?? [];
+
+  const commitThreads = (updater: (prev: readonly OriasAiChatThread[]) => OriasAiChatThread[]) => {
+    if (isControlledThreads) {
+      const next = updater(threads);
+      onThreadsChange?.(next);
+      return;
+    }
+    setInternalThreads((prev) => {
+      const next = updater(prev);
+      onThreadsChange?.(next);
+      return next;
+    });
+  };
+
+  const selectThread = (threadId: string) => {
+    if (!isControlledActiveThread) setInternalActiveThreadId(threadId);
+    onActiveThreadChange?.(threadId);
+    setPanelView('chat');
+  };
+
+  const handleCreateNewThread = () => {
+    // Open a clean unsaved canvas — thread is only added to Daftar Obrolan once the user sends a message
+    if (!isControlledActiveThread) setInternalActiveThreadId(null);
+    onActiveThreadChange?.('');
+    setDraft('');
+    setThinking(false);
+    setPanelView('chat');
+  };
+
+  const handleDeleteThread = (threadId: string) => {
+    let nextActiveId: string | null = resolvedActiveThreadId;
+    commitThreads((prev) => {
+      const filtered = prev.filter((t) => t.id !== threadId);
+      if (threadId === resolvedActiveThreadId) {
+        nextActiveId = filtered[0]?.id ?? null;
+      }
+      return filtered;
+    });
+    if (nextActiveId !== resolvedActiveThreadId) {
+      if (!isControlledActiveThread) setInternalActiveThreadId(nextActiveId);
+      if (nextActiveId) onActiveThreadChange?.(nextActiveId);
+    }
+  };
 
   const [draft, setDraft] = useState('');
   const [thinking, setThinking] = useState(false);
@@ -1979,6 +2112,15 @@ export function OriasAiChatBubble({
       // Ignore storage errors cleanly
     }
   }, [customModelsByProvider, storageKey]);
+
+  useEffect(() => {
+    if (!storageKey || isControlledThreads || typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem(`${storageKey}:threads`, JSON.stringify(internalThreads));
+    } catch {
+      // Ignore storage errors cleanly
+    }
+  }, [internalThreads, storageKey, isControlledThreads]);
 
   const handleAddProviderModel = (providerId: OriasAiProviderId, rawModel: string) => {
     const model = rawModel.trim();
@@ -2026,10 +2168,10 @@ export function OriasAiChatBubble({
   }, [activeKey, onActiveKeyChange]);
 
   useEffect(() => {
-    if (open && modalLayer === 'none') {
+    if (open && modalLayer === 'none' && panelView === 'chat') {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-  }, [messages, thinking, open, modalLayer]);
+  }, [messages, thinking, open, modalLayer, panelView]);
 
   const handleAddKeysBatch = (
     entries: readonly Omit<OriasAiApiKey, 'id' | 'createdAt'>[]
@@ -2077,6 +2219,29 @@ export function OriasAiChatBubble({
     );
   };
 
+  const appendMessageToThread = (
+    targetThreadId: string,
+    msg: OriasAiChatMessage,
+    updatedLabel: string
+  ) => {
+    commitThreads((prev) => {
+      const updated = prev.map((thread) => {
+        if (thread.id !== targetThreadId) return thread;
+        const nextMessages = [...thread.messages, msg];
+        return {
+          ...thread,
+          title: deriveAiThreadTitle(nextMessages, thread.title),
+          messages: nextMessages,
+          updatedAt: updatedLabel,
+        };
+      });
+      // Keep the most recently active thread at the top of the list
+      const target = updated.find((t) => t.id === targetThreadId);
+      if (!target) return updated;
+      return [target, ...updated.filter((t) => t.id !== targetThreadId)];
+    });
+  };
+
   const sendUserMessage = async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || thinking) return;
@@ -2093,8 +2258,26 @@ export function OriasAiChatBubble({
       timestamp: timeLabel,
     };
 
-    const nextHistory = [...messages, userMsg];
-    setMessages(nextHistory);
+    let targetThreadId: string;
+    let nextHistory: OriasAiChatMessage[];
+
+    if (activeThread) {
+      targetThreadId = activeThread.id;
+      nextHistory = [...activeThread.messages, userMsg];
+      appendMessageToThread(targetThreadId, userMsg, timeLabel);
+    } else {
+      const created = createAiChatThread({
+        initialMessages: [userMsg],
+        nowLabel: timeLabel,
+      });
+      targetThreadId = created.id;
+      nextHistory = [userMsg];
+      commitThreads((prev) => [created, ...prev]);
+      if (!isControlledActiveThread) setInternalActiveThreadId(created.id);
+      onActiveThreadChange?.(created.id);
+    }
+
+    const contextHistory = sliceAiContextHistory(nextHistory, maxContextMessages);
     setDraft('');
     setThinking(true);
 
@@ -2105,7 +2288,8 @@ export function OriasAiChatBubble({
           message: trimmed,
           activeKey,
           provider: activeProvider,
-          history: nextHistory,
+          history: contextHistory,
+          threadId: targetThreadId,
         });
       } else {
         await new Promise((r) => window.setTimeout(r, 620));
@@ -2118,33 +2302,36 @@ export function OriasAiChatBubble({
         }
       }
 
-      setMessages((prev) => [
-        ...prev,
+      const replyTime = new Date().toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      appendMessageToThread(
+        targetThreadId,
         {
           id: `a-${Date.now()}`,
           role: 'assistant',
           content: replyText,
-          timestamp: new Date().toLocaleTimeString('id-ID', {
-            hour: '2-digit',
-            minute: '2-digit',
-          }),
+          timestamp: replyTime,
           providerId: activeProvider?.id,
           providerName: activeProvider?.shortName,
           model: activeKey?.model,
         },
-      ]);
+        replyTime
+      );
     } catch (err) {
       const errMsg =
         err instanceof Error ? err.message : 'Gagal menghubungi provider AI.';
-      setMessages((prev) => [
-        ...prev,
+      appendMessageToThread(
+        targetThreadId,
         {
           id: `e-${Date.now()}`,
           role: 'assistant',
           content: `Terjadi kendala: ${errMsg}`,
           timestamp: timeLabel,
         },
-      ]);
+        timeLabel
+      );
     } finally {
       setThinking(false);
     }
@@ -2252,30 +2439,86 @@ export function OriasAiChatBubble({
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h3 className="font-display text-sm font-extrabold text-white truncate">
-                    {assistantName}
+                    {panelView === 'threads' ? 'Daftar Obrolan' : assistantName}
                   </h3>
-                  <OriasBadge
-                    shape="cloud"
-                    tone={activeKey ? 'glass' : 'citrine'}
-                    size="sm"
-                    live={Boolean(activeKey)}
-                  >
-                    {activeProvider ? activeProvider.shortName : 'BYOK'}
-                  </OriasBadge>
+                  {panelView === 'chat' && (
+                    <OriasBadge
+                      shape="cloud"
+                      tone={activeKey ? 'glass' : 'citrine'}
+                      size="sm"
+                      live={Boolean(activeKey)}
+                    >
+                      {activeProvider ? activeProvider.shortName : 'BYOK'}
+                    </OriasBadge>
+                  )}
                 </div>
-                <p
-                  title={activeKey?.model || undefined}
-                  className="font-mono text-[10px] font-semibold text-[#D6E6FF] truncate mt-0.5"
-                >
-                  {activeKey
-                    ? `${activeKey.label}${activeKey.model ? ` · ${formatAiModelDisplayName(activeKey.model)}` : ''}`
-                    : 'Belum ada API key'}
-                </p>
+                {panelView === 'chat' && (
+                  <p
+                    title={activeKey?.model || undefined}
+                    className="font-mono text-[10px] font-semibold text-[#D6E6FF] truncate mt-0.5"
+                  >
+                    {activeKey
+                      ? `${activeKey.label}${activeKey.model ? ` · ${formatAiModelDisplayName(activeKey.model)}` : ''}`
+                      : 'Belum ada API key'}
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Right Header Controls: [Key Vault Icon] right next to [X Close] */}
+            {/* Right Header Controls: [Morphing BubbleChat / Plus] [Key Vault] [X Close] */}
             <div className="flex items-center gap-1.5 shrink-0">
+              <OriasTooltip
+                placement="bottom"
+                content={panelView === 'threads' ? 'Obrolan Baru' : 'Daftar Obrolan'}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (panelView === 'threads') {
+                      handleCreateNewThread();
+                    } else {
+                      setPanelView('threads');
+                    }
+                  }}
+                  aria-label={
+                    panelView === 'threads'
+                      ? 'Buat obrolan baru'
+                      : 'Keluar konteks ke daftar obrolan'
+                  }
+                  data-testid={
+                    panelView === 'threads'
+                      ? `${testId}-new-thread-btn`
+                      : `${testId}-threads-btn`
+                  }
+                  className={`relative w-8 h-8 rounded-full border inline-flex items-center justify-center transition-all duration-200 cursor-pointer ${
+                    panelView === 'threads'
+                      ? 'bg-[#FFD426]/22 hover:bg-[#FFD426] border-[#FFD426]/65 text-[#FFD426] hover:text-[#1A1429]'
+                      : 'bg-white/14 hover:bg-[#93D2FF]/25 border-white/25 hover:border-[#93D2FF]/70 text-white'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 inline-flex items-center justify-center transition-all duration-220 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${
+                      panelView === 'threads'
+                        ? 'opacity-0 scale-50 rotate-90'
+                        : 'opacity-100 scale-100 rotate-0'
+                    }`}
+                  >
+                    <ChatBubbleListIcon size={15} />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 inline-flex items-center justify-center transition-all duration-220 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${
+                      panelView === 'threads'
+                        ? 'opacity-100 scale-100 rotate-0'
+                        : 'opacity-0 scale-50 -rotate-90'
+                    }`}
+                  >
+                    <PlusKeyIcon size={15} />
+                  </span>
+                </button>
+              </OriasTooltip>
+
               <OriasTooltip placement="bottom" content="Provider">
                 <button
                   type="button"
@@ -2309,24 +2552,121 @@ export function OriasAiChatBubble({
           </div>
         </div>
 
-        {/* Gentle prompt if no API key exists yet */}
-        {!activeKey && (
-          <div className="relative z-10 mx-3.5 mt-3 rounded-[16px] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7]/75 border border-[#FDE68A] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
-            <p className="font-mono text-[10.5px] font-bold text-[#92400E]">
-              ✦ Tambahkan API key untuk mulai chat.
-            </p>
-            <button
-              type="button"
-              onClick={() => setModalLayer('add-key')}
-              className="font-display text-[11px] font-extrabold text-[#5227CC] hover:underline shrink-0 cursor-pointer"
-            >
-              + Tambah
-            </button>
-          </div>
-        )}
+        {panelView === 'threads' ? (
+          /* ====================================================================
+              THREADS LIST VIEW: Cross-Conversation Context Switcher
+             ==================================================================== */
+          <div
+            data-testid={`${testId}-threads-view`}
+            className="orias-ai-panel-in relative flex-1 overflow-y-auto px-3.5 py-3.5 space-y-2.5 min-h-0"
+          >
+            {threads.length === 0 ? (
+              <div className="h-full flex flex-col items-center justify-center text-center px-6 py-10 gap-2.5">
+                <span className="w-11 h-11 rounded-[16px] bg-gradient-to-br from-[#F4EEFF] to-[#EAF5FF] border border-[#DDD4FA] inline-flex items-center justify-center text-[#5227CC] shadow-xs">
+                  <ChatBubbleListIcon size={20} />
+                </span>
+                <p className="font-display text-sm font-extrabold text-[#1A1429]">
+                  Belum ada obrolan
+                </p>
+                <p className="text-xs text-[#64748B] max-w-[230px] leading-relaxed">
+                  Klik tombol + di pojok kanan atas untuk memulai percakapan baru.
+                </p>
+              </div>
+            ) : (
+              threads.map((thread) => {
+                const isCurrent = thread.id === activeThread?.id;
+                const preview = getAiThreadPreview(thread.messages);
+                const userTurnCount = thread.messages.filter((m) => m.role === 'user').length;
 
-        {/* Scrollable Enchanted Grimoire Message Canvas */}
-        <div className="relative flex-1 overflow-y-auto px-4 py-3.5 space-y-3 min-h-0">
+                return (
+                  <div
+                    key={thread.id}
+                    className={`group relative rounded-[18px] border-[1.5px] transition-all duration-150 ${
+                      isCurrent
+                        ? 'border-[#5227CC]/55 bg-gradient-to-r from-[#F6F1FF] via-white to-[#EEF7FF] shadow-[0_3px_0_rgba(82,39,204,0.16),0_10px_22px_-16px_rgba(82,39,204,0.38)]'
+                        : 'border-[#E2DAF8] bg-white/90 hover:border-[#7C5AF0]/60 hover:bg-white shadow-[0_2px_0_rgba(82,39,204,0.06)]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => selectThread(thread.id)}
+                      data-testid={`${testId}-thread-${thread.id}`}
+                      className="w-full text-left px-3.5 py-3 pr-10 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className={`w-2 h-2 rounded-full shrink-0 ${
+                            isCurrent
+                              ? 'bg-[#5227CC] ring-4 ring-[#5227CC]/15'
+                              : 'bg-[#CBD5E1] group-hover:bg-[#49A6F2]'
+                          }`}
+                        />
+                        <p className="font-display text-[13px] font-extrabold text-[#1A1429] truncate flex-1">
+                          {thread.title}
+                        </p>
+                        {isCurrent && (
+                          <OriasBadge shape="cloud" tone="amethyst" size="sm">
+                            Aktif
+                          </OriasBadge>
+                        )}
+                      </div>
+
+                      {preview && (
+                        <p className="mt-1.5 text-[11.5px] text-[#5B6178] line-clamp-2 leading-relaxed">
+                          {preview}
+                        </p>
+                      )}
+
+                      <div className="mt-2 flex items-center gap-2 font-mono text-[10px] text-[#8B92A8]">
+                        <span>{thread.updatedAt}</span>
+                        {userTurnCount > 0 && (
+                          <>
+                            <span>·</span>
+                            <span>{userTurnCount} pesan</span>
+                          </>
+                        )}
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteThread(thread.id);
+                      }}
+                      aria-label={`Hapus obrolan ${thread.title}`}
+                      title="Hapus obrolan"
+                      data-testid={`${testId}-delete-thread-${thread.id}`}
+                      className="absolute top-2.5 right-2.5 w-7 h-7 rounded-[10px] text-[#94A3B8] hover:text-[#E11D48] hover:bg-[#FFF1F2] inline-flex items-center justify-center opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
+                    >
+                      <TrashIcon size={13.5} />
+                    </button>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        ) : (
+          <>
+            {/* Gentle prompt if no API key exists yet */}
+            {!activeKey && (
+              <div className="relative z-10 mx-3.5 mt-3 rounded-[16px] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7]/75 border border-[#FDE68A] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+                <p className="font-mono text-[10.5px] font-bold text-[#92400E]">
+                  ✦ Tambahkan API key untuk mulai chat.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setModalLayer('add-key')}
+                  className="font-display text-[11px] font-extrabold text-[#5227CC] hover:underline shrink-0 cursor-pointer"
+                >
+                  + Tambah
+                </button>
+              </div>
+            )}
+
+            {/* Scrollable Enchanted Grimoire Message Canvas */}
+            <div className="relative flex-1 overflow-y-auto px-4 py-3.5 space-y-3 min-h-0">
           {/* Sacred Celestial Astrolabe Watermark + Subtle Inner Left/Right Rune Margin Rails */}
           <div aria-hidden="true" className="pointer-events-none sticky top-0 h-0 overflow-visible">
             <svg
@@ -2459,24 +2799,6 @@ export function OriasAiChatBubble({
               </div>
             )}
 
-            {messages.length <= 1 && starterPrompts.length > 0 && !thinking && (
-              <div className="pt-1 flex flex-wrap gap-1.5">
-                {starterPrompts.map((prompt) => (
-                  <button
-                    key={prompt}
-                    type="button"
-                    onClick={() => void sendUserMessage(prompt)}
-                    className="group text-left px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FFFFFF] via-[#FAF7FF] to-[#F4FAFF] border border-[#D7CEF7] hover:border-[#5227CC] hover:-translate-y-0.5 text-[11.5px] font-semibold text-[#2E2547] transition-all cursor-pointer shadow-[0_3px_0_rgba(82,39,204,0.12)] hover:shadow-[0_4px_0_rgba(82,39,204,0.22)]"
-                  >
-                    <span className="text-[#FFD426] mr-1 inline-block transition-transform group-hover:rotate-45">
-                      ✦
-                    </span>
-                    {prompt}
-                  </button>
-                ))}
-              </div>
-            )}
-
             <div ref={messagesEndRef} />
           </div>
         </div>
@@ -2523,6 +2845,8 @@ export function OriasAiChatBubble({
             </button>
           </div>
         </div>
+          </>
+        )}
 
         {/* ====================================================================
             OVERLAY MODAL 1: "Provider" (Logo + Cloud Badge Only -> Click for Detail)

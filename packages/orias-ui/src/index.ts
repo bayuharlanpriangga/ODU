@@ -117,6 +117,14 @@ export * from './components/Modals/OriasQuestModal';
 export * from './components/Modals/OriasQuestScrollButton';
 export * from './components/Modals/OriasTooltip';
 
+// Motion
+export * from './components/Motion/OriasPortalReveal';
+export * from './components/Motion/OriasLevitate';
+export * from './components/Motion/OriasSpellStagger';
+export * from './components/Motion/OriasAlchemicalNumber';
+export * from './components/Motion/OriasWhisperText';
+export * from './components/Motion/OriasPresence';
+
 // Navigations
 export * from './components/Navigations/OriasFloatingHeader';
 export * from './components/Navigations/OriasLiveSection';
@@ -212,6 +220,7 @@ export * from './lib/utils/Charts/stat';
 export * from './lib/utils/Colors/contrast';
 export * from './lib/utils/DateTime/calendar';
 export * from './lib/utils/DateTime/time';
+export * from './lib/utils/Dropdown/dropdownTree';
 export * from './lib/utils/Effect/clickEffect';
 export * from './lib/utils/Effect/sound';
 export * from './lib/utils/Forms/forms';
@@ -219,6 +228,7 @@ export * from './lib/utils/Home/scrollReveal';
 export * from './lib/utils/Modals/aiChat';
 export * from './lib/utils/Modals/aiChatMarkdown';
 export * from './lib/utils/Modals/questScroll';
+export * from './lib/utils/Motion/motionPrimitives';
 export * from './lib/utils/Navigations/navigation';
 export * from './lib/utils/Navigations/pagination';
 export * from './lib/utils/SecurityScan/securityScan';

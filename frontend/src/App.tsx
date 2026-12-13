@@ -9,6 +9,7 @@ import { TypographyPage } from './pages/Typography/Page';
 import { IconsPage } from './pages/Icons/Page';
 import { BackgroundsPage } from './pages/Backgrounds/Page';
 import { EffectPage } from './pages/Effect/Page';
+import { MotionPage } from './pages/Motion/Page';
 import { ButtonsPage } from './pages/Buttons/Page';
 import { CardsPage } from './pages/Cards/Page';
 import { AvatarTagPage } from './pages/AvatarTag/Page';
@@ -81,6 +82,8 @@ export default function App() {
         return <BackgroundsPage />;
       case 'effect':
         return <EffectPage />;
+      case 'motion':
+        return <MotionPage />;
       case 'buttons':
         return <ButtonsPage />;
       case 'cards':

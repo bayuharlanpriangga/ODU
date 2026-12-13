@@ -32,6 +32,41 @@ const SWATCH_OPTIONS: readonly OriasDropDownOption[] = [
   { value: 'perak', label: 'Putih Perak (#F4F5F8)', swatch: '#F4F5F8' },
 ];
 
+const CASCADING_FILTER_OPTIONS: readonly OriasDropDownOption[] = [
+  {
+    value: 'group-metafisika',
+    label: 'Metafisika',
+    iconId: 'magic-orb',
+    children: [
+      { value: 'astrology', label: 'Astrologi', iconId: 'astrology' },
+      { value: 'human-design', label: 'Human Design', iconId: 'human-design' },
+      { value: 'bazi', label: 'BaZi', iconId: 'bazi' },
+      { value: 'numerology', label: 'Numerologi', iconId: 'numerology' },
+      { value: 'tzolkin', label: 'Tzolkin', iconId: 'tzolkin' },
+    ],
+  },
+  {
+    value: 'group-ekosistem',
+    label: 'Ekosistem',
+    iconId: 'spark-prism',
+    children: [
+      { value: 'habit-tracker', label: 'Habit Tracker', iconId: 'clock' },
+      { value: 'programming', label: 'Programming', iconId: 'terminal' },
+      { value: 'accounting', label: 'Akuntansi', iconId: 'table-grid' },
+    ],
+  },
+  {
+    value: 'group-atelier',
+    label: 'Atelier & Skin',
+    iconId: 'wand',
+    children: [
+      { value: 'atelier-cursor', label: 'Kursor & Trail', iconId: 'cursor-click' },
+      { value: 'atelier-bg', label: 'Background', iconId: 'wallpaper' },
+      { value: 'atelier-skin', label: 'Skin Profil', iconId: 'crown' },
+    ],
+  },
+];
+
 const ACTION_MENU_ITEMS = [
   {
     id: 'salin',
@@ -148,6 +183,47 @@ export function ExampleDropdown() {
   );
 }`,
   },
+  {
+    id: 'bertingkat',
+    label: 'Filter Bertingkat',
+    title: 'CascadingFilterDropdown.tsx — Drill-Down Grup & Subkategori Opsional',
+    code: `import { useState } from 'react';
+import { OriasDropDown } from '@bayuharlanpriangga/orias-ui';
+
+export function EcosystemFilter() {
+  const [selected, setSelected] = useState('astrology');
+
+  return (
+    <OriasDropDown
+      ariaLabel="Filter kategori bertingkat"
+      value={selected}
+      onChange={setSelected}
+      displayPath // Menampilkan "Metafisika › Astrologi" pada tombol trigger
+      options={[
+        {
+          value: 'group-metafisika',
+          label: 'Metafisika',
+          iconId: 'magic-orb',
+          children: [
+            { value: 'astrology', label: 'Astrologi', iconId: 'astrology' },
+            { value: 'human-design', label: 'Human Design', iconId: 'human-design' },
+            { value: 'bazi', label: 'BaZi', iconId: 'bazi' },
+          ],
+        },
+        {
+          value: 'group-ekosistem',
+          label: 'Ekosistem',
+          iconId: 'spark-prism',
+          children: [
+            { value: 'habit-tracker', label: 'Habit Tracker', iconId: 'clock' },
+            { value: 'programming', label: 'Programming', iconId: 'terminal' },
+          ],
+        },
+      ]}
+    />
+  );
+}`,
+  },
 ] as const;
 
 function StarIcon({ size = 11 }: { size?: number }) {
@@ -167,6 +243,7 @@ export function Dropdown() {
   const [envValue, setEnvValue] = useState('prod');
   const [logoValue, setLogoValue] = useState('gemini');
   const [swatchValue, setSwatchValue] = useState('ungu');
+  const [cascadingValue, setCascadingValue] = useState('astrology');
   const [selectedAction, setSelectedAction] = useState<string>('gaya');
 
   const [animMode, setAnimMode] = useState<DropdownAnimMode>('spring');
@@ -261,9 +338,36 @@ export function Dropdown() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* 2. Interactive Dropdown Animation Playground */}
+      {/* 2. Optional Cascading / Drill-Down Filter Group Dropdown */}
       <OriasPlaygroundCard
-        title="02. Animasi Dropdown"
+        title="02. Filter Grup Bertingkat (Drill-Down)"
+        overflowVisible
+        testId="dropdown-cascading-playground"
+      >
+        <div className="w-full max-w-md space-y-2.5">
+          <label
+            htmlFor="dropdown-demo-cascading"
+            className="block text-xs font-semibold text-[#1A1429]"
+          >
+            Pilih Kategori Induk → Subkategori
+          </label>
+          <OriasDropDown
+            id="dropdown-demo-cascading"
+            ariaLabel="Filter grup bertingkat"
+            value={cascadingValue}
+            onChange={setCascadingValue}
+            options={CASCADING_FILTER_OPTIONS}
+            size="sm"
+          />
+          <p className="text-[11px] text-[#545A6E]">
+            Nilai terpilih: <span className="font-mono text-[#5227CC]">{cascadingValue}</span> — klik grup untuk masuk ke subkategori, atau tekan <span className="font-mono">←</span> / tombol kembali di atas menu.
+          </p>
+        </div>
+      </OriasPlaygroundCard>
+
+      {/* 3. Interactive Dropdown Animation Playground */}
+      <OriasPlaygroundCard
+        title="03. Animasi Dropdown"
         testId="dropdown-anim-playground"
         headerAction={
           <>
