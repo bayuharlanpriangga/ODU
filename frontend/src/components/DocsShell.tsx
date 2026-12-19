@@ -9,7 +9,7 @@ import {
   useOriasSectionSpy,
 } from '@orias/ui';
 import { DOC_PAGES, type DocPageId, type DocPageMeta } from '../data/docPages';
-import { LiveSection } from './LiveSection';
+import { ReadingProgressBar } from './ReadingProgressBar';
 import { MobileNavigationButtons } from './MobileNavigationButtons';
 import { SideNavigation } from './SideNavigation';
 import { SwitchNavigation, type SwitchPopoverKind } from './SwitchNavigation';
@@ -48,7 +48,7 @@ export function DocsShell({
       depKey: activePage,
     });
 
-  // Close SwitchNavigation / LiveSection popovers on outside click or Escape
+  // Close SwitchNavigation / ReadingProgressBar popovers on outside click or Escape
   useEffect(() => {
     if (!openPopover) return;
     const handlePointerDown = (event: MouseEvent) => {
@@ -136,7 +136,7 @@ export function DocsShell({
                 onTriggerBurst={triggerBurst}
               />
 
-              <LiveSection
+              <ReadingProgressBar
                 sections={sections}
                 activeSection={activeSection}
                 isScrolled={isScrolled}
