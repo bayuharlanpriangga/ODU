@@ -6197,6 +6197,24 @@
   animation: orias-bc-orbit-spin 64s linear infinite;
 }
 
+.orias-bc-orbit-spin-reverse-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-bc-orbit-spin 92s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-bc-orbit-spin,
+  .orias-bc-orbit-spin-slow,
+  .orias-bc-orbit-spin-reverse-slow,
+  .orias-bc-twinkle,
+  .orias-bc-star-pulse,
+  .orias-bc-pin-pulse,
+  .orias-bc-aspect-flow {
+    animation: none;
+  }
+}
+
 .orias-bc-twinkle {
   transform-box: fill-box;
   transform-origin: center;
