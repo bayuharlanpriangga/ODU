@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import { OriasCalendar, type OriasCalendarEvent, type OriasCalendarSize } from './OriasCalendar';
 import { OriasSvgIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {
   createCalendarDate,
@@ -362,12 +363,17 @@ export function OriasDatePicker({
             aria-label={ariaLabel ?? label ?? 'Pemilih tanggal Orias'}
             data-testid={`${testId}-popover`}
             data-size={resolvedCalSize}
-            className={`orias-calendar-shell orias-calendar-popover fixed z-[90] ${calCfg.popoverPad} max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto ${popoverClassName}`}
+            className={`orias-calendar-shell orias-calendar-popover fixed z-[90] max-w-[calc(100vw-24px)] overflow-hidden ${popoverClassName}`}
             style={{
               top: coords.top,
               left: coords.left,
             }}
           >
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={10}
+              viewportClassName={`${calCfg.popoverPad} max-h-[calc(100vh-24px)]`}
+            >
             <div className="flex flex-col sm:flex-row gap-3 items-stretch">
               {effectivePresets.length > 0 && (
                 <div className="sm:w-36 sm:border-r sm:border-[#E9ECF2] sm:pr-3 flex sm:flex-col flex-wrap gap-1.5 justify-start">
@@ -404,6 +410,7 @@ export function OriasDatePicker({
                 testId={`${testId}-calendar`}
               />
             </div>
+            </OriasScrollArea>
           </div>,
           document.body
         )}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 
 export interface OriasCodeBlockProps {
   title?: string;
@@ -80,8 +81,14 @@ export function OriasCodeBlock({
       </div>
 
       {/* Bright Silver-Ice Code Canvas */}
-      <div className="bg-[#F7F9FD] rounded-b-[15px] overflow-hidden">
-        <pre className="p-4 sm:p-5 text-xs font-mono leading-relaxed overflow-x-auto text-[#1A1429]">
+      <OriasScrollArea
+        orientation="horizontal"
+        surface="inset"
+        edgeInset={10}
+        depKey={code.length}
+        className="bg-[#F7F9FD] rounded-b-[15px]"
+      >
+        <pre className="p-4 sm:p-5 text-xs font-mono leading-relaxed text-[#1A1429]">
           <code className="block min-w-max">
             {codeLines.map((line, idx) => (
               <span key={idx} className="flex items-start gap-4">
@@ -100,7 +107,7 @@ export function OriasCodeBlock({
             ))}
           </code>
         </pre>
-      </div>
+      </OriasScrollArea>
     </div>
   );
 }

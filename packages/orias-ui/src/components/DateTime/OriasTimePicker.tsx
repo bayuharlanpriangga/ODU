@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {
   clampTimeValue,
@@ -820,21 +821,27 @@ export function OriasTimePicker({
             data-placement={coords.placement}
             data-size={resolvedDialSize}
             style={{ top: coords.top, left: coords.left }}
-            className={`fixed z-[90] orias-chrono-popover rounded-[22px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] overflow-y-auto ${popoverClassName}`}
+            className={`fixed z-[90] orias-chrono-popover rounded-[22px] max-w-[calc(100vw-24px)] overflow-hidden ${popoverClassName}`}
           >
-            <OriasTimeDial
-              value={value ?? { hours: 9, minutes: 30 }}
-              onChange={(next) => onChange?.(next)}
-              format={format}
-              minuteStep={minuteStep}
-              showPresets={showPresets}
-              size={resolvedDialSize}
-              onConfirm={(finalVal) => {
-                onChange?.(finalVal);
-                setOpen(false);
-              }}
-              testId={`${testId}-dial`}
-            />
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={12}
+              viewportClassName="max-h-[calc(100vh-24px)]"
+            >
+              <OriasTimeDial
+                value={value ?? { hours: 9, minutes: 30 }}
+                onChange={(next) => onChange?.(next)}
+                format={format}
+                minuteStep={minuteStep}
+                showPresets={showPresets}
+                size={resolvedDialSize}
+                onConfirm={(finalVal) => {
+                  onChange?.(finalVal);
+                  setOpen(false);
+                }}
+                testId={`${testId}-dial`}
+              />
+            </OriasScrollArea>
           </div>,
           document.body
         )

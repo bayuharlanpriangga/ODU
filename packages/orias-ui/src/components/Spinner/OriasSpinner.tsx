@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasCheckbox } from '../Buttons/OriasCheckbox';
 import { OriasSlider } from '../Bars/OriasSlider';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { OriasSpinnerStage } from './OriasSpinnerStages';
 import {
   ORIAS_DURATION_PRESETS,
@@ -523,7 +524,12 @@ export function OriasUndian({
             />
 
             {/* Entry Chips List */}
-            <div className="max-h-[212px] overflow-y-auto space-y-1.5 pr-1">
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={4}
+              depKey={sp.entries.length}
+              viewportClassName="max-h-[212px] space-y-1.5"
+            >
               {sp.entries.map((entry, idx) => {
                 const pal = ORIAS_WHEEL_PALETTE[idx % ORIAS_WHEEL_PALETTE.length];
                 return (
@@ -552,7 +558,7 @@ export function OriasUndian({
                   </div>
                 );
               })}
-            </div>
+            </OriasScrollArea>
 
             {/* Winner History Ribbon */}
             {sp.history.length > 0 && (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 
 export interface OriasSwitchMenuItem {
   id: string;
@@ -150,54 +151,61 @@ export function OriasSwitchMenu({
         {isOpen && (
           <div
             data-testid="page-path-popover"
-            className="orias-dropdown-prism absolute left-0 mt-2.5 w-72 z-[85] p-2 space-y-1 max-h-[70vh] overflow-y-auto"
+            className="orias-dropdown-prism absolute left-0 mt-2.5 w-72 z-[85] overflow-hidden"
           >
-            {heading && (
-              <div className="px-2.5 py-1 flex items-center justify-between gap-2">
-                <p className="text-[10px] font-mono font-semibold text-[#5227CC]/80 tracking-[0.04em]">
-                  {heading}
-                </p>
-                <PopoverStar size={10} />
-              </div>
-            )}
-            {items.map((item, idx) => {
-              const isCurrent = item.id === activeId;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    onSelect(item.id);
-                    setOpen(false);
-                  }}
-                  style={{ animationDelay: `${Math.min(idx * 22, 180)}ms` }}
-                  className={`orias-dropdown-item-cascade w-full px-3 py-2 rounded-[12px] text-left text-xs font-semibold flex items-center justify-between gap-2.5 transition-all duration-150 active:scale-[0.985] cursor-pointer ${
-                    isCurrent
-                      ? 'orias-nav-active'
-                      : 'border border-transparent text-[#1A1429] hover:bg-[#EFEAFE]/55'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-2.5 min-w-0">
-                    {item.icon ? (
-                      item.icon
-                    ) : (
-                      <OriasAnimatedIcon
-                        iconId={item.iconId ?? 'spark-prism'}
-                        size={15}
-                        variant={isCurrent ? 'duotone-ice' : 'duotone-purple'}
-                        compact
-                      />
-                    )}
-                    <span className="truncate">{item.label}</span>
-                  </span>
-                  {isCurrent && (
-                    <span className="orias-nav-star-land inline-flex shrink-0">
-                      <PopoverStar size={12} />
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={10}
+              depKey={items.length}
+              viewportClassName="p-2 space-y-1 max-h-[70vh]"
+            >
+              {heading && (
+                <div className="px-2.5 py-1 flex items-center justify-between gap-2">
+                  <p className="text-[10px] font-mono font-semibold text-[#5227CC]/80 tracking-[0.04em]">
+                    {heading}
+                  </p>
+                  <PopoverStar size={10} />
+                </div>
+              )}
+              {items.map((item, idx) => {
+                const isCurrent = item.id === activeId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      onSelect(item.id);
+                      setOpen(false);
+                    }}
+                    style={{ animationDelay: `${Math.min(idx * 22, 180)}ms` }}
+                    className={`orias-dropdown-item-cascade w-full px-3 py-2 rounded-[12px] text-left text-xs font-semibold flex items-center justify-between gap-2.5 transition-all duration-150 active:scale-[0.985] cursor-pointer ${
+                      isCurrent
+                        ? 'orias-nav-active'
+                        : 'border border-transparent text-[#1A1429] hover:bg-[#EFEAFE]/55'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5 min-w-0">
+                      {item.icon ? (
+                        item.icon
+                      ) : (
+                        <OriasAnimatedIcon
+                          iconId={item.iconId ?? 'spark-prism'}
+                          size={15}
+                          variant={isCurrent ? 'duotone-ice' : 'duotone-purple'}
+                          compact
+                        />
+                      )}
+                      <span className="truncate">{item.label}</span>
                     </span>
-                  )}
-                </button>
-              );
-            })}
+                    {isCurrent && (
+                      <span className="orias-nav-star-land inline-flex shrink-0">
+                        <PopoverStar size={12} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </OriasScrollArea>
           </div>
         )}
       </div>

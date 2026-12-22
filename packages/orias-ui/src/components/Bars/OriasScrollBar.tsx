@@ -83,11 +83,21 @@ export function OriasEdgeEnergyOverlay({
     if (!el) return;
 
     if (enableY) {
-      const mY = computeEnergyStreamMetrics(
+      const rawY = computeEnergyStreamMetrics(
         el.scrollTop,
         el.scrollHeight,
         el.clientHeight
       );
+      const trackY = Math.max(24, el.clientHeight - edgeInset * 2);
+      const scaleY = el.clientHeight > 0 ? trackY / el.clientHeight : 1;
+      const mY: EnergyStreamMetrics = rawY.scrollable
+        ? {
+            scrollable: true,
+            progress: rawY.progress,
+            segmentSize: Math.min(trackY, rawY.segmentSize * scaleY),
+            segmentOffset: rawY.progress * Math.max(0, trackY - Math.min(trackY, rawY.segmentSize * scaleY)),
+          }
+        : rawY;
       setMetricsY((prev) =>
         prev.scrollable === mY.scrollable &&
         Math.abs(prev.progress - mY.progress) < 0.0005 &&
@@ -100,11 +110,21 @@ export function OriasEdgeEnergyOverlay({
     }
 
     if (enableX) {
-      const mX = computeEnergyStreamMetrics(
+      const rawX = computeEnergyStreamMetrics(
         el.scrollLeft,
         el.scrollWidth,
         el.clientWidth
       );
+      const trackX = Math.max(24, el.clientWidth - edgeInset * 2);
+      const scaleX = el.clientWidth > 0 ? trackX / el.clientWidth : 1;
+      const mX: EnergyStreamMetrics = rawX.scrollable
+        ? {
+            scrollable: true,
+            progress: rawX.progress,
+            segmentSize: Math.min(trackX, rawX.segmentSize * scaleX),
+            segmentOffset: rawX.progress * Math.max(0, trackX - Math.min(trackX, rawX.segmentSize * scaleX)),
+          }
+        : rawX;
       setMetricsX((prev) =>
         prev.scrollable === mX.scrollable &&
         Math.abs(prev.progress - mX.progress) < 0.0005 &&
@@ -114,7 +134,7 @@ export function OriasEdgeEnergyOverlay({
           : mX
       );
     }
-  }, [scrollRef, enableY, enableX]);
+  }, [scrollRef, enableY, enableX, edgeInset]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -400,10 +420,25 @@ export function OriasScrollBar({
         ? 'bg-white/95 text-[#1A1429] border-[#DCE6F7]'
         : 'bg-white/95 text-[#1A1429] border-[#DCE6F7]';
 
-  const topFadeBg =
-    surface === 'dark'
-      ? 'from-[#17122D] to-transparent'
-      : 'from-white to-transparent';
+  const maskStyle: CSSProperties | undefined =
+    showEdgeFade && (hasTopFade || hasBottomFade)
+      ? {
+          WebkitMaskImage: `linear-gradient(180deg, ${
+            hasTopFade ? 'transparent 0%, black 22px' : 'black 0%'
+          }, ${
+            hasBottomFade
+              ? 'black calc(100% - 22px), transparent 100%'
+              : 'black 100%'
+          })`,
+          maskImage: `linear-gradient(180deg, ${
+            hasTopFade ? 'transparent 0%, black 22px' : 'black 0%'
+          }, ${
+            hasBottomFade
+              ? 'black calc(100% - 22px), transparent 100%'
+              : 'black 100%'
+          })`,
+        }
+      : undefined;
 
   return (
     <div
@@ -412,22 +447,16 @@ export function OriasScrollBar({
       className={`relative rounded-[20px] border overflow-hidden ${surfaceScrollClass} ${className}`}
       style={style}
     >
-      {showEdgeFade && hasTopFade && (
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 h-7 z-10 bg-gradient-to-b ${topFadeBg}`}
-        />
-      )}
-
       <div
         ref={viewportRef}
         onScroll={updateEdgeFades}
         className={`w-full orias-scroll-hidden ${overflowClass} ${viewportClassName}`}
-        style={
-          maxHeight !== undefined
+        style={{
+          ...(maxHeight !== undefined
             ? { maxHeight: typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight }
-            : undefined
-        }
+            : {}),
+          ...maskStyle,
+        }}
       >
         {children}
       </div>
@@ -436,15 +465,101 @@ export function OriasScrollBar({
         scrollRef={viewportRef}
         orientation={orientation}
         surface={surface}
+        edgeInset={8}
         onScrollProgressChange={onScrollProgressChange}
       />
+    </div>
+  );
+}
 
-      {showEdgeFade && hasBottomFade && (
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-7 z-10 bg-gradient-to-t ${topFadeBg}`}
-        />
-      )}
+export interface OriasScrollAreaProps {
+  children: ReactNode;
+  /** Scroll axes enabled (default `'vertical'`) */
+  orientation?: OriasScrollBarOrientation;
+  /** Surface theme (`'light'` | `'dark'` | `'inset'`) */
+  surface?: OriasScrollBarSurface;
+  /** Optional inset padding (px) from container corners (default `6`) */
+  edgeInset?: number;
+  /** Optional key to trigger re-measurement when content changes */
+  depKey?: string | number;
+  /** Optional ref forwarded to the inner scrollable viewport */
+  viewportRef?: RefObject<HTMLDivElement | null>;
+  /** Classes applied to the outer relative wrapper */
+  className?: string;
+  /** Classes applied to the inner scrollable viewport */
+  viewportClassName?: string;
+  /** Inline styles applied to the outer wrapper */
+  style?: CSSProperties;
+  /** Inline styles applied to the inner scrollable viewport */
+  viewportStyle?: CSSProperties;
+  /** Optional ARIA role applied to the inner viewport */
+  role?: string;
+  ariaLabel?: string;
+  tabIndex?: number;
+  testId?: string;
+  viewportTestId?: string;
+  onScroll?: () => void;
+}
+
+/**
+ * OriasScrollArea — Headless Drop-in Rodless Edge Energy Stream Container.
+ * Zero border, zero gutter, zero content shift — designed for dropdowns, modals,
+ * drawers, comboboxes, tables, chat feeds, code blocks, and custom panels.
+ */
+export function OriasScrollArea({
+  children,
+  orientation = 'vertical',
+  surface = 'light',
+  edgeInset = 6,
+  depKey,
+  viewportRef: externalRef,
+  className = '',
+  viewportClassName = '',
+  style,
+  viewportStyle,
+  role,
+  ariaLabel,
+  tabIndex,
+  testId,
+  viewportTestId,
+  onScroll,
+}: OriasScrollAreaProps) {
+  const internalRef = useRef<HTMLDivElement | null>(null);
+  const activeRef = externalRef ?? internalRef;
+
+  const overflowClass =
+    orientation === 'horizontal'
+      ? 'overflow-x-auto overflow-y-hidden'
+      : orientation === 'both'
+        ? 'overflow-auto'
+        : 'overflow-y-auto overflow-x-hidden';
+
+  return (
+    <div
+      data-testid={testId}
+      className={`relative overflow-hidden ${className}`}
+      style={style}
+    >
+      <div
+        ref={activeRef}
+        role={role}
+        aria-label={ariaLabel}
+        tabIndex={tabIndex}
+        data-testid={viewportTestId}
+        onScroll={onScroll}
+        style={viewportStyle}
+        className={`w-full orias-scroll-hidden ${overflowClass} ${viewportClassName}`}
+      >
+        {children}
+      </div>
+
+      <OriasEdgeEnergyOverlay
+        scrollRef={activeRef}
+        orientation={orientation}
+        surface={surface}
+        edgeInset={edgeInset}
+        depKey={depKey}
+      />
     </div>
   );
 }

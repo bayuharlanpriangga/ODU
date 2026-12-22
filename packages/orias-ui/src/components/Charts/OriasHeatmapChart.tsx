@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { getOriasHeatmapCellStyle } from '../../lib/utils/Charts/stat';
 
 export interface OriasHeatmapChartProps {
@@ -71,7 +72,14 @@ export function OriasHeatmapChart({
       </div>
 
       {/* Main Matrix Stage */}
-      <div className="relative rounded-[18px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFFFF] via-[#FAF9FF] to-[#F4F8FF] p-4 sm:p-5 overflow-x-auto">
+      <OriasScrollArea
+        orientation="horizontal"
+        surface="inset"
+        edgeInset={10}
+        depKey={variables.length}
+        className="rounded-[18px] border border-[#DCE6F7] bg-gradient-to-br from-[#FFFFFF] via-[#FAF9FF] to-[#F4F8FF]"
+        viewportClassName="p-4 sm:p-5"
+      >
         <div
           role="grid"
           aria-label={ariaLabel}
@@ -225,7 +233,7 @@ export function OriasHeatmapChart({
             );
           })}
         </div>
-      </div>
+      </OriasScrollArea>
 
       {/* Live Pairwise Correlation Inspector Bar */}
       <div

@@ -478,86 +478,20 @@
   }
 }
 
-/* Inset slim floating scrollbar inside rounded dropdown popovers & OriasScrollBar(surface="inset") */
+/* All Orias dropdowns, inset panels, and dark code surfaces use the Rodless Edge Energy Stream (.orias-scroll-hidden + OriasEdgeEnergyOverlay) */
 .orias-dropdown-prism::-webkit-scrollbar,
-.orias-scrollbar-inset::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-  background: transparent;
-}
-
-.orias-dropdown-prism::-webkit-scrollbar-track,
-.orias-dropdown-prism::-webkit-scrollbar-track-piece,
-.orias-scrollbar-inset::-webkit-scrollbar-track,
-.orias-scrollbar-inset::-webkit-scrollbar-track-piece {
-  background: transparent;
-  border: none;
-  margin: 10px 0;
-}
-
-.orias-dropdown-prism::-webkit-scrollbar-thumb,
-.orias-scrollbar-inset::-webkit-scrollbar-thumb {
-  background: var(--orias-scrollbar-gradient-y);
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-
-.orias-dropdown-prism::-webkit-scrollbar-thumb:horizontal,
-.orias-scrollbar-inset::-webkit-scrollbar-thumb:horizontal {
-  background: var(--orias-scrollbar-gradient-x);
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-
-.orias-dropdown-prism::-webkit-scrollbar-corner,
-.orias-scrollbar-inset::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* Dark surface scrollbar variant for code blocks (trackless floating pill) */
+.orias-scrollbar-inset::-webkit-scrollbar,
 .orias-scrollbar-dark::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-  background: transparent;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
-.orias-scrollbar-dark::-webkit-scrollbar-track,
-.orias-scrollbar-dark::-webkit-scrollbar-track:horizontal,
-.orias-scrollbar-dark::-webkit-scrollbar-track-piece {
-  background: transparent;
-  border: none;
-}
-
-.orias-scrollbar-dark::-webkit-scrollbar-thumb {
-  background: var(--orias-scrollbar-gradient-y);
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-
-.orias-scrollbar-dark::-webkit-scrollbar-thumb:horizontal {
-  background: var(--orias-scrollbar-gradient-x);
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-
-.orias-scrollbar-dark::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* Firefox-only fallback so Chromium/Safari always render the full gradient ::-webkit-scrollbar */
-@supports (-moz-appearance: none) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #5227CC transparent;
-  }
-
-  .orias-scrollbar-dark {
-    scrollbar-color: #49A6F2 transparent;
-  }
+.orias-dropdown-prism,
+.orias-scrollbar-inset,
+.orias-scrollbar-dark {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 /* Signature Orias Magical & Playful Active Highlights (Floating Prism Pill + Comet Ribbon Glide) */

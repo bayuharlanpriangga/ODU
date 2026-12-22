@@ -137,7 +137,7 @@ export function TypologyPage() {
             className="space-y-5"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="min-w-0 max-w-full overflow-x-auto" data-testid="mbti-group-tabs">
+              <div className="min-w-0 max-w-full overflow-x-auto orias-scroll-hidden" data-testid="mbti-group-tabs">
                 <OriasTabs<MbtiGroupFilter>
                   ariaLabel="Filter kelompok warna MBTI"
                   tabs={MBTI_GROUP_FILTER_TABS}

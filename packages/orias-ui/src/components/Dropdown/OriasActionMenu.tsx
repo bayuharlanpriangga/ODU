@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 
 export interface OriasActionMenuItem {
   id: string;
@@ -199,8 +200,15 @@ export function OriasActionMenu({
             role="menu"
             data-testid={menuTestId}
             style={popoverStyle}
-            className="orias-dropdown-prism z-[90] p-2 space-y-1 overflow-y-auto"
+            className="orias-dropdown-prism z-[90] overflow-hidden"
           >
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={10}
+              depKey={items.length}
+              viewportClassName="p-2 space-y-1"
+              viewportStyle={{ maxHeight: popoverStyle.maxHeight }}
+            >
             {items.map((item, idx) => {
               const isSelected = item.id === activeId;
               return (
@@ -250,6 +258,7 @@ export function OriasActionMenu({
                 </button>
               );
             })}
+            </OriasScrollArea>
           </div>,
           document.body
         )}

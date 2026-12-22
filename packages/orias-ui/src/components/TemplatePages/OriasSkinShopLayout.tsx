@@ -461,7 +461,7 @@ export function OriasSkinShopLayout({
         {/* 3. Slot Tabs + Signature Expanding OriasSearchBar */}
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3 min-h-[42px]">
-            <div className="overflow-x-auto pb-1 flex-1 min-w-0">
+            <div className="overflow-x-auto orias-scroll-hidden pb-1 flex-1 min-w-0">
               <OriasTabs<OriasSkinShopSlot>
                 ariaLabel="Pilih jenis slot di Toko Skin"
                 value={slot}
@@ -495,7 +495,7 @@ export function OriasSkinShopLayout({
             />
           </div>
 
-          <div className="overflow-x-auto pb-1">
+          <div className="overflow-x-auto orias-scroll-hidden pb-1">
             <OriasTabs<ShopCategoryFilter>
               ariaLabel="Filter kategori tema skin"
               value={category}

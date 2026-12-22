@@ -16,7 +16,7 @@ export function Tarot() {
 
   return (
     <div className="space-y-8" data-testid="metafisika-subpage-tarot">
-      <div className="overflow-x-auto pb-1" data-testid="tarot-subtabs">
+      <div className="overflow-x-auto orias-scroll-hidden pb-1" data-testid="tarot-subtabs">
         <OriasTabs<TarotSubTab>
           ariaLabel="Subtab Tarot Minor dan Mayor"
           value={activeTab}

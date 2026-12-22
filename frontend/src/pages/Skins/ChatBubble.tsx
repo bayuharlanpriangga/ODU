@@ -62,7 +62,7 @@ export function BubbleChat() {
   return (
     <div className="space-y-8" data-testid="skins-subpage-bubble">
       <div className="space-y-5">
-        <div className="overflow-x-auto pb-1">
+        <div className="overflow-x-auto orias-scroll-hidden pb-1">
           <OriasTabs<CategoryFilter>
             ariaLabel="Filter kategori skin bubble chat"
             value={category}

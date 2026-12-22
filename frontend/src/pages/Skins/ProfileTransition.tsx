@@ -61,7 +61,7 @@ export function TransisiProfil() {
   return (
     <div className="space-y-8" data-testid="skins-subpage-transisi">
       <div className="space-y-5">
-        <div className="overflow-x-auto pb-1">
+        <div className="overflow-x-auto orias-scroll-hidden pb-1">
           <OriasTabs<CategoryFilter>
             ariaLabel="Filter kategori transisi profil"
             value={category}

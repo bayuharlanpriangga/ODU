@@ -6,6 +6,7 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
+  OriasScrollArea,
   getWcagRating,
   useIconBursts,
   type ColorToken,
@@ -184,7 +185,12 @@ export function Color() {
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
           Pemetaan Peran Semantik UI
         </h2>
-        <div className="mt-4 bg-white border border-[#D4DBE6] overflow-x-auto orias-bezel">
+        <OriasScrollArea
+          orientation="horizontal"
+          surface="inset"
+          edgeInset={8}
+          className="mt-4 bg-white border border-[#D4DBE6] orias-bezel"
+        >
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="bg-[#F4F5F8] border-b border-[#D4DBE6] text-xs font-semibold text-[#545A6E]">
@@ -217,7 +223,7 @@ export function Color() {
               ))}
             </tbody>
           </table>
-        </div>
+        </OriasScrollArea>
       </section>
 
       {/* Live WCAG Contrast Checker */}
@@ -388,11 +394,14 @@ export function Color() {
             <p className="text-xs font-semibold text-[#1A1429] mb-2">
               Pratinjau Langsung (Gulir vertikal di bawah)
             </p>
-            <div
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={8}
+              testId="scrollbar-preview-box"
               tabIndex={0}
-              aria-label="Area pratinjau scrollbar gradien Orias"
-              data-testid="scrollbar-preview-box"
-              className="h-[304px] overflow-y-scroll bg-[#F4F5F8] border border-[#D4DBE6] p-4 space-y-2.5"
+              ariaLabel="Area pratinjau scrollbar gradien Orias"
+              className="h-[304px] rounded-[14px] bg-[#F4F5F8] border border-[#D4DBE6]"
+              viewportClassName="h-full p-4 space-y-2.5"
             >
               {ALL_COLOR_TOKENS.map((token, idx) => (
                 <div
@@ -416,7 +425,7 @@ export function Color() {
                   </span>
                 </div>
               ))}
-            </div>
+            </OriasScrollArea>
           </div>
 
           <div className="lg:col-span-7 flex flex-col justify-between">

@@ -8,6 +8,7 @@ import {
   type ReactNode,
   type WheelEvent,
 } from 'react';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { createPortal } from 'react-dom';
 import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasNumberInput } from '../Forms/OriasNumberInput';
@@ -528,7 +529,14 @@ export function OriasLightbox({
         )}
 
         {showThumbnails && count > 1 && (
-          <div className="inline-flex items-center justify-center gap-2.5 px-3.5 py-2 rounded-[20px] border-[1.75px] border-[#D4C7FA] bg-gradient-to-r from-[#FAF8FF]/95 via-white/95 to-[#F2F8FF]/95 backdrop-blur-xl shadow-[0_4px_0_rgba(147,210,255,0.42),0_16px_34px_-16px_rgba(82,39,204,0.24)] overflow-x-auto max-w-full">
+          <OriasScrollArea
+            orientation="horizontal"
+            surface="inset"
+            edgeInset={10}
+            depKey={items.length}
+            className="max-w-full rounded-[20px] border-[1.75px] border-[#D4C7FA] bg-gradient-to-r from-[#FAF8FF]/95 via-white/95 to-[#F2F8FF]/95 backdrop-blur-xl shadow-[0_4px_0_rgba(147,210,255,0.42),0_16px_34px_-16px_rgba(82,39,204,0.24)]"
+            viewportClassName="inline-flex items-center justify-center gap-2.5 px-3.5 py-2"
+          >
             {items.map((item, idx) => {
               const active = idx === safeIndex;
               return (
@@ -573,7 +581,7 @@ export function OriasLightbox({
                 </button>
               );
             })}
-          </div>
+          </OriasScrollArea>
         )}
       </div>
     </div>

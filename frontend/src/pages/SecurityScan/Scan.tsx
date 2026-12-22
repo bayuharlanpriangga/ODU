@@ -4,6 +4,7 @@ import {
   OriasButton,
   OriasPlaygroundCard,
   OriasScanFrame,
+  OriasScrollArea,
   OriasTabs,
   type OriasScanMode,
   type OriasScanStatus,
@@ -279,26 +280,34 @@ export function Scan() {
                   atau masukkan kode manual di viewfinder.
                 </div>
               ) : (
-                <ul className="mt-3 max-h-[210px] space-y-2.5 overflow-y-auto pr-1">
-                  {cart.map((item) => (
-                    <li
-                      key={item.sku}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-[#E9ECF2] bg-[#FAFBFD] px-3 py-2"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-[13px] font-bold text-[#1A1429]">
-                          {item.name}
-                        </p>
-                        <p className="font-mono text-[11px] text-[#64748B]">
-                          {item.sku} • {item.qty}×
-                        </p>
-                      </div>
-                      <span className="shrink-0 font-mono text-[13px] font-bold text-[#5227CC]">
-                        {formatRupiah(item.price * item.qty)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <OriasScrollArea
+                  surface="inset"
+                  edgeInset={6}
+                  depKey={cart.length}
+                  className="mt-3"
+                  viewportClassName="max-h-[210px]"
+                >
+                  <ul className="space-y-2.5">
+                    {cart.map((item) => (
+                      <li
+                        key={item.sku}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#E9ECF2] bg-[#FAFBFD] px-3 py-2"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-[13px] font-bold text-[#1A1429]">
+                            {item.name}
+                          </p>
+                          <p className="font-mono text-[11px] text-[#64748B]">
+                            {item.sku} • {item.qty}×
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-mono text-[13px] font-bold text-[#5227CC]">
+                          {formatRupiah(item.price * item.qty)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </OriasScrollArea>
               )}
 
               <div className="mt-3 flex items-center justify-between border-t border-dashed border-[#DCE4F2] pt-3">

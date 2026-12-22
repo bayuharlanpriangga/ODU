@@ -11,6 +11,7 @@ import {
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasButton } from '../Buttons/OriasButton';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 
 export interface OriasGuideBookPage {
   id: string;
@@ -382,10 +383,15 @@ export function OriasGuideBookModal({
                 )}
               </div>
 
-              {/* Scrollable Chapter List (Scrollbar Hidden + Auto-Follow Active Chapter) */}
-              <nav
-                aria-label="Daftar bab buku panduan"
-                className="flex-1 min-h-0 overflow-y-auto orias-no-scrollbar py-4 space-y-1.5"
+              {/* Scrollable Chapter List (Rodless Edge Energy Stream + Auto-Follow Active Chapter) */}
+              <OriasScrollArea
+                surface="inset"
+                edgeInset={6}
+                depKey={pageIdx}
+                className="flex-1 min-h-0 flex flex-col"
+                viewportClassName="flex-1 min-h-0 py-4 space-y-1.5"
+                role="navigation"
+                ariaLabel="Daftar bab buku panduan"
               >
                 {pages.map((pg, idx) => {
                   const isActive = idx === pageIdx;
@@ -434,7 +440,7 @@ export function OriasGuideBookModal({
                     </button>
                   );
                 })}
-              </nav>
+              </OriasScrollArea>
 
               {/* Left Page Footer: Reading Progress & Swipe Hint (Pinned Bottom) */}
               <div className="pt-4 border-t border-[#E3E9F4] space-y-2.5 shrink-0">
@@ -538,16 +544,20 @@ export function OriasGuideBookModal({
               )}
 
               {/* Active Page Content (Underneath the 3D Turning Sheet) */}
-              <div
+              <OriasScrollArea
                 key={`page-body-${pageIdx}-${turnTick}`}
-                className={`flex-1 overflow-y-auto orias-no-scrollbar px-5 py-5 sm:px-7 sm:py-6 lg:pr-12 ${
+                surface="inset"
+                edgeInset={10}
+                depKey={pageIdx}
+                className="flex-1 min-h-0 flex flex-col"
+                viewportClassName={`flex-1 min-h-0 px-5 py-5 sm:px-7 sm:py-6 lg:pr-12 ${
                   turnTick > 0
                     ? lastDir === 1
                       ? 'orias-grimoire-page-enter-next'
                       : 'orias-grimoire-page-enter-prev'
                     : ''
                 }`}
-                style={
+                viewportStyle={
                   dragDx !== 0
                     ? {
                         transform: `perspective(1200px) translateX(${dragDx}px) rotateY(${
@@ -559,7 +569,7 @@ export function OriasGuideBookModal({
                 }
               >
                 {renderPageSheet(activePage)}
-              </div>
+              </OriasScrollArea>
 
               {/* Real 3D Turning Paper Leaf Overlay (Desktop Spread Hinge from Central Spine) */}
               {flip && (

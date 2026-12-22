@@ -2,6 +2,7 @@ import { useState, type DragEvent } from 'react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
 import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { moveKanbanCard } from '../../lib/utils/Cards/interactive';
 
 export type OriasKanbanPriority = 'high' | 'medium' | 'low';
@@ -132,9 +133,14 @@ export function OriasKanbanBoard({
   };
 
   return (
-    <div
-      data-testid={testId}
-      className={`w-full overflow-x-auto pb-2 ${className}`}
+    <OriasScrollArea
+      testId={testId}
+      orientation="horizontal"
+      surface="light"
+      edgeInset={8}
+      depKey={columns.length}
+      className={`w-full ${className}`}
+      viewportClassName="pb-2"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 min-w-[280px]">
         {columns.map((col, colIdx) => {
@@ -355,6 +361,6 @@ export function OriasKanbanBoard({
           );
         })}
       </div>
-    </div>
+    </OriasScrollArea>
   );
 }

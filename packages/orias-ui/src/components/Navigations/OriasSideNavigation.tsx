@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
-import { OriasEdgeEnergyOverlay } from '../Bars/OriasScrollBar';
+import { OriasEdgeEnergyOverlay, OriasScrollArea } from '../Bars/OriasScrollBar';
 import { OriasSearchBar } from './OriasSearchBar';
 import { calculateVerticalCometGlide, type VerticalRect } from '../../lib/physics/Tabs/tabs';
 
@@ -1527,10 +1527,13 @@ export function OriasSideNavigation({
               />
             </div>
 
-            <div
-              className={`grid ${
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={6}
+              depKey={filteredConstellationGroups.length}
+              viewportClassName={`grid ${
                 groupList.length > 6 ? 'grid-cols-3' : 'grid-cols-2'
-              } gap-1.5 max-h-[296px] overflow-y-auto orias-scroll-hidden p-0.5`}
+              } gap-1.5 max-h-[296px] p-0.5`}
             >
               {filteredConstellationGroups.map((group) => {
                 const isCurrentPortal = group.id === activeGroup.id;
@@ -1582,7 +1585,7 @@ export function OriasSideNavigation({
                   No match for &quot;{constellationQuery}&quot;
                 </p>
               )}
-            </div>
+            </OriasScrollArea>
           </div>,
           document.body
         )}

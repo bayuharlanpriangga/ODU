@@ -87,7 +87,7 @@ export function HabitTracker({
   return (
     <div className="space-y-5" data-testid="habit-tracker-icons-panel">
       {/* Sub-Tabs per 1-word Habit Category */}
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto orias-scroll-hidden pb-1">
         <OriasTabs<HabitCategoryTab>
           ariaLabel="Sub-tab kategori ikon habit tracker"
           value={category}

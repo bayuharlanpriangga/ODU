@@ -5,6 +5,7 @@ import {
   OriasAstrologyIcon,
   OriasButton,
   OriasPlaygroundCard,
+  OriasScrollArea,
   buildEqualHouseCusps,
   getAstrologyIconById,
   longitudeToSignDegree,
@@ -163,7 +164,12 @@ export function Natal() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-1.5 max-h-[470px] overflow-y-auto pr-1">
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={6}
+              depKey={placements.length}
+              viewportClassName="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-1.5 max-h-[470px]"
+            >
               {placements.map((pl) => {
                 const planetMeta = getAstrologyIconById(pl.id);
                 if (!planetMeta) return null;
@@ -216,7 +222,7 @@ export function Natal() {
                   </button>
                 );
               })}
-            </div>
+            </OriasScrollArea>
           </div>
         </div>
       </OriasPlaygroundCard>

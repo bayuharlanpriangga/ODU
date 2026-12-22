@@ -14,6 +14,7 @@ import { OriasButton } from '../Buttons/OriasButton';
 import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasProgress } from '../Loading/OriasProgress';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { OriasTabs } from '../Tabs/OriasTabs';
 import {
   computeUnifiedProfileLevel,
@@ -723,7 +724,13 @@ export function OriasQuestModal({
               )}
 
               {/* Scrollable Quest Parchment List */}
-              <div className="mt-3 flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1">
+              <OriasScrollArea
+                surface="inset"
+                edgeInset={6}
+                depKey={visibleQuests.length}
+                className="mt-3 flex-1 min-h-0 flex flex-col"
+                viewportClassName="flex-1 min-h-0 space-y-2.5"
+              >
                 {visibleQuests.map((quest) => {
                   const pct = getQuestProgressPercent(quest);
                   const ready = isQuestReadyToClaim(quest);
@@ -866,7 +873,7 @@ export function OriasQuestModal({
                     </article>
                   );
                 })}
-              </div>
+              </OriasScrollArea>
             </div>
           </div>
         </div>

@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {
   doesDropDownBranchContainValue,
@@ -320,8 +321,15 @@ export function OriasDropDown({
             role="listbox"
             aria-label={ariaLabel}
             style={menuStyle}
-            className={`orias-dropdown-prism z-[90] p-2 space-y-1 overflow-y-auto ${popoverClassName}`}
+            className={`orias-dropdown-prism z-[90] overflow-hidden ${popoverClassName}`}
           >
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={10}
+              depKey={`${drillPath.join('/')}-${visibleItems.length}`}
+              viewportClassName="p-2 space-y-1"
+              viewportStyle={{ maxHeight: menuStyle.maxHeight }}
+            >
             {/* Optional Drill-Down Back Header (rendered ONLY when inside a nested category) */}
             {trail.length > 0 && (
               <div className="pb-1 mb-1 border-b border-[#E5ECF7]">
@@ -423,6 +431,7 @@ export function OriasDropDown({
                 );
               })}
             </div>
+            </OriasScrollArea>
           </div>,
           document.body
         )

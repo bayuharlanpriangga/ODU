@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import {
   parseAiChatMarkdown,
   type OriasMarkdownBlockNode,
@@ -99,9 +100,11 @@ function MarkdownCodeBlock({ language, code }: { language: string; code: string 
           {copied ? '✓ Tersalin' : 'Salin'}
         </button>
       </div>
-      <pre className="overflow-x-auto p-3 text-[11.5px] leading-relaxed font-mono">
-        <code>{code}</code>
-      </pre>
+      <OriasScrollArea orientation="horizontal" surface="dark" edgeInset={6}>
+        <pre className="p-3 text-[11.5px] leading-relaxed font-mono">
+          <code>{code}</code>
+        </pre>
+      </OriasScrollArea>
     </div>
   );
 }
@@ -212,9 +215,12 @@ function renderBlock(block: OriasMarkdownBlockNode, idx: number): ReactNode {
 
     case 'table':
       return (
-        <div
+        <OriasScrollArea
           key={key}
-          className="my-2 overflow-x-auto rounded-[12px] border"
+          orientation="horizontal"
+          surface="inset"
+          edgeInset={6}
+          className="my-2 rounded-[12px] border"
           style={{
             borderColor: 'color-mix(in srgb, currentColor 18%, transparent)',
           }}
@@ -257,7 +263,7 @@ function renderBlock(block: OriasMarkdownBlockNode, idx: number): ReactNode {
               ))}
             </tbody>
           </table>
-        </div>
+        </OriasScrollArea>
       );
 
     case 'hr':

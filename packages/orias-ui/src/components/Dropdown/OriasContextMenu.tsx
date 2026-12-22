@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 
 export interface OriasContextMenuItem {
   id: string;
@@ -297,7 +298,12 @@ export function OriasContextMenu({
                 </div>
               )}
 
-              <div className="p-1.5 space-y-0.5 max-h-[340px] overflow-y-auto">
+              <OriasScrollArea
+                surface="inset"
+                edgeInset={8}
+                depKey={items.length}
+                viewportClassName="p-1.5 space-y-0.5 max-h-[340px]"
+              >
                 {items.map((item, idx) => {
                   if (item.divider) {
                     return (
@@ -381,7 +387,7 @@ export function OriasContextMenu({
                     </button>
                   );
                 })}
-              </div>
+              </OriasScrollArea>
             </div>
           </div>,
           document.body

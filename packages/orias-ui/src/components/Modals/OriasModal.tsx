@@ -1,6 +1,7 @@
 import { useEffect, useId, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
 export type OriasModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -192,7 +193,14 @@ export function OriasModal({
         </div>
 
         {/* Scrollable Modal Body */}
-        <div className={`flex-1 overflow-y-auto ${cfg.bodyPad} ${bodyClassName}`}>{children}</div>
+        <OriasScrollArea
+          surface="inset"
+          edgeInset={8}
+          className="flex-1 min-h-0 flex flex-col"
+          viewportClassName={`flex-1 min-h-0 ${cfg.bodyPad} ${bodyClassName}`}
+        >
+          {children}
+        </OriasScrollArea>
 
         {/* Optional Footer Bar */}
         {footer && (

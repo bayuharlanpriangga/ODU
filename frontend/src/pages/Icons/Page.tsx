@@ -105,7 +105,7 @@ export function IconsPage() {
         {topTab === 'ui' ? (
           <div className="space-y-5" data-testid="icons-ui-section">
             {/* Domain Sub-Tabs inside Ikon UI */}
-            <div className="overflow-x-auto pb-1">
+            <div className="overflow-x-auto orias-scroll-hidden pb-1">
               <OriasTabs<IconCategory>
                 ariaLabel="Sub-tab kategori ikon UI"
                 value={uiSubTab}

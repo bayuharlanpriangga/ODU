@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { OriasCheckbox } from '../Buttons/OriasCheckbox';
 import { OriasPagination } from '../Navigations/OriasPagination';
 import { OriasSearchBar } from '../Navigations/OriasSearchBar';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import {
   filterTableRows,
   paginateTableRows,
@@ -370,12 +371,17 @@ export function OriasTable<T>({
         </div>
       )}
 
-      {/* Accessible Horizontally Scrollable Table Region */}
-      <div
+      {/* Accessible Horizontally & Vertically Scrollable Table Region */}
+      <OriasScrollArea
+        orientation="both"
+        surface="inset"
+        edgeInset={8}
+        depKey={`${paginated.items.length}-${columns.length}`}
         role="region"
-        aria-label={caption ?? title ?? 'Tabel data Orias'}
+        ariaLabel={caption ?? title ?? 'Tabel data Orias'}
         tabIndex={0}
-        className="w-full overflow-x-auto max-h-[540px] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#49A6F2]"
+        className="w-full"
+        viewportClassName="max-h-[540px] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#49A6F2]"
       >
         <table className="w-full border-collapse text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
@@ -573,7 +579,7 @@ export function OriasTable<T>({
             )}
           </tbody>
         </table>
-      </div>
+      </OriasScrollArea>
 
       {/* Footer Rail: Count Readout + Optional Pagination */}
       {(paginated.totalPages > 1 || footerNote || paginated.totalItems > 0) && (

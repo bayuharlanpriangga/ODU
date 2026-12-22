@@ -12,6 +12,7 @@ import { OriasButton } from '../Buttons/OriasButton';
 import { OriasDropDown } from '../Dropdown/OriasDropDown';
 import { OriasEmptyState } from '../Notifications/OriasEmptyState';
 import { OriasInput } from '../Forms/OriasInput';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import {
   OriasChatBubbleSkin,
   type OriasChatBubbleSkinId,
@@ -2556,9 +2557,13 @@ export function OriasAiChatBubble({
           /* ====================================================================
               THREADS LIST VIEW: Cross-Conversation Context Switcher
              ==================================================================== */
-          <div
-            data-testid={`${testId}-threads-view`}
-            className="orias-ai-panel-in relative flex-1 overflow-y-auto px-3.5 py-3.5 space-y-2.5 min-h-0"
+          <OriasScrollArea
+            testId={`${testId}-threads-view`}
+            surface="inset"
+            edgeInset={6}
+            depKey={threads.length}
+            className="orias-ai-panel-in flex-1 min-h-0 flex flex-col"
+            viewportClassName="flex-1 min-h-0 px-3.5 py-3.5 space-y-2.5"
           >
             {threads.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center px-6 py-10 gap-2.5">
@@ -2646,7 +2651,7 @@ export function OriasAiChatBubble({
                 );
               })
             )}
-          </div>
+          </OriasScrollArea>
         ) : (
           <>
             {/* Gentle prompt if no API key exists yet */}
@@ -2666,7 +2671,13 @@ export function OriasAiChatBubble({
             )}
 
             {/* Scrollable Enchanted Grimoire Message Canvas */}
-            <div className="relative flex-1 overflow-y-auto px-4 py-3.5 space-y-3 min-h-0">
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={6}
+              depKey={activeThread?.messages.length ?? 0}
+              className="flex-1 min-h-0 flex flex-col"
+              viewportClassName="relative flex-1 min-h-0 px-4 py-3.5 space-y-3"
+            >
           {/* Sacred Celestial Astrolabe Watermark + Subtle Inner Left/Right Rune Margin Rails */}
           <div aria-hidden="true" className="pointer-events-none sticky top-0 h-0 overflow-visible">
             <svg
@@ -2801,7 +2812,7 @@ export function OriasAiChatBubble({
 
             <div ref={messagesEndRef} />
           </div>
-        </div>
+        </OriasScrollArea>
 
         {/* Enchanted Spell-Scribe Composer */}
         <div
@@ -2957,7 +2968,12 @@ export function OriasAiChatBubble({
             </div>
 
             {/* Modal 1 Body */}
-            <div className="flex-1 overflow-y-auto p-4">
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={6}
+              className="flex-1 min-h-0 flex flex-col"
+              viewportClassName="flex-1 min-h-0 p-4"
+            >
               <OriasAiKeyVault
                 apiKeys={apiKeys}
                 activeKeyId={activeKeyId}
@@ -2984,7 +3000,7 @@ export function OriasAiChatBubble({
                 compact
                 testId={`${testId}-vault`}
               />
-            </div>
+            </OriasScrollArea>
           </div>
         )}
 
@@ -3036,7 +3052,12 @@ export function OriasAiChatBubble({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4">
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={6}
+              className="flex-1 min-h-0 flex flex-col"
+              viewportClassName="flex-1 min-h-0 p-4"
+            >
               <OriasAiKeyForm
                 providers={resolvedProviders}
                 onDetectProvider={onDetectProvider}
@@ -3044,7 +3065,7 @@ export function OriasAiChatBubble({
                 onCancel={() => setModalLayer('providers')}
                 testId={`${testId}-form`}
               />
-            </div>
+            </OriasScrollArea>
           </div>
         )}
       </div>

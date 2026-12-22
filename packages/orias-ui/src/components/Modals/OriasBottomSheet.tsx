@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 
 export type OriasBottomSheetHeight = 'auto' | 'half' | 'tall' | 'full';
 
@@ -236,9 +237,14 @@ export function OriasBottomSheet({
             </div>
 
             {/* Scrollable Sheet Body */}
-            <div className={`flex-1 min-h-0 overflow-y-auto px-5 py-4 ${bodyClassName}`}>
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={8}
+              className="flex-1 min-h-0 flex flex-col"
+              viewportClassName={`flex-1 min-h-0 px-5 py-4 ${bodyClassName}`}
+            >
               {children}
-            </div>
+            </OriasScrollArea>
 
             {/* Optional Sticky Gilded Footer */}
             {footer && (

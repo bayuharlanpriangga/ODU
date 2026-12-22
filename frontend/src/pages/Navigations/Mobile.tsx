@@ -4,6 +4,7 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasPlaygroundCard,
+  OriasScrollArea,
   useIconBursts,
 } from '@orias/ui';
 
@@ -178,7 +179,12 @@ export function Mobile() {
                     </span>
                   </div>
 
-                  <div className="space-y-1 flex-1 overflow-y-auto">
+                  <OriasScrollArea
+                    surface="inset"
+                    edgeInset={6}
+                    className="flex-1 min-h-0 flex flex-col"
+                    viewportClassName="flex-1 min-h-0 space-y-1"
+                  >
                     {MOBILE_PAGES.map((pg, idx) => {
                       const active = idx === mobilePageIdx;
                       return (
@@ -208,7 +214,7 @@ export function Mobile() {
                         </button>
                       );
                     })}
-                  </div>
+                  </OriasScrollArea>
                 </div>
               </div>
             )}

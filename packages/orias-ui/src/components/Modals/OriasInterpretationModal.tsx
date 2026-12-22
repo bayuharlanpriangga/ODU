@@ -11,6 +11,7 @@ import {
   type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import {
   OriasInterpretationContext,
   useOriasInterpretation,
@@ -259,7 +260,13 @@ export function OriasInterpretationModal({
         </button>
 
         {/* Scrollable Crystal Pane Content */}
-        <div className="relative z-10 flex-1 overflow-y-auto px-6 pt-3 pb-5 sm:px-8 space-y-4">
+        <OriasScrollArea
+          surface="inset"
+          edgeInset={10}
+          depKey={item.title}
+          className="relative z-10 flex-1 min-h-0 flex flex-col"
+          viewportClassName="flex-1 min-h-0 px-6 pt-3 pb-5 sm:px-8 space-y-4"
+        >
           {/* Sigil Header */}
           <div className="flex flex-col items-center text-center space-y-2">
             {item.icon && (
@@ -395,7 +402,7 @@ export function OriasInterpretationModal({
               <div>{item.note}</div>
             </div>
           )}
-        </div>
+        </OriasScrollArea>
 
         {/* Footer Prev / Next Navigation Rail */}
         {hasNav && (

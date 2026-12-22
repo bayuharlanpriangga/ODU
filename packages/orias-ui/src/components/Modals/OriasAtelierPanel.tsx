@@ -18,6 +18,7 @@ import { CURSOR_SKIN_MODULES, OriasCursorSkin } from '../Effect/Cursor/Skin/Oria
 import { OriasCursorTrail } from '../Effect/Cursor/Trail/OriasCursorTrail';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasSlider } from '../Bars/OriasSlider';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { OriasTabs } from '../Tabs/OriasTabs';
 import { OriasTypingEffect } from '../Effect/Typing/OriasTypingEffect';
 import {
@@ -682,10 +683,14 @@ export function OriasAtelierPanel({
         </div>
 
         {/* Scrollable Enchanted Workbench Body */}
-        <div
-          className={`p-4 sm:p-5 bg-gradient-to-b from-[#FAF7FF]/85 via-[#FFFFFF] to-[#F3F8FF]/90 ${
-            mode === 'modal' ? 'overflow-y-auto flex-1 min-h-0' : ''
+        <OriasScrollArea
+          surface="inset"
+          edgeInset={8}
+          depKey={mainTab}
+          className={`bg-gradient-to-b from-[#FAF7FF]/85 via-[#FFFFFF] to-[#F3F8FF]/90 ${
+            mode === 'modal' ? 'flex-1 min-h-0 flex flex-col' : ''
           }`}
+          viewportClassName={`p-4 sm:p-5 ${mode === 'modal' ? 'flex-1 min-h-0' : ''}`}
         >
           {/* TAB 1: BACKGROUND (12 Styles + Polos) */}
           {mainTab === 'background' && (
@@ -1090,7 +1095,7 @@ export function OriasAtelierPanel({
               </div>
             </div>
           )}
-        </div>
+        </OriasScrollArea>
 
         {/* Archmage Alchemy Footer */}
         <div

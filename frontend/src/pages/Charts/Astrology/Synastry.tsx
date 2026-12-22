@@ -4,6 +4,7 @@ import {
   OriasAstrologyIcon,
   OriasAstrologySynastryChart,
   OriasPlaygroundCard,
+  OriasScrollArea,
   computeSynastryAspects,
   getAstrologyIconById,
   type OriasSynastryPerson,
@@ -164,7 +165,12 @@ export function Synastry() {
               )}
             </div>
 
-            <div className="space-y-1.5 max-h-[500px] overflow-y-auto pr-1">
+            <OriasScrollArea
+              surface="inset"
+              edgeInset={6}
+              depKey={topAspects.length}
+              viewportClassName="space-y-1.5 max-h-[500px]"
+            >
               {topAspects.map((asp) => {
                 const metaA = getAstrologyIconById(asp.fromA);
                 const metaB = getAstrologyIconById(asp.toB);
@@ -205,7 +211,7 @@ export function Synastry() {
                   </button>
                 );
               })}
-            </div>
+            </OriasScrollArea>
           </div>
         </div>
       </OriasPlaygroundCard>

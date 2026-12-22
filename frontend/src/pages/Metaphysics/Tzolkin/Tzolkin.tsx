@@ -16,7 +16,7 @@ export function Tzolkin() {
 
   return (
     <div className="space-y-8" data-testid="metafisika-subpage-tzolkin">
-      <div className="overflow-x-auto pb-1" data-testid="tzolkin-subtabs">
+      <div className="overflow-x-auto orias-scroll-hidden pb-1" data-testid="tzolkin-subtabs">
         <OriasTabs<TzolkinSubTab>
           ariaLabel="Subtab Tzolkin Nawal dan Castle"
           value={activeTab}

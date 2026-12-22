@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import {
   useOriasSize,
   type OriasGlobalSize,
@@ -559,7 +560,12 @@ export function OriasCombobox({
               style={menuStyle}
               className="orias-dropdown-prism z-[90] overflow-hidden"
             >
-              <div className="max-h-60 overflow-y-auto p-2 space-y-1">
+              <OriasScrollArea
+                surface="inset"
+                edgeInset={8}
+                depKey={filtered.length}
+                viewportClassName="max-h-60 p-2 space-y-1"
+              >
                 {filtered.length === 0 && !canCreate ? (
                   <div className="px-3 py-5 text-center space-y-1.5">
                     <span className="inline-flex justify-center">
@@ -648,7 +654,7 @@ export function OriasCombobox({
                     )}
                   </>
                 )}
-              </div>
+              </OriasScrollArea>
 
               {multiple && maxSelected !== undefined && (
                 <div className="px-3 py-1.5 border-t border-[#E6ECF8] bg-gradient-to-r from-[#F9F6FF] via-[#F4FAFF] to-[#FFFDF0] flex items-center justify-between text-[10px] font-mono font-bold text-[#5227CC]">
