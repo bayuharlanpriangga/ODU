@@ -7,9 +7,14 @@ import {
   getIconMetaById,
   getIconsByCategory,
 } from '../../../lib/catalogs/Icons/uiIcons';
+import { hasOriasClayIcon } from '../../../components/Icons/UIIcons/index';
 
-test('ICON_CATALOG defines all 166 unique Orias 2.0 UI icons across 9 single-word domains', () => {
+test('ICON_CATALOG defines all 166 unique Orias Tactile Clay 3D UI icons across 9 English 1-word domains', () => {
   assert.equal(ICON_DOMAIN_CATEGORIES.length, 9);
+  assert.deepEqual(
+    ICON_DOMAIN_CATEGORIES.map((c) => c.label),
+    ['Navigation', 'Action', 'Magic', 'Social', 'Finance', 'Productivity', 'Media', 'System', 'Security']
+  );
   for (const cat of ICON_DOMAIN_CATEGORIES) {
     assert.equal(cat.label.includes('&'), false, `Category ${cat.label} must be 1 word without &`);
     assert.ok(getIconsByCategory(cat.id).length >= 12);
@@ -18,6 +23,14 @@ test('ICON_CATALOG defines all 166 unique Orias 2.0 UI icons across 9 single-wor
   assert.equal(ICON_CATALOG.length, 166);
   const ids = new Set(ICON_CATALOG.map((icon) => icon.id));
   assert.equal(ids.size, 166, 'Every icon ID in ICON_CATALOG must be unique');
+
+  for (const icon of ICON_CATALOG) {
+    assert.equal(
+      hasOriasClayIcon(icon.id),
+      true,
+      `Every catalog icon (${icon.id}) must have a Tactile Clay 3D implementation`
+    );
+  }
 
   for (const sysId of ['astrology', 'bazi', 'numerology', 'human-design', 'zi-wei-dou-shu', 'tzolkin']) {
     assert.equal(getIconMetaById(sysId)?.category, 'magis', `${sysId} must belong to magis`);

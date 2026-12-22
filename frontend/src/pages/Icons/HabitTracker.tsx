@@ -25,7 +25,7 @@ const TILE_IDLE =
   'bg-white border border-[#DCE5F5] shadow-[0_2.5px_0_rgba(212,219,230,0.68)] hover:-translate-y-0.5 hover:border-[#93D2FF] hover:shadow-[0_4px_0_rgba(147,210,255,0.6),0_12px_20px_-12px_rgba(82,39,204,0.2)] active:translate-y-0';
 
 const HABIT_CATEGORY_TABS: readonly { id: HabitCategoryTab; label: string }[] = [
-  { id: 'all', label: `Semua (${ORIAS_HABIT_ICONS.length})` },
+  { id: 'all', label: `All (${ORIAS_HABIT_ICONS.length})` },
   ...ORIAS_HABIT_CATEGORIES.map((cat) => ({
     id: cat.id as HabitCategoryTab,
     label: `${cat.label} (${filterHabitIcons(cat.id).length})`,
@@ -105,8 +105,8 @@ export function HabitTracker({
           <OriasPlaygroundCard
             title={
               category === 'all'
-                ? '01. Ikon Habit Tracker'
-                : `01. Kategori ${ORIAS_HABIT_CATEGORIES.find((c) => c.id === category)?.label ?? category}`
+                ? '01. All Habit Icons'
+                : `01. ${ORIAS_HABIT_CATEGORIES.find((c) => c.id === category)?.label ?? category}`
             }
             padding="lg"
             testId="habit-tracker-card"
@@ -135,7 +135,7 @@ export function HabitTracker({
                   onClick={() => setAnimated((v) => !v)}
                   className="!h-8 !px-3"
                 >
-                  <span>{animated ? 'Animasi: Aktif' : 'Animasi: Mati'}</span>
+                  <span>{animated ? 'Animation: On' : 'Animation: Off'}</span>
                 </OriasButton>
               </div>
             }

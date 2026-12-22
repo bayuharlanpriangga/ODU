@@ -497,7 +497,7 @@ export function OriasSideNavigation({
                               iconId={item.iconId ?? 'spark-prism'}
                               size={17}
                               strokeWidth={1.75}
-                              variant={isActive ? 'duotone-purple' : 'duotone-ice'}
+                              variant={isActive ? 'duotone-ice' : 'duotone-purple'}
                               active={isActive}
                               burstKey={bursts[`nav-${item.id}`] ?? 0}
                               compact
@@ -642,7 +642,7 @@ export function OriasSideNavigation({
                                 iconId={item.iconId ?? 'spark-prism'}
                                 size={16}
                                 strokeWidth={1.75}
-                                variant={isActive ? 'duotone-purple' : 'duotone-ice'}
+                                variant={isActive ? 'duotone-ice' : 'duotone-purple'}
                                 active={isActive}
                                 burstKey={bursts[`nav-${item.id}`] ?? 0}
                                 compact

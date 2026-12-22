@@ -1,145 +1,151 @@
 import { useId, useState } from 'react';
 import type { IconStyleVariant } from './OriasIcon';
-import {
-  ORIAS_ICON_PALETTES,
-  type IconGlyphFn,
-  type OriasIconAppearance,
-} from './types';
-import { NAVIGASI_ICONS } from './Navigasi';
-import { AKSI_ICONS } from './Aksi';
-import { MAGIS_ICONS } from './Magis';
-import { SOSIAL_ICONS } from './Sosial';
-import { KEUANGAN_ICONS } from './Keuangan';
-import { PRODUKTIVITAS_ICONS } from './Produktivitas';
-import { MEDIA_ICONS } from './Media';
-import { SISTEM_ICONS } from './Sistem';
-import { KEAMANAN_ICONS } from './Keamanan';
+import type { OriasIconAppearance } from './types';
+import { ClayActiveAura, ClayDefs, ClayShadow, ClaySpark, type ClayIconFn } from './clayShared';
+import { NAVIGATION_CLAY_ICONS } from './Navigation';
+import { ACTION_CLAY_ICONS } from './Action';
+import { MAGIC_CLAY_ICONS } from './Magic';
+import { SOCIAL_CLAY_ICONS } from './Social';
+import { FINANCE_CLAY_ICONS } from './Finance';
+import { PRODUCTIVITY_CLAY_ICONS } from './Productivity';
+import { MEDIA_CLAY_ICONS } from './Media';
+import { SYSTEM_CLAY_ICONS } from './System';
+import { SECURITY_CLAY_ICONS } from './Security';
 
 export { type OriasIconAppearance } from './types';
 
-/** Unified registry of all Orias 2.0 UI icons organized 1:1 with the 9 UI subtab categories */
-export const ORIAS_ICON_V2_MAP: Record<string, IconGlyphFn> = {
-  ...NAVIGASI_ICONS,
-  ...AKSI_ICONS,
-  ...MAGIS_ICONS,
-  ...SOSIAL_ICONS,
-  ...KEUANGAN_ICONS,
-  ...PRODUKTIVITAS_ICONS,
-  ...MEDIA_ICONS,
-  ...SISTEM_ICONS,
-  ...KEAMANAN_ICONS,
-  // Convenient shorthand aliases
-  plus: AKSI_ICONS['plus-chamfer'],
-  'spark-magic': MAGIS_ICONS['spark-prism'],
-  'palette-prism': MEDIA_ICONS['palette'],
-  reset: AKSI_ICONS['refresh'],
-  'arrow-up-right': NAVIGASI_ICONS['arrow-chamfer'],
-  humandesign: MAGIS_ICONS['human-design'],
-  ziweidoushu: MAGIS_ICONS['zi-wei-dou-shu'],
-  ziwei: MAGIS_ICONS['zi-wei-dou-shu'],
+/**
+ * Unified Orias 3.5 Tactile Clay + Frosted Glass 3D Icon Registry (all 166 UI icons + aliases).
+ * Mirrored 1:1 with the 9 English UI icon domain modules:
+ * Navigation, Action, Magic, Social, Finance, Productivity, Media, System, Security.
+ */
+export const ORIAS_CLAY_ICON_MAP: Record<string, ClayIconFn> = {
+  ...NAVIGATION_CLAY_ICONS,
+  ...ACTION_CLAY_ICONS,
+  ...MAGIC_CLAY_ICONS,
+  ...SOCIAL_CLAY_ICONS,
+  ...FINANCE_CLAY_ICONS,
+  ...PRODUCTIVITY_CLAY_ICONS,
+  ...MEDIA_CLAY_ICONS,
+  ...SYSTEM_CLAY_ICONS,
+  ...SECURITY_CLAY_ICONS,
+  // Shorthand & legacy compatibility aliases
+  'arrow-up-right': NAVIGATION_CLAY_ICONS['arrow-chamfer'],
+  plus: ACTION_CLAY_ICONS['plus-chamfer'],
+  reset: ACTION_CLAY_ICONS['refresh'],
+  'close-x': ACTION_CLAY_ICONS['close'],
+  'spark-magic': MAGIC_CLAY_ICONS['spark-prism'],
+  'palette-prism': MEDIA_CLAY_ICONS['palette'],
+  spinner: SYSTEM_CLAY_ICONS['loader'],
+  humandesign: MAGIC_CLAY_ICONS['human-design'],
+  ziweidoushu: MAGIC_CLAY_ICONS['zi-wei-dou-shu'],
+  ziwei: MAGIC_CLAY_ICONS['zi-wei-dou-shu'],
 };
 
-export function hasOriasV2Icon(id: string): boolean {
-  return Object.prototype.hasOwnProperty.call(ORIAS_ICON_V2_MAP, id);
+/** Backwards-compatible alias for ORIAS_CLAY_ICON_MAP */
+export const ORIAS_ICON_V2_MAP = ORIAS_CLAY_ICON_MAP;
+
+export function hasOriasClayIcon(id: string): boolean {
+  return Object.prototype.hasOwnProperty.call(ORIAS_CLAY_ICON_MAP, id);
 }
+
+export function hasOriasV2Icon(id: string): boolean {
+  return hasOriasClayIcon(id);
+}
+
+const FALLBACK_CLAY_ICON: ClayIconFn = ({ uid, active, animKey }) => (
+  <g>
+    <ClayActiveAura uid={uid} active={active} />
+    <ClayShadow uid={uid} cx={32} cy={57.6} rx={19} ry={3.8} />
+    <g key={animKey} className={active ? 'orias-clay-pop' : undefined}>
+      <rect x="10" y="12.5" width="44" height="44" rx="14" fill={`url(#${uid}-amethyst-base)`} />
+      <rect x="10" y="9.8" width="44" height="44" rx="14" fill={`url(#${uid}-amethyst)`} stroke={`url(#${uid}-rim)`} strokeWidth="1.5" />
+      <ClaySpark uid={uid} cx={32} cy={31.8} r={9.2} />
+    </g>
+  </g>
+);
 
 export interface OriasIconV2SvgProps {
   id: string;
   size: number;
-  strokeWidth: number;
+  strokeWidth?: number;
   variant: IconStyleVariant;
-  appearance: OriasIconAppearance;
+  appearance?: OriasIconAppearance;
   active: boolean;
   playKey?: number;
   className?: string;
 }
 
 /**
- * Unified Orias 2.0 SVG Icon Renderer with Bidirectional Choreography:
- * - Idle -> Active: Broken-Line morphs into Solid Cutout with bespoke physical animation
- * - Active -> Idle: Solid Cutout unwinds & redraws smoothly back into Broken-Line (zero mount jitter)
+ * Unified Orias Tactile Clay 3D SVG Renderer (64x64):
+ * - Idle (`active={false}`): Orias Amethyst Purple clay + idle-only hover-bloom storytelling.
+ * - Active (`active={true}`): Luminous Glacial Ice + Gold bloom; hover locks off so bloomed
+ *   micro-elements smoothly converge back into the focused active icon.
  */
 export function OriasIconV2Svg({
   id,
   size,
-  strokeWidth,
   variant,
-  appearance,
   active,
   playKey = 0,
   className = '',
 }: OriasIconV2SvgProps) {
   const uid = useId().replace(/:/g, '');
-  const glyphFn = ORIAS_ICON_V2_MAP[id];
+  const clayFn = ORIAS_CLAY_ICON_MAP[id] ?? FALLBACK_CLAY_ICON;
 
-  const showSolid =
-    appearance === 'solid-cutout' || (appearance === 'morph' && active);
-
-  // Track bidirectional transitions cleanly (without animating on initial idle mount)
   const [motionState, setMotionState] = useState<{
-    prevSolid: boolean;
-    releasing: boolean;
+    prevActive: boolean;
     seq: number;
   }>({
-    prevSolid: showSolid,
-    releasing: false,
+    prevActive: active,
     seq: 0,
   });
 
-  if (motionState.prevSolid !== showSolid) {
+  if (motionState.prevActive !== active) {
     setMotionState({
-      prevSolid: showSolid,
-      releasing: !showSolid,
+      prevActive: active,
       seq: motionState.seq + 1,
     });
   }
 
-  if (!glyphFn) return null;
-
-  const p = ORIAS_ICON_PALETTES[variant] ?? ORIAS_ICON_PALETTES['duotone-purple'];
-  const sw = Math.max(1.75, strokeWidth + 0.1);
-  const gradSolidId = `orias-sg-${uid}`;
-  const maskId = `orias-mk-${uid}`;
-
-  const animKey = `${showSolid ? 'solid' : 'line'}-${motionState.seq}-${playKey}`;
-
-  const { maskCutouts, content } = glyphFn({
-    p,
-    sw,
-    gradSolidId,
-    maskId,
-    showSolid,
-    animKey,
-  });
+  const clayUid = `oc-${uid}`;
+  const animKey = `clay-${active ? 'on' : 'idle'}-${motionState.seq}-${playKey}`;
+  const isBurstOnly = !active && playKey > 0;
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`overflow-visible ${className}`}
+      className={`orias-clay-svg inline-block shrink-0 select-none overflow-visible ${className}`}
+      style={
+        variant === 'inverse'
+          ? { filter: 'drop-shadow(0 1.5px 3px rgba(18, 9, 46, 0.36))' }
+          : undefined
+      }
       aria-hidden="true"
       data-orias-icon={id}
-      data-orias-appearance={showSolid ? 'solid-cutout' : 'broken-line'}
+      data-orias-appearance="tactile-clay"
       data-orias-active={active ? 'true' : 'false'}
-      data-orias-releasing={motionState.releasing ? 'true' : 'false'}
     >
-      <defs>
-        <linearGradient id={gradSolidId} x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor={p.solidStart} />
-          <stop offset="100%" stopColor={p.solidEnd} />
-        </linearGradient>
-        {maskCutouts && <mask id={maskId}>{maskCutouts}</mask>}
-      </defs>
-      {motionState.releasing ? (
-        <g key={`release-${motionState.seq}`} className="orias-ico-release-unwind">
-          {content}
+      <ClayDefs uid={clayUid} variant={variant} active={active} />
+      {isBurstOnly ? (
+        <g key={`burst-${playKey}`} className="orias-clay-pop">
+          {clayFn({
+            uid: clayUid,
+            active: false,
+            variant,
+            animKey: `idle-${id}`,
+          })}
         </g>
       ) : (
-        content
+        clayFn({
+          uid: clayUid,
+          active,
+          variant,
+          animKey,
+        })
       )}
     </svg>
   );

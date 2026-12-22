@@ -227,7 +227,7 @@ export function OriasActionMenu({
                       <OriasAnimatedIcon
                         iconId={item.iconId}
                         size={16}
-                        variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
+                        variant={isSelected ? 'duotone-ice' : 'duotone-purple'}
                         compact
                       />
                     ) : null}

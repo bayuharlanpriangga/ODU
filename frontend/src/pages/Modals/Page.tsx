@@ -6,6 +6,7 @@ import { Drawer } from './Drawer';
 import { BottomSheet } from './BottomSheet';
 import { Lightbox } from './Lightbox';
 import { BukuPanduan } from './GuideBook';
+import { Interpretation } from './Interpretation';
 import { Quest } from './Quest';
 import { Tooltip } from './Tooltip';
 import { Popover } from './Popover';
@@ -23,6 +24,7 @@ type ModalSubPage =
   | 'bottom-sheet'
   | 'lightbox'
   | 'buku-panduan'
+  | 'interpretation'
   | 'quest'
   | 'tooltip'
   | 'popover'
@@ -36,6 +38,7 @@ const MODAL_SUBPAGE_TABS: readonly { id: ModalSubPage; label: string }[] = [
   { id: 'bottom-sheet', label: 'Bottom Sheet' },
   { id: 'lightbox', label: 'Lightbox' },
   { id: 'buku-panduan', label: 'Guide Book' },
+  { id: 'interpretation', label: 'Interpretation' },
   { id: 'quest', label: 'Quest' },
   { id: 'tooltip', label: 'Tooltip' },
   { id: 'popover', label: 'Popover' },
@@ -82,6 +85,8 @@ export function ModalPage({ onOpenExport }: ModalPageProps) {
           <Lightbox />
         ) : activeSubPage === 'buku-panduan' ? (
           <BukuPanduan />
+        ) : activeSubPage === 'interpretation' ? (
+          <Interpretation />
         ) : activeSubPage === 'quest' ? (
           <Quest />
         ) : activeSubPage === 'tooltip' ? (

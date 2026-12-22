@@ -8,8 +8,25 @@ import {
 } from '../../../lib/catalogs/Icons/habitTracker';
 
 describe('habitTrackerIcons catalog', () => {
-  it('defines 72 unique Habit Tracker icons evenly across 12 1-word categories', () => {
+  it('defines 72 unique Habit Tracker icons evenly across 12 English 1-word categories', () => {
     assert.equal(ORIAS_HABIT_CATEGORIES.length, 12);
+    assert.deepEqual(
+      ORIAS_HABIT_CATEGORIES.map((cat) => cat.label),
+      [
+        'Nutrition',
+        'Fitness',
+        'Health',
+        'Sleep',
+        'Mental',
+        'Learning',
+        'Focus',
+        'Creative',
+        'Finance',
+        'Home',
+        'Social',
+        'Spiritual',
+      ]
+    );
     assert.equal(ORIAS_HABIT_ICONS.length, 72);
 
     const uniqueIds = new Set(ORIAS_HABIT_ICONS.map((item) => item.id));

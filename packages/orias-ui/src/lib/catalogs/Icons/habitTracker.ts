@@ -122,17 +122,17 @@ export interface OriasHabitIconMeta {
 }
 
 export const ORIAS_HABIT_CATEGORIES: readonly OriasHabitCategoryMeta[] = [
-  { id: 'nutrisi', label: 'Nutrisi', accentHex: '#10B981', softBgHex: '#ECFDF5', borderHex: '#A7F3D0' },
-  { id: 'olahraga', label: 'Olahraga', accentHex: '#F97316', softBgHex: '#FFF7ED', borderHex: '#FED7AA' },
-  { id: 'kesehatan', label: 'Kesehatan', accentHex: '#F43F5E', softBgHex: '#FFF1F2', borderHex: '#FECDD3' },
-  { id: 'tidur', label: 'Tidur', accentHex: '#6366F1', softBgHex: '#EEF2FF', borderHex: '#C7D2FE' },
+  { id: 'nutrisi', label: 'Nutrition', accentHex: '#10B981', softBgHex: '#ECFDF5', borderHex: '#A7F3D0' },
+  { id: 'olahraga', label: 'Fitness', accentHex: '#F97316', softBgHex: '#FFF7ED', borderHex: '#FED7AA' },
+  { id: 'kesehatan', label: 'Health', accentHex: '#F43F5E', softBgHex: '#FFF1F2', borderHex: '#FECDD3' },
+  { id: 'tidur', label: 'Sleep', accentHex: '#6366F1', softBgHex: '#EEF2FF', borderHex: '#C7D2FE' },
   { id: 'mental', label: 'Mental', accentHex: '#A855F7', softBgHex: '#FAF5FF', borderHex: '#E9D5FF' },
-  { id: 'belajar', label: 'Belajar', accentHex: '#3B82F6', softBgHex: '#EFF6FF', borderHex: '#BFDBFE' },
-  { id: 'fokus', label: 'Fokus', accentHex: '#5227CC', softBgHex: '#F5F3FF', borderHex: '#DDD6FE' },
-  { id: 'kreatif', label: 'Kreatif', accentHex: '#EC4899', softBgHex: '#FDF2F8', borderHex: '#FBCFE8' },
-  { id: 'keuangan', label: 'Keuangan', accentHex: '#F59E0B', softBgHex: '#FFFBEB', borderHex: '#FDE68A' },
-  { id: 'rumah', label: 'Rumah', accentHex: '#14B8A6', softBgHex: '#F0FDFA', borderHex: '#99F6E4' },
-  { id: 'sosial', label: 'Sosial', accentHex: '#FB7185', softBgHex: '#FFF1F2', borderHex: '#FECDD3' },
+  { id: 'belajar', label: 'Learning', accentHex: '#3B82F6', softBgHex: '#EFF6FF', borderHex: '#BFDBFE' },
+  { id: 'fokus', label: 'Focus', accentHex: '#5227CC', softBgHex: '#F5F3FF', borderHex: '#DDD6FE' },
+  { id: 'kreatif', label: 'Creative', accentHex: '#EC4899', softBgHex: '#FDF2F8', borderHex: '#FBCFE8' },
+  { id: 'keuangan', label: 'Finance', accentHex: '#F59E0B', softBgHex: '#FFFBEB', borderHex: '#FDE68A' },
+  { id: 'rumah', label: 'Home', accentHex: '#14B8A6', softBgHex: '#F0FDFA', borderHex: '#99F6E4' },
+  { id: 'sosial', label: 'Social', accentHex: '#FB7185', softBgHex: '#FFF1F2', borderHex: '#FECDD3' },
   { id: 'spiritual', label: 'Spiritual', accentHex: '#0EA5E9', softBgHex: '#F0F9FF', borderHex: '#BAE6FD' },
 ] as const;
 

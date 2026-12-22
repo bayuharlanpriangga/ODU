@@ -295,7 +295,7 @@ export function OriasDatePicker({
             <OriasSvgIcon
               id="calendar"
               size={triggerCfg.iconSize}
-              variant={open || displayText ? 'duotone-purple' : 'duotone-ice'}
+              variant={open || displayText ? 'duotone-ice' : 'duotone-purple'}
             />
             <span
               data-testid={`${testId}-value`}

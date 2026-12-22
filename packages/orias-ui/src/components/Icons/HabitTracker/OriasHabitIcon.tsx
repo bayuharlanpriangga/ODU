@@ -7,7 +7,7 @@ import {
   MinumAirArt,
   SarapanArt,
   TanpaGulaArt,
-} from './Nutrisi';
+} from './Nutrition';
 import {
   GymArt,
   JalanKakiArt,
@@ -15,7 +15,7 @@ import {
   RenangArt,
   SepedaArt,
   YogaArt,
-} from './Olahraga';
+} from './Fitness';
 import {
   BerjemurArt,
   IstirahatMataArt,
@@ -23,7 +23,7 @@ import {
   SikatGigiArt,
   SkincareArt,
   VitaminArt,
-} from './Kesehatan';
+} from './Health';
 import {
   BangunPagiArt,
   JadwalTidurArt,
@@ -31,7 +31,7 @@ import {
   TanpaHpArt,
   TidurAwalArt,
   TidurSiangArt,
-} from './Tidur';
+} from './Sleep';
 import {
   AfirmasiArt,
   BersyukurArt,
@@ -47,7 +47,7 @@ import {
   HafalanArt,
   KursusArt,
   PodcastArt,
-} from './Belajar';
+} from './Learning';
 import {
   DeepWorkArt,
   InboxZeroArt,
@@ -55,7 +55,7 @@ import {
   RencanaArt,
   ReviewArt,
   TodoListArt,
-} from './Fokus';
+} from './Focus';
 import {
   DesainArt,
   FotografiArt,
@@ -63,7 +63,7 @@ import {
   MenulisArt,
   MusikArt,
   TanamanArt,
-} from './Kreatif';
+} from './Creative';
 import {
   BudgetArt,
   CatatKeuanganArt,
@@ -71,7 +71,7 @@ import {
   InvestasiArt,
   MenabungArt,
   TanpaImpulsifArt,
-} from './Keuangan';
+} from './Finance';
 import {
   BersihBersihArt,
   CuciPiringArt,
@@ -79,7 +79,7 @@ import {
   HewanArt,
   LaundryArt,
   RapikanKasurArt,
-} from './Rumah';
+} from './Home';
 import {
   EmpatiArt,
   KebaikanArt,
@@ -87,7 +87,7 @@ import {
   KomunitasArt,
   PasanganArt,
   TemanArt,
-} from './Sosial';
+} from './Social';
 import {
   AlamArt,
   BacaKitabArt,

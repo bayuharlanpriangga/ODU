@@ -133,7 +133,7 @@ function renderOptionVisual(
       <OriasAnimatedIcon
         iconId={opt.iconId}
         size={compactChip ? Math.max(12, iconSize - 2) : iconSize}
-        variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
+        variant={isSelected ? 'duotone-ice' : 'duotone-purple'}
         compact
       />
     );

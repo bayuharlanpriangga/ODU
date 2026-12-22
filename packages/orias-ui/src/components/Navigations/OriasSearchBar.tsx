@@ -158,7 +158,7 @@ export function OriasSearchBar({
             <OriasAnimatedIcon
               iconId="search"
               size={iconSizeClosed}
-              variant="duotone-ice"
+              variant="duotone-purple"
               burstKey={burstKey}
               compact
             />
@@ -172,7 +172,7 @@ export function OriasSearchBar({
               <OriasAnimatedIcon
                 iconId="search"
                 size={iconSizeOpen}
-                variant="duotone-purple"
+                variant="duotone-ice"
                 active
                 burstKey={burstKey}
                 compact

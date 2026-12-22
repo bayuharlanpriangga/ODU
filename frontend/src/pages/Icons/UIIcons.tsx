@@ -7,16 +7,16 @@ export interface IkonUiSubPageProps {
 }
 
 const IKON_UI_STAGE_META: Record<IconCategory, { title: string; testId: string }> = {
-  all: { title: '01. Semua Ikon UI', testId: 'icons-ui-semua' },
-  navigasi: { title: '01. Ikon Navigasi', testId: 'icons-ui-navigasi' },
-  aksi: { title: '01. Ikon Aksi', testId: 'icons-ui-aksi' },
-  magis: { title: '01. Ikon Magis', testId: 'icons-ui-magis' },
-  sosial: { title: '01. Ikon Sosial', testId: 'icons-ui-sosial' },
-  keuangan: { title: '01. Ikon Keuangan', testId: 'icons-ui-keuangan' },
-  produktivitas: { title: '01. Ikon Produktivitas', testId: 'icons-ui-produktivitas' },
-  media: { title: '01. Ikon Media', testId: 'icons-ui-media' },
-  sistem: { title: '01. Ikon Sistem', testId: 'icons-ui-sistem' },
-  keamanan: { title: '01. Ikon Keamanan', testId: 'icons-ui-keamanan' },
+  all: { title: '01. All UI Icons', testId: 'icons-ui-all' },
+  navigasi: { title: '01. Navigation', testId: 'icons-ui-navigation' },
+  aksi: { title: '01. Action', testId: 'icons-ui-action' },
+  magis: { title: '01. Magic', testId: 'icons-ui-magic' },
+  sosial: { title: '01. Social', testId: 'icons-ui-social' },
+  keuangan: { title: '01. Finance', testId: 'icons-ui-finance' },
+  produktivitas: { title: '01. Productivity', testId: 'icons-ui-productivity' },
+  media: { title: '01. Media', testId: 'icons-ui-media' },
+  sistem: { title: '01. System', testId: 'icons-ui-system' },
+  keamanan: { title: '01. Security', testId: 'icons-ui-security' },
 };
 
 export interface IkonUiSectionProps extends IkonUiSubPageProps {
@@ -42,33 +42,33 @@ export function IkonUISection({
   );
 }
 
-export function Semua(props: IkonUiSubPageProps) {
+export function All(props: IkonUiSubPageProps) {
   return <IkonUISection category="all" {...props} />;
 }
-export function Navigasi(props: IkonUiSubPageProps) {
+export function Navigation(props: IkonUiSubPageProps) {
   return <IkonUISection category="navigasi" {...props} />;
 }
-export function Aksi(props: IkonUiSubPageProps) {
+export function Action(props: IkonUiSubPageProps) {
   return <IkonUISection category="aksi" {...props} />;
 }
-export function Magis(props: IkonUiSubPageProps) {
+export function Magic(props: IkonUiSubPageProps) {
   return <IkonUISection category="magis" {...props} />;
 }
-export function Sosial(props: IkonUiSubPageProps) {
+export function Social(props: IkonUiSubPageProps) {
   return <IkonUISection category="sosial" {...props} />;
 }
-export function Keuangan(props: IkonUiSubPageProps) {
+export function Finance(props: IkonUiSubPageProps) {
   return <IkonUISection category="keuangan" {...props} />;
 }
-export function Produktivitas(props: IkonUiSubPageProps) {
+export function Productivity(props: IkonUiSubPageProps) {
   return <IkonUISection category="produktivitas" {...props} />;
 }
 export function Media(props: IkonUiSubPageProps) {
   return <IkonUISection category="media" {...props} />;
 }
-export function Sistem(props: IkonUiSubPageProps) {
+export function System(props: IkonUiSubPageProps) {
   return <IkonUISection category="sistem" {...props} />;
 }
-export function Keamanan(props: IkonUiSubPageProps) {
+export function Security(props: IkonUiSubPageProps) {
   return <IkonUISection category="keamanan" {...props} />;
 }

@@ -547,7 +547,7 @@ export function OriasMagicTabs<T extends string>({
           <OriasAnimatedIcon
             iconId="wand"
             size={19}
-            variant={isWandHighlighted ? 'duotone-purple' : 'duotone-ice'}
+            variant={isWandHighlighted ? 'duotone-ice' : 'duotone-purple'}
             compact
           />
         </span>

@@ -230,7 +230,7 @@ export function OriasTreeView({
                 <OriasAnimatedIcon
                   iconId={node.iconId}
                   size={15}
-                  variant={isSelected ? 'duotone-purple' : 'duotone-ice'}
+                  variant={isSelected ? 'duotone-ice' : 'duotone-purple'}
                   compact
                 />
               ) : hasChildren ? (

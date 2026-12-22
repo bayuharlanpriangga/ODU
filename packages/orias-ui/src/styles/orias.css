@@ -8835,6 +8835,464 @@
 }
 
 /* ============================================================================
+ * Orias 3.0 Tactile Clay 3D Icon Choreography (Squish-Pop + Soft Radiant Aura)
+ * ============================================================================ */
+@keyframes orias-clay-pop {
+  0% {
+    transform: scale(0.88, 1.1) translateY(1.5px);
+  }
+  38% {
+    transform: scale(1.1, 0.92) translateY(-1.8px);
+  }
+  68% {
+    transform: scale(0.97, 1.03) translateY(0.4px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+@keyframes orias-clay-aura-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.orias-clay-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-clay-pop 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-clay-aura-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-clay-aura-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Orias 3.5 Interactive Hover Anticipation — ONLY active while icon is IDLE (data-orias-active="false").
+ * The instant an icon becomes active (clicked), hover rules disengage so bloomed micro-elements
+ * physically converge back into the icon and the active icon stays calm & focused under the cursor. */
+.orias-clay-svg .orias-ch {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.orias-clay-svg .orias-ch-origin-bottom {
+  transform-origin: center bottom;
+}
+
+.orias-clay-svg .orias-ch-origin-top {
+  transform-origin: center top;
+}
+
+/* Satellite / generative micro-elements hidden at center until idle-hover, then converge back on click */
+.orias-clay-svg .orias-ch-sat {
+  opacity: 0;
+  transform: translate(0px, 0px) scale(0.22);
+  pointer-events: none;
+}
+
+/* ── Idle-Only Hover Triggers (blocked completely when data-orias-active="true") ── */
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-folder-files {
+  transform: translateY(-7px) rotate(-3deg);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-folder-flap {
+  transform: translateY(2px) scaleY(0.88) skewX(-4deg);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-fan-left {
+  transform: translate(-5px, -6.5px) rotate(-11deg);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-fan-right {
+  transform: translate(5px, -5.5px) rotate(10deg);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-lift {
+  transform: translateY(-4.2px) scale(1.03);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sink {
+  transform: translateY(4px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-door {
+  transform: scaleY(1.1) scaleX(1.06);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-needle {
+  transform: rotate(38deg) scale(1.06);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-spin-45 {
+  transform: rotate(45deg) scale(1.14);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-nudge-right {
+  transform: translateX(4px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-nudge-left {
+  transform: translateX(-4px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-nudge-up {
+  transform: translateY(-4.2px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-nudge-down {
+  transform: translateY(4.2px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-launch-ne {
+  transform: translate(4.2px, -4.2px) scale(1.07);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-tab-glide {
+  transform: translateX(14px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-ripple {
+  transform: scale(1.24);
+  opacity: 0.65;
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-orbit {
+  transform: translate(-6px, 3.5px) scale(1.16);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-link-bl {
+  transform: translate(-2.6px, 2.6px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-link-tr {
+  transform: translate(2.6px, -2.6px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-pop {
+  transform: scale(1.15);
+}
+
+/* Exploded Bento Corners */
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-spread-tl {
+  transform: translate(-2.8px, -2.8px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-spread-bl {
+  transform: translate(-2.8px, 2.8px);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-spread-br {
+  transform: translate(2.8px, 2.8px);
+}
+
+/* Generative Satellite Bloom Offsets (pop out on idle-hover, smoothly converge back to 0 on click!) */
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-l {
+  opacity: 1;
+  transform: translate(-15px, 6px) rotate(-10deg) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-r {
+  opacity: 1;
+  transform: translate(15.5px, 4px) rotate(10deg) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-tr {
+  opacity: 1;
+  transform: translate(12px, -11px) rotate(14deg) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-tl {
+  opacity: 1;
+  transform: translate(-12px, -10px) rotate(-12deg) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-up {
+  opacity: 1;
+  transform: translate(0px, -10px) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-down {
+  opacity: 1;
+  transform: translate(0px, 9px) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-echo-u {
+  opacity: 0.72;
+  transform: translateY(7px) scale(0.92);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-echo-d {
+  opacity: 0.72;
+  transform: translateY(-7px) scale(0.92);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-echo-l {
+  opacity: 0.72;
+  transform: translateX(7px) scale(0.92);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-echo-r {
+  opacity: 0.72;
+  transform: translateX(-7px) scale(0.92);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-smoke-1 {
+  opacity: 0.92;
+  transform: translate(3px, -8px) scale(1);
+}
+
+:is(
+  .orias-clay-svg[data-orias-active='false']:hover,
+  button:hover .orias-clay-svg[data-orias-active='false'],
+  a:hover .orias-clay-svg[data-orias-active='false'],
+  .group:hover .orias-clay-svg[data-orias-active='false']
+) .orias-ch-sat-smoke-2 {
+  opacity: 0.78;
+  transform: translate(8px, -15px) scale(1.08);
+  transition-delay: 65ms;
+}
+
+/* Active Folder Open Celebration Keyframes */
+@keyframes orias-clay-folder-pop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  48% {
+    transform: translateY(-9px) rotate(-4.5deg) scale(1.04);
+  }
+  76% {
+    transform: translateY(-3.5px) rotate(-1.5deg) scale(1);
+  }
+  100% {
+    transform: translateY(-5px) rotate(-2.5deg) scale(1.01);
+  }
+}
+
+@keyframes orias-clay-flap-tilt {
+  0% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  45% {
+    transform: translateY(2.2px) scaleY(0.86) skewX(-5deg);
+  }
+  100% {
+    transform: translateY(1.2px) scaleY(0.92) skewX(-2.5deg);
+  }
+}
+
+.orias-clay-folder-pop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: orias-clay-folder-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-clay-flap-tilt {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: orias-clay-flap-tilt 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-clay-svg .orias-ch {
+    transition: none;
+  }
+  :is(
+    .orias-clay-svg[data-orias-active='false']:hover,
+    button:hover .orias-clay-svg[data-orias-active='false'],
+    a:hover .orias-clay-svg[data-orias-active='false'],
+    .group:hover .orias-clay-svg[data-orias-active='false']
+  ) .orias-ch {
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
    Orias Pure Flowing Energy VFX Engine (Fluid Fire, Liquid, Smoke & Shockwaves)
    Zero twitching / zero cartoon bezel — continuous laminar & vortex motion
    ============================================================================ */
@@ -9852,6 +10310,514 @@
 }
 .orias-presence-parchment-out {
   animation: orias-presence-parchment-out var(--orias-presence-dur, 280ms) cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* ============================================================================
+ * ORIAS INTERPRETATION MODAL — Lantern Inspect Aura, Energy Bolt & Prism Pane
+ * ============================================================================ */
+
+@keyframes orias-interp-edge-pulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes orias-interp-bolt-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes orias-interp-impact-ring {
+  0% {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes orias-interp-impact-spark {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1) rotate(22deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.2) rotate(55deg);
+    opacity: 0;
+  }
+}
+
+@keyframes orias-interp-pane-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orias-interp-flame-pulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes orias-interp-orb-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.2px, 0);
+  }
+}
+
+@keyframes orias-interp-orb-swirl {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orias-interp-orb-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 6px 14px rgba(82, 39, 204, 0.34)) drop-shadow(0 0 10px rgba(255, 212, 38, 0.32));
+  }
+  50% {
+    filter: drop-shadow(0 8px 22px rgba(82, 39, 204, 0.52)) drop-shadow(0 0 22px rgba(255, 212, 38, 0.70));
+  }
+}
+
+@keyframes orias-interp-energy-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes orias-interp-energy-dash-rev {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 120;
+  }
+}
+
+@keyframes orias-interp-gyro-a {
+  0% {
+    transform: rotateX(68deg) rotateY(-24deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-24deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orias-interp-gyro-b {
+  0% {
+    transform: rotateX(64deg) rotateY(32deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(64deg) rotateY(32deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orias-interp-gyro-c {
+  0% {
+    transform: rotateX(48deg) rotateY(-64deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(48deg) rotateY(-64deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orias-interp-mandala-breathe {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes orias-interp-target-breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1.75px rgba(124, 90, 240, 0.42),
+      0 0 0 4px rgba(255, 212, 38, 0.14),
+      0 10px 26px -10px rgba(82, 39, 204, 0.32),
+      0 0 22px -6px rgba(73, 166, 242, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(255, 212, 38, 0.78),
+      0 0 0 5px rgba(124, 90, 240, 0.18),
+      0 14px 32px -10px rgba(82, 39, 204, 0.42),
+      0 0 30px -4px rgba(255, 212, 38, 0.48);
+  }
+}
+
+@keyframes orias-interp-target-sheen {
+  0% {
+    background-position: 220% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes orias-interp-beacon-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 6px rgba(255, 212, 38, 0.85));
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) scale(1.18) rotate(16deg);
+    filter: drop-shadow(0 0 12px rgba(82, 39, 204, 0.85));
+  }
+}
+
+@keyframes orias-interp-edge-stream {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -420;
+  }
+}
+
+@keyframes orias-interp-edge-stream-rev {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 420;
+  }
+}
+
+@keyframes orias-interp-wisp-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.12);
+    opacity: 0.98;
+  }
+}
+
+.orias-interp-edge-aura {
+  animation: orias-interp-edge-pulse 3.4s ease-in-out infinite;
+}
+
+.orias-interp-edge-stream {
+  animation: orias-interp-edge-stream 12s linear infinite;
+}
+
+.orias-interp-edge-stream-rev {
+  animation: orias-interp-edge-stream-rev 16s linear infinite;
+}
+
+.orias-interp-wisp {
+  animation: orias-interp-wisp-drift 3.2s ease-in-out infinite;
+}
+
+.orias-interp-bolt-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: orias-interp-bolt-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.orias-interp-impact-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-interp-impact-ring 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-interp-impact-spark {
+  animation: orias-interp-impact-spark 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-interp-pane-in {
+  animation: orias-interp-pane-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-interp-flame {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-interp-flame-pulse 1.5s ease-in-out infinite;
+}
+
+.orias-interp-orb-bob {
+  animation: orias-interp-orb-bob 3.6s ease-in-out infinite;
+}
+
+.orias-interp-orb-active {
+  animation: orias-interp-orb-pulse 2s ease-in-out infinite;
+}
+
+.orias-interp-orb-swirl-cw {
+  transform-box: view-box;
+  transform-origin: 50px 45px;
+  animation: orias-interp-orb-swirl 16s linear infinite;
+}
+
+.orias-interp-orb-swirl-ccw {
+  transform-box: view-box;
+  transform-origin: 50px 45px;
+  animation: orias-interp-orb-swirl 11s linear infinite reverse;
+}
+
+.orias-interp-orb-ring {
+  transform-box: view-box;
+  transform-origin: 50px 45px;
+  animation: orias-interp-orb-swirl 28s linear infinite;
+}
+
+.orias-interp-orb-ring-rev {
+  transform-box: view-box;
+  transform-origin: 50px 45px;
+  animation: orias-interp-orb-swirl 20s linear infinite reverse;
+}
+
+.orias-interp-mandala {
+  animation: orias-interp-mandala-breathe 3.8s ease-in-out infinite;
+}
+
+.orias-interp-dash-cw {
+  animation: orias-interp-energy-dash 5.5s linear infinite;
+}
+
+.orias-interp-dash-ccw {
+  animation: orias-interp-energy-dash-rev 4.2s linear infinite;
+}
+
+.orias-interp-dash-fast {
+  animation: orias-interp-energy-dash 2.8s linear infinite;
+}
+
+.orias-interp-gyro-stage {
+  perspective: 260px;
+  transform-style: preserve-3d;
+}
+
+.orias-interp-gyro-a {
+  transform-style: preserve-3d;
+  animation: orias-interp-gyro-a 9s linear infinite;
+}
+
+.orias-interp-gyro-b {
+  transform-style: preserve-3d;
+  animation: orias-interp-gyro-b 12s linear infinite;
+}
+
+.orias-interp-gyro-c {
+  transform-style: preserve-3d;
+  animation: orias-interp-gyro-c 15s linear infinite;
+}
+
+.orias-interp-orb-active .orias-interp-orb-swirl-cw {
+  animation-duration: 7.5s;
+}
+
+.orias-interp-orb-active .orias-interp-orb-swirl-ccw {
+  animation-duration: 5.5s;
+}
+
+.orias-interp-orb-active .orias-interp-orb-ring {
+  animation-duration: 12s;
+}
+
+.orias-interp-orb-active .orias-interp-orb-ring-rev {
+  animation-duration: 9s;
+}
+
+.orias-interp-orb-active .orias-interp-dash-cw {
+  animation-duration: 2.6s;
+}
+
+.orias-interp-orb-active .orias-interp-dash-ccw {
+  animation-duration: 2.0s;
+}
+
+.orias-interp-orb-active .orias-interp-dash-fast {
+  animation-duration: 1.4s;
+}
+
+.orias-interp-orb-active .orias-interp-gyro-a {
+  animation-duration: 4.2s;
+}
+
+.orias-interp-orb-active .orias-interp-gyro-b {
+  animation-duration: 5.6s;
+}
+
+.orias-interp-orb-active .orias-interp-gyro-c {
+  animation-duration: 6.8s;
+}
+
+@property --orias-interp-flow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+
+@keyframes orias-interp-conic-flow {
+  0% {
+    --orias-interp-flow-angle: 0deg;
+  }
+  100% {
+    --orias-interp-flow-angle: 360deg;
+  }
+}
+
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"] {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  border: 2px solid transparent !important;
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 212, 38, 0.24) 40%,
+      rgba(255, 255, 255, 0.92) 48%,
+      rgba(73, 166, 242, 0.28) 56%,
+      rgba(124, 90, 240, 0.18) 64%,
+      rgba(255, 255, 255, 0) 80%
+    ),
+    linear-gradient(135deg, rgba(251, 248, 255, 0.97) 0%, rgba(255, 255, 255, 0.99) 52%, rgba(240, 249, 255, 0.97) 100%),
+    conic-gradient(
+      from var(--orias-interp-flow-angle),
+      #5227CC 0deg,
+      #49A6F2 68deg,
+      #FFFFFF 112deg,
+      #FFD426 152deg,
+      #F59E0B 192deg,
+      #7C5AF0 248deg,
+      #93D2FF 304deg,
+      #5227CC 360deg
+    );
+  background-size: 240% 100%, 100% 100%, 100% 100%;
+  box-shadow:
+    0 10px 28px -12px rgba(82, 39, 204, 0.36),
+    0 0 24px -6px rgba(73, 166, 242, 0.34);
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 240ms ease;
+  animation:
+    orias-interp-conic-flow 3.2s linear infinite,
+    orias-interp-target-sheen 3.4s linear infinite;
+}
+
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--orias-interp-flow-angle),
+    rgba(82, 39, 204, 0.55) 0deg,
+    rgba(73, 166, 242, 0.62) 85deg,
+    rgba(255, 212, 38, 0.78) 170deg,
+    rgba(124, 90, 240, 0.55) 265deg,
+    rgba(82, 39, 204, 0.55) 360deg
+  );
+  filter: blur(10px);
+  opacity: 0.48;
+  transition: opacity 220ms ease, filter 220ms ease, inset 220ms ease;
+}
+
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]::after {
+  content: '✦';
+  position: absolute;
+  top: -9px;
+  right: -8px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  font-size: 12px;
+  line-height: 1;
+  color: #1A1429;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE25A 48%, #F5B800 100%);
+  border: 1.6px solid #5227CC;
+  box-shadow: 0 0 12px rgba(255, 212, 38, 0.85), 0 0 20px rgba(124, 90, 240, 0.45);
+  pointer-events: none;
+  animation: orias-interp-beacon-float 2s ease-in-out infinite;
+}
+
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]:hover,
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]:focus-visible {
+  transform: translateY(-3.5px) scale(1.016);
+  box-shadow:
+    0 20px 42px -12px rgba(82, 39, 204, 0.52),
+    0 0 42px -2px rgba(255, 212, 38, 0.55),
+    0 0 28px -4px rgba(73, 166, 242, 0.65);
+  z-index: 12;
+  animation:
+    orias-interp-conic-flow 1.15s linear infinite,
+    orias-interp-target-sheen 1.5s linear infinite;
+}
+
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]:hover::before,
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]:focus-visible::before {
+  inset: -6px;
+  filter: blur(14px);
+  opacity: 0.92;
+}
+
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]:hover::after,
+[data-orias-inspect-mode="true"] [data-orias-inspectable="true"]:focus-visible::after {
+  transform: scale(1.36) rotate(45deg);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFD426 48%, #49A6F2 100%);
+  box-shadow: 0 0 18px rgba(255, 212, 38, 1), 0 0 28px rgba(73, 166, 242, 0.85);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -184,7 +184,7 @@ export function OriasSwitchMenu({
                       <OriasAnimatedIcon
                         iconId={item.iconId ?? 'spark-prism'}
                         size={15}
-                        variant={isCurrent ? 'duotone-purple' : 'duotone-ice'}
+                        variant={isCurrent ? 'duotone-ice' : 'duotone-purple'}
                         compact
                       />
                     )}

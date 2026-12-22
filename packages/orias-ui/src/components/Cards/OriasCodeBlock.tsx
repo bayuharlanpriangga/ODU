@@ -71,7 +71,7 @@ export function OriasCodeBlock({
           <OriasAnimatedIcon
             iconId={copied ? 'check-bezel' : 'copy'}
             size={14}
-            variant={copied ? 'duotone-purple' : 'duotone-ice'}
+            variant={copied ? 'duotone-ice' : 'duotone-purple'}
             burstKey={burstKey}
             compact
           />

@@ -906,7 +906,7 @@ export function OriasBentoTile({
                 <OriasAnimatedIcon
                   iconId={iconId}
                   size={17}
-                  variant={featured ? 'duotone-purple' : 'duotone-ice'}
+                  variant={featured ? 'duotone-ice' : 'duotone-purple'}
                   compact
                 />
               </span>
