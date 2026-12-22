@@ -8,7 +8,7 @@ const LIGHT_ITEMS = [
   { code: 'OR-03', name: 'Ungu Royal Amethyst', desc: 'Identitas utama magis Orias pada CTA, tajuk, dan portal.' },
   { code: 'OR-04', name: 'Kuning Cerah Citrine', desc: 'Kilau bintang 4-sudut untuk selebrasi, fokus aktif, dan badge.' },
   { code: 'OR-05', name: 'Chromatic Slingshot', desc: 'Fisika pegas 3-kanal untuk perpindahan tab yang kenyal.' },
-  { code: 'OR-06', name: 'Floating Prism Scrollbar', desc: 'Thumb melayang tanpa rel kaku yang membaur di semua kanvas.' },
+  { code: 'OR-06', name: 'Edge Energy Stream Scrollbar', desc: 'Aliran cahaya energi tanpa batang yang menyatu di tepi dengan 0px pergeseran konten.' },
   { code: 'OR-07', name: 'Starlight Comet Rail', desc: 'Bar progres baca dengan bintang komet bercahaya di ujungnya.' },
   { code: 'OR-08', name: 'Crystal Vortex Physics', desc: 'Pusaran nebula logaritmik 60fps untuk undian dan gacha.' },
 ];
@@ -47,10 +47,23 @@ export function TokenLedgerScroll() {
   },
   {
     id: 'css-class',
-    label: 'Kelas CSS Global',
-    title: 'Penggunaan Scrollbar Global dari styles.css',
-    code: `/* Aktif otomatis secara global begitu mengimpor styles.css */
-import '@bayuharlanpriangga/orias-ui/styles.css';`,
+    label: 'Custom Viewport Overlay',
+    title: 'OriasEdgeEnergyOverlay — Untuk Viewport / Panel Kustom',
+    code: `import { useRef } from 'react';
+import { OriasEdgeEnergyOverlay } from '@bayuharlanpriangga/orias-ui';
+
+export function CustomScrollPanel() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="relative h-72 overflow-hidden rounded-[20px]">
+      <div ref={scrollRef} className="h-full orias-scroll-hidden overflow-y-auto p-4">
+        {/* Konten panjang tanpa tergeser 1px pun */}
+      </div>
+      <OriasEdgeEnergyOverlay scrollRef={scrollRef} />
+    </div>
+  );
+}`,
   },
 ] as const;
 

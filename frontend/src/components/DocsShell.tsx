@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   OriasAnimatedIcon,
   OriasCard,
+  OriasEdgeEnergyOverlay,
   OriasFloatingHeader,
   OriasPageStage,
   useIconBursts,
@@ -152,11 +153,11 @@ export function DocsShell({
           }
         />
 
-        {/* Full-Height Scrollable Documentation Viewport */}
+        {/* Full-Height Scrollable Documentation Viewport (0px gutter + Living Edge Energy Stream) */}
         <div
           ref={scrollContainerRef}
           data-testid="docs-scroll-viewport"
-          className="flex-1 overflow-y-auto overflow-x-hidden"
+          className="flex-1 orias-scroll-hidden overflow-y-auto overflow-x-hidden"
         >
           <main
             ref={mainRef}
@@ -244,6 +245,12 @@ export function DocsShell({
             </nav>
           </main>
         </div>
+
+        <OriasEdgeEnergyOverlay
+          scrollRef={scrollContainerRef}
+          orientation="vertical"
+          depKey={activePage}
+        />
       </div>
 
       {/* Mobile Navigation Buttons */}

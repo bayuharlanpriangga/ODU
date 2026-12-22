@@ -63,10 +63,10 @@
   }
 }
 
-/* Signature Orias Floating Gradient Scrollbar (Zero Track Rail, Pure Floating Prism Pill) */
+/* Signature Orias Edge-Blended Soft Scrollbar (Zero Track, Tapered Transparent Ends) */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
   background: transparent;
 }
 
@@ -78,41 +78,404 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--orias-scrollbar-gradient-y);
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
+  background: linear-gradient(
+    180deg,
+    rgba(82, 39, 204, 0) 0%,
+    rgba(82, 39, 204, 0.72) 22%,
+    rgba(73, 166, 242, 0.78) 54%,
+    rgba(255, 212, 38, 0.72) 82%,
+    rgba(255, 212, 38, 0) 100%
+  );
+  border: none;
+  border-radius: 0;
   min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--orias-scrollbar-gradient-y-hover);
-  border: 1.5px solid transparent;
-  background-clip: padding-box;
+  background: linear-gradient(
+    180deg,
+    rgba(82, 39, 204, 0) 0%,
+    rgba(82, 39, 204, 0.95) 18%,
+    rgba(73, 166, 242, 0.95) 54%,
+    rgba(255, 212, 38, 0.95) 84%,
+    rgba(255, 212, 38, 0) 100%
+  );
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: linear-gradient(180deg, #3B1899 0%, #5227CC 34%, #49A6F2 68%, #FFD426 100%);
-  border: 1.5px solid transparent;
-  background-clip: padding-box;
+  background: linear-gradient(
+    180deg,
+    rgba(59, 24, 153, 0) 0%,
+    rgba(82, 39, 204, 1) 16%,
+    rgba(73, 166, 242, 1) 54%,
+    rgba(255, 212, 38, 1) 86%,
+    rgba(255, 212, 38, 0) 100%
+  );
 }
 
 ::-webkit-scrollbar-thumb:horizontal {
-  background: var(--orias-scrollbar-gradient-x);
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
+  background: linear-gradient(
+    90deg,
+    rgba(82, 39, 204, 0) 0%,
+    rgba(82, 39, 204, 0.72) 22%,
+    rgba(73, 166, 242, 0.78) 54%,
+    rgba(255, 212, 38, 0.72) 82%,
+    rgba(255, 212, 38, 0) 100%
+  );
+  border: none;
+  border-radius: 0;
   min-width: 44px;
 }
 
 ::-webkit-scrollbar-thumb:horizontal:hover {
-  background: var(--orias-scrollbar-gradient-x-hover);
-  border: 1.5px solid transparent;
-  background-clip: padding-box;
+  background: linear-gradient(
+    90deg,
+    rgba(82, 39, 204, 0) 0%,
+    rgba(82, 39, 204, 0.95) 18%,
+    rgba(73, 166, 242, 0.95) 54%,
+    rgba(255, 212, 38, 0.95) 84%,
+    rgba(255, 212, 38, 0) 100%
+  );
 }
 
 ::-webkit-scrollbar-corner {
   background: transparent;
+}
+
+/* ============================================================================
+ * Orias Living Edge Energy Stream Scrollbar (Zero Gutter / Zero Content Shift)
+ * Native scrollbar hidden completely; flowing luminous energy melts flush into edge.
+ * ============================================================================ */
+.orias-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.orias-scroll-hidden::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes orias-energy-flow-y {
+  0% {
+    background-position: 50% 0%;
+  }
+  100% {
+    background-position: 50% 200%;
+  }
+}
+
+@keyframes orias-energy-flow-x {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes orias-energy-pulse-y {
+  0% {
+    transform: translateY(-28%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(128%);
+    opacity: 0;
+  }
+}
+
+@keyframes orias-energy-pulse-x {
+  0% {
+    transform: translateX(-28%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(128%);
+    opacity: 0;
+  }
+}
+
+.orias-energy-rail {
+  position: absolute;
+  z-index: 30;
+  user-select: none;
+  touch-action: none;
+}
+
+.orias-energy-rail-y {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+}
+
+.orias-energy-rail-x {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+}
+
+/* Subtle hairline edge mist visible only when hovering/scrolling */
+.orias-energy-edge-mist-y {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 0;
+  width: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(124, 77, 255, 0.16) 20%,
+    rgba(73, 166, 242, 0.18) 55%,
+    rgba(255, 212, 38, 0.14) 82%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.orias-energy-edge-mist-x {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(124, 77, 255, 0.16) 20%,
+    rgba(73, 166, 242, 0.18) 55%,
+    rgba(255, 212, 38, 0.14) 82%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-edge-mist-y,
+.orias-energy-rail[data-active='true'] .orias-energy-edge-mist-x,
+.orias-energy-rail:hover .orias-energy-edge-mist-y,
+.orias-energy-rail:hover .orias-energy-edge-mist-x {
+  opacity: 1;
+}
+
+/* Flowing vertical edge energy segment (zero rod, feathered edge-bleed + luminous plasma filament) */
+.orias-energy-stream-y {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0.62;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-stream-y,
+.orias-energy-rail:hover .orias-energy-stream-y {
+  opacity: 1;
+}
+
+/* Wide soft aurora bleed melting smoothly inward from the right edge */
+.orias-energy-aura-y {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      270deg,
+      rgba(124, 77, 255, 0.36) 0%,
+      rgba(73, 166, 242, 0.2) 34%,
+      rgba(147, 210, 255, 0.06) 66%,
+      transparent 100%
+    );
+  transform-origin: right center;
+  transform: scaleX(0.72);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orias-energy-rail[data-surface='dark'] .orias-energy-aura-y {
+  background:
+    linear-gradient(
+      270deg,
+      rgba(167, 139, 250, 0.48) 0%,
+      rgba(56, 189, 248, 0.28) 38%,
+      rgba(255, 212, 38, 0.1) 70%,
+      transparent 100%
+    );
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-aura-y,
+.orias-energy-rail:hover .orias-energy-aura-y {
+  transform: scaleX(1.22);
+}
+
+/* Living flowing 4-color Orias plasma filament flush at right: 0 */
+.orias-energy-core-y {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    #6D3DF5 0%,
+    #38AEFF 28%,
+    #FFD426 54%,
+    #93D2FF 78%,
+    #6D3DF5 100%
+  );
+  background-size: 100% 200%;
+  animation: orias-energy-flow-y 3.6s linear infinite;
+  -webkit-mask-image: linear-gradient(270deg, black 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+  mask-image: linear-gradient(270deg, black 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+  transform-origin: right center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-core-y,
+.orias-energy-rail:hover .orias-energy-core-y {
+  transform: scaleX(1.45);
+  animation-duration: 1.7s;
+}
+
+/* Traveling white-citrine energy spark gliding inside the filament */
+.orias-energy-spark-y {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.5px;
+  height: 36%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.92) 48%,
+    rgba(255, 212, 38, 0.85) 72%,
+    transparent 100%
+  );
+  animation: orias-energy-pulse-y 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Flowing horizontal edge energy segment (flush bottom: 0) */
+.orias-energy-stream-x {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 16px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0.62;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%);
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-stream-x,
+.orias-energy-rail:hover .orias-energy-stream-x {
+  opacity: 1;
+}
+
+.orias-energy-aura-x {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(124, 77, 255, 0.36) 0%,
+      rgba(73, 166, 242, 0.2) 34%,
+      rgba(147, 210, 255, 0.06) 66%,
+      transparent 100%
+    );
+  transform-origin: center bottom;
+  transform: scaleY(0.72);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orias-energy-rail[data-surface='dark'] .orias-energy-aura-x {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(167, 139, 250, 0.48) 0%,
+      rgba(56, 189, 248, 0.28) 38%,
+      rgba(255, 212, 38, 0.1) 70%,
+      transparent 100%
+    );
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-aura-x,
+.orias-energy-rail:hover .orias-energy-aura-x {
+  transform: scaleY(1.22);
+}
+
+.orias-energy-core-x {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #6D3DF5 0%,
+    #38AEFF 28%,
+    #FFD426 54%,
+    #93D2FF 78%,
+    #6D3DF5 100%
+  );
+  background-size: 200% 100%;
+  animation: orias-energy-flow-x 3.6s linear infinite;
+  -webkit-mask-image: linear-gradient(0deg, black 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+  mask-image: linear-gradient(0deg, black 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+  transform-origin: center bottom;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orias-energy-rail[data-active='true'] .orias-energy-core-x,
+.orias-energy-rail:hover .orias-energy-core-x {
+  transform: scaleY(1.45);
+  animation-duration: 1.7s;
+}
+
+.orias-energy-spark-x {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.92) 48%,
+    rgba(255, 212, 38, 0.85) 72%,
+    transparent 100%
+  );
+  animation: orias-energy-pulse-x 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-energy-core-y,
+  .orias-energy-core-x,
+  .orias-energy-spark-y,
+  .orias-energy-spark-x {
+    animation: none;
+  }
 }
 
 /* Inset slim floating scrollbar inside rounded dropdown popovers & OriasScrollBar(surface="inset") */

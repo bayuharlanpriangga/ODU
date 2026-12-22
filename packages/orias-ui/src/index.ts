@@ -211,6 +211,7 @@ export * from './lib/physics/Typology/mbtiRig';
 
 // Pure Domain Utilities, Color Contrast & Chart/Calendar/Pagination/Product Math
 export * from './lib/utils/Backgrounds/background';
+export * from './lib/utils/Bars/scrollbar';
 export * from './lib/utils/Bars/slider';
 export * from './lib/utils/Cards/article';
 export * from './lib/utils/Cards/interactive';

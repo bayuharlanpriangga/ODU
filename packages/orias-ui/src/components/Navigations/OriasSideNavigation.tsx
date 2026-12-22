@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
+import { OriasEdgeEnergyOverlay } from '../Bars/OriasScrollBar';
 import { calculateVerticalCometGlide, type VerticalRect } from '../../lib/physics/Tabs/tabs';
 
 export interface OriasSideNavItem {
@@ -427,12 +428,13 @@ export function OriasSideNavigation({
             })()}
           </div>
 
-          {/* Unified Seamless Navigation List with Zero-Jump Locked Icon Column & Floating Comet Ribbon Pill */}
-          <nav
-            ref={navRef}
-            aria-label={desktopAriaLabel}
-            className="relative flex-1 overflow-y-auto overflow-x-hidden py-3 px-3"
-          >
+          {/* Unified Seamless Navigation List with Zero-Jump Locked Icon Column & Rodless Edge Energy Scrollbar */}
+          <div className="relative flex-1 min-h-0 flex flex-col overflow-hidden">
+            <nav
+              ref={navRef}
+              aria-label={desktopAriaLabel}
+              className="relative flex-1 orias-scroll-hidden overflow-y-auto overflow-x-hidden py-3 px-3"
+            >
             {/* Floating Magical Active Highlight Pill (Comet Ribbon Glide) */}
             {pill.ready && (
               <div
@@ -546,7 +548,14 @@ export function OriasSideNavigation({
                 );
               })}
             </ul>
-          </nav>
+            </nav>
+            <OriasEdgeEnergyOverlay
+              scrollRef={navRef}
+              orientation="vertical"
+              depKey={items.length}
+              edgeInset={8}
+            />
+          </div>
 
           {footer && (
             <div
