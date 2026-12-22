@@ -811,6 +811,557 @@
   transform: translateY(-50%) scale(1) rotate(0deg);
 }
 
+/* ============================================================================
+ * Orias Side Navigation 3.0 — Magnetic Hover Ghost Pill, Collapsed Crystal Tooltip
+ * & Arcane Sigil Portal Wizard Group Summoning System
+ * ============================================================================ */
+.orias-nav-hover-ghost {
+  border-radius: 13px;
+  background: linear-gradient(
+    108deg,
+    rgba(239, 234, 254, 0.72) 0%,
+    rgba(229, 244, 255, 0.68) 56%,
+    rgba(255, 249, 222, 0.62) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(124, 77, 255, 0.2),
+    0 6px 16px -10px rgba(82, 39, 204, 0.22);
+  pointer-events: none;
+}
+
+@keyframes orias-nav-tooltip-in {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, -50%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1);
+  }
+}
+
+.orias-nav-crystal-tooltip {
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.97) 0%, rgba(244, 240, 255, 0.96) 55%, rgba(235, 247, 255, 0.96) 100%) padding-box,
+    linear-gradient(115deg, #5227CC 0%, #49A6F2 55%, #FFD426 100%) border-box;
+  box-shadow:
+    0 3px 0 0 rgba(147, 210, 255, 0.45),
+    0 14px 28px -12px rgba(82, 39, 204, 0.34);
+  animation: orias-nav-tooltip-in 190ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================================================
+ * Arcane Celestial Portal Astrolabe — Living Dimensional Vortex Group Switcher
+ * ============================================================================ */
+@keyframes orias-portal-swirl-cw {
+  0% {
+    transform: rotate(0deg) scale(1.06);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.14);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.06);
+  }
+}
+
+@keyframes orias-portal-swirl-ccw {
+  0% {
+    transform: rotate(360deg) scale(1.02);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.12);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes orias-portal-ambient-drift {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orias-portal-levitate {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) scale(1.04);
+  }
+}
+
+@keyframes orias-portal-emerge {
+  0% {
+    opacity: 0;
+    transform: scale(0.22) rotate(-40deg);
+    filter: blur(5px) brightness(1.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.16) rotate(6deg);
+    filter: blur(0px) brightness(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+@keyframes orias-portal-warp-ring {
+  0% {
+    opacity: 0.98;
+    transform: scale(0.45);
+    border-width: 3px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.92);
+    border-width: 1px;
+  }
+}
+
+@keyframes orias-portal-warp-flash {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  45% {
+    opacity: 0.72;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes orias-astrolabe-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(var(--sx), var(--sy)) scale(1.2) rotate(65deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--sx) * 1.55), calc(var(--sy) * 1.55)) scale(0.25) rotate(135deg);
+  }
+}
+
+@keyframes orias-astrolabe-rift-flash {
+  0% {
+    opacity: 0.35;
+    transform: scaleX(0.22);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes orias-vortex-item-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.88) rotate(-2.5deg);
+    filter: blur(3px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes orias-constellation-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.92);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.orias-portal-stage {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.orias-portal-stage[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.orias-portal-aura {
+  position: absolute;
+  inset: 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(124, 77, 255, 0.24) 0%,
+    rgba(56, 174, 255, 0.16) 46%,
+    rgba(255, 212, 38, 0.1) 70%,
+    transparent 84%
+  );
+  filter: blur(8px);
+}
+
+.orias-astrolabe-ring-outer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 640ms cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
+}
+
+.orias-astrolabe-ring-inner {
+  position: absolute;
+  inset: 22px;
+  pointer-events: none;
+  transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.orias-astrolabe-orbit {
+  position: absolute;
+  inset: 0;
+  transition: transform 640ms cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
+}
+
+.orias-portal-stage[data-dragging='true'] .orias-astrolabe-ring-outer,
+.orias-portal-stage[data-dragging='true'] .orias-astrolabe-ring-inner,
+.orias-portal-stage[data-dragging='true'] .orias-astrolabe-orbit,
+.orias-portal-stage[data-dragging='true'] .orias-astrolabe-node-upright {
+  transition: none !important;
+}
+
+/* Central Living Dimensional Vortex Portal */
+.orias-portal-vortex {
+  position: relative;
+  z-index: 25;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: radial-gradient(
+    circle at 46% 40%,
+    #2E1579 0%,
+    #1A094A 46%,
+    #4520B5 76%,
+    #2876E6 93%,
+    #88DBFF 100%
+  );
+  box-shadow:
+    0 0 0 3px rgba(124, 77, 255, 0.24),
+    0 0 26px 2px rgba(82, 39, 204, 0.44),
+    0 0 18px -2px rgba(56, 174, 255, 0.56),
+    inset 0 0 20px rgba(147, 210, 255, 0.55);
+  transition:
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms ease;
+}
+
+.orias-portal-vortex:hover {
+  transform: scale(1.055);
+  box-shadow:
+    0 0 0 4px rgba(124, 77, 255, 0.34),
+    0 0 34px 4px rgba(82, 39, 204, 0.56),
+    0 0 24px 0px rgba(56, 174, 255, 0.72),
+    0 0 16px -4px rgba(255, 212, 38, 0.62),
+    inset 0 0 24px rgba(186, 230, 253, 0.75);
+}
+
+.orias-portal-vortex:active {
+  transform: scale(0.96);
+}
+
+.orias-portal-vortex-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orias-portal-swirl-a {
+  position: absolute;
+  inset: -16px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(167, 139, 250, 0.82) 52deg,
+    rgba(56, 189, 248, 0.9) 110deg,
+    transparent 170deg,
+    rgba(255, 212, 38, 0.72) 232deg,
+    rgba(139, 92, 246, 0.84) 298deg,
+    transparent 360deg
+  );
+  filter: blur(4px);
+  mix-blend-mode: screen;
+  animation: orias-portal-swirl-cw 7.5s linear infinite;
+}
+
+.orias-portal-swirl-b {
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 140deg,
+    transparent 0deg,
+    rgba(125, 211, 252, 0.75) 68deg,
+    transparent 138deg,
+    rgba(253, 224, 71, 0.68) 205deg,
+    rgba(196, 181, 253, 0.72) 275deg,
+    transparent 360deg
+  );
+  filter: blur(2.5px);
+  mix-blend-mode: screen;
+  animation: orias-portal-swirl-ccw 11s linear infinite;
+}
+
+.orias-portal-horizon {
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  border: 1.4px dashed rgba(186, 230, 253, 0.68);
+  animation: orias-portal-ambient-drift 18s linear infinite;
+  pointer-events: none;
+}
+
+.orias-portal-core-glow {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(224, 242, 254, 0.65) 45%,
+    rgba(139, 92, 246, 0.16) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.orias-portal-active-icon {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(26, 9, 74, 0.45)) drop-shadow(0 0 8px rgba(147, 210, 255, 0.75));
+  animation: orias-portal-levitate 3.4s ease-in-out infinite;
+}
+
+.orias-portal-emerge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: orias-portal-emerge 480ms cubic-bezier(0.34, 1.48, 0.64, 1) both;
+}
+
+.orias-portal-warp-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2.5px solid #93D2FF;
+  box-shadow: 0 0 14px rgba(124, 77, 255, 0.7), inset 0 0 10px rgba(255, 212, 38, 0.5);
+  pointer-events: none;
+  animation: orias-portal-warp-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-portal-warp-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(147, 210, 255, 0.7) 48%, transparent 78%);
+  pointer-events: none;
+  animation: orias-portal-warp-flash 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Orbiting Realm Satellite Orbs */
+.orias-astrolabe-node-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+}
+
+.orias-astrolabe-node-upright {
+  width: 100%;
+  height: 100%;
+  transition: transform 640ms cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
+}
+
+.orias-astrolabe-node {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 24%, #FFFFFF 0%, #F4F0FF 62%, #E8F3FF 100%) padding-box,
+    linear-gradient(135deg, rgba(139, 92, 246, 0.48) 0%, rgba(73, 166, 242, 0.42) 55%, rgba(255, 212, 38, 0.45) 100%) border-box;
+  border: 1.5px solid transparent;
+  box-shadow:
+    0 2.5px 0 rgba(124, 77, 255, 0.16),
+    0 8px 16px -6px rgba(82, 39, 204, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease;
+  cursor: pointer;
+}
+
+.orias-astrolabe-node:hover {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 4px rgba(124, 77, 255, 0.18),
+    0 4px 0 rgba(73, 166, 242, 0.45),
+    0 12px 22px -6px rgba(82, 39, 204, 0.42);
+}
+
+.orias-astrolabe-node:active {
+  transform: scale(0.94);
+}
+
+.orias-astrolabe-node[data-has-active='true'] {
+  background:
+    radial-gradient(circle at 30% 24%, #FFFFFF 0%, #FFFBEB 65%, #EBF5FF 100%) padding-box,
+    linear-gradient(135deg, #5227CC 0%, #38AEFF 50%, #FFD426 100%) border-box;
+  box-shadow:
+    0 0 0 3px rgba(255, 212, 38, 0.32),
+    0 8px 18px -6px rgba(82, 39, 204, 0.38);
+}
+
+.orias-astrolabe-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  pointer-events: none;
+  animation: orias-astrolabe-spark 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pure Static Arcane Group Label Below Portal */
+.orias-portal-nameplate {
+  position: relative;
+  border-radius: 13px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 239, 255, 0.94) 52%, rgba(235, 247, 255, 0.94) 100%) padding-box,
+    linear-gradient(115deg, rgba(124, 77, 255, 0.45) 0%, rgba(56, 174, 255, 0.42) 55%, rgba(255, 212, 38, 0.55) 100%) border-box;
+  box-shadow:
+    0 2px 0 rgba(147, 210, 255, 0.36),
+    0 8px 18px -12px rgba(82, 39, 204, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* Floating Astral Constellation Deck Popover (Handles 8-50+ Realms Effortlessly!) */
+.orias-constellation-deck {
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(239, 234, 254, 0.85) 0%, rgba(239, 234, 254, 0) 48%),
+    radial-gradient(circle at 92% 100%, rgba(229, 244, 255, 0.82) 0%, rgba(229, 244, 255, 0) 52%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 248, 255, 0.98) 54%, rgba(242, 248, 255, 0.98) 100%) padding-box,
+    linear-gradient(135deg, #7C4DFF 0%, #38AEFF 52%, #FFD426 100%) border-box;
+  box-shadow:
+    0 6px 0 0 rgba(147, 210, 255, 0.48),
+    0 28px 54px -16px rgba(26, 20, 41, 0.34),
+    0 0 0 1px rgba(255, 212, 38, 0.25),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  animation: orias-constellation-pop 240ms cubic-bezier(0.34, 1.48, 0.64, 1) both;
+}
+
+.orias-astrolabe-rift {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(109, 61, 245, 0.48) 22%,
+    rgba(56, 174, 255, 0.62) 50%,
+    rgba(255, 212, 38, 0.56) 78%,
+    transparent 100%
+  );
+  animation: orias-astrolabe-rift-flash 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-vortex-item-in {
+  animation: orias-vortex-item-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-astrolabe-ring-outer,
+  .orias-astrolabe-ring-inner,
+  .orias-astrolabe-orbit,
+  .orias-astrolabe-node-upright,
+  .orias-astrolabe-node,
+  .orias-portal-vortex,
+  .orias-portal-nameplate {
+    transition: none !important;
+  }
+  .orias-portal-swirl-a,
+  .orias-portal-swirl-b,
+  .orias-portal-horizon,
+  .orias-portal-active-icon,
+  .orias-portal-emerge,
+  .orias-portal-warp-ring,
+  .orias-portal-warp-flash,
+  .orias-astrolabe-spark,
+  .orias-astrolabe-rift,
+  .orias-vortex-item-in,
+  .orias-constellation-deck,
+  .orias-nav-crystal-tooltip {
+    animation: none !important;
+  }
+}
+
 /* Global Reusable Enchanted Hover Utility for Cards, Chips & Custom Controls */
 .orias-hover-enchant {
   position: relative;

@@ -98,58 +98,8 @@ export function Mobile() {
             data-testid="mobile-nav-mockup"
             className="relative w-full max-w-[332px] h-[440px] rounded-[28px] bg-[#F4F5F8] border-[3px] border-[#CBD4E6] shadow-[0_18px_36px_-18px_rgba(82,39,204,0.3)] overflow-hidden flex flex-col"
           >
-            {/* Mobile Top Context Bar */}
-            <div className="relative h-12 px-3.5 bg-white/95 border-b border-[#E2E8F2] flex items-center justify-between gap-2 shrink-0">
-              <span className="inline-flex items-center gap-2 min-w-0">
-                <span className="w-6 h-6 rounded-[8px] bg-[#5227CC] inline-flex items-center justify-center shrink-0">
-                  <NavStar size={10} />
-                </span>
-                <span className="font-display text-xs font-bold text-[#1A1429] truncate">
-                  {currentMobilePage.label}
-                </span>
-              </span>
-              <span className="px-2.5 py-1 rounded-[9px] bg-[#5227CC] text-white text-[10px] font-semibold shrink-0">
-                Ekspor
-              </span>
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px]"
-                style={{ background: 'var(--orias-scrollbar-gradient-x)' }}
-              />
-            </div>
-
-            {/* Mobile Page Body */}
-            <div className="p-4 flex-1 space-y-3 overflow-hidden">
-              <div className="rounded-[14px] bg-white border border-[#D4DBE6] p-4 space-y-2">
-                <div className="inline-flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-[10px] bg-[#F2F6FF] border border-[#C7E3FF] inline-flex items-center justify-center">
-                    <OriasAnimatedIcon
-                      iconId={currentMobilePage.iconId}
-                      size={16}
-                      variant="duotone-purple"
-                      compact
-                    />
-                  </span>
-                  <div>
-                    <p className="font-display text-sm font-bold text-[#1A1429]">
-                      {currentMobilePage.label}
-                    </p>
-                    <p className="text-[11px] text-[#545A6E]">
-                      Halaman {mobilePageIdx + 1} dari {MOBILE_PAGES.length}
-                    </p>
-                  </div>
-                </div>
-                <p className="text-xs text-[#545A6E] leading-relaxed">
-                  {currentMobilePage.subtitle}
-                </p>
-              </div>
-
-              <div className="rounded-[14px] bg-white/80 border border-[#E2E8F2] p-3.5 space-y-2">
-                <div className="h-2.5 w-2/3 rounded-full bg-[#E9ECF2]" />
-                <div className="h-2 w-full rounded-full bg-[#EFF3F9]" />
-                <div className="h-2 w-4/5 rounded-full bg-[#EFF3F9]" />
-              </div>
-            </div>
+            {/* Clean Empty Mobile Canvas */}
+            <div className="flex-1" />
 
             {/* Mobile Floating Bottom Navigation Dock */}
             <div className="px-3 pb-3 shrink-0">

@@ -72,6 +72,8 @@ export function OriasEdgeEnergyOverlay({
   const timerYRef = useRef<number | null>(null);
   const timerXRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const onProgressRef = useRef(onScrollProgressChange);
+  onProgressRef.current = onScrollProgressChange;
 
   const enableY = orientation === 'vertical' || orientation === 'both';
   const enableX = orientation === 'horizontal' || orientation === 'both';
@@ -86,8 +88,15 @@ export function OriasEdgeEnergyOverlay({
         el.scrollHeight,
         el.clientHeight
       );
-      setMetricsY(mY);
-      onScrollProgressChange?.(mY.progress);
+      setMetricsY((prev) =>
+        prev.scrollable === mY.scrollable &&
+        Math.abs(prev.progress - mY.progress) < 0.0005 &&
+        Math.abs(prev.segmentSize - mY.segmentSize) < 0.5 &&
+        Math.abs(prev.segmentOffset - mY.segmentOffset) < 0.5
+          ? prev
+          : mY
+      );
+      onProgressRef.current?.(mY.progress);
     }
 
     if (enableX) {
@@ -96,9 +105,16 @@ export function OriasEdgeEnergyOverlay({
         el.scrollWidth,
         el.clientWidth
       );
-      setMetricsX(mX);
+      setMetricsX((prev) =>
+        prev.scrollable === mX.scrollable &&
+        Math.abs(prev.progress - mX.progress) < 0.0005 &&
+        Math.abs(prev.segmentSize - mX.segmentSize) < 0.5 &&
+        Math.abs(prev.segmentOffset - mX.segmentOffset) < 0.5
+          ? prev
+          : mX
+      );
     }
-  }, [scrollRef, enableY, enableX, onScrollProgressChange]);
+  }, [scrollRef, enableY, enableX]);
 
   useEffect(() => {
     const el = scrollRef.current;
