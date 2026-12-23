@@ -1,6 +1,6 @@
 # Orias UI (`@bayuharlanpriangga/orias-ui`)
 
-Library komponen UI React + TypeScript berbasis sistem desain **Orias** bergaya penyihir magis & playful — lengkap dengan panggung Home Dunia Fantasi & tongkat sihir interaktif, template halaman Login *Crystal Gatehouse* (Lumi, Noctis, Mochi), Dashboard Analitik, Profil Ekosistem & Level Terpadu, Toko Skin, Top Up & Pembayaran Real-Time mata uang tunggal **Bloop** (`OriasBloopIcon`), Gulungan Quest real-time anti-curang (`OriasQuestModal`, `OriasQuestScrollButton`, `OriasQuestProvider`), 40 tema Skin Kosmetik lintas 5 slot, 16 karakter Tipologi MBTI *fluid-rigged* 60fps, 12 Background interaktif, 6 Efek Klik 60fps, 6 Trail Kursor, 6 Skin Kursor *shape-shifting*, 4 Efek Ketik, Tungku Atelier Transparan (`OriasAtelierPanel` & `OriasExperienceProvider`), formulir lanjutan (`OriasCombobox`, `OriasFileUpload`, `OriasOtpInput`, `OriasNumberInput`, `OriasRating`), overlay lengkap (`OriasConfirmDialog`, `OriasContextMenu`, `OriasBottomSheet`, `OriasLightbox`, `OriasDrawer`, `OriasPopover`, `OriasGuideBookModal`, `OriasAiChatBubble`), kartu interaktif (`OriasStatCard`, `OriasCarousel`, `OriasTimeline`, `OriasKanbanBoard`, `OriasArticleCard`, `OriasProductCard`), navigasi (`OriasSideNavigation`, `OriasTreeView`, `OriasTabs` jalur magis & tanpa jalur), visualisasi data & statistik SPSS, Astrologi & Human Design, Numerologi, BaZi, 78 kartu Tarot 3D, 25 kartu Tzolk'in, Timer 8 style, Undian 6 style, 138+ ikon vektor, serta token desain siap pakai.
+Library komponen UI React + TypeScript berbasis sistem desain **Orias** bergaya penyihir magis & playful — lengkap dengan panggung Home Dunia Fantasi & tongkat sihir interaktif, template halaman Login *Crystal Gatehouse* (Lumi, Noctis, Mochi), 8 kartu Dashboard modular (*Overview*, *Stat*, *Quota*, *Breakdown*, *Top List*, *Activity*, *Module*, *Checklist*), Profil Ekosistem & Level Terpadu, Toko Skin, Top Up & Pembayaran Real-Time mata uang tunggal **Bloop** (`OriasBloopIcon`), Gulungan Quest real-time anti-curang (`OriasQuestModal`, `OriasQuestScrollButton`, `OriasQuestProvider`), 40 tema Skin Kosmetik lintas 5 slot, 16 karakter Tipologi MBTI *fluid-rigged* 60fps, 12 Background interaktif, 6 Efek Klik 60fps, 6 Trail Kursor, 6 Skin Kursor *shape-shifting*, 4 Efek Ketik, Tungku Atelier Transparan (`OriasAtelierPanel` & `OriasExperienceProvider`), formulir lanjutan (`OriasCombobox`, `OriasFileUpload`, `OriasOtpInput`, `OriasNumberInput`, `OriasRating`), overlay lengkap (`OriasConfirmDialog`, `OriasContextMenu`, `OriasBottomSheet`, `OriasLightbox`, `OriasDrawer`, `OriasPopover`, `OriasGuideBookModal`, `OriasAiChatBubble`), sistem **Magic Inspection** & 7 ekosistem **Metafisika** lengkap (Astrology, Human Design, Tarot 78 kartu, Tzolk'in, BaZi, Numerology, Zi Wei Dou Shu), navigasi (`OriasSideNavigation`, `OriasTreeView`, `OriasTabs` jalur magis & tanpa jalur), visualisasi data & statistik SPSS, Timer 8 style, Undian 6 style, **166 ikon UI kinetik**, serta token desain siap pakai.
 
 - **React**: `>= 18.0.0` (mendukung React 18 & 19)
 - **TypeScript**: deklarasi tipe `.d.ts` bawaan lengkap
@@ -264,6 +264,36 @@ export function InteractiveWidgets() {
 }
 ```
 
+### Contoh 5 — Magic Inspection & Komponen Metafisika (7 Sistem)
+
+```tsx
+import { useState } from 'react';
+import {
+  OriasInterpretationButton,
+  OriasInterpretationProvider,
+  OriasZiWeiMingPanBoard,
+} from '@bayuharlanpriangga/orias-ui';
+
+export function InspectableZiWei({ palaces, center }) {
+  const [inspecting, setInspecting] = useState(false);
+
+  return (
+    <OriasInterpretationProvider
+      system="ziwei" // 'astrology' | 'human-design' | 'tarot' | 'tzolkin' | 'bazi' | 'numerology' | 'ziwei'
+      auraTone="prism"
+      allowDirectOpen={false}
+      inspecting={inspecting}
+      onInspectingChange={setInspecting}
+    >
+      <div className="space-y-4">
+        <OriasInterpretationButton size={48} />
+        <OriasZiWeiMingPanBoard palaces={palaces} center={center} />
+      </div>
+    </OriasInterpretationProvider>
+  );
+}
+```
+
 ---
 
 ## Daftar Komponen & Hook Lengkap
@@ -316,37 +346,51 @@ export function InteractiveWidgets() {
 | `OriasDivider` | Pemisah konten bergaya garis prisma & ornamen bintang 4-sudut (`horizontal`/`vertical`, teks tengah opsional). |
 | `OriasSlider`, `OriasRangeSlider`, `OriasScrollArea`, `OriasReadingProgressBar`, `OriasGrimoireProgress` | Penggeser tunggal & rentang ganda berbintang berputar, scrollbar transparan prisma (*floating trackless*), rel progres baca komet, dan Grimoire 3D. |
 
-### Kartu, Avatar, Badge, Tag & Skin Kosmetik
+### Kartu, Dashboard Cards, Avatar, Badge, Tag & Skin Kosmetik
 | Export | Kegunaan |
 | :--- | :--- |
-| `OriasCard`, `OriasStatCard`, `OriasPlaygroundCard`, `OriasAccordion`, `OriasAccordionItem`, `OriasProductCard` | Kartu prisma, kartu KPI/Stat dengan delta tren & sparkline, wadah playground ber-grid, akordeon bernomor, serta kartu produk e-commerce. |
+| `OriasCard`, `OriasPlaygroundCard`, `OriasAccordion`, `OriasAccordionItem`, `OriasProductCard` | Kartu prisma, wadah playground ber-grid, akordeon bernomor, serta kartu produk e-commerce. |
+| `OriasOverviewCard`, `OriasStatCard`, `OriasQuotaCard`, `OriasBreakdownCard`, `OriasTopListCard`, `OriasActivityCard`, `OriasModuleCard`, `OriasChecklistCard` | **8 Kartu Dashboard Modular** bergaya playful statis 3D seragam dengan warna Orias Prism Light & dekorasi aktivitas masing-masing (ringkasan KPI, statistik tren + sparkline, kuota/limit, breakdown proporsi, papan peringkat, feed aktivitas, progres modul, dan checklist interaktif). |
 | `OriasArticleCard` | Kartu baca artikel/ensiklopedia (`wiki`, `editorial`, `ringkas`) dengan bookmark, salin sitasi, *drop-cap* beriluminasi, glosarium popover otomatis, infobox, dan daftar pustaka. |
 | `OriasCarousel` | Karusel kartu interaktif tanpa tombol panah pengganggu — mendukung *auto-slide* dengan durasi kustom (`intervalMs`), geser/swipe manual, serta indikator bintang wishing yang garis luarnya bergradien progres + partikel bintang. |
 | `OriasTimeline` | Linimasa vertikal & bergantian bergaya kronik penyihir dengan simpul kristal, status, tanggal, dan aksen warna prisma. |
 | `OriasKanbanBoard` | Papan Kanban interaktif *drag-and-drop* antar kolom dengan prioritas, tag, dan aksi tambah/pindah kartu. |
 | `OriasAvatar`, `OriasAvatarGroup`, `getAvatarInitials` | Avatar lingkaran/squircle 6 ukuran (`xs`–`2xl`), status live, cincin prisma, integrasi `frame`, dan grup bertumpuk `+N`. |
-| `OriasBadge`, `OriasCounterBadge` | Lencana artistik 4 bentuk (`cloud` dinamis penuh keliling, `crystal`, `ribbon`, `ticket`) dengan 7 warna & penghitung notifikasi (`OriasCounterBadge`). |
+| `OriasBadge`, `OriasCounterBadge` | Lencana awan penyihir khas Orias (*bouncy symmetric cloud*) dengan 7 palet warna (`prism`, `amethyst`, `ice`, `citrine`, `emerald`, `rose`, `glass`) & penghitung notifikasi (`OriasCounterBadge`). |
 | `OriasTag` | **6 gaya tag penyihir playful** (`charm`, `bookmark`, `wax-seal`, `crystal`, `ticket`, `scroll`) dengan mode pilih (`selected`) dan tombol hapus (`removable`). |
 | `OriasAvatarFrame`, `OriasProfileBanner`, `OriasProfileEffect`, `OriasNameSkin`, `OriasChatBubbleSkin` | Ekosistem **40 tema Skin Kosmetik** lintas 6 kategori (*Astral*, *Elemental*, *Bayangan*, *Energi*, *Kristal*, *Kreatif*). |
 
-### Modal, Gulungan Quest, Overlays & AI Chat
+### Modal, Magic Inspection, Gulungan Quest, Overlays & AI Chat
 | Export | Kegunaan |
 | :--- | :--- |
 | `OriasModal`, `OriasConfirmDialog` | Dialog kristal bertepi prisma 4 warna dan dialog konfirmasi khusus (4 nada: `info`, `warning`, `danger`, `success`) dengan ikon kinetik & state loading. |
+| `OriasInterpretationProvider`, `OriasInterpretationButton`, `OriasInterpretationModal`, `useOriasInterpretation`, `useOptionalOriasInterpretation` | Sistem **Magic Inspection** (tombol bola kristal + aura energi tepi layar + sambaran petir sihir) yang hanya membuka modal interpretasi saat mode inspection aktif, lengkap dengan 7 modal khusus per sistem metafisika. |
+| `OriasInterpretationAstrologyModal`, `OriasInterpretationHumanDesignModal`, `OriasInterpretationTarotModal`, `OriasInterpretationTzolkinModal`, `OriasInterpretationBaziModal`, `OriasInterpretationNumerologyModal`, `OriasInterpretationZiWeiModal` | **7 Modal Interpretasi Metafisika** bergaya cloud-arch playful statis dengan ilustrasi & simbol khas masing-masing sistem (Astrology, Human Design, Tarot, Tzolk'in, BaZi, Numerology, Zi Wei Dou Shu). |
 | `OriasDrawer`, `OriasBottomSheet` | Panel geser 4 sisi (`OriasDrawer`) dan *bottom sheet* mobile dengan gestur seret real-time (`drag-to-dismiss`) yang mulus (`OriasBottomSheet`). |
 | `OriasLightbox` | Penampil gambar & galeri layar penuh bergaya *Luminous Crystal Observatory* dengan **Mahkota Topi Penyihir**, kontrol zoom native **`OriasNumberInput`** (`100%–300%`), geser/pan, navigasi keyboard, dan strip thumbnail kristal. |
 | `OriasQuestModal`, `OriasQuestScrollButton`, `OriasQuestProvider`, `useOriasQuest` | **Gulungan Quest Sihir** yang membentang dari titik tengah ke kiri-kanan, tombol pemicu gulungan 3 fase (`sealed`, `active`, `ready`), deteksi aktivitas real-time anti-curang via `trackActivity(eventKey)`, terisolasi per proyek, dan hadiah `+EXP` & **`+Bloop`** langsung ke akun global user. |
 | `OriasGuideBookModal`, `OriasPopover`, `OriasTooltip` | Buku panduan *Grimoire* 2 halaman 3D, kartu popover interaktif, dan tooltip kristal melayang (`hover`/`click`). |
 | `OriasAiChatBubble`, `OriasMarkdownContent`, `OriasAiKeyVault`, `OriasAiKeyForm`, `OriasAiProviderLogo` | Gelembung asisten AI BYOK multi-provider dengan **lintas obrolan (multi-thread)** ber-tombol morphing `[💬 ↔ ＋]` & isolasi context window (`threadId`, `maxContextMessages`), **renderer Markdown otomatis bebas XSS** (heading, bold/italic, daftar, tabel, kutipan, blok kode dengan tombol salin), integrasi otomatis *Chat Bubble Skin* aktif user, dan kanvas bersih tanpa sapaan pembuka palsu. |
 
-### Notifikasi, Loading, Data, Waktu & Metafisika
+### Ekosistem Metafisika Lengkap (7 Sistem)
+| Sistem | Komponen, Chart & Artwork |
+| :--- | :--- |
+| **Astrology** | `OriasAstrologyProfileBanner`, `OriasAstrologyWheelFrame`, `OriasAstrologyBigThreeCard`, `OriasAstrologyCompositionCard`, `OriasAstrologyPlanetsPanel`, `OriasAstrologyHousesGrid`, `OriasAstrologyAspectsBoard`, `OriasAstrologyChart`, `OriasAstrologySynastryChart` (Bi-Wheel), `OriasAstrologyIcon` (27 ikon HD 3D Enamel: 15 Planet + 12 Signs), `OriasInterpretationAstrologyModal`. |
+| **Human Design** | `OriasHumanDesignProfileBanner`, `OriasHumanDesignBodyGraphFrame`, `OriasHumanDesignBlueprintCard`, `OriasHumanDesignVariablesCard`, `OriasHumanDesignChannelsBoard`, `OriasHumanDesignGatesPanel`, `OriasHumanDesignChart`, `OriasHumanDesignSynastryChart` (Connection Chart), `OriasInterpretationHumanDesignModal`. |
+| **Tarot** | `OriasTarotCard`, `OriasTarotArtwork`, `OriasTarotCardBack` (**78 kartu Tarot 3D**: 22 Major Arcana + 56 Minor Arcana), `OriasInterpretationTarotModal`. |
+| **Tzolk'in** | `OriasTzolkinProfileBanner`, `OriasTzolkinKinCard`, `OriasTzolkinOracleCard`, `OriasTzolkinWavespellCard`, `OriasTzolkinCastleCard`, `OriasTzolkinNawalArtwork` (20 Nawal 3D Mayan Enamel), `OriasTzolkinCastleArtwork` (5 Kastil Piramida Maya), `OriasInterpretationTzolkinModal`. |
+| **BaZi** | `OriasBaziProfileBanner`, `OriasBaziFourPillarsBoard` (4 Pilar sejajar + simbol asli Hidden Stems), `OriasBaziWuXingCard` (Pentagon Siklus `相生/相克`), `OriasBaziTenGodsCard` (Matriks Segel Hanko 5-Rumah Yin/Yang), `OriasBaziShenShaPanel`, `OriasBaziInteractionsBoard`, `OriasBaziArtwork` (22 simbol: 10 Stems + 12 Branches), `OriasInterpretationBaziModal`. |
+| **Numerology** | `OriasNumerologyProfileBanner`, `OriasNumerologyCoreBoard` (Pythagorean 3-Tier Sanctuary), `OriasNumerologyCyclesTimeline` (Life Cycles + 4 Pinnacle ↔ Challenge), `OriasNumerologyNameBlueprint`, `OriasNumerologyPlanesCard` (4 Kuadran + keping huruf), `OriasNumerologyHybridCard` (Triptych Sintesis), `OriasNumerologyResonanceGrid` (Matriks Resonansi 3×3 1–9), `OriasNumerologyArtwork` (12 angka: `1`–`9` + Master `11`, `22`, `33`), `OriasInterpretationNumerologyModal`. |
+| **Zi Wei Dou Shu** | `OriasZiWeiProfileBanner`, `OriasZiWeiMingPanBoard` (Papan 4×4 12 Istana berdekorasi tematik unik + highlight interaktif **San Fang Si Zheng `三方四正`**), `OriasZiWeiDaXianBoard` (Roda Astrolab 12 Sektor + Panel Sorotan Dekade), `OriasZiWeiSiHuaCard`, `OriasZiWeiArtwork` (14 Bintang Utama + 4 Segel Si Hua), `OriasInterpretationZiWeiModal`. |
+
+### Notifikasi, Loading, Data, Waktu, Tipologi & Ikon
 | Export | Kegunaan |
 | :--- | :--- |
 | `OriasToastViewport`, `OriasBanner`, `useOriasToasts`, `OriasEmptyState`, `OriasLoadingOverlay`, `OriasSpinner`, `OriasProgress`, `OriasProgressRing`, `OriasSkeleton`, `OriasSkeletonCard` | Toast, banner 4 status, 5 ilustrasi keadaan kosong, loading aurora, progress komet & cincin orbit, serta skeleton shimmer 4 warna. |
-| `OriasDiagramChart` / `OriasAreaChart`, `OriasBarChart`, `OriasDonutChart`, `OriasSparkline`, `OriasHistogramChart`, `OriasBoxPlotChart`, `OriasScatterChart`, `OriasHeatmapChart`, `OriasQQPlotChart`, `OriasAstrologyChart`, `OriasAstrologySynastryChart`, `OriasHumanDesignChart`, `OriasHumanDesignSynastryChart`, `OriasTable` | 4 chart bisnis, 5 chart statistik SPSS, Birth Chart & **Synastry Bi-Wheel** Astrologi, BodyGraph & **Synastry Connection** Human Design (lengkap tabel Design & Personality per pasangan), dan tabel data lengkap. |
+| `OriasDiagramChart` / `OriasAreaChart`, `OriasBarChart`, `OriasDonutChart`, `OriasSparkline`, `OriasHistogramChart`, `OriasBoxPlotChart`, `OriasScatterChart`, `OriasHeatmapChart`, `OriasQQPlotChart`, `OriasTable` | 4 chart bisnis, 5 chart statistik SPSS, dan tabel data interaktif lengkap (sort, filter, paginasi, seleksi). |
 | `OriasCalendar`, `OriasDatePicker`, `OriasTimeDial`, `OriasTimePicker`, `OriasTimer`, `OriasUndian`, `OriasScanFrame`, `OriasPinPad`, `OriasCodeBlock` | Kalender, *Celestial Chrono-Dial*, Timer 8 style, Undian 6 style, pemindai POS, brankas PIN, dan blok kode. |
-| `OriasTarotCard`, `OriasTzolkinNawalCard`, `OriasTzolkinCastleCard`, `OriasBaziArtwork`, `OriasNumerologyArtwork`, `OriasMbtiArtwork`, `OriasMbtiStage` | 78 kartu Tarot 3D, 25 aset Tzolk'in, 22 simbol BaZi, **12 simbol Numerologi** (`1`–`9` + Master `11`, `22`, `33`), dan 16 karakter MBTI *fluid-rigged* 60fps. |
-| `OriasBloopIcon`, `OriasSvgIcon`, `OriasAnimatedIcon`, `OriasAstrologyIcon`, `OriasHabitIcon` | Ikon mata uang **Bloop** (*Star-in-a-Vial*), **166 ikon UI kinetik** (termasuk 6 ikon universal sistem metafisika: `astrology`, `bazi`, `numerology`, `human-design`, `zi-wei-dou-shu`, `tzolkin`), 27 ikon Astrologi, dan 72 ikon charm Habit Tracker. |
+| `OriasMbtiArtwork`, `OriasMbtiStage` | 16 karakter Tipologi MBTI *fluid-rigged* 60fps dengan koreografi unik per karakter. |
+| `OriasBloopIcon`, `OriasSvgIcon`, `OriasAnimatedIcon`, `OriasHabitIcon` | Ikon mata uang **Bloop** (*Star-in-a-Vial*), **166 ikon UI kinetik** (termasuk 6 ikon universal sistem metafisika: `astrology`, `bazi`, `numerology`, `human-design`, `zi-wei-dou-shu`, `tzolkin`), dan 72 ikon charm Habit Tracker. |
 
 ---
 
@@ -358,7 +402,7 @@ Seluruh token inti dan utilitas murni tersedia dari `@bayuharlanpriangga/orias-u
 - **Tipografi, Motion & Global Hover**: `TYPE_SCALE`, `MOTION_TOKENS`, `getMotionTokenCss`, `motionPrimitives` (`resolvePortalClipPaths`, `computeSpellStaggerDelay`, `computeMagneticPrismTilt`, `tokenizeAlchemicalNumber`, `buildWhisperDecodeFrame`), kelas CSS `.orias-hover-enchant`
 - **Suasana, Background, Efek, Kursor & Audio**: `ORIAS_BACKGROUND_CATALOG`, `ORIAS_CLICK_EFFECT_CATALOG`, `ORIAS_CURSOR_TRAIL_CATALOG`, `ORIAS_CURSOR_SKIN_CATALOG`, `ORIAS_TYPING_EFFECT_CATALOG`, `ORIAS_CLICK_SOUND_CATALOG`, `ORIAS_TYPING_SOUND_CATALOG`, `playOriasClickSound`, `playOriasTypingSound`
 - **Quest Real-Time & Ekonomi Bloop**: `questScroll` (`acceptQuest`, `abandonQuest`, `recordQuestActivity`, `claimQuestReward`, `resolveQuestScrollTriggerState`, `computeActiveQuestAverageProgress`, `createSampleProjectQuests`), `profileEcosystemUtils` (`computeUnifiedProfileLevel`, `formatQuestCountdown`, `filterActiveQuests`), `skinShopUtils` (`getSkinSlotPrice`, `DEFAULT_ORIAS_TOPUP_PACKAGES`, `DEFAULT_ORIAS_PAYMENT_METHODS`, `formatRupiah`, `computeTopUpCheckout`)
-- **Metafisika, Tipologi, Statistik, Form & Interaktif**: `ORIAS_TAROT_DECK`, `ORIAS_TZOLKIN_NAWALS`, `ORIAS_TZOLKIN_CASTLES`, `ORIAS_BAZI_SYMBOLS`, `ORIAS_NUMEROLOGY_NUMBERS`, `ORIAS_MBTI_CHARACTERS`, `statChartUtils`, `astrology` (`computeSynastryAspects`, `computeSynastryHouseOverlays`), `humanDesign` (`computeHumanDesignSynastry`), `dropdownTree` (`hasDropDownChildren`, `findDropDownOptionPath`, `resolveDropDownLevel`), `interactiveCardsUtils`, `formsUtils`, `timerUtils`, `spinnerUtils`, `sliderUtils`, `calendarUtils`, `timeUtils`, `tableUtils`, `aiChat` (`createAiChatThread`, `deriveAiThreadTitle`, `getAiThreadPreview`, `sliceAiContextHistory`, `parseAiChatMarkdown`)
+- **Metafisika, Tipologi, Statistik, Dashboard, Form & Interaktif**: `ORIAS_ASTROLOGY_ICONS`, `ORIAS_TAROT_DECK`, `ORIAS_TZOLKIN_NAWALS`, `ORIAS_TZOLKIN_CASTLES`, `ORIAS_BAZI_SYMBOLS`, `ORIAS_NUMEROLOGY_NUMBERS`, `ORIAS_ZIWEI_MAJOR_STARS`, `ORIAS_ZIWEI_SI_HUA`, `getZiWeiSanFangSiZheng`, `ORIAS_MBTI_CHARACTERS`, `statChartUtils`, `astrology` (`computeSynastryAspects`, `computeSynastryHouseOverlays`), `humanDesign` (`computeHumanDesignSynastry`), `interpretation` (`INTERPRETATION_TONE_PALETTES`), `dashboard` (`cards/dashboard`), `dropdownTree` (`hasDropDownChildren`, `findDropDownOptionPath`, `resolveDropDownLevel`), `interactiveCardsUtils`, `formsUtils`, `timerUtils`, `spinnerUtils`, `sliderUtils`, `calendarUtils`, `timeUtils`, `tableUtils`, `aiChat` (`createAiChatThread`, `deriveAiThreadTitle`, `getAiThreadPreview`, `sliceAiContextHistory`, `parseAiChatMarkdown`)
 
 | Keluarga Warna | Variabel CSS Utama | Kode Hex |
 | :--- | :--- | :--- |
