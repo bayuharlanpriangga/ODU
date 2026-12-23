@@ -6,18 +6,18 @@ import {
   type OriasNumerologyId,
 } from '../../../lib/catalogs/Metaphysics/numerology';
 import { Star4 } from '../shared';
-import { Number1 } from './Number1';
-import { Number2 } from './Number2';
-import { Number3 } from './Number3';
-import { Number4 } from './Number4';
-import { Number5 } from './Number5';
-import { Number6 } from './Number6';
-import { Number7 } from './Number7';
-import { Number8 } from './Number8';
-import { Number9 } from './Number9';
-import { Number11 } from './Number11';
-import { Number22 } from './Number22';
-import { Number33 } from './Number33';
+import { Number1 } from './Artwork/Number1';
+import { Number2 } from './Artwork/Number2';
+import { Number3 } from './Artwork/Number3';
+import { Number4 } from './Artwork/Number4';
+import { Number5 } from './Artwork/Number5';
+import { Number6 } from './Artwork/Number6';
+import { Number7 } from './Artwork/Number7';
+import { Number8 } from './Artwork/Number8';
+import { Number9 } from './Artwork/Number9';
+import { Number11 } from './Artwork/Number11';
+import { Number22 } from './Artwork/Number22';
+import { Number33 } from './Artwork/Number33';
 
 export {
   Number1,

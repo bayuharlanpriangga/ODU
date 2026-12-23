@@ -129,17 +129,25 @@ export * from './components/Metaphysics/Tzolkin/Components/OriasTzolkinOracleCar
 export * from './components/Metaphysics/Tzolkin/Components/OriasTzolkinWavespellCard';
 export * from './components/Metaphysics/Tzolkin/Components/OriasTzolkinCastleCard';
 export * from './components/Metaphysics/Bazi/OriasInterpretationBaziModal';
+export * from './components/Metaphysics/Bazi/Components/OriasBaziProfileBanner';
+export * from './components/Metaphysics/Bazi/Components/OriasBaziFourPillarsBoard';
+export * from './components/Metaphysics/Bazi/Components/OriasBaziWuXingCard';
+export * from './components/Metaphysics/Bazi/Components/OriasBaziTenGodsCard';
+export * from './components/Metaphysics/Bazi/Components/OriasBaziShenShaPanel';
+export * from './components/Metaphysics/Bazi/Components/OriasBaziInteractionsBoard';
 export * from './components/Metaphysics/Numerology/OriasInterpretationNumerologyModal';
-export * from './components/Metaphysics/OriasBaziArtwork';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyProfileBanner';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyCoreBoard';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyCyclesTimeline';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyNameBlueprint';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyPlanesCard';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyHybridCard';
+export * from './components/Metaphysics/Numerology/Components/OriasNumerologyResonanceGrid';
+export * from './components/Metaphysics/Bazi/OriasBaziArtwork';
 export * from './components/Metaphysics/Numerology/OriasNumerologyArtwork';
-export * from './components/Metaphysics/OriasTarotArtwork';
-export * from './components/Metaphysics/OriasTarotCard';
-export * from './components/Metaphysics/OriasTzolkinArtwork';
-export {
-  OriasTzolkinNawalCard,
-  type OriasTzolkinCardSize,
-  type OriasTzolkinNawalCardProps,
-} from './components/Metaphysics/OriasTzolkinCard';
+export * from './components/Metaphysics/Tarot/OriasTarotArtwork';
+export * from './components/Metaphysics/Tarot/OriasTarotCard';
+export * from './components/Metaphysics/Tzolkin/OriasTzolkinArtwork';
 
 // Modals
 export * from './components/Modals/OriasAiChatBubble';

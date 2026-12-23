@@ -5,7 +5,7 @@ import {
   type OriasTzolkinCastleId,
 } from '../../../../lib/catalogs/Metaphysics/tzolkin';
 import type { OriasInterpretationItem } from '../../../../lib/utils/Modals/interpretation';
-import { OriasTzolkinCastleArtwork } from '../Castle/Castle';
+import { OriasTzolkinCastleArtwork } from '../Artwork/Castle/Castle';
 import {
   TZOLKIN_CARD_SHELL,
   TzolkinSparkle,

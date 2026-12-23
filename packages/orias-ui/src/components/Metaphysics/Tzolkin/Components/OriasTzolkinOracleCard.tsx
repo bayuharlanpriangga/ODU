@@ -3,7 +3,7 @@ import {
   type OriasTzolkinNawalId,
 } from '../../../../lib/catalogs/Metaphysics/tzolkin';
 import type { OriasInterpretationItem } from '../../../../lib/utils/Modals/interpretation';
-import { OriasTzolkinNawalArtwork } from '../Nawal/Nawal';
+import { OriasTzolkinNawalArtwork } from '../Artwork/Nawal/Nawal';
 import {
   TZOLKIN_CARD_SHELL,
   TzolkinSparkle,

@@ -1,5 +1,5 @@
 import { OriasAstrologyIcon } from '../../../Metaphysics/Astrology/Icons/OriasAstrologyIcon';
-import { OriasBaziArtwork } from '../../../Metaphysics/OriasBaziArtwork';
+import { OriasBaziArtwork } from '../../../Metaphysics/Bazi/OriasBaziArtwork';
 import { OriasTooltip } from '../../../Modals/OriasTooltip';
 import {
   getAstrologyIconById,
