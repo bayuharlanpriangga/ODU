@@ -53,11 +53,11 @@ function TarotPlayfulScene() {
 }
 
 /**
- * OriasTarotModal — Playful Storybook Arcana Sanctuary Modal
+ * OriasInterpretationTarotModal — Playful Storybook Arcana Sanctuary Modal
  * Unified Orias cloud-arch modal adorned with chunky 3D fanned mini tarot cards,
  * scalloped canopy garland, fluffy clouds, and a cozy oracle epigraph cushion.
  */
-export function OriasTarotModal({
+export function OriasInterpretationTarotModal({
   open,
   onClose,
   item,

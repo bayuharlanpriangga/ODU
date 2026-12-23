@@ -6,7 +6,12 @@ import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import { computeChecklistProgress } from '../../../lib/utils/Cards/dashboard';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  StarFourIcon,
+  TactileClayMedallion,
+} from './shared';
 
 export interface OriasChecklistItem {
   id: string;
@@ -51,24 +56,37 @@ function QuestRibbonBookmark({ allDone }: { allDone: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      width="34"
-      height="24"
-      viewBox="0 0 34 24"
+      width="38"
+      height="32"
+      viewBox="0 0 38 32"
       fill="none"
-      className="pointer-events-none absolute top-0 right-10 z-10 drop-shadow-[0_3px_5px_rgba(82,39,204,0.16)]"
+      className="pointer-events-none absolute top-0 right-8 z-20 drop-shadow-[0_4px_6px_rgba(82,39,204,0.2)]"
     >
       <path
-        d="M3 0H31V21.5L17 15.5L3 21.5V0Z"
-        fill={allDone ? '#10B981' : '#5227CC'}
+        d="M 4 0 H 34 V 27.5 L 19 20.5 L 4 27.5 V 0 Z"
+        transform="translate(0 2)"
+        fill={allDone ? '#059669' : '#3B1899'}
+        opacity="0.45"
       />
       <path
-        d="M6 0H28V17.5L17 12.8L6 17.5V0Z"
-        fill={allDone ? '#34D399' : '#7C5AF0'}
+        d="M 4 0 H 34 V 27.5 L 19 20.5 L 4 27.5 V 0 Z"
+        fill={allDone ? '#10B981' : '#6D4AFF'}
+        stroke={allDone ? '#047857' : '#4C22BD'}
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 8 0 V 21.5 L 19 16.5 L 30 21.5 V 0"
+        stroke="#FFFFFF"
+        strokeWidth="1"
+        strokeDasharray="2.5 2.5"
         opacity="0.55"
       />
       <path
-        d="M17 3.2L18.1 6.4L21.3 7.5L18.1 8.6L17 11.8L15.9 8.6L12.7 7.5L15.9 6.4L17 3.2Z"
+        d="M 19 5 Q 20.4 9.6 25 11 Q 20.4 12.4 19 17 Q 17.6 12.4 13 11 Q 17.6 9.6 19 5 Z"
         fill="#FFD426"
+        stroke="#C48A06"
+        strokeWidth="0.75"
       />
     </svg>
   );
@@ -123,18 +141,28 @@ export function OriasChecklistCard({
     <article
       data-testid={testId}
       data-complete={progress.allDone ? 'true' : 'false'}
-      className={`relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
         style={{
           background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
         }}
       >
+        {/* Playful Quest Sky Cloud & Sparkles */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 380 86"
+          fill="none"
+          className="pointer-events-none absolute top-0 right-0 h-[86px] w-[320px] opacity-90"
+        >
+          <DashboardCloudCharm x={148} y={10} scale={0.64} />
+          <circle cx={132} cy={28} r="2.2" fill="#8ED0FF" />
+        </svg>
         <QuestRibbonBookmark allDone={progress.allDone} />
 
         {loading ? (
@@ -154,21 +182,22 @@ export function OriasChecklistCard({
               <div className="flex items-center justify-between gap-3 pr-10">
                 <div className="flex items-center gap-3 min-w-0">
                   {iconId && (
-                    <span
-                      className="shrink-0 w-10 h-10 rounded-[13px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.12)] bg-white"
-                      style={{
-                        borderColor: progress.allDone
+                    <TactileClayMedallion
+                      sizeClass="w-11 h-11 rounded-[15px]"
+                      border={
+                        progress.allDone
                           ? DASHBOARD_TONE_SPEC.emerald.medallionBorder
-                          : DASHBOARD_TONE_SPEC.prism.medallionBorder,
-                      }}
+                          : ORIAS_DASHBOARD_SHELL.medallionBorder
+                      }
+                      sparkle
                     >
                       <OriasAnimatedIcon
                         iconId={progress.allDone ? 'check-bezel' : iconId}
-                        size={19}
+                        size={20}
                         variant={progress.allDone ? 'duotone-ice' : 'duotone-purple'}
                         compact
                       />
-                    </span>
+                    </TactileClayMedallion>
                   )}
                   <div className="min-w-0">
                     {eyebrow && (
@@ -215,25 +244,25 @@ export function OriasChecklistCard({
                         >
                           <span
                             title={item.label}
-                            className={`relative shrink-0 w-7 h-7 rounded-full border-[1.5px] inline-flex items-center justify-center ${
+                            className={`relative shrink-0 w-8 h-8 rounded-full border-[2px] inline-flex items-center justify-center ${
                               isDone
-                                ? 'border-[#EAB308] bg-gradient-to-br from-[#FFFDE0] to-[#FFD426] shadow-[0_0_10px_rgba(255,212,38,0.45)]'
-                                : 'border-[#D4DFF2] bg-white text-[#94A3B8]'
+                                ? 'border-[#D99B00] bg-gradient-to-br from-[#FFFEE8] via-[#FFE56E] to-[#FFD426] shadow-[0_3px_0_rgba(217,155,0,0.42),inset_0_1.5px_0_#FFFFFF]'
+                                : 'border-[#DDD4FA] bg-white text-[#7E769C] shadow-[0_2.5px_0_rgba(218,208,246,0.7)]'
                             }`}
                           >
                             {isDone ? (
-                              <StarFourIcon size={13} fill="#5227CC" />
+                              <StarFourIcon size={14} fill="#5227CC" stroke="#3B1899" />
                             ) : (
-                              <span className="font-mono text-[10px] font-bold">
+                              <span className="font-mono text-[10.5px] font-extrabold">
                                 {idx + 1}
                               </span>
                             )}
                           </span>
 
                           {!isLast && (
-                            <span className="h-[2.5px] flex-1 mx-1.5 rounded-full bg-[#E5ECF7] overflow-hidden">
+                            <span className="h-[5px] flex-1 mx-1.5 rounded-full bg-[#EFEAFF] border border-[#E2D9FA] overflow-hidden">
                               <span
-                                className="block h-full rounded-full transition-all duration-500 ease-out"
+                                className="block h-full rounded-full transition-all duration-300 ease-out"
                                 style={{
                                   width: isDone && nextDone ? '100%' : isDone ? '55%' : '0%',
                                   background:
@@ -260,7 +289,7 @@ export function OriasChecklistCard({
                     return (
                       <li
                         key={item.id}
-                        className="relative overflow-hidden rounded-[16px] border border-[#B5EBD4] px-4 py-3"
+                        className="relative overflow-hidden rounded-[18px] border-[1.5px] border-[#A7E8D0] px-4 py-3 shadow-[0_3.5px_0_rgba(167,232,208,0.68)]"
                         style={{
                           background:
                             'linear-gradient(125deg, #F1FDF7 0%, #FFFFFF 55%, #FFFDF2 100%)',
@@ -317,13 +346,13 @@ export function OriasChecklistCard({
                           </button>
 
                           <span
-                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 border border-[#EAB308]/80 font-mono text-[10.5px] font-extrabold tracking-wide text-[#7A5400] shadow-[0_2px_0_rgba(234,179,8,0.22)]"
+                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 border-[1.5px] border-[#EAB308] font-mono text-[10.5px] font-extrabold tracking-wide text-[#7A5400] shadow-[0_3px_0_rgba(217,155,0,0.34),inset_0_1.5px_0_#FFFFFF]"
                             style={{
                               background:
-                                'linear-gradient(135deg, #FFFEE8 0%, #FFF0A8 100%)',
+                                'linear-gradient(145deg, #FFFEE8 0%, #FFE878 100%)',
                             }}
                           >
-                            <StarFourIcon size={10} fill="#5227CC" />
+                            <StarFourIcon size={11} fill="#5227CC" stroke="#3B1899" />
                             <span>{completedSealLabel}</span>
                           </span>
                         </div>
@@ -334,7 +363,7 @@ export function OriasChecklistCard({
                   return (
                     <li
                       key={item.id}
-                      className="rounded-[16px] border border-[#E5ECF7] bg-[#FAFBFD] px-4 py-3.5 transition-all duration-200 hover:border-[#C2B3FA] hover:bg-[#FAF8FF] hover:shadow-[0_4px_14px_-10px_rgba(82,39,204,0.25)]"
+                      className="rounded-[18px] border-[1.5px] border-[#E6DFFA] bg-white px-4 py-3.5 shadow-[0_3px_0_rgba(220,211,246,0.65)] transition-colors duration-150 hover:border-[#C7B6F8] hover:bg-[#FCFaff]"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
@@ -372,10 +401,10 @@ export function OriasChecklistCard({
               {progress.allDone && (
                 <div
                   role="status"
-                  className="mt-2 rounded-[16px] border-[1.5px] border-[#6EE7B7] bg-gradient-to-r from-[#ECFDF5] via-[#F7FDF9] to-[#FFFCE8] px-4 py-3.5 flex items-center gap-3 text-xs font-extrabold text-[#065F46] shadow-[0_4px_16px_-10px_rgba(16,185,129,0.4)]"
+                  className="mt-2 rounded-[18px] border-[2px] border-[#6EE7B7] bg-gradient-to-r from-[#ECFDF5] via-[#FFFFFF] to-[#FFFCE8] px-4 py-3.5 flex items-center gap-3 text-xs font-extrabold text-[#065F46] shadow-[0_4px_0_rgba(110,231,183,0.55)]"
                 >
-                  <span className="shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-[#FFFCE0] to-[#FFD426] border-[1.5px] border-[#EAB308] inline-flex items-center justify-center shadow-[0_2px_10px_rgba(255,212,38,0.5)]">
-                    <StarFourIcon size={14} fill="#5227CC" />
+                  <span className="shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-[#FFFEE8] to-[#FFD426] border-[2px] border-[#D99B00] inline-flex items-center justify-center shadow-[0_3px_0_rgba(217,155,0,0.42),inset_0_1.5px_0_#FFFFFF]">
+                    <StarFourIcon size={15} fill="#5227CC" stroke="#3B1899" />
                   </span>
                   <span>{completedMessage}</span>
                 </div>

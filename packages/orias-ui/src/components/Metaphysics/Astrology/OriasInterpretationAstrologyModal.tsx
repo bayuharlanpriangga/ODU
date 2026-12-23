@@ -81,11 +81,11 @@ function AstrologyPlayfulScene() {
 }
 
 /**
- * OriasAstrologyModal — Playful Storybook Celestial Observatory Modal
+ * OriasInterpretationAstrologyModal — Playful Storybook Celestial Observatory Modal
  * Unified Orias cloud-arch modal adorned with chunky 3D pastel clouds,
  * glossy crescent moon, mini ringed Saturn, and starry charms.
  */
-export function OriasAstrologyModal({
+export function OriasInterpretationAstrologyModal({
   open,
   onClose,
   item,

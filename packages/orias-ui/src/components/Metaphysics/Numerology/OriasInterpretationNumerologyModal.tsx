@@ -66,11 +66,11 @@ function NumerologyPlayfulScene() {
 }
 
 /**
- * OriasNumerologyModal — Playful Sacred Geometry Gem Modal
+ * OriasInterpretationNumerologyModal — Playful Sacred Geometry Gem Modal
  * Unified Orias cloud-arch modal adorned with chunky 3D prism triangles,
  * glossy hexagon gems, fluffy clouds, and bubbly numbered reading stickers.
  */
-export function OriasNumerologyModal({
+export function OriasInterpretationNumerologyModal({
   open,
   onClose,
   item,

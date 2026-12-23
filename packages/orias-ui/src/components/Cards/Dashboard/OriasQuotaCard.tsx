@@ -7,7 +7,11 @@ import {
   resolveQuotaMetrics,
   type OriasQuotaStatus,
 } from '../../../lib/utils/Cards/dashboard';
-import { ORIAS_DASHBOARD_SHELL } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  StarFourIcon,
+} from './shared';
 
 export interface OriasQuotaCardProps {
   /** Resource or goal name (e.g. `"Penyimpanan Awan"`, `"Kuota API"`) */
@@ -159,16 +163,36 @@ export function OriasQuotaCard({
     <article
       data-testid={testId}
       data-status={status}
-      className={`group relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`group relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between"
         style={{ background: ORIAS_DASHBOARD_SHELL.surfaceMelt }}
       >
+        {/* Playful Battery Sparkle & Floating Mini Cloud in Top Sky */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 320 92"
+          fill="none"
+          className="pointer-events-none absolute top-0 right-0 h-[92px] w-[260px] opacity-90"
+        >
+          <DashboardCloudCharm x={164} y={42} scale={0.68} shade="#E6DEFF" stroke="#CFC0F8" />
+          {/* Cute Glossy Energy Lightning Charm */}
+          <g transform="translate(232 42)">
+            <path
+              d="M 11 1 L 3 13 H 9.5 L 7 23 L 17 10 H 10.5 L 11 1 Z"
+              fill="#FFF3BF"
+              stroke="#D99B00"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+          </g>
+          <circle cx={150} cy={52} r="2.2" fill="#8ED0FF" />
+        </svg>
         {loading ? (
           <div className="p-5 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center gap-4">
@@ -247,8 +271,8 @@ export function OriasQuotaCard({
                       cy={cy}
                       r={radius}
                       fill="#FFFFFF"
-                      stroke="#E6ECF6"
-                      strokeWidth="7"
+                      stroke="#EAE4FA"
+                      strokeWidth="9"
                     />
 
                     <circle
@@ -257,30 +281,29 @@ export function OriasQuotaCard({
                       r={radius}
                       fill="none"
                       stroke={`url(#quota-ring-${uid})`}
-                      strokeWidth="7"
+                      strokeWidth="9"
                       strokeLinecap="round"
                       strokeDasharray={circumference}
                       strokeDashoffset={dashOffset}
                       transform={`rotate(-90 ${cx} ${cy})`}
-                      className="transition-all duration-500 ease-out"
+                      className="transition-all duration-300 ease-out"
                     />
 
                     {percent > 0 && (
-                      <g className="transition-all duration-500 ease-out">
+                      <g>
                         <circle
                           cx={orbX}
                           cy={orbY}
-                          r="6.5"
-                          fill={styleSpec.ringEnd}
-                          opacity="0.34"
+                          r="7"
+                          fill="#FFFFFF"
+                          stroke={styleSpec.ringStart}
+                          strokeWidth="2.2"
                         />
                         <circle
                           cx={orbX}
                           cy={orbY}
-                          r="4"
-                          fill="#FFFFFF"
-                          stroke={styleSpec.ringStart}
-                          strokeWidth="2"
+                          r="3.2"
+                          fill="#FFD426"
                         />
                       </g>
                     )}
@@ -334,24 +357,34 @@ export function OriasQuotaCard({
                 </div>
               </div>
 
-              {/* Faceted Crystal Energy Capacitor Cells */}
-              <div className="rounded-[14px] bg-white/90 border border-[#E6EDF8] p-3">
-                <div className="grid grid-cols-10 gap-1" aria-hidden="true">
+              {/* Chunky 3D Glossy Candy Energy Cells */}
+              <div className="rounded-[18px] bg-white/95 border-[1.5px] border-[#E4DCFA] p-3 shadow-[0_3.5px_0_rgba(218,208,246,0.7)]">
+                <div className="mb-2 flex items-center justify-between text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#6F6A8A]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <StarFourIcon size={10} fill="#FFD426" stroke="#D99B00" />
+                    <span>Sel Energi</span>
+                  </span>
+                  <span className="tabular-nums">{filledCells}/{CELL_COUNT}</span>
+                </div>
+                <div className="grid grid-cols-10 gap-1.5" aria-hidden="true">
                   {Array.from({ length: CELL_COUNT }).map((_, idx) => {
                     const active = idx < filledCells;
                     return (
                       <span
                         key={idx}
-                        className="h-3.5 rounded-[5px] transition-all duration-300"
+                        className="relative h-5 rounded-[7px] border transition-colors duration-200 overflow-hidden"
                         style={{
-                          background: active ? styleSpec.cellFill : '#EDF2FA',
-                          clipPath:
-                            'polygon(15% 0%, 85% 0%, 100% 20%, 100% 80%, 85% 100%, 15% 100%, 0% 80%, 0% 20%)',
+                          background: active ? styleSpec.cellFill : '#F3F0FC',
+                          borderColor: active ? 'rgba(255,255,255,0.55)' : '#E4DCFA',
                           boxShadow: active
-                            ? 'inset 0 1px 0 rgba(255,255,255,0.55)'
-                            : 'none',
+                            ? '0 2.5px 0 rgba(82,39,204,0.18), inset 0 1.5px 0 rgba(255,255,255,0.68)'
+                            : 'inset 0 1.5px 2px rgba(82,39,204,0.08)',
                         }}
-                      />
+                      >
+                        {active && (
+                          <span className="absolute top-[2px] left-[3px] right-[3px] h-[3px] rounded-full bg-white/55" />
+                        )}
+                      </span>
                     );
                   })}
                 </div>

@@ -5,7 +5,11 @@ import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import type { OriasDashboardTone } from '../../../lib/utils/Cards/dashboard';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  TactileClayMedallion,
+} from './shared';
 
 export interface OriasActivityItem {
   id: string;
@@ -82,18 +86,41 @@ export function OriasActivityCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
         style={{
           background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
         }}
       >
+        {/* Playful Storybook Chime & Mini Cloud in Top Sky */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 360 80"
+          fill="none"
+          className="pointer-events-none absolute top-0 right-0 h-[80px] w-[300px] opacity-90"
+        >
+          <path
+            d="M 40 52 Q 150 18 280 42"
+            stroke="#B6DAFB"
+            strokeWidth="1.25"
+            strokeDasharray="3.5 5.5"
+            strokeLinecap="round"
+            opacity="0.7"
+          />
+          <DashboardCloudCharm x={144} y={10} scale={0.64} shade="#DDF0FF" stroke="#B6DAFB" />
+          <path
+            d="M 122 22 Q 123.2 26 127 27.2 Q 123.2 28.4 122 32.2 Q 120.8 28.4 117 27.2 Q 120.8 26 122 22 Z"
+            fill="#FFD426"
+            stroke="#D99B00"
+            strokeWidth="0.7"
+          />
+        </svg>
         {loading ? (
           <div className="p-6 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center justify-between gap-3">
@@ -115,20 +142,14 @@ export function OriasActivityCard({
             <div className="relative z-10 px-6 pt-5 pb-2 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 {iconId && (
-                  <span
-                    className="shrink-0 w-9 h-9 rounded-full border-[1.5px] shadow-[0_3px_0_rgba(82,39,204,0.14)] inline-flex items-center justify-center"
-                    style={{
-                      background: ORIAS_DASHBOARD_SHELL.medallionBg,
-                      borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
-                    }}
-                  >
+                  <TactileClayMedallion sizeClass="w-10 h-10 rounded-full" sparkle>
                     <OriasAnimatedIcon
                       iconId={iconId}
-                      size={17}
+                      size={18}
                       variant="duotone-purple"
                       compact
                     />
-                  </span>
+                  </TactileClayMedallion>
                 )}
                 <div className="min-w-0">
                   {eyebrow && (
@@ -151,7 +172,7 @@ export function OriasActivityCard({
 
               <div className="shrink-0">
                 {headerAction ?? (
-                  <span className="font-mono text-[11px] font-bold tabular-nums px-2.5 py-1 rounded-full bg-white border border-[#D4E6FA] text-[#0A549E]">
+                  <span className="font-mono text-[11px] font-extrabold tabular-nums px-3 py-1 rounded-full bg-white border-[1.5px] border-[#DFD6F8] text-[#5227CC] shadow-[0_2.5px_0_rgba(214,204,246,0.72)]">
                     {items.length} event
                   </span>
                 )}
@@ -169,11 +190,7 @@ export function OriasActivityCard({
                   {items.length > 1 && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-[15.5px] top-4 bottom-6 w-[3px] rounded-full"
-                      style={{
-                        background:
-                          'linear-gradient(180deg, rgba(82,39,204,0.26) 0%, rgba(73,166,242,0.34) 55%, rgba(255,212,38,0.28) 100%)',
-                      }}
+                      className="pointer-events-none absolute left-[16px] top-4 bottom-6 w-[3px] rounded-full border-l-[3px] border-dotted border-[#C4B5FD]"
                     />
                   )}
 
@@ -195,9 +212,13 @@ export function OriasActivityCard({
                               />
                             ) : (
                               <span
-                                className="relative w-8 h-8 rounded-full border-[1.5px] border-[#1A1429] inline-flex items-center justify-center shadow-[0_3px_10px_rgba(26,20,41,0.16)]"
+                                className="relative w-9 h-9 rounded-full border-[2px] border-white inline-flex items-center justify-center shadow-[0_3.5px_0_rgba(196,182,244,0.78),0_6px_14px_-4px_rgba(82,39,204,0.28)]"
                                 style={{ background: ORB_GRADIENT[itemTone] }}
                               >
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute top-1 left-2 h-1.5 w-3 rounded-full bg-white/55"
+                                />
                                 <OriasAnimatedIcon
                                   iconId={item.iconId ?? 'spark-prism'}
                                   size={14}
@@ -208,16 +229,23 @@ export function OriasActivityCard({
                             )}
                           </div>
 
-                          <div className="min-w-0 flex-1 rounded-[16px] border border-[#E6EEF8] bg-[#FAFBFD] px-4 py-3 transition-all duration-150 group-hover/row:border-[#93D2FF] group-hover/row:bg-[#F5FAFF] group-hover/row:shadow-[0_6px_16px_-10px_rgba(73,166,242,0.45)]">
+                          {/* Cozy Tactile Speech-Bubble Event Card */}
+                          <div className="relative min-w-0 flex-1 rounded-[18px] border-[1.5px] border-[#E6DFFA] bg-white px-4 py-3 shadow-[0_3.5px_0_rgba(220,211,246,0.68)] transition-colors duration-150 group-hover/row:border-[#B9A7F5] group-hover/row:bg-[#FCFaff]">
+                            {/* Cute Speech-Bubble Pointer Ear */}
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -left-[6.5px] top-4 h-3 w-3 rotate-45 rounded-[2px] border-l-[1.5px] border-b-[1.5px] border-[#E6DFFA] bg-white group-hover/row:border-[#B9A7F5] group-hover/row:bg-[#FCFaff]"
+                            />
                             <div className="flex items-start justify-between gap-3">
                               <p className="text-sm font-bold text-[#1A1429] leading-snug">
                                 {item.title}
                               </p>
                               {item.meta && (
                                 <span
-                                  className="shrink-0 font-mono text-xs font-extrabold tabular-nums px-2 py-0.5 rounded-md"
+                                  className="shrink-0 font-mono text-xs font-extrabold tabular-nums px-2.5 py-0.5 rounded-full border shadow-[0_1.5px_0_rgba(218,208,246,0.6)]"
                                   style={{
                                     background: spec.softBg,
+                                    borderColor: spec.medallionBorder,
                                     color: spec.textColor,
                                   }}
                                 >
@@ -233,7 +261,7 @@ export function OriasActivityCard({
                             )}
 
                             <div className="mt-2.5 flex items-center justify-between gap-3">
-                              <span className="font-mono text-[10.5px] font-semibold text-[#7A84A0]">
+                              <span className="inline-flex items-center rounded-full bg-[#F6F3FF] border border-[#E8E1FA] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#6E678A]">
                                 {item.timestamp}
                               </span>
                               {item.badge && (

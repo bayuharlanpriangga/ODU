@@ -66,11 +66,11 @@ function BaziPlayfulScene() {
 }
 
 /**
- * OriasBaziModal — Playful Silk Cloud & Paper Lantern Modal
+ * OriasInterpretationBaziModal — Playful Silk Cloud & Paper Lantern Modal
  * Unified Orias cloud-arch modal adorned with chunky 3D auspicious clouds,
  * pastel paper lantern, glossy Taiji pearl, `八字` charm pill, and Wu Xing pastel pearls.
  */
-export function OriasBaziModal({
+export function OriasInterpretationBaziModal({
   open,
   onClose,
   item,

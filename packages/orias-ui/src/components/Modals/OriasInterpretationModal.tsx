@@ -27,12 +27,12 @@ import {
 } from '../../lib/utils/Modals/interpretation';
 import { Star4 } from '../Metaphysics/shared';
 import { type OriasMetaphysicsSystem } from '../Metaphysics/modalShared';
-import { OriasAstrologyModal } from '../Metaphysics/Astrology/OriasAstrologyModal';
-import { OriasHumanDesignModal } from '../Metaphysics/HumanDesign/OriasHumanDesignModal';
-import { OriasTarotModal } from '../Metaphysics/Tarot/OriasTarotModal';
-import { OriasTzolkinModal } from '../Metaphysics/Tzolkin/OriasTzolkinModal';
-import { OriasBaziModal } from '../Metaphysics/Bazi/OriasBaziModal';
-import { OriasNumerologyModal } from '../Metaphysics/Numerology/OriasNumerologyModal';
+import { OriasInterpretationAstrologyModal } from '../Metaphysics/Astrology/OriasInterpretationAstrologyModal';
+import { OriasInterpretationHumanDesignModal } from '../Metaphysics/HumanDesign/OriasInterpretationHumanDesignModal';
+import { OriasInterpretationTarotModal } from '../Metaphysics/Tarot/OriasInterpretationTarotModal';
+import { OriasInterpretationTzolkinModal } from '../Metaphysics/Tzolkin/OriasInterpretationTzolkinModal';
+import { OriasInterpretationBaziModal } from '../Metaphysics/Bazi/OriasInterpretationBaziModal';
+import { OriasInterpretationNumerologyModal } from '../Metaphysics/Numerology/OriasInterpretationNumerologyModal';
 import {
   ArcaneViewportFlowCanvas,
   BrutalStrikeCanvas,
@@ -948,17 +948,17 @@ export function OriasInterpretationProvider({
         if (renderModal) return renderModal(modalProps);
         switch (system) {
           case 'astrology':
-            return <OriasAstrologyModal {...modalProps} />;
+            return <OriasInterpretationAstrologyModal {...modalProps} />;
           case 'human-design':
-            return <OriasHumanDesignModal {...modalProps} />;
+            return <OriasInterpretationHumanDesignModal {...modalProps} />;
           case 'tarot':
-            return <OriasTarotModal {...modalProps} />;
+            return <OriasInterpretationTarotModal {...modalProps} />;
           case 'tzolkin':
-            return <OriasTzolkinModal {...modalProps} />;
+            return <OriasInterpretationTzolkinModal {...modalProps} />;
           case 'bazi':
-            return <OriasBaziModal {...modalProps} />;
+            return <OriasInterpretationBaziModal {...modalProps} />;
           case 'numerology':
-            return <OriasNumerologyModal {...modalProps} />;
+            return <OriasInterpretationNumerologyModal {...modalProps} />;
           default:
             return <OriasInterpretationModal {...modalProps} />;
         }

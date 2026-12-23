@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import {
   getAstrologyIconById,
   getAstrologyKineticProfile,
@@ -8,21 +9,22 @@ import {
 } from '../../../../lib/catalogs/Metaphysics/astrology';
 import type { IconKineticProfile } from '../../../../lib/tokens/Icons/kinetics';
 import { OriasIconBurstStage } from '../../../Icons/UIIcons/OriasIcon';
+import { EnamelDefs, resolveEnamelTheme } from './shared';
 import { renderPlanetGlyph } from './Planet';
-import { renderSignGlyph } from './Tanda';
+import { renderSignGlyph } from './Signs';
 
 export interface OriasAstrologyIconProps {
   /** Astrology icon ID (planet/point or zodiac sign) */
   id: OriasAstrologyIconId;
   /** Icon pixel size (default 24) */
   size?: number;
-  /** Stroke thickness (default 1.75) */
+  /** Legacy stroke prop retained for API compatibility */
   strokeWidth?: number;
-  /** Override stroke color (defaults to planet or zodiac element color) */
+  /** Optional rim accent tint override */
   color?: string;
-  /** Fill enclosed shapes cleanly only when active (default false = pure clean linework) */
+  /** Active glow & amplified starlight accent */
   active?: boolean;
-  /** Show delicate Orias 4-point sparkle accent (default true) */
+  /** Show delicate Orias 4-point starlight accent (default true) */
   showSpark?: boolean;
   className?: string;
   'aria-hidden'?: boolean;
@@ -37,50 +39,47 @@ export interface OriasAnimatedAstrologyIconProps extends OriasAstrologyIconProps
 }
 
 /**
- * OriasAstrologyIcon — Pure Clean Magical-Playful Orias Line Icons for Astrology.
- * Delegates rendering across Planet & Tanda sub-tab modules.
+ * OriasAstrologyIcon — HD 64×64 Plump Glossy Enamel 3D Astrology Icon System.
+ * Delegates rendering across Planet (15) & Signs (12) modules with crisp 3D extrude lips,
+ * luminous multi-stop enamel gradients, and specular jelly highlights.
  */
 export function OriasAstrologyIcon({
   id,
   size = 24,
-  strokeWidth = 1.75,
   color,
   active = false,
   showSpark = true,
   className = '',
   'aria-hidden': ariaHidden = true,
 }: OriasAstrologyIconProps) {
+  const rawUid = useId();
+  const uid = rawUid.replace(/:/g, '');
   const meta = getAstrologyIconById(id) ?? ORIAS_ASTROLOGY_PLANETS[0];
-  const stroke = color ?? meta.palette.stroke;
-  const fill = meta.palette.fill;
-  const spark = meta.palette.spark;
+  const baseTheme = resolveEnamelTheme(meta.id, meta.element);
+  const theme = color
+    ? { ...baseTheme, rimTop: color, rimBot: color, shadow: color }
+    : baseTheme;
 
   const glyphProps = {
-    stroke,
-    fill,
-    spark,
-    strokeWidth,
+    uid,
+    theme,
     active,
     showSpark,
-    activeFill: active ? fill : 'none',
-    activeFillOpacity: active ? 0.42 : undefined,
   };
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
-      stroke={stroke}
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden={ariaHidden}
       data-orias-astrology-icon={id}
       data-orias-active={active ? 'true' : 'false'}
       className={`shrink-0 ${className}`}
     >
+      <EnamelDefs uid={uid} theme={theme} />
+      {active && <circle cx="32" cy="32" r="29" fill={`url(#eg-${uid})`} stroke="none" />}
       {meta.group === 'planet'
         ? renderPlanetGlyph(id as OriasAstrologyPlanetId, glyphProps)
         : renderSignGlyph(id as OriasAstrologySignId, glyphProps)}

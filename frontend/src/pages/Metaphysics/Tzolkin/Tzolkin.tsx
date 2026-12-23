@@ -2,14 +2,12 @@ import { useState } from 'react';
 import { OriasTabPanel, OriasTabs } from '@orias/ui';
 import { Castle } from './Castle';
 import { Nawal } from './Nawal';
-import { TzolkinInterpretation } from './Interpretation';
 
-type TzolkinSubTab = 'nawal' | 'castle' | 'interpretation';
+type TzolkinSubTab = 'nawal' | 'castle';
 
 const TZOLKIN_SUBTABS: readonly { id: TzolkinSubTab; label: string }[] = [
   { id: 'nawal', label: 'Nawal' },
   { id: 'castle', label: 'Castle' },
-  { id: 'interpretation', label: 'Interpretation' },
 ];
 
 export function Tzolkin() {
@@ -32,13 +30,7 @@ export function Tzolkin() {
       </div>
 
       <OriasTabPanel panelKey={activeTab} direction={direction}>
-        {activeTab === 'nawal' ? (
-          <Nawal />
-        ) : activeTab === 'castle' ? (
-          <Castle />
-        ) : (
-          <TzolkinInterpretation />
-        )}
+        {activeTab === 'nawal' ? <Nawal /> : <Castle />}
       </OriasTabPanel>
     </div>
   );

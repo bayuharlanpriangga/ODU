@@ -7,7 +7,12 @@ import {
   type OriasDashboardTone,
 } from '../../../lib/utils/Cards/dashboard';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  StarFourIcon,
+  TactileClayMedallion,
+} from './shared';
 
 export type OriasBreakdownSegment = OriasBreakdownSegmentInput;
 
@@ -88,14 +93,14 @@ export function OriasBreakdownCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
         style={{
           background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
         }}
@@ -121,20 +126,14 @@ export function OriasBreakdownCard({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   {iconId && (
-                    <span
-                      className="shrink-0 w-9 h-9 rounded-[12px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)]"
-                      style={{
-                        background: ORIAS_DASHBOARD_SHELL.medallionBg,
-                        borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
-                      }}
-                    >
+                    <TactileClayMedallion sizeClass="w-10 h-10 rounded-[14px]" sparkle>
                       <OriasAnimatedIcon
                         iconId={iconId}
-                        size={17}
+                        size={18}
                         variant="duotone-purple"
                         compact
                       />
-                    </span>
+                    </TactileClayMedallion>
                   )}
                   <div className="min-w-0">
                     {eyebrow && (
@@ -186,8 +185,8 @@ export function OriasBreakdownCard({
               {total > 0 && items.length > 0 && (
                 <div className="mt-3">
                   <svg
-                    viewBox="0 0 400 54"
-                    className="w-full h-[46px] overflow-visible block"
+                    viewBox="0 0 400 66"
+                    className="w-full h-[58px] overflow-visible block"
                     preserveAspectRatio="none"
                     aria-hidden="true"
                   >
@@ -207,35 +206,59 @@ export function OriasBreakdownCard({
                       ))}
                     </defs>
 
+                    {/* Flanking Playful Mini Clouds & Sparkles Around the Crystal Prism */}
+                    <DashboardCloudCharm x={32} y={10} scale={0.56} />
+                    <DashboardCloudCharm x={326} y={10} scale={0.56} shade="#DDF0FF" stroke="#B6DAFB" />
+
                     {rayGeometries.map((ray) => {
                       const isActive = hoveredId === ray.id;
                       const isDimmed = hoveredId !== null && !isActive;
                       return (
                         <polygon
                           key={ray.id}
-                          points={`200,14 ${ray.x1},54 ${ray.x2},54`}
+                          points={`200,20 ${ray.x1},66 ${ray.x2},66`}
                           fill={`url(#ray-${uid}-${ray.id})`}
                           className="transition-opacity duration-200"
                           style={{
-                            opacity: isActive ? 1 : isDimmed ? 0.14 : 0.72,
+                            opacity: isActive ? 1 : isDimmed ? 0.14 : 0.78,
                           }}
                         />
                       );
                     })}
 
-                    <polygon
-                      points="200,2 214,22 186,22"
+                    {/* Chunky 3D Glossy Crystal Prism Jewel */}
+                    <path
+                      d="M 200 4 L 222 30 Q 224 33 219 33 L 181 33 Q 176 33 178 30 Z"
+                      transform="translate(0 2.5)"
+                      fill="#CFC0F8"
+                      opacity="0.72"
+                    />
+                    <path
+                      d="M 200 4 L 222 30 Q 224 33 219 33 L 181 33 Q 176 33 178 30 Z"
                       fill="#FFFFFF"
                       stroke="#7C5AF0"
-                      strokeWidth="1.4"
+                      strokeWidth="1.8"
                       strokeLinejoin="round"
                     />
                     <polygon
-                      points="200,5 208,20 200,20"
+                      points="200,8 214,29 200,29"
                       fill="#E5F4FF"
-                      opacity="0.85"
+                      opacity="0.9"
                     />
-                    <circle cx="200" cy="14" r="2.2" fill="#FFD426" />
+                    <circle cx="200" cy="21" r="3.4" fill="#FFD426" stroke="#D99B00" strokeWidth="0.9" />
+                    {/* Twin Perched Sparkles */}
+                    <path
+                      d="M 164 10 Q 165.4 14.2 169.5 15.5 Q 165.4 16.8 164 21 Q 162.6 16.8 158.5 15.5 Q 162.6 14.2 164 10 Z"
+                      fill="#FFD426"
+                      stroke="#D99B00"
+                      strokeWidth="0.7"
+                    />
+                    <path
+                      d="M 236 11 Q 237.2 14.6 240.8 15.8 Q 237.2 17 236 20.6 Q 234.8 17 231.2 15.8 Q 234.8 14.6 236 11 Z"
+                      fill="#7DC5FA"
+                      stroke="#2D8CE0"
+                      strokeWidth="0.7"
+                    />
                   </svg>
 
                   <div
@@ -243,7 +266,7 @@ export function OriasBreakdownCard({
                     aria-label={`${title}: ${items
                       .map((item) => `${item.label} ${item.roundedPercent}%`)
                       .join(', ')}`}
-                    className="flex h-3.5 w-full rounded-full overflow-hidden bg-[#EEF3FA] p-[2px] gap-[3px] border border-[#DDE6F5]"
+                    className="flex h-4.5 w-full rounded-full overflow-hidden bg-[#EFEAFF] p-[3px] gap-[3.5px] border-[1.5px] border-[#DDD4FA] shadow-[inset_0_1.5px_2px_rgba(82,39,204,0.1)]"
                   >
                     {items.map((item) => {
                       const spec = DASHBOARD_TONE_SPEC[item.tone];
@@ -258,7 +281,7 @@ export function OriasBreakdownCard({
                           onBlur={() => setHoveredId(null)}
                           onClick={() => onSegmentClick?.(item)}
                           aria-label={`${item.label}: ${item.roundedPercent}%`}
-                          className="h-full first:rounded-l-full last:rounded-r-full rounded-[4px] transition-all duration-200 cursor-pointer focus:outline-none"
+                          className="relative h-full first:rounded-l-full last:rounded-r-full rounded-[6px] transition-all duration-150 cursor-pointer focus:outline-none overflow-hidden"
                           style={{
                             width: `${Math.max(item.percent, 3)}%`,
                             background: spec.barGradient,
@@ -266,7 +289,12 @@ export function OriasBreakdownCard({
                             transform:
                               hoveredId === item.id ? 'scaleY(1.16)' : 'scaleY(1)',
                           }}
-                        />
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-[1.5px] inset-x-1 h-[2.5px] rounded-full bg-white/55"
+                          />
+                        </button>
                       );
                     })}
                   </div>
@@ -294,20 +322,20 @@ export function OriasBreakdownCard({
                           onFocus={() => setHoveredId(item.id)}
                           onBlur={() => setHoveredId(null)}
                           onClick={() => onSegmentClick?.(item)}
-                          className={`w-full flex items-center justify-between gap-3 rounded-[14px] px-3.5 py-2.5 text-left border transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC]/35 ${
+                          className={`w-full flex items-center justify-between gap-3 rounded-[16px] px-3.5 py-2.5 text-left border-[1.5px] transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC]/35 ${
                             isActive
-                              ? 'bg-[#F5F9FF] border-[#93D2FF] shadow-[0_4px_14px_-8px_rgba(73,166,242,0.45)] translate-x-0.5'
-                              : 'bg-[#FAFBFD] border-[#ECEFF6] hover:border-[#D3E2F7]'
+                              ? 'bg-[#F5F9FF] border-[#93D2FF] shadow-[0_3.5px_0_rgba(147,210,255,0.65)] -translate-y-0.5'
+                              : 'bg-white border-[#E7E0FA] shadow-[0_2.5px_0_rgba(218,208,246,0.62)] hover:border-[#C7B6F8]'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
                             {isActive ? (
-                              <StarFourIcon size={12} fill={spec.solidColor} />
+                              <StarFourIcon size={14} fill={spec.solidColor} stroke="#1A1429" />
                             ) : (
                               <span
                                 aria-hidden="true"
-                                className="w-2.5 h-2.5 rounded-[3px] rotate-45 shrink-0"
-                                style={{ background: spec.solidColor }}
+                                className="w-3.5 h-3.5 rounded-[5px] rotate-45 border border-white/80 shrink-0 shadow-[0_1.5px_0_rgba(82,39,204,0.22)]"
+                                style={{ background: spec.barGradient }}
                               />
                             )}
                             <span className="text-sm font-semibold text-[#1A1429] truncate">

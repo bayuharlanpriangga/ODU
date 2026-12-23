@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasAstrologyChart,
   OriasAstrologyIcon,
@@ -16,8 +16,8 @@ import {
 
 const DEFAULT_NATAL_CHART = {
   caption: 'Leo Rising · Matahari Pisces · Bulan Libra',
-  ascendant: 132.4, // 12°24' Leo
-  midheaven: 38.2, // 8°12' Taurus
+  ascendant: 132.4,
+  midheaven: 38.2,
   placements: [
     { id: 'sun', longitude: 344.6 },
     { id: 'moon', longitude: 196.2 },
@@ -76,11 +76,9 @@ export function NatalWheelCard() {
   longitudeToSignDegree,
 } from '@bayuharlanpriangga/orias-ui';
 
-// Konversi bujur ekliptika (0°–360°) ke Zodiak + Derajat
 const sunPos = longitudeToSignDegree(135.8);
 // => { signId: 'leo', degree: 15, minutes: 48, formatted: "15°48' Leo" }
 
-// Hitung otomatis aspek Conjunction, Sextile, Square, Trine, Opposition
 const aspects = computeBirthChartAspects([
   { id: 'sun', longitude: 135.8 },
   { id: 'mars', longitude: 256.1 }, // Trine 120.3°
@@ -102,7 +100,7 @@ export function Natal() {
   return (
     <div className="space-y-10 pb-12" data-testid="charts-subpage-astrology-natal">
       <OriasPlaygroundCard
-        title="01. Natal Chart"
+        title="01. Natal"
         testId="charts-astrology-playground"
         padding="lg"
         toolbar={
@@ -126,7 +124,6 @@ export function Natal() {
         footer={`${DEFAULT_NATAL_CHART.caption} · Ascendant selalu sejajar di sisi kiri (jam 9) berlawanan arah jarum jam.`}
       >
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Left: Circular OriasAstrologyChart Wheel */}
           <div className="xl:col-span-7 flex justify-center">
             <OriasAstrologyChart
               placements={placements}
@@ -142,7 +139,6 @@ export function Natal() {
             />
           </div>
 
-          {/* Right: Interactive Placement List (Synced with Circular Wheel) */}
           <div className="xl:col-span-5 space-y-3">
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E8EEF7]">
               <div>
@@ -227,13 +223,7 @@ export function Natal() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* Code Block */}
-      <section className="space-y-3">
-        <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Natal Chart
-        </h2>
-        <CodeBlock tabs={NATAL_CHART_CODE_TABS} />
-      </section>
+      <CodeBlock tabs={NATAL_CHART_CODE_TABS} />
     </div>
   );
 }

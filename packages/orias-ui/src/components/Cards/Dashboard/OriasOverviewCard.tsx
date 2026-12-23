@@ -7,7 +7,12 @@ import {
   type OriasDashboardTone,
 } from '../../../lib/utils/Cards/dashboard';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  StarFourIcon,
+  TactileClayMedallion,
+} from './shared';
 
 export interface OriasOverviewMetric {
   id: string;
@@ -155,18 +160,59 @@ export function OriasOverviewCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
         style={{
           background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
         }}
       >
+        {/* Playful Storybook Observatory Sky (Clouds, Ringed Planet & Dotted Orbit) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 640 116"
+          fill="none"
+          className="pointer-events-none absolute top-0 inset-x-0 w-full h-[116px] opacity-90"
+        >
+          <path
+            d="M 28 96 Q 320 12 612 84"
+            stroke="#CFC0F8"
+            strokeWidth="1.35"
+            strokeDasharray="4.5 6"
+            strokeLinecap="round"
+            opacity="0.58"
+          />
+          <DashboardCloudCharm x={246} y={10} scale={0.72} />
+          <DashboardCloudCharm x={518} y={48} scale={0.68} shade="#DDF0FF" stroke="#B6DAFB" />
+          {/* Cute Mini Ringed Planet Charm */}
+          <g transform="translate(328 12)">
+            <ellipse
+              cx="14"
+              cy="13"
+              rx="17"
+              ry="5"
+              transform="rotate(-16 14 13)"
+              stroke="#7DC5FA"
+              strokeWidth="2.4"
+              fill="none"
+              opacity="0.72"
+            />
+            <circle cx="14" cy="13" r="8" fill="#F2ECFF" stroke="#7C5AF0" strokeWidth="1.35" />
+            <path d="M 10 9.5 A 4.5 4.5 0 0 1 15.5 8.5" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" />
+          </g>
+          <path
+            d="M 222 22 Q 223.5 26.5 228 28 Q 223.5 29.5 222 34 Q 220.5 29.5 216 28 Q 220.5 26.5 222 22 Z"
+            fill="#FFD426"
+            stroke="#D99B00"
+            strokeWidth="0.75"
+          />
+          <circle cx={386} cy={28} r="2.5" fill="#8ED0FF" />
+        </svg>
         {loading ? (
           <div className="p-6 space-y-6" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center justify-between gap-4">
@@ -190,19 +236,14 @@ export function OriasOverviewCard({
             <div className="relative z-10 px-6 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 {iconId && (
-                  <span
-                    className="shrink-0 w-10 h-10 rounded-[14px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)] bg-white/95"
-                    style={{
-                      borderColor: DASHBOARD_TONE_SPEC.prism.medallionBorder,
-                    }}
-                  >
+                  <TactileClayMedallion sizeClass="w-11 h-11 rounded-[15px]" sparkle>
                     <OriasAnimatedIcon
                       iconId={iconId}
-                      size={19}
+                      size={20}
                       variant="duotone-purple"
                       compact
                     />
-                  </span>
+                  </TactileClayMedallion>
                 )}
                 <div className="min-w-0">
                   {eyebrow && (
@@ -310,7 +351,7 @@ export function OriasOverviewCard({
                           <div className="mt-2.5 min-h-[22px] flex flex-wrap items-center gap-1.5">
                             {metric.delta ? (
                               <span
-                                className={`inline-flex items-center gap-1 font-mono text-[11px] font-bold px-2 py-0.5 rounded-full border max-w-full truncate ${DELTA_PILL_STYLE[dir]}`}
+                                className={`inline-flex items-center gap-1 font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border shadow-[0_2px_0_rgba(202,190,240,0.45)] max-w-full truncate ${DELTA_PILL_STYLE[dir]}`}
                               >
                                 <span aria-hidden="true">{arrow}</span>
                                 <span className="truncate">{metric.delta}</span>
@@ -352,16 +393,21 @@ export function OriasOverviewCard({
                     aria-valuenow={clampedProgress}
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    className="relative h-3 w-full rounded-full bg-[#F1F5FC] border border-[#DCE5F5] p-[2px]"
+                    className="relative h-3.5 w-full rounded-full bg-[#EFEAFF] border-[1.5px] border-[#DDD4FA] p-[2px] shadow-[inset_0_1.5px_2px_rgba(82,39,204,0.1)]"
                   >
                     <div
-                      className="h-full rounded-full transition-all duration-500 ease-out"
+                      className="relative h-full rounded-full transition-all duration-300 ease-out overflow-hidden"
                       style={{
                         width: `${clampedProgress}%`,
                         background:
                           'linear-gradient(90deg, #5227CC 0%, #49A6F2 60%, #FFD426 100%)',
                       }}
-                    />
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-[1.5px] inset-x-2 h-[2.5px] rounded-full bg-white/60"
+                      />
+                    </div>
                     {[25, 50, 75].map((tick) => (
                       <span
                         key={tick}
@@ -373,10 +419,10 @@ export function OriasOverviewCard({
                     {clampedProgress > 3 && (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-white border-[1.5px] border-[#5227CC] inline-flex items-center justify-center shadow-xs"
+                        className="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-[2px] border-[#5227CC] inline-flex items-center justify-center shadow-[0_2.5px_0_rgba(196,182,244,0.9)]"
                         style={{ left: `${clampedProgress}%` }}
                       >
-                        <StarFourIcon size={10} fill="#FFD426" />
+                        <StarFourIcon size={12} fill="#FFD426" stroke="#D99B00" />
                       </span>
                     )}
                   </div>

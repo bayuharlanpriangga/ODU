@@ -6,7 +6,11 @@ import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import type { OriasDashboardTone } from '../../../lib/utils/Cards/dashboard';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  TactileClayMedallion,
+} from './shared';
 
 export type OriasModuleStatus = 'connected' | 'inactive' | 'warning' | 'beta';
 
@@ -136,7 +140,7 @@ export function OriasModuleCard({
     <article
       data-testid={testId}
       data-enabled={toggleable ? (isEnabled ? 'true' : 'false') : undefined}
-      className={`group relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`group relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: isPowered
           ? ORIAS_DASHBOARD_SHELL.rim
@@ -148,7 +152,7 @@ export function OriasModuleCard({
     >
       {/* Unified Floating Cloud Status Badge Perched on Top Rim */}
       {statusSpec && (
-        <div className="pointer-events-none absolute -top-4 right-5 z-20">
+        <div className="pointer-events-none absolute -top-5 right-5 z-20">
           <OriasBadge
             tone={statusSpec.tone}
             size="sm"
@@ -160,13 +164,45 @@ export function OriasModuleCard({
       )}
 
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
         style={{
           background: isPowered
             ? ORIAS_DASHBOARD_SHELL.surfaceMelt
             : ORIAS_DASHBOARD_SHELL.dormantSurfaceMelt,
         }}
       >
+        {/* Playful Mini Cloud & Pastel Circuit Beads Linking Icon Socket to Toggle */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 320 90"
+          fill="none"
+          className="pointer-events-none absolute top-0 inset-x-0 w-full h-[90px] opacity-90"
+        >
+          <DashboardCloudCharm
+            x={112}
+            y={8}
+            scale={0.58}
+            shade={isPowered ? '#E6DEFF' : '#EAEBF2'}
+            stroke={isPowered ? '#CFC0F8' : '#D5DCE9'}
+          />
+          {toggleable && (
+            <>
+              <line
+                x1="78"
+                y1="46"
+                x2="246"
+                y2="46"
+                stroke={isPowered ? '#CFC0F8' : '#D8DFEC'}
+                strokeWidth="2.5"
+                strokeDasharray="4 6"
+                strokeLinecap="round"
+              />
+              <circle cx="128" cy="46" r="3.2" fill={isPowered ? '#FFD426' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.2" />
+              <circle cx="172" cy="46" r="3.2" fill={isPowered ? '#7DC5FA' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.2" />
+              <circle cx="212" cy="46" r="2.6" fill={isPowered ? '#BFAFF8' : '#CBD5E1'} stroke="#FFFFFF" strokeWidth="1.1" />
+            </>
+          )}
+        </svg>
         {loading ? (
           <div className="p-6 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-start justify-between gap-3">
@@ -184,34 +220,31 @@ export function OriasModuleCard({
           </div>
         ) : (
           <>
-            {/* Seamless Arcane Rune Socket Row */}
+            {/* Chunky Toy Keycap Socket + Toggle Capsule Row */}
             <div className="relative z-10 px-5 pt-5 pb-2">
               <div className="relative z-10 flex items-center justify-between gap-3">
-                <span
-                  className={`shrink-0 w-12 h-12 rounded-[15px] border-[1.5px] inline-flex items-center justify-center transition-all duration-300 ${
+                <TactileClayMedallion
+                  sizeClass="w-13 h-13 rounded-[17px]"
+                  bg={isPowered ? ORIAS_DASHBOARD_SHELL.medallionBg : '#F1F4FA'}
+                  border={isPowered ? ORIAS_DASHBOARD_SHELL.medallionBorder : '#D5DCE9'}
+                  lipShadow={
                     isPowered
-                      ? 'shadow-[0_4px_0_rgba(82,39,204,0.14),0_0_20px_-4px_rgba(73,166,242,0.5)]'
-                      : 'grayscale opacity-75 bg-[#F1F4FA] border-[#D5DCE9]'
-                  }`}
-                  style={
-                    isPowered
-                      ? {
-                          background: ORIAS_DASHBOARD_SHELL.medallionBg,
-                          borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
-                        }
-                      : undefined
+                      ? '0 5px 0 rgba(196, 182, 244, 0.8), inset 0 2px 0 rgba(255,255,255,0.96)'
+                      : '0 4px 0 rgba(203, 213, 225, 0.7)'
                   }
+                  sparkle={isPowered}
+                  className={isPowered ? '' : 'grayscale opacity-75'}
                 >
                   <OriasAnimatedIcon
                     iconId={iconId}
-                    size={21}
+                    size={22}
                     variant="duotone-purple"
                     compact
                   />
-                </span>
+                </TactileClayMedallion>
 
                 {toggleable && (
-                  <div className="shrink-0 flex items-center bg-white/95 rounded-full px-1.5 py-1 border border-[#E6EDF8] shadow-[0_2px_8px_-4px_rgba(26,20,41,0.1)]">
+                  <div className="shrink-0 flex items-center bg-white rounded-full px-2 py-1.5 border-[1.5px] border-[#DFD6F8] shadow-[0_3px_0_rgba(214,204,246,0.72)]">
                     <OriasToggle
                       checked={isEnabled}
                       onChange={handleToggle}
@@ -244,7 +277,7 @@ export function OriasModuleCard({
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F7FC] text-[#47506B] border border-[#E3EAF6]"
+                      className="font-mono text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#4A24B8] border border-[#E3DAFA] shadow-[0_2px_0_rgba(220,211,246,0.65)]"
                     >
                       {tag}
                     </span>
@@ -264,14 +297,17 @@ export function OriasModuleCard({
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 left-5 flex items-end gap-1 opacity-75"
+                  className="pointer-events-none absolute bottom-0 left-5 flex items-end gap-1.5"
                 >
                   {[0, 1, 2, 3].map((pin) => (
                     <span
                       key={pin}
-                      className="w-2.5 h-[3px] rounded-t-[2px]"
+                      className="w-3 h-[5px] rounded-t-[3px] border-t border-x"
                       style={{
-                        background: isPowered ? '#EAB308' : '#CBD5E1',
+                        background: isPowered
+                          ? 'linear-gradient(180deg, #FFE46B 0%, #E5A800 100%)'
+                          : '#E2E8F0',
+                        borderColor: isPowered ? '#C48A06' : '#CBD5E1',
                       }}
                     />
                   ))}

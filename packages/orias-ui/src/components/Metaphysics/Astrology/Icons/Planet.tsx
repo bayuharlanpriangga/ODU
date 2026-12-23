@@ -1,177 +1,350 @@
 import type { ReactNode } from 'react';
 import type { OriasAstrologyPlanetId } from '../../../../lib/catalogs/Metaphysics/astrology';
-import { MiniSpark, type AstrologyGlyphProps } from './shared';
+import {
+  EnamelDisc,
+  EnamelSpark,
+  EnamelTube,
+  type AstrologyGlyphProps,
+} from './shared';
 
 export function renderPlanetGlyph(
   id: OriasAstrologyPlanetId,
-  { stroke, fill, spark, strokeWidth, active, showSpark, activeFill, activeFillOpacity }: AstrologyGlyphProps
+  { uid, theme, showSpark }: AstrologyGlyphProps,
 ): ReactNode {
+  const body = `url(#eb-${uid})`;
+  const rim = `url(#er-${uid})`;
+
   switch (id) {
     case 'sun':
       return (
         <>
-          <circle cx="12" cy="12" r="5.6" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <circle cx="12" cy="12" r="1.35" fill={stroke} stroke="none" />
-          <path d="M12 2.8V4.4M12 19.6V21.2M2.8 12H4.4M19.6 12H21.2" />
-          <path d="M5.6 5.6L6.7 6.7M17.3 17.3L18.4 18.4M18.4 5.6L17.3 6.7M6.7 17.3L5.6 18.4" strokeOpacity="0.65" />
+          {/* 3D Extrude Shadows for Cardinal Pill Rays */}
+          <g transform="translate(0 3.1)" opacity="0.28" stroke="none">
+            <rect x="28.3" y="4.2" width="7.4" height="9.4" rx="3.7" fill={theme.shadow} />
+            <rect x="28.3" y="50.4" width="7.4" height="9.4" rx="3.7" fill={theme.shadow} />
+            <rect x="4.2" y="28.3" width="9.4" height="7.4" rx="3.7" fill={theme.shadow} />
+            <rect x="50.4" y="28.3" width="9.4" height="7.4" rx="3.7" fill={theme.shadow} />
+          </g>
+          {/* 4 Plump Cardinal Pill Sunbeams */}
+          <rect x="28.7" y="4.5" width="6.6" height="8.6" rx="3.3" fill={body} stroke={rim} strokeWidth="2.8" />
+          <rect x="28.7" y="50.9" width="6.6" height="8.6" rx="3.3" fill={body} stroke={rim} strokeWidth="2.8" />
+          <rect x="4.5" y="28.7" width="8.6" height="6.6" rx="3.3" fill={body} stroke={rim} strokeWidth="2.8" />
+          <rect x="50.9" y="28.7" width="8.6" height="6.6" rx="3.3" fill={body} stroke={rim} strokeWidth="2.8" />
+          {/* 4 Cute Diagonal Candy Beads */}
+          <circle cx="13.8" cy="13.8" r="3.6" fill={body} stroke={rim} strokeWidth="2.6" />
+          <circle cx="50.2" cy="13.8" r="3.6" fill={body} stroke={rim} strokeWidth="2.6" />
+          <circle cx="13.8" cy="50.2" r="3.6" fill={body} stroke={rim} strokeWidth="2.6" />
+          <circle cx="50.2" cy="50.2" r="3.6" fill={body} stroke={rim} strokeWidth="2.6" />
+          {/* Plump Glossy Enamel Sun Disc with Jewel Core */}
+          <EnamelDisc cx={32} cy={32} r={14.8} uid={uid} theme={theme} rimWidth={3.4} centerDot />
         </>
       );
 
-    case 'moon':
+    case 'moon': {
+      const crescent =
+        'M 39.5 10.5 A 20.5 20.5 0 1 0 51.8 43.4 A 16.4 16.4 0 1 1 39.5 10.5 Z';
       return (
         <>
+          <path d={crescent} transform="translate(0 3.2)" fill={theme.shadow} opacity="0.28" stroke="none" />
+          <path d={crescent} fill={body} stroke={rim} strokeWidth="3.4" strokeLinejoin="round" />
+          {/* Curved Specular Jelly Gloss inside Crescent */}
           <path
-            d="M14.8 4.4A7.4 7.4 0 1 0 19.4 16.2A5.8 5.8 0 1 1 14.8 4.4Z"
-            fill={activeFill}
-            fillOpacity={activeFillOpacity}
+            d="M 24.4 20.4 A 15 15 0 0 0 25.4 43.4"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            opacity="0.88"
           />
-          {showSpark && <MiniSpark cx={17.2} cy={7.8} color={spark} />}
+          <circle cx="30" cy="48.2" r="1.8" fill="#FFFFFF" opacity="0.85" />
+          {showSpark && <EnamelSpark cx={46.5} cy={20.5} r={6.2} color={theme.spark} />}
         </>
       );
+    }
 
     case 'mercury':
       return (
         <>
-          <path d="M8.3 4.2C8.9 6.3 10.3 7 12 7C13.7 7 15.1 6.3 15.7 4.2" />
-          <circle cx="12" cy="10.8" r="3.7" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M12 14.5V20.6M9 17.6H15" />
+          {/* Curved Messenger Horns */}
+          <EnamelTube
+            d="M 21 10.5 C 22.8 17.6 26.8 19.6 32 19.6 C 37.2 19.6 41.2 17.6 43 10.5"
+            uid={uid}
+            theme={theme}
+            width={6.2}
+            rimExtra={4.2}
+          />
+          {/* Lower Cross Stem */}
+          <EnamelTube
+            d="M 32 39.5 V 55.5 M 23.5 47.8 H 40.5"
+            uid={uid}
+            theme={theme}
+            width={6.2}
+            rimExtra={4.2}
+          />
+          {/* Glossy Central Enamel Orb */}
+          <EnamelDisc cx={32} cy={29.4} r={10.2} uid={uid} theme={theme} rimWidth={3.2} />
+          {showSpark && <EnamelSpark cx={49.5} cy={14.5} r={5} color={theme.spark} />}
         </>
       );
 
     case 'venus':
       return (
         <>
-          <circle cx="12" cy="9.4" r="4.6" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M12 14V20.6M8.8 17.4H15.2" />
+          {/* Lower Cross */}
+          <EnamelTube
+            d="M 32 37.8 V 56 M 22.5 47.4 H 41.5"
+            uid={uid}
+            theme={theme}
+            width={6.8}
+            rimExtra={4.4}
+          />
+          {/* Plump Glossy Rose-Enamel Mirror Disc */}
+          <EnamelDisc cx={32} cy={24.5} r={13.2} uid={uid} theme={theme} rimWidth={3.4} />
+          {/* Inner Soft Pearl Glint */}
+          <circle cx="32" cy="24.5" r="4.8" fill="#FFFFFF" opacity="0.32" stroke="none" />
+          {showSpark && <EnamelSpark cx={49} cy={13.5} r={5.4} color={theme.spark} />}
         </>
       );
 
     case 'mars':
       return (
         <>
-          <circle cx="10.1" cy="13.9" r="4.8" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M13.6 10.4L19 5M14.4 5H19V9.6" />
+          {/* Diagonal Spear Arrow */}
+          <EnamelTube
+            d="M 35.8 28.2 L 52 12 M 39.2 12 H 52 V 24.8"
+            uid={uid}
+            theme={theme}
+            width={6.6}
+            rimExtra={4.4}
+          />
+          {/* Plump Glossy Coral-Ruby Shield Orb */}
+          <EnamelDisc cx={26.2} cy={37.8} r={13.4} uid={uid} theme={theme} rimWidth={3.4} />
+          {showSpark && <EnamelSpark cx={15} cy={17} r={5} color={theme.spark} />}
         </>
       );
 
     case 'jupiter':
       return (
         <>
-          {active && (
-            <path
-              d="M6.4 7.4C7.8 5 11.4 5.2 11.4 8.4C11.4 11.4 8 13.4 6 14.4H17.8M14.6 5.2V19.6"
-              stroke={fill}
-              strokeWidth={strokeWidth + 3}
-              strokeOpacity="0.45"
-            />
-          )}
-          <path d="M6.4 7.4C7.8 5 11.4 5.2 11.4 8.4C11.4 11.4 8 13.4 6 14.4H17.8" />
-          <path d="M14.6 5.2V19.6" />
-          {showSpark && <MiniSpark cx={18.6} cy={6.4} color={spark} />}
+          {/* Royal Curved Sweep + Horizontal Bar */}
+          <EnamelTube
+            d="M 16 19.5 C 20 12.2 31.2 12.6 31.2 22.2 C 31.2 30.8 21.8 36.2 15.2 39.2 H 49"
+            uid={uid}
+            theme={theme}
+            width={7.2}
+            rimExtra={4.6}
+          />
+          {/* Tall Vertical Staff */}
+          <EnamelTube
+            d="M 39.5 13 V 53.5"
+            uid={uid}
+            theme={theme}
+            width={7.2}
+            rimExtra={4.6}
+          />
+          {showSpark && <EnamelSpark cx={51.5} cy={16.5} r={5.6} color={theme.spark} />}
         </>
       );
 
     case 'saturn':
       return (
         <>
-          {active && (
-            <path
-              d="M8.4 4.4V17.4M5.8 7.4H11.4M8.4 12C10 9.6 14.4 9.6 15.2 12.6C15.8 14.8 13.8 17.2 15.8 19C16.8 19.8 18.2 19.4 18.8 18.5"
-              stroke={fill}
-              strokeWidth={strokeWidth + 3}
-              strokeOpacity="0.45"
-            />
-          )}
-          <path d="M8.4 4.4V17.4M5.8 7.4H11.4" />
-          <path d="M8.4 12C10 9.6 14.4 9.6 15.2 12.6C15.8 14.8 13.8 17.2 15.8 19C16.8 19.8 18.2 19.4 18.8 18.5" />
-          {showSpark && <MiniSpark cx={18.2} cy={6} color={spark} />}
+          {/* Vertical Staff + Crossbar */}
+          <EnamelTube
+            d="M 22 10.5 V 47.5 M 14.5 19 H 29.8"
+            uid={uid}
+            theme={theme}
+            width={6.8}
+            rimExtra={4.4}
+          />
+          {/* Iconic Saturn Curved Tail */}
+          <EnamelTube
+            d="M 22 32.5 C 26.8 25.2 39.4 25.2 41.8 34 C 43.8 40.8 37.8 47.5 43.2 52.2 C 46 54.6 49.8 53.4 51.6 50.8"
+            uid={uid}
+            theme={theme}
+            width={6.8}
+            rimExtra={4.4}
+          />
+          {showSpark && <EnamelSpark cx={49.5} cy={15.5} r={5.6} color={theme.spark} />}
         </>
       );
 
     case 'uranus':
       return (
         <>
-          <circle cx="12" cy="17.2" r="2.6" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M12 14.6V5.8M6.6 10.2H17.4" />
-          <path d="M7.2 5.2C6.2 7.2 6.2 13 7.2 14.8M16.8 5.2C17.8 7.2 17.8 13 16.8 14.8" />
-          {showSpark && <MiniSpark cx={12} cy={3.4} color={spark} />}
+          {/* Side Antenna Arcs + Crossbar + Stem */}
+          <EnamelTube
+            d="M 32 39 V 14.5 M 16.5 26.8 H 47.5"
+            uid={uid}
+            theme={theme}
+            width={6.2}
+            rimExtra={4.2}
+          />
+          <EnamelTube
+            d="M 18.2 13 C 15.2 19 15.2 34.8 18.2 40.5 M 45.8 13 C 48.8 19 48.8 34.8 45.8 40.5"
+            uid={uid}
+            theme={theme}
+            width={6.2}
+            rimExtra={4.2}
+          />
+          {/* Lower Enamel Sphere */}
+          <EnamelDisc cx={32} cy={47.5} r={7.4} uid={uid} theme={theme} rimWidth={3.1} />
+          {showSpark && <EnamelSpark cx={32} cy={8.2} r={5.2} color={theme.spark} />}
         </>
       );
 
     case 'neptune':
       return (
         <>
-          {active && (
-            <path
-              d="M12 4.6V20.2M8.6 16.6H15.4M6.4 6.8C6.4 11.4 8.8 13.4 12 13.4C15.2 13.4 17.6 11.4 17.6 6.8"
-              stroke={fill}
-              strokeWidth={strokeWidth + 3}
-              strokeOpacity="0.45"
-            />
-          )}
-          <path d="M12 4.6V20.2M8.6 16.6H15.4" />
-          <path d="M6.4 6.8C6.4 11.4 8.8 13.4 12 13.4C15.2 13.4 17.6 11.4 17.6 6.8" />
-          <path d="M10.4 6.2L12 4.4L13.6 6.2" />
+          {/* Central Trident Shaft + Crossbar */}
+          <EnamelTube
+            d="M 32 12 V 55 M 22.5 45 H 41.5"
+            uid={uid}
+            theme={theme}
+            width={6.6}
+            rimExtra={4.4}
+          />
+          {/* Curved Trident Prongs */}
+          <EnamelTube
+            d="M 16.2 17.8 C 16.2 30.8 23.2 36.2 32 36.2 C 40.8 36.2 47.8 30.8 47.8 17.8"
+            uid={uid}
+            theme={theme}
+            width={6.6}
+            rimExtra={4.4}
+          />
+          {/* Center Spear Tip */}
+          <EnamelTube
+            d="M 27.2 16.5 L 32 10.8 L 36.8 16.5"
+            uid={uid}
+            theme={theme}
+            width={5.6}
+            rimExtra={4}
+            highlight={false}
+          />
+          {showSpark && <EnamelSpark cx={52} cy={45} r={4.8} color={theme.spark} />}
         </>
       );
 
     case 'pluto':
       return (
         <>
-          <circle cx="12" cy="6.8" r="2.5" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M7 9.8C7 12.9 9.2 14.8 12 14.8C14.8 14.8 17 12.9 17 9.8" />
-          <path d="M12 14.8V20.4M8.8 17.6H15.2" />
+          {/* Chalice Cup + Lower Cross */}
+          <EnamelTube
+            d="M 18 26.5 C 18 35.6 24.2 40.8 32 40.8 C 39.8 40.8 46 35.6 46 26.5 M 32 40.8 V 55.5 M 23 48.2 H 41"
+            uid={uid}
+            theme={theme}
+            width={6.4}
+            rimExtra={4.2}
+          />
+          {/* Floating Glossy Enamel Orb Above Chalice */}
+          <EnamelDisc cx={32} cy={17.5} r={7.6} uid={uid} theme={theme} rimWidth={3.1} />
+          {showSpark && <EnamelSpark cx={50.5} cy={14.5} r={5.2} color={theme.spark} />}
         </>
       );
 
     case 'north-node':
       return (
         <>
-          <path d="M7.6 15.2C5.6 11.4 7.2 5.8 12 5.8C16.8 5.8 18.4 11.4 16.4 15.2" />
-          <circle cx="6.6" cy="17.2" r="2.2" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <circle cx="17.4" cy="17.2" r="2.2" fill={activeFill} fillOpacity={activeFillOpacity} />
-          {showSpark && <MiniSpark cx={12} cy={3.4} color={spark} />}
+          {/* Horseshoe Arch */}
+          <EnamelTube
+            d="M 19.5 42 C 13.8 31.2 18.2 15.2 32 15.2 C 45.8 15.2 50.2 31.2 44.5 42"
+            uid={uid}
+            theme={theme}
+            width={7}
+            rimExtra={4.4}
+          />
+          {/* Twin Glossy Enamel Pearls at Bottom */}
+          <EnamelDisc cx={17.2} cy={46.5} r={6.8} uid={uid} theme={theme} rimWidth={3.1} />
+          <EnamelDisc cx={46.8} cy={46.5} r={6.8} uid={uid} theme={theme} rimWidth={3.1} />
+          {showSpark && <EnamelSpark cx={32} cy={8.2} r={5.4} color={theme.spark} />}
         </>
       );
 
     case 'south-node':
       return (
         <>
-          <path d="M7.6 8.8C5.6 12.6 7.2 18.2 12 18.2C16.8 18.2 18.4 12.6 16.4 8.8" />
-          <circle cx="6.6" cy="6.8" r="2.2" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <circle cx="17.4" cy="6.8" r="2.2" fill={activeFill} fillOpacity={activeFillOpacity} />
-          {showSpark && <MiniSpark cx={12} cy={20.6} color={spark} />}
+          {/* Inverted Horseshoe Arch */}
+          <EnamelTube
+            d="M 19.5 22 C 13.8 32.8 18.2 48.8 32 48.8 C 45.8 48.8 50.2 32.8 44.5 22"
+            uid={uid}
+            theme={theme}
+            width={7}
+            rimExtra={4.4}
+          />
+          {/* Twin Glossy Enamel Pearls at Top */}
+          <EnamelDisc cx={17.2} cy={17.5} r={6.8} uid={uid} theme={theme} rimWidth={3.1} />
+          <EnamelDisc cx={46.8} cy={17.5} r={6.8} uid={uid} theme={theme} rimWidth={3.1} />
+          {showSpark && <EnamelSpark cx={32} cy={55.8} r={5.4} color={theme.spark} />}
         </>
       );
 
     case 'chiron':
       return (
         <>
-          <circle cx="11" cy="16.8" r="3.3" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M11 13.5V4.6" />
-          <path d="M16.2 5.4L11 9.6L16.4 13.4" />
-          {showSpark && <MiniSpark cx={18.8} cy={5} color={spark} />}
+          {/* Key Shaft & K-Teeth */}
+          <EnamelTube
+            d="M 28.5 37 V 11.5 M 44.5 13.5 L 28.5 25.5 L 45 36.2"
+            uid={uid}
+            theme={theme}
+            width={6.6}
+            rimExtra={4.4}
+          />
+          {/* Glossy Enamel Key Ring */}
+          <EnamelDisc cx={28.5} cy={45.5} r={9.6} uid={uid} theme={theme} rimWidth={3.2} />
+          <circle cx="28.5" cy="45.5" r="3.4" fill="#FFFFFF" opacity="0.35" stroke="none" />
+          {showSpark && <EnamelSpark cx={50.5} cy={12} r={5.4} color={theme.spark} />}
         </>
       );
 
-    case 'lilith':
+    case 'lilith': {
+      const moon =
+        'M 38.6 10.4 A 13.2 13.2 0 1 0 38.6 35.8 A 9.6 9.6 0 1 1 38.6 10.4 Z';
       return (
         <>
-          <path
-            d="M14.4 4.4A4.6 4.6 0 1 0 14.4 13.2A3.4 3.4 0 1 1 14.4 4.4Z"
-            fill={active ? fill : 'none'}
-            fillOpacity={active ? 0.52 : undefined}
+          {/* Lower Cross */}
+          <EnamelTube
+            d="M 32 36.5 V 55.5 M 22.8 46.8 H 41.2"
+            uid={uid}
+            theme={theme}
+            width={6.4}
+            rimExtra={4.2}
           />
-          <path d="M12 13.4V20.5M8.8 17.2H15.2" />
-          {showSpark && <MiniSpark cx={17.8} cy={6.8} color={spark} />}
+          {/* Glossy Crimson-Plum Crescent */}
+          <path d={moon} transform="translate(0 3)" fill={theme.shadow} opacity="0.28" stroke="none" />
+          <path d={moon} fill={body} stroke={rim} strokeWidth="3.2" strokeLinejoin="round" />
+          <path
+            d="M 25.6 17.5 A 9.5 9.5 0 0 0 26.4 29.8"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            opacity="0.88"
+          />
+          {showSpark && <EnamelSpark cx={48} cy={17.5} r={5.4} color={theme.spark} />}
         </>
       );
+    }
 
     case 'fortune':
       return (
         <>
-          <circle cx="12" cy="12" r="7.2" fill={activeFill} fillOpacity={activeFillOpacity} />
-          <path d="M7 7L17 17M17 7L7 17" />
+          {/* Glossy Golden Coin Disc */}
+          <EnamelDisc cx={32} cy={32} r={20.5} uid={uid} theme={theme} rimWidth={3.6} />
+          {/* Carved Enamel Diagonal Cross inside Coin */}
+          <path
+            d="M 19.2 19.2 L 44.8 44.8 M 44.8 19.2 L 19.2 44.8"
+            stroke={rim}
+            strokeWidth="7.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 19.2 19.2 L 44.8 44.8 M 44.8 19.2 L 19.2 44.8"
+            stroke="#FFFBEB"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            opacity="0.92"
+          />
+          <circle cx="32" cy="32" r="3.4" fill="#FFFFFF" stroke={rim} strokeWidth="1.8" />
         </>
       );
   }

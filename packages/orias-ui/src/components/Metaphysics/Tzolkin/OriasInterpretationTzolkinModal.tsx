@@ -63,11 +63,11 @@ function TzolkinPlayfulScene() {
 }
 
 /**
- * OriasTzolkinModal — Playful Mayan Solar Codex Modal
+ * OriasInterpretationTzolkinModal — Playful Mayan Solar Codex Modal
  * Unified Orias cloud-arch modal adorned with a plump 3D Mayan sun charm,
  * candy pastel Galactic Tone beads & bar, and fluffy clouds.
  */
-export function OriasTzolkinModal({
+export function OriasInterpretationTzolkinModal({
   open,
   onClose,
   item,

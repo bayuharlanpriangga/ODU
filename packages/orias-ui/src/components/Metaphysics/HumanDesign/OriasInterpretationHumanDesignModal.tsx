@@ -104,11 +104,11 @@ function HumanDesignPlayfulScene() {
 }
 
 /**
- * OriasHumanDesignModal — Playful BodyGraph Candy-Jewel Modal
+ * OriasInterpretationHumanDesignModal — Playful BodyGraph Candy-Jewel Modal
  * Unified Orias cloud-arch modal adorned with chunky 3D pastel BodyGraph jewels,
  * braided prism ribbons, and rounded diamond charms.
  */
-export function OriasHumanDesignModal({
+export function OriasInterpretationHumanDesignModal({
   open,
   onClose,
   item,

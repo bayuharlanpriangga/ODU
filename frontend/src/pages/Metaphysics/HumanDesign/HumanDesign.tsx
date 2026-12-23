@@ -2,18 +2,16 @@ import { useState } from 'react';
 import { OriasTabPanel, OriasTabs } from '@orias/ui';
 import { Natal } from './Natal';
 import { Synastry } from './Synastry';
-import { HumanDesignInterpretation } from './Interpretation';
 
-type HumanDesignSubTab = 'interpretation' | 'natal' | 'synastry';
+type HumanDesignSubTab = 'natal' | 'synastry';
 
 const HD_SUBTABS: readonly { id: HumanDesignSubTab; label: string }[] = [
-  { id: 'interpretation', label: 'Interpretation' },
   { id: 'natal', label: 'Natal BodyGraph' },
   { id: 'synastry', label: 'Synastry' },
 ];
 
 export function HumanDesign() {
-  const [activeTab, setActiveTab] = useState<HumanDesignSubTab>('interpretation');
+  const [activeTab, setActiveTab] = useState<HumanDesignSubTab>('natal');
   const [direction, setDirection] = useState<1 | -1>(1);
 
   return (
@@ -32,13 +30,7 @@ export function HumanDesign() {
       </div>
 
       <OriasTabPanel panelKey={activeTab} direction={direction}>
-        {activeTab === 'interpretation' ? (
-          <HumanDesignInterpretation />
-        ) : activeTab === 'natal' ? (
-          <Natal />
-        ) : (
-          <Synastry />
-        )}
+        {activeTab === 'natal' ? <Natal /> : <Synastry />}
       </OriasTabPanel>
     </div>
   );

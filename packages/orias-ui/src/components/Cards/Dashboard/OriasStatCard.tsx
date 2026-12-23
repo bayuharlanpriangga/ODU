@@ -6,7 +6,12 @@ import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import { useOriasSize, type OriasGlobalSize } from '../../../lib/context/OriasProvider';
 import type { OriasChartTone } from '../../../lib/utils/Charts/base';
 import { clampDashboardPercent } from '../../../lib/utils/Cards/dashboard';
-import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  StarFourIcon,
+  TactileClayMedallion,
+} from './shared';
 
 export type OriasStatTone = 'prism' | 'ice' | 'citrine' | 'emerald' | 'rose';
 export type OriasStatTrendDirection = 'up' | 'down' | 'neutral';
@@ -186,9 +191,9 @@ export function OriasStatCard({
       data-testid={testId}
       data-tone={tone}
       data-loading={loading ? 'true' : 'false'}
-      className={`group relative block w-full text-left rounded-[20px] p-[1.5px] transition-shadow duration-150 ${
+      className={`group relative block w-full text-left rounded-[22px] p-[2px] transition-transform duration-150 ${
         onClick && !loading
-          ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC]/40'
+          ? 'cursor-pointer hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC]/40'
           : ''
       } ${className}`}
       style={{
@@ -197,9 +202,33 @@ export function OriasStatCard({
       }}
     >
       <div
-        className={`relative rounded-[18.5px] overflow-hidden h-full flex flex-col gap-3.5 ${pad}`}
+        className={`relative rounded-[20px] overflow-hidden h-full flex flex-col gap-3.5 ${pad}`}
         style={{ background: ORIAS_DASHBOARD_SHELL.statSurface }}
       >
+        {/* Playful Storybook Mini Cloud & Sparkle Trail in Upper Sky */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 260 72"
+          fill="none"
+          className="pointer-events-none absolute top-0 right-0 h-[72px] w-[220px] opacity-90"
+        >
+          <path
+            d="M 48 56 Q 134 14 236 28"
+            stroke="#CFC0F8"
+            strokeWidth="1.2"
+            strokeDasharray="3.5 5.5"
+            strokeLinecap="round"
+            opacity="0.65"
+          />
+          <DashboardCloudCharm x={142} y={8} scale={0.62} shade="#E6DEFF" stroke="#CFC0F8" />
+          <circle cx={124} cy={22} r="2.2" fill="#8ED0FF" />
+          <path
+            d="M 108 18 Q 109.2 21.8 113 23 Q 109.2 24.2 108 28 Q 106.8 24.2 103 23 Q 106.8 21.8 108 18 Z"
+            fill="#FFD426"
+            stroke="#D99B00"
+            strokeWidth="0.7"
+          />
+        </svg>
 
         {loading ? (
           <div className="space-y-3" role="status" aria-label={`Memuat ${label}`}>
@@ -230,12 +259,10 @@ export function OriasStatCard({
               </div>
 
               {(icon || iconId) && (
-                <span
-                  className={`shrink-0 inline-flex items-center justify-center border shadow-[0_3px_0_rgba(82,39,204,0.12)] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 ${medallionBox}`}
-                  style={{
-                    background: ORIAS_DASHBOARD_SHELL.medallionBg,
-                    borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
-                  }}
+                <TactileClayMedallion
+                  sizeClass={medallionBox}
+                  sparkle
+                  className="transition-transform duration-150 group-hover:-rotate-3"
                 >
                   {icon ?? (
                     <OriasAnimatedIcon
@@ -245,7 +272,7 @@ export function OriasStatCard({
                       compact
                     />
                   )}
-                </span>
+                </TactileClayMedallion>
               )}
             </div>
 
@@ -283,21 +310,28 @@ export function OriasStatCard({
                 aria-valuenow={clampedProgress}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="relative z-10 mt-auto h-2 w-full rounded-full bg-[#EDF2FA] overflow-visible"
+                className="relative z-10 mt-auto h-3 w-full rounded-full bg-[#EFEAFF] border border-[#DDD4FA] p-[2px] overflow-visible shadow-[inset_0_1.5px_2px_rgba(82,39,204,0.1)]"
               >
                 <div
-                  className="h-full rounded-full transition-all duration-500 ease-out"
+                  className="relative h-full rounded-full transition-all duration-300 ease-out overflow-hidden"
                   style={{
                     width: `${clampedProgress}%`,
                     background: DASHBOARD_TONE_SPEC.prism.barGradient,
                   }}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[1.5px] inset-x-1.5 h-[2.5px] rounded-full bg-white/60"
+                  />
+                </div>
                 {clampedProgress > 4 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#FFD426] border-[1.5px] border-[#1A1429] shadow-[0_0_8px_rgba(255,212,38,0.85)]"
+                    className="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4.5 h-4.5 rounded-full bg-white border-[1.75px] border-[#5227CC] inline-flex items-center justify-center shadow-[0_2px_0_rgba(196,182,244,0.85)]"
                     style={{ left: `${clampedProgress}%` }}
-                  />
+                  >
+                    <StarFourIcon size={9} fill="#FFD426" stroke="#D99B00" />
+                  </span>
                 )}
               </div>
             )}

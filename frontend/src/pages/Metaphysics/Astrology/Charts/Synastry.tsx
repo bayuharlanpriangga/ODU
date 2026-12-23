@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../../../components/CodeBlock';
 import {
   OriasAstrologyIcon,
   OriasAstrologySynastryChart,
@@ -124,7 +124,7 @@ export function Synastry() {
   return (
     <div className="space-y-10 pb-12" data-testid="charts-subpage-astrology-synastry">
       <OriasPlaygroundCard
-        title="01. Synastry Chart"
+        title="01. Synastry"
         testId="charts-astrology-synastry-playground"
         padding="lg"
         footer="Klik planet di orbit dalam (Amethyst) atau orbit luar (Ruby-Rose) untuk menyorot aspek lintas A ↔ B dan melihat House Overlay."
@@ -216,13 +216,7 @@ export function Synastry() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* Code Block */}
-      <section className="space-y-3">
-        <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode Synastry Chart
-        </h2>
-        <CodeBlock tabs={SYNASTRY_CODE_TABS} />
-      </section>
+      <CodeBlock tabs={SYNASTRY_CODE_TABS} />
     </div>
   );
 }

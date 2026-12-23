@@ -8,7 +8,12 @@ import {
   type OriasDashboardTone,
 } from '../../../lib/utils/Cards/dashboard';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
+import {
+  DashboardCloudCharm,
+  ORIAS_DASHBOARD_SHELL,
+  StarFourIcon,
+  TactileClayMedallion,
+} from './shared';
 
 export interface OriasTopListItem {
   id: string;
@@ -64,15 +69,36 @@ function RankCrest({ rank }: { rank: number }) {
     return (
       <span
         aria-label="Peringkat 1"
-        className="relative shrink-0 w-9 h-9 rounded-[12px] inline-flex items-center justify-center font-display text-xs font-black text-[#6E4900] border-[1.5px] border-[#EAB308] shadow-[0_3px_0_rgba(234,179,8,0.34)]"
+        className="relative shrink-0 w-10 h-10 rounded-[14px] inline-flex items-center justify-center font-display text-xs font-black text-[#6E4900] border-[2px] border-[#EAB308] shadow-[0_4px_0_rgba(217,155,0,0.45),inset_0_2px_0_rgba(255,255,255,0.92)]"
         style={{
-          background: 'linear-gradient(145deg, #FFFEE8 0%, #FFD426 100%)',
+          background: 'linear-gradient(155deg, #FFFEE8 0%, #FFE46B 55%, #FFD426 100%)',
         }}
       >
+        {/* Cute 3D Mini Sovereign Crown Perched on Top of #1 Coin */}
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="14"
+          viewBox="0 0 22 14"
+          fill="none"
+          className="pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 drop-shadow-[0_2px_2px_rgba(180,120,0,0.3)]"
+        >
+          <path
+            d="M 2.5 12 L 1.5 4.5 L 6.8 7.5 L 11 2 L 15.2 7.5 L 20.5 4.5 L 19.5 12 Z"
+            fill="#FFD426"
+            stroke="#C48A06"
+            strokeWidth="1.35"
+            strokeLinejoin="round"
+          />
+          <circle cx="11" cy="2" r="1.6" fill="#FFFFFF" stroke="#C48A06" strokeWidth="0.9" />
+          <circle cx="1.8" cy="4.2" r="1.2" fill="#FFF3BF" stroke="#C48A06" strokeWidth="0.8" />
+          <circle cx="20.2" cy="4.2" r="1.2" fill="#FFF3BF" stroke="#C48A06" strokeWidth="0.8" />
+        </svg>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1 left-2 h-1.5 w-3.5 rounded-full bg-white/85"
+        />
         #1
-        <span className="pointer-events-none absolute -top-1.5 -right-1.5">
-          <StarFourIcon size={11} fill="#FFD426" stroke="#8A5E00" />
-        </span>
       </span>
     );
   }
@@ -80,9 +106,9 @@ function RankCrest({ rank }: { rank: number }) {
     return (
       <span
         aria-label="Peringkat 2"
-        className="shrink-0 w-7 h-7 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-extrabold text-[#0A549E] border border-[#93D2FF]"
+        className="shrink-0 w-8 h-8 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-extrabold text-[#0A549E] border-[1.75px] border-[#8AD0FF] shadow-[0_3px_0_rgba(147,210,255,0.65),inset_0_1.5px_0_#FFFFFF]"
         style={{
-          background: 'linear-gradient(145deg, #F0F9FF 0%, #D6EEFF 100%)',
+          background: 'linear-gradient(145deg, #FFFFFF 0%, #D6EEFF 100%)',
         }}
       >
         2
@@ -93,9 +119,9 @@ function RankCrest({ rank }: { rank: number }) {
     return (
       <span
         aria-label="Peringkat 3"
-        className="shrink-0 w-7 h-7 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-extrabold text-[#5227CC] border border-[#D4C5FC]"
+        className="shrink-0 w-8 h-8 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-extrabold text-[#5227CC] border-[1.75px] border-[#CFC0F8] shadow-[0_3px_0_rgba(196,182,244,0.7),inset_0_1.5px_0_#FFFFFF]"
         style={{
-          background: 'linear-gradient(145deg, #F5F1FF 0%, #E7DDFF 100%)',
+          background: 'linear-gradient(145deg, #FFFFFF 0%, #E7DDFF 100%)',
         }}
       >
         3
@@ -105,7 +131,7 @@ function RankCrest({ rank }: { rank: number }) {
   return (
     <span
       aria-label={`Peringkat ${rank}`}
-      className="shrink-0 w-7 h-7 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-bold text-[#646E8A] bg-[#F2F5FB] border border-[#E2E8F4]"
+      className="shrink-0 w-8 h-8 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-bold text-[#646E8A] bg-white border-[1.5px] border-[#DFD8F5] shadow-[0_2px_0_rgba(218,210,242,0.65)]"
     >
       {rank}
     </span>
@@ -142,18 +168,40 @@ export function OriasTopListCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] ${className}`}
+      className={`relative rounded-[26px] p-[2px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <div
-        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        className="relative rounded-[24px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
         style={{
           background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
         }}
       >
+        {/* Playful Podium Celebration Sky (Mini Cloud & Confetti Stars) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 380 86"
+          fill="none"
+          className="pointer-events-none absolute top-0 right-0 h-[86px] w-[320px] opacity-90"
+        >
+          <DashboardCloudCharm x={176} y={10} scale={0.68} />
+          <path
+            d="M 152 20 Q 153.4 24.4 157.8 25.8 Q 153.4 27.2 152 31.6 Q 150.6 27.2 146.2 25.8 Q 150.6 24.4 152 20 Z"
+            fill="#FFD426"
+            stroke="#D99B00"
+            strokeWidth="0.75"
+          />
+          <path
+            d="M 232 14 Q 233 17.5 236.5 18.5 Q 233 19.5 232 23 Q 231 19.5 227.5 18.5 Q 231 17.5 232 14 Z"
+            fill="#7DC5FA"
+            stroke="#2D8CE0"
+            strokeWidth="0.7"
+          />
+          <circle cx={136} cy={38} r="2.2" fill="#BFAFF8" />
+        </svg>
         {loading ? (
           <div className="p-6 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center justify-between gap-3">
@@ -171,20 +219,14 @@ export function OriasTopListCard({
             <div className="relative z-10 px-6 pt-5 pb-2 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 {iconId && (
-                  <span
-                    className="shrink-0 w-10 h-10 rounded-[13px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)]"
-                    style={{
-                      background: ORIAS_DASHBOARD_SHELL.medallionBg,
-                      borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
-                    }}
-                  >
+                  <TactileClayMedallion sizeClass="w-11 h-11 rounded-[15px]" sparkle>
                     <OriasAnimatedIcon
                       iconId={iconId}
-                      size={19}
+                      size={20}
                       variant="duotone-purple"
                       compact
                     />
-                  </span>
+                  </TactileClayMedallion>
                 )}
                 <div className="min-w-0">
                   {eyebrow && (
@@ -284,32 +326,38 @@ export function OriasTopListCard({
                           </div>
                         </div>
 
-                        {/* Star-Tipped Energy Bar */}
+                        {/* Glossy Candy Star-Tipped Energy Bar */}
                         <div className="relative z-10 mt-3 flex items-center gap-2.5">
-                          <div className="relative h-2 flex-1 rounded-full bg-white/95 border border-[#E6ECF7]">
+                          <div className="relative h-3 flex-1 rounded-full bg-[#EFEAFF] border border-[#DDD4FA] p-[2px] shadow-[inset_0_1px_2px_rgba(82,39,204,0.1)]">
                             <div
-                              className="h-full rounded-full transition-all duration-500 ease-out"
+                              className="relative h-full rounded-full transition-all duration-300 ease-out overflow-hidden"
                               style={{
                                 width: `${barWidth}%`,
                                 background: isChampion
                                   ? 'linear-gradient(90deg, #F59E0B 0%, #FFD426 55%, #5227CC 100%)'
                                   : spec.barGradient,
                               }}
-                            />
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute top-[1.5px] inset-x-1.5 h-[2px] rounded-full bg-white/60"
+                              />
+                            </div>
                             {barWidth > 6 && (
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500"
+                                className="pointer-events-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2"
                                 style={{ left: `${barWidth}%` }}
                               >
                                 <StarFourIcon
-                                  size={isChampion ? 12 : 9}
+                                  size={isChampion ? 14 : 11}
                                   fill={isChampion ? '#FFD426' : spec.solidColor}
+                                  stroke={isChampion ? '#C48A06' : '#FFFFFF'}
                                 />
                               </span>
                             )}
                           </div>
-                          <span className="font-mono text-[10.5px] font-bold tabular-nums text-[#7A84A0] w-8 text-right">
+                          <span className="font-mono text-[10.5px] font-extrabold tabular-nums text-[#6E678A] w-8 text-right">
                             {Math.round(barWidth)}%
                           </span>
                         </div>
@@ -317,8 +365,8 @@ export function OriasTopListCard({
                     );
 
                     const cardSurface = isChampion
-                      ? 'relative overflow-hidden rounded-[17px] p-4 border-[1.5px] border-[#C4B5FD] bg-gradient-to-r from-[#F7F3FF] via-[#F9FAFF] to-[#FFFDF4] shadow-[0_4px_0_rgba(124,90,240,0.14)]'
-                      : 'relative rounded-[14px] p-3.5 border border-[#ECEFF6] bg-[#FAFBFD] hover:border-[#D4C5FC] hover:bg-[#FAF8FF]';
+                      ? 'relative overflow-visible rounded-[19px] p-4 pt-5 border-[2px] border-[#CFC0F8] bg-gradient-to-r from-[#F9F6FF] via-[#FFFFFF] to-[#FFFDF0] shadow-[0_5px_0_rgba(196,182,244,0.72)]'
+                      : 'relative rounded-[16px] p-3.5 border-[1.5px] border-[#E7E0FA] bg-white shadow-[0_3px_0_rgba(220,211,246,0.62)] hover:border-[#C7B6F8]';
 
                     return (
                       <li key={item.id}>
