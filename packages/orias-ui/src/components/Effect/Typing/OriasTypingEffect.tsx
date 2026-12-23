@@ -12,6 +12,11 @@ import {
   playOriasTypingSound,
   type OriasTypingSoundStyle,
 } from '../../../lib/utils/Effect/sound';
+import {
+  isSupportedKeyDownKey,
+  resolveTypingCharFromInput,
+  shouldSkipKeyDownFallback,
+} from '../../../lib/utils/Effect/typing';
 import { CometTypingEffect } from './Comet';
 import { FloatingEchoEffect } from './FloatingEcho';
 import { PrismKeystrokeEffect } from './PrismKeystroke';
@@ -66,6 +71,8 @@ export function OriasTypingEffect({
   const particlesRef = useRef<TypingParticle[]>([]);
   const rafRef = useRef<number | null>(null);
   const lastTsRef = useRef(0);
+  const lastInputTsRef = useRef(0);
+  const prevValuesRef = useRef<WeakMap<HTMLElement, string>>(new WeakMap());
 
   const variantRef = useRef(variant);
   variantRef.current = variant;
@@ -215,31 +222,101 @@ export function OriasTypingEffect({
   useEffect(() => {
     syncCanvasSize();
     window.addEventListener('resize', syncCanvasSize);
+    const visualViewport = typeof window !== 'undefined' ? window.visualViewport : null;
+    visualViewport?.addEventListener('resize', syncCanvasSize);
 
     const listenerRoot: Window | HTMLDivElement | null =
       scope === 'window' ? window : containerRef.current;
 
+    const readEditableValue = (el: HTMLElement): string => {
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+        return el.value;
+      }
+      return el.textContent ?? '';
+    };
+
+    const readSelectionStart = (el: HTMLElement): number | null => {
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+        try {
+          return el.selectionStart;
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    };
+
+    const handleFocusIn = (e: Event) => {
+      const target = e.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target.isContentEditable
+      ) {
+        prevValuesRef.current.set(target, readEditableValue(target));
+      }
+    };
+
+    // Primary handler for BOTH desktop AND mobile soft keyboards (IME / Gboard / iOS / swipe / emoji).
+    // Runs synchronously after DOM mutation so caret coords are exact and mobile Web Audio keeps user activation.
+    const handleInput = (e: Event) => {
+      const target = e.target;
+      if (!(target instanceof HTMLElement)) return;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target.isContentEditable;
+      if (!isEditable) return;
+      if (target instanceof HTMLInputElement && target.type === 'range') return;
+
+      const ie = e as InputEvent;
+      const currentValue = readEditableValue(target);
+      const prevValue = prevValuesRef.current.get(target);
+      prevValuesRef.current.set(target, currentValue);
+
+      const char = resolveTypingCharFromInput({
+        inputType: ie.inputType,
+        data: ie.data,
+        value: currentValue,
+        selectionStart: readSelectionStart(target),
+        prevValue,
+      });
+
+      if (!char) return;
+      lastInputTsRef.current = performance.now();
+      triggerKeystrokeOnTarget(target, char);
+    };
+
+    // Fallback handler for non-mutating keys (e.g. Enter on single-line <input>, Backspace on empty input,
+    // or synthetic keydown events). Skips automatically if `input` already handled this keystroke.
     const handleKeyDown = (e: Event) => {
       const ke = e as KeyboardEvent;
       if (ke.ctrlKey || ke.metaKey || ke.altKey) return;
-      if (
-        ke.key.length !== 1 &&
-        ke.key !== 'Backspace' &&
-        ke.key !== 'Enter' &&
-        ke.key !== ' '
-      ) {
-        return;
+      if (!isSupportedKeyDownKey(ke.key)) return;
+
+      const target = ke.target;
+      if (target instanceof HTMLElement) {
+        prevValuesRef.current.set(target, readEditableValue(target));
       }
-      // Wait 1 micro-tick so input.value & selectionStart reflect the newly typed character
+
+      const keydownTs = performance.now();
+      const key = ke.key;
       window.setTimeout(() => {
-        triggerKeystrokeOnTarget(ke.target, ke.key);
+        if (shouldSkipKeyDownFallback(keydownTs, lastInputTsRef.current)) return;
+        triggerKeystrokeOnTarget(target, key);
       }, 0);
     };
 
-    listenerRoot?.addEventListener('keydown', handleKeyDown);
+    listenerRoot?.addEventListener('focusin', handleFocusIn, true);
+    listenerRoot?.addEventListener('input', handleInput, true);
+    listenerRoot?.addEventListener('keydown', handleKeyDown, true);
     return () => {
       window.removeEventListener('resize', syncCanvasSize);
-      listenerRoot?.removeEventListener('keydown', handleKeyDown);
+      visualViewport?.removeEventListener('resize', syncCanvasSize);
+      listenerRoot?.removeEventListener('focusin', handleFocusIn, true);
+      listenerRoot?.removeEventListener('input', handleInput, true);
+      listenerRoot?.removeEventListener('keydown', handleKeyDown, true);
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
         rafRef.current = null;

@@ -36,6 +36,16 @@ export interface TypingEffectStyleModule {
   ) => void;
 }
 
+let cachedMeasureCanvas: HTMLCanvasElement | null = null;
+
+function getMeasureContext(): CanvasRenderingContext2D | null {
+  if (typeof document === 'undefined') return null;
+  if (!cachedMeasureCanvas) {
+    cachedMeasureCanvas = document.createElement('canvas');
+  }
+  return cachedMeasureCanvas.getContext('2d');
+}
+
 /**
  * Estimates screen coordinates (clientX, clientY) of the caret inside an active input/textarea.
  */
@@ -44,7 +54,14 @@ export function resolveCaretCoords(el: HTMLElement): { x: number; y: number } | 
   if (rect.width <= 0 || rect.height <= 0) return null;
 
   if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
-    const pos = el.selectionStart ?? el.value.length;
+    let pos = el.value.length;
+    try {
+      if (typeof el.selectionStart === 'number') {
+        pos = el.selectionStart;
+      }
+    } catch {
+      pos = el.value.length;
+    }
     const style = window.getComputedStyle(el);
     const padLeft = parseFloat(style.paddingLeft) || 12;
     const padTop = parseFloat(style.paddingTop) || 8;
@@ -55,8 +72,7 @@ export function resolveCaretCoords(el: HTMLElement): { x: number; y: number } | 
     const lines = textBefore.split('\n');
     const currentLine = lines[lines.length - 1] ?? '';
 
-    const measureCanvas = document.createElement('canvas');
-    const mctx = measureCanvas.getContext('2d');
+    const mctx = getMeasureContext();
     let textWidth = currentLine.length * fontSize * 0.56;
     if (mctx) {
       mctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;

@@ -11,7 +11,7 @@ import {
 export const FloatingEchoEffect: TypingEffectStyleModule = {
   spawn(x, y, char) {
     const out: TypingParticle[] = [];
-    const displayChar = char.length === 1 && char.trim() ? char : '✦';
+    const displayChar = Array.from(char).length === 1 && char.trim() ? char : '✦';
 
     out.push({
       style: 'floating-echo',

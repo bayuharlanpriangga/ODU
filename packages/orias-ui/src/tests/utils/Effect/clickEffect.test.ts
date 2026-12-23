@@ -16,6 +16,11 @@ import {
   ORIAS_TYPING_SOUND_CATALOG,
   clampSoundVolume,
 } from '../../../lib/utils/Effect/sound.ts';
+import {
+  isSupportedKeyDownKey,
+  resolveTypingCharFromInput,
+  shouldSkipKeyDownFallback,
+} from '../../../lib/utils/Effect/typing.ts';
 
 test('ORIAS effect catalogs define complete unique click, cursor, typing, and sound styles', () => {
   assert.equal(ORIAS_CLICK_EFFECT_CATALOG.length, 6);
@@ -73,4 +78,83 @@ test('applyBackgroundChoice handles page-only vs global scope and override clear
   state = clearPageBackgroundOverride(state, 'timer');
   assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'aurora-prism');
   assert.equal(resolveEffectiveBackground(state, 'timer').source, 'global');
+});
+
+test('typing input resolver supports mobile virtual keyboards, Android IME composition, emojis, and keydown dedup', () => {
+  // Android soft keyboard emits Unidentified/Process on keydown -> must be ignored so `input` handles it
+  assert.equal(isSupportedKeyDownKey('Unidentified'), false);
+  assert.equal(isSupportedKeyDownKey('Process'), false);
+  assert.equal(isSupportedKeyDownKey('Shift'), false);
+  assert.equal(isSupportedKeyDownKey('a'), true);
+  assert.equal(isSupportedKeyDownKey('Backspace'), true);
+  assert.equal(isSupportedKeyDownKey('Enter'), true);
+  assert.equal(isSupportedKeyDownKey(' '), true);
+
+  // Android Gboard IME composition typing ("h" -> "ha" -> "hal")
+  assert.equal(
+    resolveTypingCharFromInput({
+      inputType: 'insertCompositionText',
+      data: 'h',
+      value: 'h',
+      prevValue: '',
+    }),
+    'h'
+  );
+  assert.equal(
+    resolveTypingCharFromInput({
+      inputType: 'insertCompositionText',
+      data: 'ha',
+      value: 'ha',
+      prevValue: 'h',
+    }),
+    'a'
+  );
+
+  // Android IME Backspace during composition (value shrinks)
+  assert.equal(
+    resolveTypingCharFromInput({
+      inputType: 'insertCompositionText',
+      data: 'h',
+      value: 'h',
+      prevValue: 'ha',
+    }),
+    'Backspace'
+  );
+
+  // No-op IME composition commit (value unchanged) must not double-trigger
+  assert.equal(
+    resolveTypingCharFromInput({
+      inputType: 'insertCompositionText',
+      data: 'halo',
+      value: 'halo',
+      prevValue: 'halo',
+    }),
+    null
+  );
+
+  // Standard mobile/desktop insertText, emoji surrogate pair, delete, Enter, and null-data WebView fallback
+  assert.equal(
+    resolveTypingCharFromInput({ inputType: 'insertText', data: 'k', value: 'k', prevValue: '' }),
+    'k'
+  );
+  assert.equal(
+    resolveTypingCharFromInput({ inputType: 'insertText', data: '✨', value: '✨', prevValue: '' }),
+    '✨'
+  );
+  assert.equal(
+    resolveTypingCharFromInput({ inputType: 'deleteContentBackward', data: null, value: '', prevValue: 'k' }),
+    'Backspace'
+  );
+  assert.equal(
+    resolveTypingCharFromInput({ inputType: 'insertLineBreak', data: null, value: 'a\n', prevValue: 'a' }),
+    'Enter'
+  );
+  assert.equal(
+    resolveTypingCharFromInput({ inputType: '', data: null, value: 'ab', selectionStart: 2, prevValue: 'a' }),
+    'b'
+  );
+
+  // Dedup check: skip keydown fallback when `input` already handled this keystroke
+  assert.equal(shouldSkipKeyDownFallback(100, 100.4), true);
+  assert.equal(shouldSkipKeyDownFallback(100, 85), false);
 });
