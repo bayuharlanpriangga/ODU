@@ -37,8 +37,17 @@ export * from './components/Cards/OriasCodeBlock';
 export * from './components/Cards/OriasKanbanBoard';
 export * from './components/Cards/OriasPlaygroundCard';
 export * from './components/Cards/OriasProductCard';
-export * from './components/Cards/OriasStatCard';
 export * from './components/Cards/OriasTimeline';
+
+// Cards / Dashboard
+export * from './components/Cards/Dashboard/OriasStatCard';
+export * from './components/Cards/Dashboard/OriasOverviewCard';
+export * from './components/Cards/Dashboard/OriasQuotaCard';
+export * from './components/Cards/Dashboard/OriasBreakdownCard';
+export * from './components/Cards/Dashboard/OriasTopListCard';
+export * from './components/Cards/Dashboard/OriasActivityCard';
+export * from './components/Cards/Dashboard/OriasModuleCard';
+export * from './components/Cards/Dashboard/OriasChecklistCard';
 
 // Charts
 export * from './components/Charts/OriasAstrologyChart';
@@ -214,6 +223,7 @@ export * from './lib/utils/Backgrounds/background';
 export * from './lib/utils/Bars/scrollbar';
 export * from './lib/utils/Bars/slider';
 export * from './lib/utils/Cards/article';
+export * from './lib/utils/Cards/dashboard';
 export * from './lib/utils/Cards/interactive';
 export * from './lib/utils/Cards/product';
 export * from './lib/utils/Charts/astrology';

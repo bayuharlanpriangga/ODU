@@ -137,8 +137,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Cards',
     shortTitle: 'Cards',
     description:
-      'Arsitektur kartu prisma melayang, kartu metrik KPI tabular, kartu produk e-commerce, kartu artikel panjang & ensiklopedia Grimoire (`OriasArticleCard`), serta Accordion & panel lipat kristal (`OriasAccordion`).',
-    keywords: ['card', 'cards', 'kartu', 'surface', 'permukaan', 'kpi', 'product', 'produk', 'pricing', 'prisma', 'article', 'artikel', 'wiki', 'ensiklopedia', 'accordion', 'collapsible', 'lipat', 'faq', 'referensi'],
+      'Arsitektur kartu prisma melayang, paket 8 kartu dashboard modular (Stat, Overview, Quota, Breakdown, Top List, Activity, Module, Checklist), kartu produk e-commerce, kartu artikel Grimoire (`OriasArticleCard`), serta Accordion, Carousel, Timeline & Kanban.',
+    keywords: ['card', 'cards', 'kartu', 'dashboard', 'stat', 'overview', 'quota', 'breakdown', 'toplist', 'leaderboard', 'activity', 'module', 'checklist', 'onboarding', 'surface', 'permukaan', 'kpi', 'product', 'produk', 'prisma', 'article', 'artikel', 'wiki', 'ensiklopedia', 'accordion', 'collapsible', 'lipat', 'faq', 'referensi'],
   },
   {
     id: 'avatar-tag',
