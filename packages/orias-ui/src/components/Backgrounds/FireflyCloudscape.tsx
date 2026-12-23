@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { blitGlowOrb } from '../../lib/utils/canvasRuntime';
 import {
   drawOriasStar4,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -43,7 +45,23 @@ export function FireflyCloudscapeBg({
     }));
 
     let t = 0;
-    let rafId = 0;
+
+    // Cache the 3 horizon cloud radial gradients on resize (0 gradient allocs per frame!)
+    let cloudCache: { x: number; y: number; rx: number; ry: number; grad: CanvasGradient }[] = [];
+    const buildCloudCache = () => {
+      const defs = [
+        { x: width * 0.16, y: height * 0.93, rx: width * 0.24, ry: 58, c: isTwilight ? 'rgba(73,166,242,0.16)' : 'rgba(147,210,255,0.34)' },
+        { x: width * 0.52, y: height * 0.96, rx: width * 0.3, ry: 68, c: isTwilight ? 'rgba(124,90,240,0.18)' : 'rgba(255,255,255,0.72)' },
+        { x: width * 0.86, y: height * 0.92, rx: width * 0.24, ry: 56, c: isTwilight ? 'rgba(255,212,38,0.12)' : 'rgba(255,236,166,0.32)' },
+      ];
+      cloudCache = defs.map((cl) => {
+        const grad = ctx.createRadialGradient(cl.x, cl.y, 6, cl.x, cl.y, Math.max(12, cl.rx));
+        grad.addColorStop(0, cl.c);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        return { x: cl.x, y: cl.y, rx: cl.rx, ry: cl.ry, grad };
+      });
+    };
+    buildCloudCache();
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -56,31 +74,28 @@ export function FireflyCloudscapeBg({
         t += 0.04;
       }
 
-      // Soft pastel cloud pillows along bottom horizon
-      const cloudDefs = [
-        { x: width * 0.16, y: height * 0.93, rx: width * 0.24, ry: 58, c: isTwilight ? 'rgba(73,166,242,0.16)' : 'rgba(147,210,255,0.34)' },
-        { x: width * 0.52, y: height * 0.96, rx: width * 0.3, ry: 68, c: isTwilight ? 'rgba(124,90,240,0.18)' : 'rgba(255,255,255,0.72)' },
-        { x: width * 0.86, y: height * 0.92, rx: width * 0.24, ry: 56, c: isTwilight ? 'rgba(255,212,38,0.12)' : 'rgba(255,236,166,0.32)' },
-      ];
-      for (const cl of cloudDefs) {
-        const g = ctx.createRadialGradient(cl.x, cl.y, 6, cl.x, cl.y, cl.rx);
-        g.addColorStop(0, cl.c);
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = g;
+      // Soft pastel cloud pillows (cached gradients)
+      for (let i = 0; i < cloudCache.length; i += 1) {
+        const cl = cloudCache[i];
+        ctx.fillStyle = cl.grad;
         ctx.beginPath();
         ctx.ellipse(cl.x, cl.y, cl.rx, cl.ry, 0, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Tap/click playfully scatters fireflies outward in a glittering starburst!
+      // Tap/click playfully scatters fireflies outward
+      ctx.strokeStyle = '#FFD426';
+      ctx.lineWidth = 1.8;
       for (let i = pulses.length - 1; i >= 0; i -= 1) {
         const p = pulses[i];
         if (p.r <= 12) {
-          for (const f of flies) {
+          for (let fIdx = 0; fIdx < flies.length; fIdx += 1) {
+            const f = flies[fIdx];
             const dx = f.x - p.x;
             const dy = f.y - p.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 230) {
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 52900) {
+              const dist = Math.sqrt(distSq);
               const push = (1 - dist / 230) * 5.2;
               f.vx += (dx / (dist || 1)) * push;
               f.vy += (dy / (dist || 1)) * push;
@@ -88,8 +103,7 @@ export function FireflyCloudscapeBg({
             }
           }
         }
-        ctx.strokeStyle = `rgba(255, 212, 38, ${(p.alpha * 0.65).toFixed(3)})`;
-        ctx.lineWidth = 1.8;
+        ctx.globalAlpha = p.alpha * 0.65;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.stroke();
@@ -98,36 +112,36 @@ export function FireflyCloudscapeBg({
         p.alpha *= 0.92;
         if (p.alpha < 0.03) pulses.splice(i, 1);
       }
+      ctx.globalAlpha = 1;
 
-      // Update & draw dancing fireflies
-      for (const f of flies) {
+      // Update & draw dancing fireflies (sprite-blitted halos — 0 radial gradients per frame!)
+      for (let i = 0; i < flies.length; i += 1) {
+        const f = flies[i];
         if (shouldAnimate) {
           if (interactive && ptr.active) {
             const dx = ptrX - f.x;
             const dy = ptrY - f.y;
-            const dist = Math.hypot(dx, dy);
             const radius = ptr.down ? 260 : 210;
-            if (dist < radius && dist > 26) {
-              // Curious flocking + playful tangential dance around pointer!
+            const distSq = dx * dx + dy * dy;
+            if (distSq < radius * radius && distSq > 676) {
+              const dist = Math.sqrt(distSq);
               const inf = 1 - dist / radius;
               const attract = ptr.down ? 0.14 : 0.075;
               const orbit = 0.09 * f.orbitSign;
               f.vx += (dx / dist) * inf * attract + (-dy / dist) * inf * orbit;
               f.vy += (dy / dist) * inf * attract + (dx / dist) * inf * orbit;
-              f.excited = Math.max(f.excited, inf);
-            } else if (dist <= 26 && dist > 1) {
-              // Keep cute breathing room around cursor tip
+              if (inf > f.excited) f.excited = inf;
+            } else if (distSq <= 676 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
               f.vx -= (dx / dist) * 0.16;
               f.vy -= (dy / dist) * 0.16;
             }
           }
 
-          // Organic gentle bobbing
           f.vx = f.vx * 0.96 + Math.cos(t * 0.7 + f.phase) * 0.04;
           f.vy = f.vy * 0.96 + Math.sin(t * 0.9 + f.phase) * 0.04;
 
-          const spd = Math.hypot(f.vx, f.vy);
-          if (spd > 3.6) {
+          if (f.vx * f.vx + f.vy * f.vy > 12.96) {
             f.vx *= 0.92;
             f.vy *= 0.92;
           }
@@ -143,41 +157,26 @@ export function FireflyCloudscapeBg({
         }
 
         const pulse = 0.62 + Math.sin(t * 1.4 + f.phase) * 0.35;
-        const glowR = f.size * (3.6 + f.excited * 2.5) * pulse;
-
-        const halo = ctx.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, glowR);
-        halo.addColorStop(0, f.color);
-        halo.addColorStop(0.45, `${f.color}55`);
-        halo.addColorStop(1, 'rgba(255,212,38,0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, glowR, 0, Math.PI * 2);
-        ctx.fill();
+        blitGlowOrb(ctx, f.x, f.y, f.size * (1.2 + f.excited * 0.85) * pulse, f.color, 0.88, true);
 
         if (f.excited > 0.35) {
           drawOriasStar4(ctx, f.x, f.y, f.size * 1.9, '#FFD426', 0.95);
-        } else {
-          ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.size * 0.55, 0, Math.PI * 2);
-          ctx.fill();
         }
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
+      ctx.globalAlpha = 1;
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      buildCloudCache();
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

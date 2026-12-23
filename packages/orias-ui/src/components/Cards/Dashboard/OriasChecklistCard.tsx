@@ -1,12 +1,24 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { OriasBadge } from '../../AvatarTag/OriasBadge';
+import {
+  OriasBadge,
+  type OriasBadgeShape,
+} from '../../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../../Buttons/OriasButton';
 import { OriasCheckbox } from '../../Buttons/OriasCheckbox';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import { computeChecklistProgress } from '../../../lib/utils/Cards/dashboard';
+import {
+  drawFastStar4,
+  getAmbientDpr,
+  observeOriasCanvas,
+} from '../../../lib/utils/canvasRuntime';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { SparkleBurstLayer, StarFourIcon } from './shared';
+import {
+  ORIAS_DASHBOARD_SHELL,
+  SparkleBurstLayer,
+  StarFourIcon,
+} from './shared';
 
 export interface OriasChecklistItem {
   id: string;
@@ -29,6 +41,8 @@ export interface OriasChecklistCardProps {
   subtitle?: string;
   /** Optional header icon medallion */
   iconId?: string;
+  /** Unified badge shape for progress counter badge (default `'seal'`) */
+  badgeShape?: OriasBadgeShape;
   /** Checklist steps */
   items: readonly OriasChecklistItem[];
   /** Called when user toggles an item's completion checkbox */
@@ -45,6 +59,204 @@ export interface OriasChecklistCardProps {
   loading?: boolean;
   className?: string;
   testId?: string;
+}
+
+/**
+ * Self-contained full-width Living Constellation Sky-Map & Shooting Comets canvas:
+ * spans edge-to-edge with squared-distance constellation pruning, zero shadowBlur,
+ * zero per-frame save/restore, and twin spontaneous shooting comets.
+ */
+function ChecklistConstellationCanvas({ allDone }: { allDone: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === 'undefined') return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let w = Math.max(160, canvas.clientWidth || 380);
+    let h = Math.max(110, canvas.clientHeight || 175);
+    let dpr = getAmbientDpr(1.5);
+
+    const resize = () => {
+      w = Math.max(160, canvas.clientWidth || 380);
+      h = Math.max(110, canvas.clientHeight || 175);
+      dpr = getAmbientDpr(1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    };
+    resize();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
+
+    const stars = Array.from({ length: 18 }, (_, i) => ({
+      x: ((i + 0.5) / 18) * 0.92 + 0.04,
+      y: 0.08 + Math.random() * 0.8,
+      vx: (Math.random() - 0.5) * 0.022,
+      vy: (Math.random() - 0.5) * 0.02,
+      phase: Math.random() * Math.PI * 2,
+      size: 1.4 + Math.random() * 1.8,
+    }));
+
+    const shooters = Array.from({ length: 2 }, (_, idx) => ({
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      life: 0,
+      maxLife: 0.8,
+      nextAt: 0.9 + idx * 1.8 + Math.random() * 1.6,
+    }));
+
+    const pxArr = new Float32Array(stars.length);
+    const pyArr = new Float32Array(stars.length);
+
+    const stopLoop = observeOriasCanvas(
+      canvas,
+      ({ dt, elapsed: t }) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const linkColor = allDone ? '#10B981' : '#7C5AF0';
+
+        if (allDone) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 12) {
+            const k = x / w;
+            const y = 34 + Math.sin(k * 6 - t * 1.5) * 11 + Math.cos(k * 3 + t) * 5;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.22)';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          if (s.x < 0.03 || s.x > 0.97) s.vx *= -1;
+          if (s.y < 0.06 || s.y > 0.88) s.vy *= -1;
+          pxArr[i] = s.x * w;
+          pyArr[i] = s.y * h;
+        }
+
+        // Fast squared-distance constellation web (avoids Math.hypot except for close pairs)
+        const maxDist = Math.min(92, w * 0.2);
+        const maxDistSq = maxDist * maxDist;
+        ctx.strokeStyle = linkColor;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < stars.length; i++) {
+          const ax = pxArr[i];
+          const ay = pyArr[i];
+          for (let j = i + 1; j < stars.length; j++) {
+            const dx = pxArr[j] - ax;
+            const dy = pyArr[j] - ay;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < maxDistSq) {
+              const alpha = (1 - Math.sqrt(dSq) / maxDist) * 0.3;
+              ctx.globalAlpha = alpha;
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(pxArr[j], pyArr[j]);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Twinkling constellation stars (sprite-blitted, zero save/restore)
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const alpha = 0.42 + 0.45 * Math.sin(t * 2.5 + s.phase);
+          const col = allDone
+            ? i % 3 === 0
+              ? '#FFD426'
+              : '#10B981'
+            : i % 3 === 0
+              ? '#FFD426'
+              : i % 3 === 1
+                ? '#49A6F2'
+                : '#7C5AF0';
+          drawFastStar4(ctx, pxArr[i], pyArr[i], s.size * 1.35, t * 0.55 + s.phase, col, alpha);
+        }
+
+        // Twin spontaneous shooting comets (2-segment fading stroke, zero gradient alloc)
+        ctx.lineCap = 'round';
+        for (let idx = 0; idx < shooters.length; idx++) {
+          const sh = shooters[idx];
+          if (!sh.active) {
+            sh.nextAt -= dt;
+            if (sh.nextAt <= 0) {
+              const fromRight = idx === 0;
+              sh.active = true;
+              sh.x = fromRight ? w * (0.64 + Math.random() * 0.32) : w * (0.04 + Math.random() * 0.3);
+              sh.y = 8 + Math.random() * 24;
+              sh.vx = (fromRight ? -1 : 1) * (150 + Math.random() * 100);
+              sh.vy = 38 + Math.random() * 44;
+              sh.life = 0;
+              sh.maxLife = 0.68 + Math.random() * 0.32;
+              sh.nextAt = 2.4 + Math.random() * 2.8;
+            }
+          } else {
+            sh.life += dt;
+            sh.x += sh.vx * dt;
+            sh.y += sh.vy * dt;
+            const p = sh.life / sh.maxLife;
+            if (p >= 1) {
+              sh.active = false;
+            } else {
+              const alpha = Math.sin(p * Math.PI);
+              const tailX = sh.x - sh.vx * 0.14;
+              const tailY = sh.y - sh.vy * 0.14;
+              const midX = (tailX + sh.x) * 0.5;
+              const midY = (tailY + sh.y) * 0.5;
+              const headCol = allDone ? '#10B981' : idx === 0 ? '#FFD426' : '#49A6F2';
+
+              ctx.strokeStyle = headCol;
+              ctx.globalAlpha = alpha * 0.28;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(tailX, tailY);
+              ctx.lineTo(midX, midY);
+              ctx.stroke();
+
+              ctx.globalAlpha = alpha * 0.85;
+              ctx.lineWidth = 2.1;
+              ctx.beginPath();
+              ctx.moveTo(midX, midY);
+              ctx.lineTo(sh.x, sh.y);
+              ctx.stroke();
+
+              drawFastStar4(ctx, sh.x, sh.y, 4.0, t * 5, headCol, alpha);
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+      },
+      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 18 },
+    );
+
+    return () => {
+      stopLoop();
+      ro?.disconnect();
+    };
+  }, [allDone]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[175px] select-none"
+    />
+  );
 }
 
 function QuestRibbonBookmark({ allDone }: { allDone: boolean }) {
@@ -78,14 +290,14 @@ function QuestRibbonBookmark({ allDone }: { allDone: boolean }) {
  * OriasChecklistCard — Enchanted Quest Scroll & Sealed Mission Tracker
  * Completed items transform into sleek, sealed trophy strips with an Emerald-Gold
  * Star Orb, stamped crystal "Tuntas" seal, celebratory shimmer sweep, and clean
- * collapsed layout (no ugly strikethrough paragraphs), topped with a ribbon bookmark
- * and an igniting star-constellation progress map.
+ * collapsed layout, topped with a full-width living constellation sky-map.
  */
 export function OriasChecklistCard({
   title,
   eyebrow,
   subtitle,
   iconId = 'checklist',
+  badgeShape = 'seal',
   items,
   onToggleItem,
   onItemAction,
@@ -139,18 +351,19 @@ export function OriasChecklistCard({
       data-complete={progress.allDone ? 'true' : 'false'}
       className={`relative rounded-[24px] p-[1.5px] transition-all duration-300 ${className}`}
       style={{
-        background: progress.allDone
-          ? 'linear-gradient(135deg, rgba(16,185,129,0.62), rgba(255,212,38,0.74), rgba(73,166,242,0.55))'
-          : 'linear-gradient(135deg, rgba(82,39,204,0.36), rgba(73,166,242,0.44), rgba(255,212,38,0.58))',
-        boxShadow: progress.allDone
-          ? '0 6px 0 rgba(16,185,129,0.18), 0 22px 44px -26px rgba(16,185,129,0.34)'
-          : '0 6px 0 rgba(82,39,204,0.1), 0 22px 44px -26px rgba(82,39,204,0.26)',
+        background: ORIAS_DASHBOARD_SHELL.rim,
+        boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
       <SparkleBurstLayer burstKey={sealBurst} className="top-6 right-12" />
 
-      <div className="relative rounded-[22.5px] bg-white overflow-hidden h-full flex flex-col justify-between text-[#1A1429]">
-        {/* Signature Quest Scroll Ribbon Bookmark */}
+      <div
+        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        style={{
+          background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
+        }}
+      >
+        <ChecklistConstellationCanvas allDone={progress.allDone} />
         <QuestRibbonBookmark allDone={progress.allDone} />
 
         {loading ? (
@@ -166,15 +379,7 @@ export function OriasChecklistCard({
           </div>
         ) : (
           <>
-            {/* Quest Scroll Header + Igniting Constellation Star Track */}
-            <div
-              className="px-6 pt-5 pb-5 border-b border-[#E9EEF7] space-y-4"
-              style={{
-                background: progress.allDone
-                  ? 'linear-gradient(135deg, #F3FDF8 0%, #FFFFFF 55%, #FFFDF0 100%)'
-                  : 'linear-gradient(135deg, #FAF8FF 0%, #FFFFFF 55%, #FFFDF4 100%)',
-              }}
-            >
+            <div className="relative z-10 px-6 pt-5 pb-2 space-y-4">
               <div className="flex items-center justify-between gap-3 pr-10">
                 <div className="flex items-center gap-3 min-w-0">
                   {iconId && (
@@ -210,7 +415,7 @@ export function OriasChecklistCard({
                 </div>
 
                 <OriasBadge
-                  shape="cloud"
+                  shape={badgeShape}
                   tone={progress.allDone ? 'emerald' : 'prism'}
                   size="sm"
                   sparkle={progress.allDone}
@@ -219,7 +424,6 @@ export function OriasChecklistCard({
                 </OriasBadge>
               </div>
 
-              {/* Interactive Star Constellation Map */}
               {resolvedItems.length > 0 && (
                 <div
                   role="progressbar"
@@ -279,8 +483,7 @@ export function OriasChecklistCard({
               )}
             </div>
 
-            {/* Mission Rows: Sealed Trophy Strips (Completed) vs Active Expanded Tasks */}
-            <div className="p-5 space-y-2.5 flex-1">
+            <div className="relative z-10 p-5 space-y-2.5 flex-1">
               <ul className="space-y-2.5">
                 {resolvedItems.map((item) => {
                   const rowBurst = rowBursts[item.id] ?? 0;
@@ -295,7 +498,6 @@ export function OriasChecklistCard({
                             'linear-gradient(125deg, #F1FDF7 0%, #FFFFFF 55%, #FFFDF2 100%)',
                         }}
                       >
-                        {/* One-Shot Celebratory Prism Sweep on Check */}
                         {rowBurst > 0 && (
                           <span
                             key={`sheen-${rowBurst}`}
@@ -312,7 +514,6 @@ export function OriasChecklistCard({
                           className="top-3 right-12"
                         />
 
-                        {/* Whisper-Thin Golden-Emerald Seal Filament */}
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute bottom-0 inset-x-4 h-[2px] rounded-full opacity-75"
@@ -331,7 +532,6 @@ export function OriasChecklistCard({
                             onClick={() => handleToggle(item.id, false)}
                             className="group/done flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/40 rounded-lg"
                           >
-                            {/* Illuminated Emerald-Gold Star Seal Orb */}
                             <span
                               className="shrink-0 w-7 h-7 rounded-full border-[1.5px] border-[#059669] inline-flex items-center justify-center shadow-[0_2px_8px_rgba(16,185,129,0.32)] transition-transform duration-150 group-hover/done:scale-105"
                               style={{
@@ -363,7 +563,6 @@ export function OriasChecklistCard({
                             </span>
                           </button>
 
-                          {/* Stamped Crystal Seal Medallion */}
                           <span
                             key={`seal-${rowBurst}`}
                             className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1 border border-[#EAB308]/80 font-mono text-[10.5px] font-extrabold tracking-wide text-[#7A5400] shadow-[0_2px_0_rgba(234,179,8,0.22)] ${
@@ -420,7 +619,6 @@ export function OriasChecklistCard({
                 })}
               </ul>
 
-              {/* Grand Completion Banner */}
               {progress.allDone && (
                 <div
                   role="status"
@@ -435,7 +633,13 @@ export function OriasChecklistCard({
             </div>
 
             {footer && (
-              <div className="px-6 py-3 bg-[#FAFBFD] border-t border-[#E9ECF2] text-xs text-[#646E8A]">
+              <div
+                className="px-6 py-3 border-t text-xs text-[#646E8A]"
+                style={{
+                  background: ORIAS_DASHBOARD_SHELL.footerBg,
+                  borderColor: ORIAS_DASHBOARD_SHELL.footerBorder,
+                }}
+              >
                 {footer}
               </div>
             )}

@@ -6,7 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
-import { OriasBadge } from '../../AvatarTag/OriasBadge';
+import { OriasBadge } from '../../AvatarTag/Badge/OriasBadge';
 import { OriasTag } from '../../AvatarTag/Tag/OriasTag';
 import { OriasTooltip } from '../../Modals/OriasTooltip';
 import { filterActiveQuests } from '../../../lib/utils/TemplatePages/profileEcosystem';
@@ -374,7 +374,7 @@ export function OriasProfileEcosystemBoard({
 
                 <div className="flex items-center gap-2">
                   {renderedApp.badge && (
-                    <OriasBadge shape="crystal" tone="prism" size="sm" sparkle>
+                    <OriasBadge shape="crown" tone="prism" size="sm" sparkle>
                       {renderedApp.badge}
                     </OriasBadge>
                   )}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import {
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -34,11 +35,28 @@ export function AuroraPrismBg({
       { yRatio: 0.76, amp: 30, freq: 0.0052, speed: 0.018, h: 155, c1: isTwilight ? 'rgba(255,212,38,0.24)' : 'rgba(73,166,242,0.28)', c2: isTwilight ? 'rgba(147,210,255,0.28)' : 'rgba(255,212,38,0.24)' },
     ];
 
+    const steps = 28;
+    const ptsX = new Float32Array(steps + 1);
+    const ptsY = new Float32Array(steps + 1);
+    let bandGrads: CanvasGradient[] = [];
+
+    const buildBandGrads = () => {
+      bandGrads = bands.map((b) => {
+        const baseY = b.yRatio * height;
+        const grad = ctx.createLinearGradient(0, baseY - b.h * 0.6, 0, baseY + b.h * 0.7);
+        grad.addColorStop(0, 'rgba(255,255,255,0)');
+        grad.addColorStop(0.38, b.c1);
+        grad.addColorStop(0.68, b.c2);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        return grad;
+      });
+    };
+    buildBandGrads();
+
     let smoothPtrX = width * 0.5;
     let smoothPtrY = height * 0.45;
     let pointerInfluence = 0;
     let t = 0;
-    let rafId = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -55,11 +73,9 @@ export function AuroraPrismBg({
         pointerInfluence += (targetInf - pointerInfluence) * 0.08;
       }
 
-      const steps = 28;
       for (let bIdx = 0; bIdx < bands.length; bIdx += 1) {
         const b = bands[bIdx];
         const baseY = b.yRatio * height;
-        const pts: { x: number; y: number }[] = [];
 
         for (let s = 0; s <= steps; s += 1) {
           const sx = (s / steps) * width;
@@ -68,7 +84,6 @@ export function AuroraPrismBg({
             Math.sin(sx * b.freq + t * b.speed + bIdx * 1.6) * b.amp +
             Math.cos(sx * b.freq * 1.8 - t * b.speed * 0.7) * (b.amp * 0.45);
 
-          // Real fluid deflection toward cursor/touch!
           if (pointerInfluence > 0.01) {
             const dx = sx - smoothPtrX;
             const dist = Math.abs(dx);
@@ -79,8 +94,8 @@ export function AuroraPrismBg({
             }
           }
 
-          // Tap/click chromatic wave swell
-          for (const p of pulses) {
+          for (let pIdx = 0; pIdx < pulses.length; pIdx += 1) {
+            const p = pulses[pIdx];
             const d = Math.hypot(sx - p.x, sy - p.y);
             if (Math.abs(d - p.r) < 90) {
               const wave = Math.cos(((d - p.r) / 90) * (Math.PI / 2)) * p.alpha;
@@ -88,30 +103,33 @@ export function AuroraPrismBg({
             }
           }
 
-          pts.push({ x: sx, y: sy });
+          ptsX[s] = sx;
+          ptsY[s] = sy;
         }
 
-        const grad = ctx.createLinearGradient(0, baseY - b.h * 0.6, 0, baseY + b.h * 0.7);
-        grad.addColorStop(0, 'rgba(255,255,255,0)');
-        grad.addColorStop(0.38, b.c1);
-        grad.addColorStop(0.68, b.c2);
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-
+        const topOff = b.h * 0.45;
+        const botOff = b.h * 0.55;
         ctx.beginPath();
-        ctx.moveTo(0, pts[0].y - b.h * 0.45);
-        for (let s = 1; s < pts.length; s += 1) {
-          const prev = pts[s - 1];
-          const curr = pts[s];
-          ctx.quadraticCurveTo(prev.x, prev.y - b.h * 0.45, (prev.x + curr.x) / 2, (prev.y + curr.y) / 2 - b.h * 0.45);
+        ctx.moveTo(0, ptsY[0] - topOff);
+        for (let s = 1; s <= steps; s += 1) {
+          ctx.quadraticCurveTo(
+            ptsX[s - 1],
+            ptsY[s - 1] - topOff,
+            (ptsX[s - 1] + ptsX[s]) * 0.5,
+            (ptsY[s - 1] + ptsY[s]) * 0.5 - topOff
+          );
         }
-        ctx.lineTo(width, pts[pts.length - 1].y + b.h * 0.55);
-        for (let s = pts.length - 2; s >= 0; s -= 1) {
-          const next = pts[s + 1];
-          const curr = pts[s];
-          ctx.quadraticCurveTo(next.x, next.y + b.h * 0.55, (next.x + curr.x) / 2, (next.y + curr.y) / 2 + b.h * 0.55);
+        ctx.lineTo(width, ptsY[steps] + botOff);
+        for (let s = steps - 1; s >= 0; s -= 1) {
+          ctx.quadraticCurveTo(
+            ptsX[s + 1],
+            ptsY[s + 1] + botOff,
+            (ptsX[s + 1] + ptsX[s]) * 0.5,
+            (ptsY[s + 1] + ptsY[s]) * 0.5 + botOff
+          );
         }
         ctx.closePath();
-        ctx.fillStyle = grad;
+        ctx.fillStyle = bandGrads[bIdx];
         ctx.fill();
       }
 
@@ -132,21 +150,19 @@ export function AuroraPrismBg({
         p.alpha *= 0.935;
         if (p.alpha < 0.025) pulses.splice(i, 1);
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      buildBandGrads();
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

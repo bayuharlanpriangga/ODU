@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { OriasDiagramChart, type OriasDiagramChartSeries } from '../Charts/OriasDiagramChart';
 import { OriasAvatar, OriasAvatarGroup, type OriasAvatarGroupItem } from '../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasBarChart } from '../Charts/OriasBarChart';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasDonutChart, type OriasDonutSlice } from '../Charts/OriasDonutChart';
@@ -631,7 +631,7 @@ export function OriasDashboardLayout({
               </div>
             </div>
 
-            <OriasBadge shape="crystal" tone="citrine" size="sm">
+            <OriasBadge shape="crown" tone="citrine" size="sm">
               Periode {range}
             </OriasBadge>
           </div>

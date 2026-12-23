@@ -1,9 +1,8 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 import type { OriasAvatarFrameId } from '../catalogs/Skins/avatarFrames';
@@ -74,37 +73,83 @@ export function useOriasChatBubbleSkin(
   return localSkin !== undefined ? localSkin : chatBubbleSkin;
 }
 
-/** Reactive media-query hook that detects mobile viewports safely (SSR-safe) */
-export function useIsMobileViewport(breakpoint = 640): boolean {
-  const [isMobile, setIsMobile] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.innerWidth < breakpoint;
-  });
+// ---------------------------------------------------------------------------
+// Shared Singleton Breakpoint Store (1 matchMedia listener per breakpoint for
+// the entire app instead of 200+ duplicate listeners on every Orias component!)
+// ---------------------------------------------------------------------------
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return;
-    }
+interface BreakpointStore {
+  matches: boolean;
+  listeners: Set<() => void>;
+}
+
+const breakpointStores = new Map<number, BreakpointStore>();
+
+function getBreakpointStore(breakpoint: number): BreakpointStore {
+  let store = breakpointStores.get(breakpoint);
+  if (store) return store;
+
+  const initialMatches =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(`(max-width: ${breakpoint - 1}px)`).matches
+      : typeof window !== 'undefined'
+        ? window.innerWidth < breakpoint
+        : false;
+
+  store = { matches: initialMatches, listeners: new Set() };
+  breakpointStores.set(breakpoint, store);
+
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
     const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [breakpoint]);
+    const onChange = (e: MediaQueryListEvent) => {
+      const target = breakpointStores.get(breakpoint);
+      if (!target || target.matches === e.matches) return;
+      target.matches = e.matches;
+      for (const listener of target.listeners) listener();
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+    }
+  }
 
-  return isMobile;
+  return store;
+}
+
+const NOOP_UNSUBSCRIBE = () => {};
+const SERVER_FALSE = () => false;
+
+/** Reactive media-query hook backed by a single shared listener per breakpoint (SSR-safe) */
+export function useIsMobileViewport(breakpoint = 640, enabled = true): boolean {
+  const subscribe = useMemo(() => {
+    if (!enabled) return () => NOOP_UNSUBSCRIBE;
+    return (onStoreChange: () => void) => {
+      const store = getBreakpointStore(breakpoint);
+      store.listeners.add(onStoreChange);
+      return () => {
+        store.listeners.delete(onStoreChange);
+      };
+    };
+  }, [breakpoint, enabled]);
+
+  const getSnapshot = useMemo(() => {
+    if (!enabled) return SERVER_FALSE;
+    return () => getBreakpointStore(breakpoint).matches;
+  }, [breakpoint, enabled]);
+
+  return useSyncExternalStore(subscribe, getSnapshot, SERVER_FALSE);
 }
 
 /**
  * Resolves a component's effective `'sm' | 'md' | 'lg'` size:
  * 1. Explicit `localSize` prop wins (if `'auto'`, adapts `'sm'` on mobile / `'md'` on desktop)
  * 2. Falls back to `OriasProvider`'s `defaultSize` (default `'sm'`)
+ * When size is fixed (`'sm' | 'md' | 'lg'`), registers ZERO listeners & triggers ZERO resize re-renders.
  */
 export function useOriasSize(localSize?: OriasGlobalSize): OriasScaleSize {
   const { defaultSize, mobileBreakpoint } = useOriasConfig();
   const target = localSize ?? defaultSize;
   const needsAuto = target === 'auto';
-  const isMobile = useIsMobileViewport(mobileBreakpoint);
+  const isMobile = useIsMobileViewport(mobileBreakpoint, needsAuto);
 
   if (needsAuto) {
     return isMobile ? 'sm' : 'md';

@@ -1,12 +1,27 @@
-import { useState, type ReactNode } from 'react';
-import { OriasBadge } from '../../AvatarTag/OriasBadge';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  OriasBadge,
+  type OriasBadgeShape,
+} from '../../AvatarTag/Badge/OriasBadge';
 import { OriasSparkline } from '../../Charts/OriasSparkline';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import { useOriasSize, type OriasGlobalSize } from '../../../lib/context/OriasProvider';
 import type { OriasChartTone } from '../../../lib/utils/Charts/base';
 import { clampDashboardPercent } from '../../../lib/utils/Cards/dashboard';
-import { SparkleBurstLayer, StarFourIcon } from './shared';
+import {
+  createTrailBuffer,
+  drawFastStar4,
+  drawTrailBuffer,
+  getAmbientDpr,
+  observeOriasCanvas,
+  pushTrailPoint,
+} from '../../../lib/utils/canvasRuntime';
+import {
+  ORIAS_DASHBOARD_SHELL,
+  SparkleBurstLayer,
+  StarFourIcon,
+} from './shared';
 
 export type OriasStatTone = 'prism' | 'ice' | 'citrine' | 'emerald' | 'rose';
 export type OriasStatTrendDirection = 'up' | 'down' | 'neutral';
@@ -26,6 +41,8 @@ export interface OriasStatCardProps {
   caption?: string;
   /** Semantic color palette (default `'prism'`) */
   tone?: OriasStatTone;
+  /** Unified badge shape for the trend badge (default `'sprout'`) */
+  badgeShape?: OriasBadgeShape;
   /** Optional OriasAnimatedIcon ID inside the sculpted jewel medallion */
   iconId?: string;
   /** Optional custom icon element overriding `iconId` */
@@ -124,15 +141,120 @@ export const DASHBOARD_TONE_SPEC: Record<
 };
 
 /**
+ * Self-contained full-width Micro-Nebula & Orbiting Comet canvas:
+ * cached horizon gradient, ring-buffer micro-comet, sprite-blitted stardust,
+ * zero shadowBlur, zero per-frame allocations.
+ */
+function StatNebulaCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === 'undefined') return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let w = Math.max(120, canvas.clientWidth || 240);
+    let h = Math.max(84, canvas.clientHeight || 110);
+    let dpr = getAmbientDpr(1.5);
+    let filGrad: CanvasGradient | null = null;
+
+    const resize = () => {
+      w = Math.max(120, canvas.clientWidth || 240);
+      h = Math.max(84, canvas.clientHeight || 110);
+      dpr = getAmbientDpr(1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      filGrad = ctx.createLinearGradient(0, 0, w, 0);
+      filGrad.addColorStop(0, 'rgba(124, 90, 240, 0.14)');
+      filGrad.addColorStop(0.55, 'rgba(73, 166, 242, 0.18)');
+      filGrad.addColorStop(1, 'rgba(234, 179, 8, 0.16)');
+    };
+    resize();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
+
+    const trail = createTrailBuffer(18);
+    const motes = Array.from({ length: 12 }, (_, i) => ({
+      x: (i + 0.5) / 12,
+      y: 0.12 + Math.random() * 0.72,
+      vx: (Math.random() - 0.5) * 0.025,
+      phase: Math.random() * Math.PI * 2,
+      size: 1.2 + Math.random() * 1.4,
+      color: i % 3 === 0 ? '#7C5AF0' : i % 3 === 1 ? '#49A6F2' : '#EAB308',
+    }));
+
+    const stopLoop = observeOriasCanvas(
+      canvas,
+      ({ dt, elapsed: t }) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        if (filGrad) {
+          ctx.strokeStyle = filGrad;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.58);
+          ctx.quadraticCurveTo(w * 0.5, h * 0.16 + Math.sin(t * 1.1) * 7, w, h * 0.34);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.x = (m.x + m.vx * dt + 1) % 1;
+          const mx = m.x * w;
+          const my = m.y * h + Math.sin(t * 1.8 + m.phase) * 3.5;
+          const alpha = 0.2 + 0.34 * Math.abs(Math.sin(t * 2.2 + m.phase));
+          drawFastStar4(ctx, mx, my, m.size, t + m.phase, m.color, alpha);
+        }
+
+        const cx = w - 30;
+        const cy = 30;
+        const angle = t * 1.5;
+        const rx = 34 + Math.sin(t * 2) * 3;
+        const ry = 20 + Math.cos(t * 1.7) * 2;
+        const px = cx + Math.cos(angle) * rx;
+        const py = cy + Math.sin(angle) * ry;
+        pushTrailPoint(trail, px, py);
+        drawTrailBuffer(ctx, trail, '#7C5AF0', 2.1, 0.52);
+        drawFastStar4(ctx, px, py, 3.3, t * 3, '#49A6F2', 0.88);
+        ctx.globalAlpha = 1;
+      },
+      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 15 },
+    );
+
+    return () => {
+      stopLoop();
+      ro?.disconnect();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[110px] select-none"
+    />
+  );
+}
+
+/**
  * OriasStatCard — Luminous Telemetry Crystal Plaque
- * Compact kinetic metric crystal featuring prismatic hover sheen, click sparkle burst,
- * sculpted jewel medallion, Cloud trend badge, sparkline, and beacon-tipped progress beam.
+ * Compact kinetic metric crystal featuring a self-contained micro-nebula canvas,
+ * prismatic hover sheen, click sparkle burst, sculpted jewel medallion, unified
+ * trend badge style, sparkline, and beacon-tipped progress beam.
  */
 export function OriasStatCard({
   label,
   value,
   caption,
   tone = 'prism',
+  badgeShape = 'sprout',
   iconId,
   icon,
   trend,
@@ -147,7 +269,6 @@ export function OriasStatCard({
   const size = useOriasSize(rawSize);
   const [burstKey, setBurstKey] = useState(0);
   const [sheenKey, setSheenKey] = useState(0);
-  const spec = DASHBOARD_TONE_SPEC[tone];
 
   const pad = size === 'lg' ? 'p-5' : size === 'md' ? 'p-4' : 'p-4';
   const valueText =
@@ -191,14 +312,16 @@ export function OriasStatCard({
       data-testid={testId}
       data-tone={tone}
       data-loading={loading ? 'true' : 'false'}
-      className={`group relative block w-full text-left rounded-[20px] p-[1.5px] transition-all duration-200 hover:-translate-y-1 shadow-[0_4px_0_rgba(82,39,204,0.09),0_16px_30px_-18px_rgba(82,39,204,0.26)] hover:shadow-[0_7px_0_rgba(147,210,255,0.5),0_22px_38px_-16px_rgba(82,39,204,0.34)] ${
+      className={`group relative block w-full text-left rounded-[20px] p-[1.5px] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_7px_0_rgba(147,210,255,0.5),0_22px_38px_-16px_rgba(82,39,204,0.34)] ${
         onClick && !loading
           ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC]/40'
           : ''
       } ${className}`}
-      style={{ background: spec.rim }}
+      style={{
+        background: ORIAS_DASHBOARD_SHELL.rim,
+        boxShadow: ORIAS_DASHBOARD_SHELL.compactShadow,
+      }}
     >
-      {/* Twinkling Citrine Star Crest on Hover */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-1.5 -right-1.5 z-20 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200"
@@ -209,10 +332,11 @@ export function OriasStatCard({
       <SparkleBurstLayer burstKey={burstKey} className="top-4 right-5" />
 
       <div
-        className={`relative rounded-[18.5px] bg-white overflow-hidden h-full flex flex-col justify-between gap-3.5 ${pad}`}
-        style={{ backgroundImage: spec.glowBg }}
+        className={`relative rounded-[18.5px] overflow-hidden h-full flex flex-col gap-3.5 ${pad}`}
+        style={{ background: ORIAS_DASHBOARD_SHELL.statSurface }}
       >
-        {/* Prismatic Glass Glint on Hover */}
+        <StatNebulaCanvas />
+
         {sheenKey > 0 && !loading && (
           <span
             key={sheenKey}
@@ -241,8 +365,7 @@ export function OriasStatCard({
           </div>
         ) : (
           <>
-            {/* Clean Top Row: Label + Prominent Value + Jewel Medallion */}
-            <div className="flex items-start justify-between gap-3">
+            <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-[#5A627A] truncate">
                   {label}
@@ -258,15 +381,15 @@ export function OriasStatCard({
                 <span
                   className={`shrink-0 inline-flex items-center justify-center border shadow-[0_3px_0_rgba(82,39,204,0.12)] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 ${medallionBox}`}
                   style={{
-                    background: spec.medallionBg,
-                    borderColor: spec.medallionBorder,
+                    background: ORIAS_DASHBOARD_SHELL.medallionBg,
+                    borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
                   }}
                 >
                   {icon ?? (
                     <OriasAnimatedIcon
                       iconId={iconId!}
                       size={size === 'lg' ? 20 : size === 'md' ? 18 : 16}
-                      variant={spec.iconVariant}
+                      variant="duotone-purple"
                       compact
                     />
                   )}
@@ -274,12 +397,15 @@ export function OriasStatCard({
               )}
             </div>
 
-            {/* Middle Row: Trend Badge + Mini Sparkline */}
             {(trend || (sparkline && sparkline.length > 1) || caption) && (
-              <div className="flex items-end justify-between gap-3">
+              <div className="relative z-10 flex items-end justify-between gap-3">
                 <div className="flex flex-col items-start gap-1 min-w-0">
                   {trend && (
-                    <OriasBadge shape="cloud" tone={trendTone} size="sm">
+                    <OriasBadge
+                      shape={badgeShape}
+                      tone={trendTone}
+                      size="sm"
+                    >
                       {trendArrow} {trend.value}
                     </OriasBadge>
                   )}
@@ -293,7 +419,7 @@ export function OriasStatCard({
                 {sparkline && sparkline.length > 1 && (
                   <OriasSparkline
                     data={sparkline}
-                    tone={spec.sparkTone}
+                    tone="amethyst"
                     width={size === 'lg' ? 112 : size === 'md' ? 96 : 84}
                     height={size === 'lg' ? 36 : 30}
                     ariaLabel={`Tren ${label}`}
@@ -302,7 +428,6 @@ export function OriasStatCard({
               </div>
             )}
 
-            {/* Beacon-Tipped Luminous Progress Beam */}
             {clampedProgress !== undefined && (
               <div
                 role="progressbar"
@@ -310,13 +435,13 @@ export function OriasStatCard({
                 aria-valuenow={clampedProgress}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="relative h-2 w-full rounded-full bg-[#EDF2FA] overflow-visible"
+                className="relative z-10 mt-auto h-2 w-full rounded-full bg-[#EDF2FA] overflow-visible"
               >
                 <div
                   className="h-full rounded-full transition-all duration-500 ease-out"
                   style={{
                     width: `${clampedProgress}%`,
-                    background: spec.barGradient,
+                    background: DASHBOARD_TONE_SPEC.prism.barGradient,
                   }}
                 />
                 {clampedProgress > 4 && (

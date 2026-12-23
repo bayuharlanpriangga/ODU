@@ -4,6 +4,7 @@ import {
   getOriasBgPalette,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -55,8 +56,25 @@ export function CelestialRibbonsBg({
       color: string;
     }[] = [];
 
+    const ptsX = new Float32Array(SEGMENTS + 1);
+    const ptsY = new Float32Array(SEGMENTS + 1);
+    let ribbonGrads: CanvasGradient[] = [];
+
+    const buildRibbonGrads = () => {
+      ribbonGrads = ribbons.map((rb, idx) => {
+        const baseY = rb.baseYRatio * height;
+        const grad = ctx.createLinearGradient(0, baseY - 40, width, baseY + 40);
+        grad.addColorStop(0, 'rgba(255,255,255,0)');
+        grad.addColorStop(0.22, `${rb.color}38`);
+        grad.addColorStop(0.55, `${rb.color}52`);
+        grad.addColorStop(0.85, `${palette[(idx + 2) % palette.length]}36`);
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        return grad;
+      });
+    };
+    buildRibbonGrads();
+
     let t = 0;
-    let rafId = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -112,8 +130,9 @@ export function CelestialRibbonsBg({
         if (p.alpha < 0.03) pulses.splice(i, 1);
       }
 
-      // Update & draw each magic silk ribbon
-      for (const rb of ribbons) {
+      // Update & draw each magic silk ribbon (cached gradients + preallocated Float32Array)
+      for (let rbIdx = 0; rbIdx < ribbons.length; rbIdx += 1) {
+        const rb = ribbons[rbIdx];
         const baseY = rb.baseYRatio * height;
 
         if (shouldAnimate) {
@@ -124,9 +143,10 @@ export function CelestialRibbonsBg({
             if (interactive && ptr.active) {
               const dx = sx - ptrX;
               const dy = sy - ptrY;
-              const dist = Math.hypot(dx, dy);
               const radius = ptr.down ? 165 : 120;
-              if (dist < radius) {
+              const distSq = dx * dx + dy * dy;
+              if (distSq < radius * radius) {
+                const dist = Math.sqrt(distSq);
                 const influence = 1 - dist / radius;
                 const pushY =
                   Math.abs(ptr.vy) > 0.05
@@ -148,7 +168,6 @@ export function CelestialRibbonsBg({
               }
             }
 
-            // Neighbor wave propagation + spring return
             const left = s > 0 ? rb.offsets[s - 1] : 0;
             const right = s < SEGMENTS ? rb.offsets[s + 1] : 0;
             const waveForce = (left + right - 2 * rb.offsets[s]) * 0.16;
@@ -161,53 +180,51 @@ export function CelestialRibbonsBg({
           }
         }
 
-        // Compute smooth curve points
-        const pts: { x: number; y: number }[] = [];
         for (let s = 0; s <= SEGMENTS; s += 1) {
           const sx = (s / SEGMENTS) * width;
-          const sy = baseY + Math.sin(sx * rb.freq + t + rb.phase) * rb.amp + rb.offsets[s];
-          pts.push({ x: sx, y: sy });
+          ptsX[s] = sx;
+          ptsY[s] = baseY + Math.sin(sx * rb.freq + t + rb.phase) * rb.amp + rb.offsets[s];
         }
 
-        // Translucent glowing silk body
-        const grad = ctx.createLinearGradient(0, baseY - 40, width, baseY + 40);
-        grad.addColorStop(0, 'rgba(255,255,255,0)');
-        grad.addColorStop(0.22, `${rb.color}38`);
-        grad.addColorStop(0.55, `${rb.color}52`);
-        grad.addColorStop(0.85, `${palette[(ribbons.indexOf(rb) + 2) % palette.length]}36`);
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-
+        const halfT = rb.thickness * 0.5;
         ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y - rb.thickness * 0.5);
-        for (let s = 1; s < pts.length; s += 1) {
-          const prev = pts[s - 1];
-          const curr = pts[s];
-          ctx.quadraticCurveTo(prev.x, prev.y - rb.thickness * 0.5, (prev.x + curr.x) / 2, (prev.y + curr.y) / 2 - rb.thickness * 0.5);
+        ctx.moveTo(ptsX[0], ptsY[0] - halfT);
+        for (let s = 1; s <= SEGMENTS; s += 1) {
+          ctx.quadraticCurveTo(
+            ptsX[s - 1],
+            ptsY[s - 1] - halfT,
+            (ptsX[s - 1] + ptsX[s]) * 0.5,
+            (ptsY[s - 1] + ptsY[s]) * 0.5 - halfT
+          );
         }
-        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + rb.thickness * 0.5);
-        for (let s = pts.length - 2; s >= 0; s -= 1) {
-          const next = pts[s + 1];
-          const curr = pts[s];
-          ctx.quadraticCurveTo(next.x, next.y + rb.thickness * 0.5, (next.x + curr.x) / 2, (next.y + curr.y) / 2 + rb.thickness * 0.5);
+        ctx.lineTo(ptsX[SEGMENTS], ptsY[SEGMENTS] + halfT);
+        for (let s = SEGMENTS - 1; s >= 0; s -= 1) {
+          ctx.quadraticCurveTo(
+            ptsX[s + 1],
+            ptsY[s + 1] + halfT,
+            (ptsX[s + 1] + ptsX[s]) * 0.5,
+            (ptsY[s + 1] + ptsY[s]) * 0.5 + halfT
+          );
         }
         ctx.closePath();
-        ctx.fillStyle = grad;
+        ctx.fillStyle = ribbonGrads[rbIdx];
         ctx.fill();
 
-        // Crisp luminous harp string spine
         ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let s = 1; s < pts.length; s += 1) {
-          const prev = pts[s - 1];
-          const curr = pts[s];
-          ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+        ctx.moveTo(ptsX[0], ptsY[0]);
+        for (let s = 1; s <= SEGMENTS; s += 1) {
+          ctx.quadraticCurveTo(
+            ptsX[s - 1],
+            ptsY[s - 1],
+            (ptsX[s - 1] + ptsX[s]) * 0.5,
+            (ptsY[s - 1] + ptsY[s]) * 0.5
+          );
         }
         ctx.strokeStyle = isTwilight ? `${rb.color}AA` : `${rb.color}88`;
         ctx.lineWidth = 1.65;
         ctx.stroke();
       }
 
-      // Draw stardust sparks
       for (let i = sparks.length - 1; i >= 0; i -= 1) {
         const sp = sparks[i];
         sp.x += sp.vx;
@@ -221,21 +238,19 @@ export function CelestialRibbonsBg({
         }
         drawOriasStar4(ctx, sp.x, sp.y, sp.r, sp.color, sp.alpha);
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      buildRibbonGrads();
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

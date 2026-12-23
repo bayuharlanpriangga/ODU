@@ -4,6 +4,7 @@ import {
   getOriasBgPalette,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -41,7 +42,6 @@ export function AstrolabeRingsBg({
     let tiltY = 0;
     let spinBoost = 1;
     let resonance = 0;
-    let rafId = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -127,21 +127,18 @@ export function AstrolabeRingsBg({
 
       // Central celestial compass glint
       drawOriasStar4(ctx, cx + shiftX * 0.2, cy + shiftY * 0.2, 8 + resonance * 6, '#FFD426', 0.72);
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

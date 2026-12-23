@@ -7,7 +7,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
-import { OriasBadge, OriasCounterBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge, OriasCounterBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasDropDown } from '../Dropdown/OriasDropDown';
 import { OriasEmptyState } from '../Notifications/OriasEmptyState';

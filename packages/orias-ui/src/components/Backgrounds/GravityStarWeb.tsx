@@ -4,6 +4,7 @@ import {
   getOriasBgPalette,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -48,7 +49,8 @@ export function GravityStarWebBg({
       };
     });
 
-    let rafId = 0;
+    const linkColor = isTwilight ? '#93D2FF' : '#5227CC';
+    const linkAlphaMax = isTwilight ? 0.38 : 0.28;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -58,20 +60,27 @@ export function GravityStarWebBg({
       const ripples = rippleQueueRef.current;
 
       if (shouldAnimate) {
-        for (const n of nodes) {
+        const pullRadius = ptr.down ? 225 : 180;
+        const pullRadiusSq = pullRadius * pullRadius;
+        const maxSpeed = ptr.down ? 2.4 : 1.55;
+        const maxSpeedSq = maxSpeed * maxSpeed;
+
+        for (let i = 0; i < nodes.length; i += 1) {
+          const n = nodes[i];
           if (interactive && ptr.active) {
             const dx = ptrX - n.x;
             const dy = ptrY - n.y;
-            const dist = Math.hypot(dx, dy);
-            const pullRadius = ptr.down ? 225 : 180;
-            if (dist > 24 && dist < pullRadius) {
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 576 && distSq < pullRadiusSq) {
+              const dist = Math.sqrt(distSq);
               const pull = (1 - dist / pullRadius) * (ptr.down ? 0.095 : 0.05);
               n.vx += (dx / dist) * pull;
               n.vy += (dy / dist) * pull;
             }
           }
 
-          for (const rip of ripples) {
+          for (let rIdx = 0; rIdx < ripples.length; rIdx += 1) {
+            const rip = ripples[rIdx];
             const dx = n.x - rip.x;
             const dy = n.y - rip.y;
             const dist = Math.hypot(dx, dy);
@@ -82,9 +91,7 @@ export function GravityStarWebBg({
             }
           }
 
-          const speed = Math.hypot(n.vx, n.vy);
-          const maxSpeed = ptr.down ? 2.4 : 1.55;
-          if (speed > maxSpeed) {
+          if (n.vx * n.vx + n.vy * n.vy > maxSpeedSq) {
             n.vx *= 0.93;
             n.vy *= 0.93;
           }
@@ -99,34 +106,43 @@ export function GravityStarWebBg({
         }
       }
 
+      // Squared-distance pruning + constant strokeStyle (zero per-edge string allocations!)
       const maxDist = 136;
+      const maxDistSq = maxDist * maxDist;
+      const tetherRadius = ptr.down ? 200 : 160;
+      const tetherRadiusSq = tetherRadius * tetherRadius;
+      const ptrActive = interactive && ptr.active;
+
+      ctx.strokeStyle = linkColor;
+      ctx.lineWidth = 1.15;
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j += 1) {
           const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * (isTwilight ? 0.38 : 0.28);
-            ctx.strokeStyle = isTwilight
-              ? `rgba(147, 210, 255, ${alpha.toFixed(3)})`
-              : `rgba(82, 39, 204, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.15;
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < maxDistSq) {
+            ctx.globalAlpha = (1 - Math.sqrt(dSq) / maxDist) * linkAlphaMax;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.stroke();
           }
         }
+      }
 
-        if (interactive && ptr.active) {
-          const dp = Math.hypot(a.x - ptrX, a.y - ptrY);
-          const tetherRadius = ptr.down ? 200 : 160;
-          if (dp < tetherRadius) {
-            const alpha = (1 - dp / tetherRadius) * (ptr.down ? 0.78 : 0.62);
-            ctx.strokeStyle = ptr.down
-              ? `rgba(255, 212, 38, ${alpha.toFixed(3)})`
-              : `rgba(73, 166, 242, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = ptr.down ? 1.7 : 1.4;
+      if (ptrActive) {
+        ctx.strokeStyle = ptr.down ? '#FFD426' : '#49A6F2';
+        ctx.lineWidth = ptr.down ? 1.7 : 1.4;
+        const tAlpha = ptr.down ? 0.78 : 0.62;
+        for (let i = 0; i < nodes.length; i += 1) {
+          const a = nodes[i];
+          const dx = a.x - ptrX;
+          const dy = a.y - ptrY;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < tetherRadiusSq) {
+            ctx.globalAlpha = (1 - Math.sqrt(dSq) / tetherRadius) * tAlpha;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(ptrX, ptrY);
@@ -137,13 +153,15 @@ export function GravityStarWebBg({
 
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const rip = ripples[i];
-        ctx.strokeStyle = `rgba(255, 212, 38, ${(rip.alpha * 0.78).toFixed(3)})`;
+        ctx.strokeStyle = '#FFD426';
+        ctx.globalAlpha = rip.alpha * 0.78;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.strokeStyle = `rgba(73, 166, 242, ${(rip.alpha * 0.55).toFixed(3)})`;
+        ctx.strokeStyle = '#49A6F2';
+        ctx.globalAlpha = rip.alpha * 0.55;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, Math.max(1, rip.r * 0.72), 0, Math.PI * 2);
@@ -153,8 +171,10 @@ export function GravityStarWebBg({
         rip.alpha *= 0.94;
         if (rip.alpha < 0.03) ripples.splice(i, 1);
       }
+      ctx.globalAlpha = 1;
 
-      for (const n of nodes) {
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
         if (n.isStar) {
           drawOriasStar4(ctx, n.x, n.y, n.r * 2.1, n.color);
         } else {
@@ -164,22 +184,18 @@ export function GravityStarWebBg({
           ctx.fill();
         }
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
-
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

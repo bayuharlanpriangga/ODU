@@ -9,7 +9,7 @@ export * from './lib/context/OriasProvider';
 
 // AvatarTag
 export * from './components/AvatarTag/OriasAvatar';
-export * from './components/AvatarTag/OriasBadge';
+export * from './components/AvatarTag/Badge/OriasBadge';
 export * from './components/AvatarTag/Tag/OriasTag';
 
 // Backgrounds

@@ -1,3 +1,4 @@
+import { blitGlowOrb } from '../../../lib/utils/canvasRuntime';
 import type { OriasClickEffectStyle } from '../../../lib/utils/Effect/clickEffect';
 
 export const ORIAS_PARTICLE_COLORS = [
@@ -125,10 +126,5 @@ export function drawGlowingDot(
   p: ActiveClickParticle,
   t: number
 ) {
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, Math.max(1, p.size * (1 - t * 0.45)), 0, Math.PI * 2);
-  ctx.fillStyle = p.color;
-  ctx.shadowColor = p.color;
-  ctx.shadowBlur = 8;
-  ctx.fill();
+  blitGlowOrb(ctx, p.x, p.y, Math.max(1, p.size * (1 - t * 0.45)), p.color, ctx.globalAlpha, false);
 }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import { OriasTabPanel, OriasTabs } from '../../Tabs/OriasTabs';
@@ -6,8 +6,16 @@ import {
   clampDashboardPercent,
   type OriasDashboardTone,
 } from '../../../lib/utils/Cards/dashboard';
+import {
+  createTrailBuffer,
+  drawFastStar4,
+  drawTrailBuffer,
+  getAmbientDpr,
+  observeOriasCanvas,
+  pushTrailPoint,
+} from '../../../lib/utils/canvasRuntime';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { StarFourIcon } from './shared';
+import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
 
 export interface OriasOverviewMetric {
   id: string;
@@ -100,57 +108,196 @@ const DELTA_PILL_STYLE = {
   neutral: 'bg-[#EEF6FF] text-[#0A549E] border-[#BFDBFE]',
 } as const;
 
-function AstrolabeObservatoryOrnament() {
+/**
+ * Self-contained full-width Celestial Astrolabe Orrery canvas:
+ * spans edge-to-edge with sweeping ecliptic horizon arcs, balanced left & right
+ * orbital rings, triple Keplerian comets with ring-buffer wakes, and softly
+ * drifting stardust — zero shadowBlur, cached gradients, zero GC allocations.
+ */
+function OverviewOrreryCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === 'undefined') return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let w = Math.max(160, canvas.clientWidth || 380);
+    let h = Math.max(120, canvas.clientHeight || 195);
+    let dpr = getAmbientDpr(1.5);
+    let arcGrad: CanvasGradient | null = null;
+
+    const resize = () => {
+      w = Math.max(160, canvas.clientWidth || 380);
+      h = Math.max(120, canvas.clientHeight || 195);
+      dpr = getAmbientDpr(1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      arcGrad = ctx.createLinearGradient(0, 0, w, 0);
+      arcGrad.addColorStop(0, 'rgba(124, 90, 240, 0.08)');
+      arcGrad.addColorStop(0.5, 'rgba(73, 166, 242, 0.22)');
+      arcGrad.addColorStop(1, 'rgba(234, 179, 8, 0.2)');
+    };
+    resize();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
+
+    const cometA = createTrailBuffer(26);
+    const cometB = createTrailBuffer(20);
+    const cometLeft = createTrailBuffer(16);
+
+    const starDust = Array.from({ length: 20 }, (_, i) => ({
+      x: (i + 0.5) / 20,
+      y: 0.08 + Math.random() * 0.78,
+      vx: (Math.random() - 0.5) * 0.012,
+      phase: Math.random() * Math.PI * 2,
+      size: 1.4 + Math.random() * 2.0,
+      color: i % 3 === 0 ? '#FFD426' : i % 3 === 1 ? '#49A6F2' : '#7C5AF0',
+    }));
+
+    const tilt = -0.26;
+    const cosT = Math.cos(tilt);
+    const sinT = Math.sin(tilt);
+
+    const stopLoop = observeOriasCanvas(
+      canvas,
+      ({ dt, elapsed: t }) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const ox = w * 0.78;
+        const oy = h * 0.34;
+        const lxCenter = w * 0.24;
+        const lyCenter = h * 0.28;
+
+        // Full-width sweeping celestial ecliptic meridian arc
+        if (arcGrad) {
+          ctx.strokeStyle = arcGrad;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.42);
+          ctx.bezierCurveTo(
+            w * 0.32,
+            h * 0.14 + Math.sin(t * 0.7) * 8,
+            w * 0.66,
+            h * 0.58 + Math.cos(t * 0.6) * 8,
+            w,
+            h * 0.22,
+          );
+          ctx.stroke();
+        }
+
+        // Secondary left-horizon astrolabe ring
+        ctx.save();
+        ctx.translate(lxCenter, lyCenter);
+        ctx.rotate(-t * 0.06);
+        ctx.strokeStyle = 'rgba(124, 90, 240, 0.13)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 62, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        const lpx = lxCenter + Math.cos(t * 0.95) * 62;
+        const lpy = lyCenter + Math.sin(t * 0.95) * 20;
+        pushTrailPoint(cometLeft, lpx, lpy);
+        drawTrailBuffer(ctx, cometLeft, '#7C5AF0', 1.8, 0.48);
+        drawFastStar4(ctx, lpx, lpy, 3.2, t * 2, '#49A6F2', 0.68);
+
+        // Primary right-sky rotating zodiac compass with calibrated radial ticks
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.rotate(t * 0.09);
+        ctx.strokeStyle = 'rgba(124, 90, 240, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 7]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 92, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        for (let tick = 0; tick < 12; tick++) {
+          const a = (tick / 12) * Math.PI * 2;
+          ctx.moveTo(Math.cos(a) * 86, Math.sin(a) * 86);
+          ctx.lineTo(Math.cos(a) * 95, Math.sin(a) * 95);
+        }
+        ctx.strokeStyle = 'rgba(73,166,242,0.24)';
+        ctx.stroke();
+        ctx.restore();
+
+        // Tilted dual Keplerian orbital ellipses
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.rotate(tilt);
+        ctx.strokeStyle = 'rgba(73, 166, 242, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 108, 36, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(234, 179, 8, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 68, 22, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const exA = Math.cos(t * 1.12) * 108;
+        const eyA = Math.sin(t * 1.12) * 36;
+        const ax = ox + exA * cosT - eyA * sinT;
+        const ay = oy + exA * sinT + eyA * cosT;
+        pushTrailPoint(cometA, ax, ay);
+        drawTrailBuffer(ctx, cometA, '#49A6F2', 2.9, 0.84);
+        drawFastStar4(ctx, ax, ay, 4.8, t * 2.5, '#FFD426', 0.95);
+
+        const exB = Math.cos(-t * 1.52 + 1.4) * 68;
+        const eyB = Math.sin(-t * 1.52 + 1.4) * 22;
+        const bx = ox + exB * cosT - eyB * sinT;
+        const by = oy + exB * sinT + eyB * cosT;
+        pushTrailPoint(cometB, bx, by);
+        drawTrailBuffer(ctx, cometB, '#7C5AF0', 2.2, 0.78);
+        drawFastStar4(ctx, bx, by, 3.6, -t * 3, '#7C5AF0', 0.9);
+
+        // Evenly distributed twinkling observatory stardust
+        for (let i = 0; i < starDust.length; i++) {
+          const sd = starDust[i];
+          sd.x = (sd.x + sd.vx * dt + 1) % 1;
+          const sx = sd.x * w;
+          const sy = sd.y * h + Math.sin(t * 1.4 + sd.phase) * 4;
+          const alpha = 0.18 + 0.36 * Math.abs(Math.sin(t * 2.1 + sd.phase));
+          drawFastStar4(ctx, sx, sy, sd.size, t * 0.7 + sd.phase, sd.color, alpha);
+        }
+        ctx.globalAlpha = 1;
+      },
+      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 20 },
+    );
+
+    return () => {
+      stopLoop();
+      ro?.disconnect();
+    };
+  }, []);
+
   return (
-    <svg
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
-      width="240"
-      height="240"
-      viewBox="0 0 240 240"
-      fill="none"
-      className="pointer-events-none absolute -top-28 -right-12 opacity-45"
-    >
-      {/* Compass Crosshair Axis */}
-      <line x1="120" y1="12" x2="120" y2="228" stroke="#93D2FF" strokeWidth="0.7" opacity="0.55" />
-      <line x1="12" y1="120" x2="228" y2="120" stroke="#93D2FF" strokeWidth="0.7" opacity="0.55" />
-
-      {/* Outer Orbiting Degree Ring */}
-      <g className="orias-dash-orbit">
-        <circle
-          cx="120"
-          cy="120"
-          r="98"
-          stroke="#7C5AF0"
-          strokeWidth="1.1"
-          strokeDasharray="3 6"
-        />
-        <circle cx="120" cy="22" r="3.5" fill="#FFD426" stroke="#5227CC" strokeWidth="0.8" />
-        <circle cx="218" cy="120" r="2.6" fill="#49A6F2" />
-      </g>
-
-      {/* Inner Counter-Orbiting Ring */}
-      <g className="orias-dash-orbit-rev">
-        <circle
-          cx="120"
-          cy="120"
-          r="66"
-          stroke="#49A6F2"
-          strokeWidth="1"
-          strokeDasharray="1.5 7"
-        />
-        <circle cx="54" cy="120" r="2.6" fill="#7C5AF0" />
-      </g>
-
-      <circle cx="120" cy="120" r="36" stroke="#EAB308" strokeWidth="0.8" opacity="0.6" />
-    </svg>
+      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[195px] select-none"
+    />
   );
 }
 
 /**
  * OriasOverviewCard — Open Astrolabe Observatory Horizon
  * Spacious, zero-box metric horizon with delicate crystal-diamond column dividers,
- * interactive per-column prismatic hover spotlight, rotating astrolabe compass backdrop,
- * and an energy-conduit target meter tipped with a pulsing Citrine star orb.
+ * interactive per-column prismatic hover spotlight, full-width procedural Keplerian
+ * orrery backdrop, and an energy-conduit target meter tipped with a Citrine star orb.
  */
 export function OriasOverviewCard({
   eyebrow,
@@ -203,13 +350,20 @@ export function OriasOverviewCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] shadow-[0_6px_0_rgba(82,39,204,0.09),0_22px_46px_-26px_rgba(82,39,204,0.28)] ${className}`}
+      className={`relative rounded-[24px] p-[1.5px] ${className}`}
       style={{
-        background:
-          'linear-gradient(135deg, rgba(82,39,204,0.34), rgba(73,166,242,0.48), rgba(255,212,38,0.56))',
+        background: ORIAS_DASHBOARD_SHELL.rim,
+        boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
-      <div className="relative rounded-[22.5px] bg-white overflow-hidden h-full flex flex-col justify-between text-[#1A1429]">
+      <div
+        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        style={{
+          background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
+        }}
+      >
+        <OverviewOrreryCanvas />
+
         {loading ? (
           <div className="p-6 space-y-6" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center justify-between gap-4">
@@ -229,20 +383,12 @@ export function OriasOverviewCard({
           </div>
         ) : (
           <>
-            {/* Astrolabe Compass Observatory Header */}
-            <div
-              className="relative px-6 pt-5 pb-4 border-b border-[#E7EEF8] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between overflow-hidden"
-              style={{
-                background:
-                  'linear-gradient(128deg, #F7F4FF 0%, #F3F9FF 56%, #FFFDF5 100%)',
-              }}
-            >
-              <AstrolabeObservatoryOrnament />
-
-              <div className="relative z-10 flex items-center gap-3.5 min-w-0">
+            {/* Seamless Organic Header (No Rigid Divider Line, Zero Title Clipping) */}
+            <div className="relative z-10 px-6 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
                 {iconId && (
                   <span
-                    className="shrink-0 w-10 h-10 rounded-[14px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)] bg-white"
+                    className="shrink-0 w-10 h-10 rounded-[14px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)] bg-white/95"
                     style={{
                       borderColor: DASHBOARD_TONE_SPEC.prism.medallionBorder,
                     }}
@@ -257,15 +403,15 @@ export function OriasOverviewCard({
                 )}
                 <div className="min-w-0">
                   {eyebrow && (
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#6D4AFF] truncate">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#6D4AFF]">
                       {eyebrow}
                     </p>
                   )}
-                  <h3 className="font-display text-lg font-extrabold text-[#1A1429] truncate">
+                  <h3 className="font-display text-lg font-extrabold text-[#1A1429] leading-snug">
                     {title}
                   </h3>
                   {subtitle && (
-                    <p className="text-xs text-[#6F7894] truncate">{subtitle}</p>
+                    <p className="text-xs text-[#6F7894]">{subtitle}</p>
                   )}
                 </div>
               </div>
@@ -292,8 +438,18 @@ export function OriasOverviewCard({
               </div>
             </div>
 
-            {/* Open Celestial Metric Horizon (No Cramped Inner Boxes) */}
-            <div className="relative px-6 py-5 space-y-6 flex-1 flex flex-col justify-between overflow-hidden">
+            {/* Whisper-Soft Starlight Horizon Filament */}
+            <div
+              aria-hidden="true"
+              className="relative z-10 mx-6 mt-2 h-[1px]"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(124,90,240,0.22) 0%, rgba(73,166,242,0.18) 50%, transparent 100%)',
+              }}
+            />
+
+            {/* Open Celestial Metric Horizon */}
+            <div className="relative z-10 px-6 pt-4 pb-5 space-y-6 flex-1 flex flex-col justify-between overflow-hidden">
               {sweepKey > 0 && (
                 <span
                   key={sweepKey}
@@ -337,7 +493,6 @@ export function OriasOverviewCard({
                             backgroundImage: isHovered ? toneSpec.spotlight : undefined,
                           }}
                         >
-                          {/* Crystal Diamond Hairline Divider between columns */}
                           {idx > 0 && (
                             <span
                               aria-hidden="true"
@@ -377,7 +532,6 @@ export function OriasOverviewCard({
                             ) : null}
                           </div>
 
-                          {/* Interactive Bottom Spotlight Beam on Hover */}
                           <span
                             aria-hidden="true"
                             className={`pointer-events-none absolute bottom-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-200 ${
@@ -392,7 +546,6 @@ export function OriasOverviewCard({
                 </div>
               </OriasTabPanel>
 
-              {/* Energy Conduit Target Meter with Orbiting Citrine Star Orb */}
               {clampedProgress !== undefined && (
                 <div className="pt-1 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
@@ -442,7 +595,13 @@ export function OriasOverviewCard({
             </div>
 
             {footer && (
-              <div className="px-6 py-3 bg-[#FAFBFD] border-t border-[#E8EEF8] flex items-center justify-between gap-3 text-xs text-[#5A627A]">
+              <div
+                className="px-6 py-3 border-t flex items-center justify-between gap-3 text-xs text-[#5A627A]"
+                style={{
+                  background: ORIAS_DASHBOARD_SHELL.footerBg,
+                  borderColor: ORIAS_DASHBOARD_SHELL.footerBorder,
+                }}
+              >
                 {footer}
               </div>
             )}

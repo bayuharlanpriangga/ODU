@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import {
@@ -6,8 +6,14 @@ import {
   type OriasBreakdownSegmentInput,
   type OriasDashboardTone,
 } from '../../../lib/utils/Cards/dashboard';
+import {
+  blitGlowOrb,
+  drawFastStar4,
+  getAmbientDpr,
+  observeOriasCanvas,
+} from '../../../lib/utils/canvasRuntime';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { StarFourIcon } from './shared';
+import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
 
 export type OriasBreakdownSegment = OriasBreakdownSegmentInput;
 
@@ -47,10 +53,268 @@ const RAY_COLORS: Record<OriasDashboardTone, { start: string; end: string }> = {
 };
 
 /**
+ * Self-contained full-width optical prism dispersion chamber canvas:
+ * dual converging starlight streams sweeping evenly across the entire upper sky
+ * into the centered prism apex, refracting balanced multi-spectral photon fans,
+ * harmonic diffraction waves, and floating iridescent prism dust left-to-right.
+ * Zero shadowBlur, cached resize gradients, sprite-blitted photons.
+ */
+function BreakdownPrismCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === 'undefined') return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let w = Math.max(160, canvas.clientWidth || 360);
+    let h = Math.max(120, canvas.clientHeight || 205);
+    let dpr = getAmbientDpr(1.5);
+    let leftBeamGrad: CanvasGradient | null = null;
+    let rightBeamGrad: CanvasGradient | null = null;
+    let prismHaloGrad: CanvasGradient | null = null;
+
+    const rebuildCaches = () => {
+      const prismX = w * 0.5;
+      const prismY = h * 0.72;
+      leftBeamGrad = ctx.createLinearGradient(w * 0.04, h * 0.14, prismX, prismY);
+      leftBeamGrad.addColorStop(0, 'rgba(124,90,240,0.03)');
+      leftBeamGrad.addColorStop(1, 'rgba(73,166,242,0.24)');
+
+      rightBeamGrad = ctx.createLinearGradient(w * 0.96, h * 0.14, prismX, prismY);
+      rightBeamGrad.addColorStop(0, 'rgba(245,158,11,0.03)');
+      rightBeamGrad.addColorStop(1, 'rgba(124,90,240,0.24)');
+
+      prismHaloGrad = ctx.createRadialGradient(prismX, prismY, 1, prismX, prismY, 26);
+      prismHaloGrad.addColorStop(0, 'rgba(255, 212, 38, 0.34)');
+      prismHaloGrad.addColorStop(0.5, 'rgba(73, 166, 242, 0.16)');
+      prismHaloGrad.addColorStop(1, 'rgba(124, 90, 240, 0)');
+    };
+
+    const resize = () => {
+      w = Math.max(160, canvas.clientWidth || 360);
+      h = Math.max(120, canvas.clientHeight || 205);
+      dpr = getAmbientDpr(1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      rebuildCaches();
+    };
+    resize();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
+
+    const spectralPalette = ['#7C5AF0', '#38BDF8', '#F59E0B', '#10B981'] as const;
+    const waveColors = [
+      'rgba(124, 90, 240, 0.13)',
+      'rgba(56, 189, 248, 0.15)',
+      'rgba(245, 158, 11, 0.12)',
+    ] as const;
+
+    const ambientMotes = Array.from({ length: 22 }, (_, i) => ({
+      x: (i + 0.5) / 22 + (Math.random() - 0.5) * 0.04,
+      y: 0.08 + Math.random() * 0.78,
+      vx: (Math.random() - 0.5) * 0.018,
+      vy: -(0.008 + Math.random() * 0.018),
+      size: 1.5 + Math.random() * 2.2,
+      phase: Math.random() * Math.PI * 2,
+      color: spectralPalette[i % 4],
+      isStar: i % 3 === 0,
+    }));
+
+    const incomingPulses = Array.from({ length: 10 }, (_, i) => ({
+      side: (i % 2 === 0 ? -1 : 1) as -1 | 1,
+      u: i / 10,
+      speed: 0.24 + (i % 3) * 0.07,
+      size: 1.8 + (i % 3) * 0.5,
+      color: spectralPalette[i % 4],
+    }));
+
+    const refractedPhotons = Array.from({ length: 24 }, (_, i) => ({
+      progress: Math.random(),
+      speed: 0.26 + Math.random() * 0.24,
+      lane: i % 4,
+      spreadFrac: (i / 23) * 2 - 1,
+      wobblePhase: Math.random() * Math.PI * 2,
+      size: 1.4 + Math.random() * 1.5,
+    }));
+
+    const stopLoop = observeOriasCanvas(
+      canvas,
+      ({ dt, elapsed: t }) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const prismX = w * 0.5;
+        const prismY = h * 0.72;
+
+        // Layer A: Full-width delicate optical diffraction waves
+        ctx.lineWidth = 1.25;
+        for (let wIdx = 0; wIdx < 3; wIdx++) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 12) {
+            const k = x / w;
+            const y =
+              26 +
+              wIdx * 24 +
+              Math.sin(k * 6.5 - t * (0.9 + wIdx * 0.25) + wIdx * 1.4) * 9 +
+              Math.cos(k * 3.2 + t * 0.6) * 5;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = waveColors[wIdx];
+          ctx.stroke();
+        }
+
+        // Layer B: Dual converging light arcs using cached gradients
+        const lsx = w * 0.04;
+        const lsy = h * 0.14;
+        const lcx = w * 0.28;
+        const lcy = h * 0.34 + Math.sin(t * 1.1) * 7;
+        const rsx = w * 0.96;
+        const rsy = h * 0.14;
+        const rcx = w * 0.72;
+        const rcy = h * 0.34 + Math.cos(t * 1.1) * 7;
+
+        ctx.lineWidth = 1.6;
+        if (leftBeamGrad) {
+          ctx.strokeStyle = leftBeamGrad;
+          ctx.beginPath();
+          ctx.moveTo(lsx, lsy);
+          ctx.quadraticCurveTo(lcx, lcy, prismX, prismY);
+          ctx.stroke();
+        }
+        if (rightBeamGrad) {
+          ctx.strokeStyle = rightBeamGrad;
+          ctx.beginPath();
+          ctx.moveTo(rsx, rsy);
+          ctx.quadraticCurveTo(rcx, rcy, prismX, prismY);
+          ctx.stroke();
+        }
+
+        // Incoming light packets riding converging beams (zero alloc)
+        ctx.lineCap = 'round';
+        for (let i = 0; i < incomingPulses.length; i++) {
+          const pulse = incomingPulses[i];
+          pulse.u = (pulse.u + pulse.speed * dt) % 1;
+          const u = pulse.u;
+          const inv = 1 - u;
+          const p0x = pulse.side === -1 ? lsx : rsx;
+          const p0y = pulse.side === -1 ? lsy : rsy;
+          const cpx = pulse.side === -1 ? lcx : rcx;
+          const cpy = pulse.side === -1 ? lcy : rcy;
+
+          const x = inv * inv * p0x + 2 * inv * u * cpx + u * u * prismX;
+          const y = inv * inv * p0y + 2 * inv * u * cpy + u * u * prismY;
+          const tu = u > 0.1 ? u - 0.1 : 0;
+          const tinv = 1 - tu;
+          const tx = tinv * tinv * p0x + 2 * tinv * tu * cpx + tu * tu * prismX;
+          const ty = tinv * tinv * p0y + 2 * tinv * tu * cpy + tu * tu * prismY;
+
+          const alpha = Math.sin(u * Math.PI) * 0.72;
+          ctx.strokeStyle = pulse.color;
+          ctx.globalAlpha = alpha * 0.55;
+          ctx.lineWidth = pulse.size;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+
+          blitGlowOrb(ctx, x, y, pulse.size * 0.78, pulse.color, alpha, true);
+        }
+
+        // Layer C: Central Prism Focal Aura (cached radial gradient)
+        if (prismHaloGrad) {
+          ctx.globalAlpha = 0.85 + Math.sin(t * 2.5) * 0.15;
+          ctx.fillStyle = prismHaloGrad;
+          ctx.beginPath();
+          ctx.arc(prismX, prismY, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Balanced full-width chromatic photon fan
+        const targetY = h * 0.98;
+        for (let i = 0; i < refractedPhotons.length; i++) {
+          const ph = refractedPhotons[i];
+          ph.progress += ph.speed * dt;
+          if (ph.progress > 1) ph.progress -= 1;
+
+          const targetX = prismX + ph.spreadFrac * (w * 0.48);
+          const x =
+            prismX +
+            (targetX - prismX) * ph.progress +
+            Math.sin(ph.progress * 5 + t * 2 + ph.wobblePhase) * 3.5;
+          const y = prismY + (targetY - prismY) * ph.progress;
+          const prevP = ph.progress > 0.14 ? ph.progress - 0.14 : 0;
+          const px = prismX + (targetX - prismX) * prevP;
+          const py = prismY + (targetY - prismY) * prevP;
+
+          const alpha = Math.sin(ph.progress * Math.PI) * 0.72;
+          const col = spectralPalette[ph.lane];
+
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = alpha * 0.5;
+          ctx.lineWidth = ph.size;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+
+          blitGlowOrb(ctx, x, y, ph.size * 0.82, col, alpha, false);
+        }
+
+        // Layer D: Floating iridescent prism stardust spanning left-to-right
+        for (let i = 0; i < ambientMotes.length; i++) {
+          const m = ambientMotes[i];
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.y < 0.04) {
+            m.y = 0.88;
+            m.x = 0.04 + Math.random() * 0.92;
+          }
+          if (m.x < 0.02 || m.x > 0.98) m.vx *= -1;
+
+          const mx = m.x * w + Math.sin(t * 1.6 + m.phase) * 5;
+          const my = m.y * h;
+          const alpha = (0.28 + 0.42 * Math.sin(t * 2.4 + m.phase)) * Math.sin(m.y * Math.PI);
+          if (alpha <= 0.01) continue;
+
+          if (m.isStar) {
+            drawFastStar4(ctx, mx, my, m.size * 1.4, t * 0.9 + m.phase, m.color, alpha);
+          } else {
+            blitGlowOrb(ctx, mx, my, m.size * 0.72, m.color, alpha * 0.78, false);
+          }
+        }
+        ctx.globalAlpha = 1;
+      },
+      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 15 },
+    );
+
+    return () => {
+      stopLoop();
+      ro?.disconnect();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[210px] select-none"
+    />
+  );
+}
+
+/**
  * OriasBreakdownCard — Crystal Prism Refractor Distribution Instrument
- * 100% light-crystal pearl aesthetic matching Orias UI: an SVG faceted glass prism
- * refracts luminous light rays directly into each proportional spectrum band,
- * paired with full-width, zero-truncation interactive rows below.
+ * 100% light-crystal pearl aesthetic matching Orias UI: a full-width optical
+ * dispersion chamber converges luminous streams into an SVG faceted crystal prism
+ * that refracts into each proportional spectrum band, paired with full-width rows.
  */
 export function OriasBreakdownCard({
   title,
@@ -72,7 +336,6 @@ export function OriasBreakdownCard({
   const { total, items } = computeBreakdownSegments(segments);
   const activeItem = hoveredId ? items.find((i) => i.id === hoveredId) : null;
 
-  // Compute cumulative horizontal bounds (0..400 SVG coords) for refracted light rays
   const rayGeometries = items.reduce<
     { id: string; tone: OriasDashboardTone; x1: number; x2: number }[]
   >((acc, item) => {
@@ -90,32 +353,19 @@ export function OriasBreakdownCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] shadow-[0_6px_0_rgba(73,166,242,0.12),0_22px_44px_-26px_rgba(82,39,204,0.24)] ${className}`}
+      className={`relative rounded-[24px] p-[1.5px] ${className}`}
       style={{
-        background:
-          'linear-gradient(140deg, rgba(73,166,242,0.52), rgba(124,90,240,0.34), rgba(255,212,38,0.52))',
+        background: ORIAS_DASHBOARD_SHELL.rim,
+        boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
-      <div className="relative rounded-[22.5px] bg-white overflow-hidden h-full flex flex-col justify-between text-[#1A1429]">
-        {/* Domain-Matched Optical Glass Facet Geometry */}
-        <svg
-          aria-hidden="true"
-          width="136"
-          height="110"
-          viewBox="0 0 136 110"
-          fill="none"
-          className="pointer-events-none absolute top-0 right-0 opacity-45"
-        >
-          <polygon points="136,0 136,88 64,0" fill={`url(#facet-wash-${uid})`} />
-          <line x1="82" y1="0" x2="136" y2="66" stroke="#93D2FF" strokeWidth="1" opacity="0.7" />
-          <line x1="104" y1="0" x2="136" y2="40" stroke="#C4B5FD" strokeWidth="0.9" opacity="0.65" />
-          <defs>
-            <linearGradient id={`facet-wash-${uid}`} x1="64" y1="0" x2="136" y2="88" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#F5F3FF" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
+      <div
+        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        style={{
+          background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
+        }}
+      >
+        <BreakdownPrismCanvas />
 
         {loading ? (
           <div className="p-6 space-y-4" role="status" aria-label={`Memuat ${title}`}>
@@ -132,28 +382,23 @@ export function OriasBreakdownCard({
           </div>
         ) : (
           <>
-            {/* Radiant Pearl-Crystal Prism Chamber */}
-            <div
-              className="relative px-6 pt-5 pb-4 border-b border-[#E7EEF8]"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 10%, rgba(147,210,255,0.22), transparent 62%), linear-gradient(160deg, #FFFFFF 0%, #F7FAFF 60%, #FFFDF5 100%)',
-              }}
-            >
+            {/* Seamless Pearl-Crystal Prism Dispersion Stage (No Rigid Header Divider) */}
+            <div className="relative z-10 px-6 pt-5 pb-2">
               {/* Clean Single-Line Header */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   {iconId && (
                     <span
-                      className="shrink-0 w-9 h-9 rounded-[12px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(73,166,242,0.16)] bg-white"
+                      className="shrink-0 w-9 h-9 rounded-[12px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)]"
                       style={{
-                        borderColor: DASHBOARD_TONE_SPEC.ice.medallionBorder,
+                        background: ORIAS_DASHBOARD_SHELL.medallionBg,
+                        borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
                       }}
                     >
                       <OriasAnimatedIcon
                         iconId={iconId}
                         size={17}
-                        variant="duotone-ice"
+                        variant="duotone-purple"
                         compact
                       />
                     </span>
@@ -207,7 +452,6 @@ export function OriasBreakdownCard({
               {/* Interactive Crystal Prism Refractor SVG + Spectrum Bar */}
               {total > 0 && items.length > 0 && (
                 <div className="mt-3">
-                  {/* Faceted Prism Emitting Refracted Rays into Spectrum Bar */}
                   <svg
                     viewBox="0 0 400 54"
                     className="w-full h-[46px] overflow-visible block"
@@ -230,7 +474,6 @@ export function OriasBreakdownCard({
                       ))}
                     </defs>
 
-                    {/* Refracted Fan Light Rays */}
                     {rayGeometries.map((ray) => {
                       const isActive = hoveredId === ray.id;
                       const isDimmed = hoveredId !== null && !isActive;
@@ -249,7 +492,6 @@ export function OriasBreakdownCard({
                       );
                     })}
 
-                    {/* Crystal Prism Apex Jewel */}
                     <polygon
                       points="200,2 214,22 186,22"
                       fill="#FFFFFF"
@@ -265,7 +507,6 @@ export function OriasBreakdownCard({
                     <circle cx="200" cy="14" r="2.2" fill="#FFD426" />
                   </svg>
 
-                  {/* Luminous Spectrum Bar */}
                   <div
                     role="img"
                     aria-label={`${title}: ${items
@@ -367,7 +608,13 @@ export function OriasBreakdownCard({
             </div>
 
             {footer && (
-              <div className="px-5 py-3 bg-[#FAFBFD] border-t border-[#E9ECF2] text-xs text-[#646E8A]">
+              <div
+                className="px-5 py-3 border-t text-xs text-[#646E8A]"
+                style={{
+                  background: ORIAS_DASHBOARD_SHELL.footerBg,
+                  borderColor: ORIAS_DASHBOARD_SHELL.footerBorder,
+                }}
+              >
                 {footer}
               </div>
             )}

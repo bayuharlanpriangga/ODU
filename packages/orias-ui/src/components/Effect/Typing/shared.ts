@@ -37,17 +37,51 @@ export interface TypingEffectStyleModule {
 }
 
 let cachedMeasureCanvas: HTMLCanvasElement | null = null;
+let cachedMeasureCtx: CanvasRenderingContext2D | null = null;
+
+interface CachedInputMetrics {
+  padLeft: number;
+  padTop: number;
+  fontSize: number;
+  lineHeight: number;
+  font: string;
+}
+
+let styleCache = new WeakMap<HTMLElement, CachedInputMetrics>();
+
+/** Clear cached computed input metrics on viewport resize */
+export function invalidateCaretStyleCache(): void {
+  styleCache = new WeakMap<HTMLElement, CachedInputMetrics>();
+}
 
 function getMeasureContext(): CanvasRenderingContext2D | null {
   if (typeof document === 'undefined') return null;
   if (!cachedMeasureCanvas) {
     cachedMeasureCanvas = document.createElement('canvas');
+    cachedMeasureCtx = cachedMeasureCanvas.getContext('2d');
   }
-  return cachedMeasureCanvas.getContext('2d');
+  return cachedMeasureCtx;
+}
+
+function getInputMetrics(el: HTMLElement): CachedInputMetrics {
+  const cached = styleCache.get(el);
+  if (cached) return cached;
+  const style = window.getComputedStyle(el);
+  const fontSize = parseFloat(style.fontSize) || 14;
+  const metrics: CachedInputMetrics = {
+    padLeft: parseFloat(style.paddingLeft) || 12,
+    padTop: parseFloat(style.paddingTop) || 8,
+    fontSize,
+    lineHeight: parseFloat(style.lineHeight) || fontSize * 1.4,
+    font: `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,
+  };
+  styleCache.set(el, metrics);
+  return metrics;
 }
 
 /**
  * Estimates screen coordinates (clientX, clientY) of the caret inside an active input/textarea.
+ * Caches computed font & padding metrics per input for near-0ms keystroke INP.
  */
 export function resolveCaretCoords(el: HTMLElement): { x: number; y: number } | null {
   const rect = el.getBoundingClientRect();
@@ -62,11 +96,7 @@ export function resolveCaretCoords(el: HTMLElement): { x: number; y: number } | 
     } catch {
       pos = el.value.length;
     }
-    const style = window.getComputedStyle(el);
-    const padLeft = parseFloat(style.paddingLeft) || 12;
-    const padTop = parseFloat(style.paddingTop) || 8;
-    const fontSize = parseFloat(style.fontSize) || 14;
-    const lineHeight = parseFloat(style.lineHeight) || fontSize * 1.4;
+    const { padLeft, padTop, fontSize, lineHeight, font } = getInputMetrics(el);
 
     const textBefore = el.value.slice(0, pos);
     const lines = textBefore.split('\n');
@@ -75,7 +105,7 @@ export function resolveCaretCoords(el: HTMLElement): { x: number; y: number } | 
     const mctx = getMeasureContext();
     let textWidth = currentLine.length * fontSize * 0.56;
     if (mctx) {
-      mctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      if (mctx.font !== font) mctx.font = font;
       textWidth = mctx.measureText(currentLine).width;
     }
 

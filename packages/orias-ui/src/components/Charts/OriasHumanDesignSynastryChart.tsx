@@ -18,7 +18,7 @@ import {
   type OriasHdPlanetId,
   type OriasHdSynastryPerson,
 } from '../../lib/utils/Charts/humanDesign';
-import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
 import { OriasTabs } from '../Tabs/OriasTabs';
@@ -581,7 +581,7 @@ export function OriasHumanDesignSynastryChart({
             <OriasBadge shape="cloud" tone="amethyst" size="sm" sparkle>
               <span>{personA.name}</span>
             </OriasBadge>
-            <OriasBadge shape="crystal" tone="citrine" size="sm">
+            <OriasBadge shape="crown" tone="citrine" size="sm">
               <span>
                 {synastry.theme.ratio} · {synastry.theme.label}
               </span>

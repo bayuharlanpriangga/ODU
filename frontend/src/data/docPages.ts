@@ -146,8 +146,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Avatar, Tag & Badge',
     shortTitle: 'Avatar & Badge',
     description:
-      'Komponen profil OriasAvatar & OriasAvatarGroup, chip filter interaktif OriasTag, serta lencana unik OriasBadge (bentuk Awan, Kristal, Pita, Tiket, Kapsul) & OriasCounterBadge notifikasi.',
-    keywords: ['avatar', 'profil', 'profile', 'user', 'group', 'status', 'online', 'tag', 'chip', 'badge', 'awan', 'cloud', 'ribbon', 'crystal', 'ticket', 'counter', 'notifikasi', 'label', 'filter'],
+      'Komponen profil OriasAvatar & OriasAvatarGroup, chip filter interaktif OriasTag (Charm, Bookmark, Stamp, Jelly 3D), serta 7 lencana sculpted unik OriasBadge (Cloud, Sprout, Shield, Bolt, Crown, Seal, Radar) & OriasCounterBadge.',
+    keywords: ['avatar', 'profil', 'profile', 'user', 'group', 'status', 'online', 'tag', 'chip', 'badge', 'awan', 'cloud', 'sprout', 'shield', 'bolt', 'crown', 'seal', 'radar', 'counter', 'notifikasi', 'label', 'filter'],
   },
   {
     id: 'skins',

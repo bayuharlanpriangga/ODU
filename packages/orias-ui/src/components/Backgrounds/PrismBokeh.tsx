@@ -3,6 +3,7 @@ import {
   getOriasBgPalette,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -68,7 +69,6 @@ export function PrismBokehBg({
     });
 
     const minis: MiniBubble[] = [];
-    let rafId = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -197,21 +197,18 @@ export function PrismBokehBg({
         ctx.stroke();
         ctx.restore();
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

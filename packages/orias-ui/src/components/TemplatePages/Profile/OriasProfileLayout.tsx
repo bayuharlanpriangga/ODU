@@ -9,7 +9,7 @@ import {
   type OriasAvatarGroupItem,
   type OriasAvatarStatus,
 } from '../../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../../AvatarTag/OriasBadge';
+import { OriasBadge } from '../../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../../Buttons/OriasButton';
 import { OriasBloopIcon } from '../../Icons/UIIcons/OriasBloopIcon';
 import {

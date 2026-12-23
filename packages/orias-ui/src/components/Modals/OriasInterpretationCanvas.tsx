@@ -1,5 +1,12 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import {
+  blitGlowOrb,
+  drawFastStar4,
+  getAmbientDpr,
+  isReducedMotion,
+  observeOriasCanvas,
+} from '../../lib/utils/canvasRuntime';
+import {
   INTERPRETATION_TONE_PALETTES,
   buildFractalLightningSegments,
   type OriasInterpretationPoint,
@@ -49,24 +56,8 @@ function drawFourPointStar(
   fill: string,
   alpha: number
 ) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.fillStyle = fill;
-  const ir = r * 0.28;
-  ctx.beginPath();
-  ctx.moveTo(0, -r);
-  ctx.lineTo(ir, -ir);
-  ctx.lineTo(r, 0);
-  ctx.lineTo(ir, ir);
-  ctx.lineTo(0, r);
-  ctx.lineTo(-ir, ir);
-  ctx.lineTo(-r, 0);
-  ctx.lineTo(-ir, -ir);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  drawFastStar4(ctx, x, y, r, rot, fill, alpha);
+  ctx.globalAlpha = 1;
 }
 
 function drawStrokePolyline(
@@ -209,12 +200,11 @@ export function ArcaneViewportFlowCanvas({
 
   useEffect(() => {
     if (!active || typeof window === 'undefined') return;
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (isReducedMotion()) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     const palette = INTERPRETATION_TONE_PALETTES[tone];
@@ -222,16 +212,24 @@ export function ArcaneViewportFlowCanvas({
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(2, window.devicePixelRatio || 1);
+    let dpr = getAmbientDpr(1.5);
+    let cachedTargetRect: DOMRect | null = null;
+    let cachedLanternRect: DOMRect | null = null;
+    let rectsDirty = true;
+
+    const invalidateRects = () => {
+      rectsDirty = true;
+    };
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = getAmbientDpr(1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
+      rectsDirty = true;
     };
     resize();
 
@@ -249,14 +247,15 @@ export function ArcaneViewportFlowCanvas({
       const el = (e.target as HTMLElement | null)?.closest?.(
         '[data-orias-inspectable="true"]'
       ) as HTMLElement | null;
-      hoveredTargetRef.current = el;
+      if (hoveredTargetRef.current !== el) {
+        hoveredTargetRef.current = el;
+        rectsDirty = true;
+      }
     };
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', invalidateRects, { capture: true, passive: true });
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-
-    let rafId = 0;
-    let lastTs = performance.now();
 
     const drawEdgeWaveRibbon = (
       side: 'top' | 'bottom' | 'left' | 'right',
@@ -300,155 +299,149 @@ export function ArcaneViewportFlowCanvas({
       ctx.restore();
     };
 
-    const render = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-      const t = now * 0.001;
+    const stopLoop = observeOriasCanvas(
+      canvas,
+      ({ now, dt }) => {
+        const t = now * 0.001;
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
 
-      // 1. Braided Harmonic Flowing Plasma Currents along all 4 Viewport Edges
-      const sides: readonly ('top' | 'bottom' | 'left' | 'right')[] = [
-        'top',
-        'bottom',
-        'left',
-        'right',
-      ];
-      for (let sIdx = 0; sIdx < sides.length; sIdx++) {
-        const side = sides[sIdx];
-        const dir = sIdx % 2 === 0 ? 1 : -1;
-        // Soft wide glow stream
-        drawEdgeWaveRibbon(side, t, 14, 7.5, 2.5, 1.5 * dir, palette.secondary, 10, 0.14);
-        drawEdgeWaveRibbon(side, t + 1.4, 18, 9, 2.0, -1.2 * dir, palette.accent, 8, 0.12);
-        // Crisp luminous braided filaments
-        drawEdgeWaveRibbon(side, t, 13, 6.5, 3.0, 1.8 * dir, palette.accent, 1.9, 0.48);
-        drawEdgeWaveRibbon(side, t + 0.8, 16, 8.2, 2.2, -1.6 * dir, palette.secondary, 1.6, 0.52);
-        drawEdgeWaveRibbon(side, t + 2.1, 11, 5.2, 3.8, 2.3 * dir, '#FFD426', 1.35, 0.58);
-      }
-
-      // 2. Corner Conduit Swirling Plasma Arcs
-      const corners: readonly [number, number][] = [
-        [24, 24],
-        [width - 24, 24],
-        [24, height - 24],
-        [width - 24, height - 24],
-      ];
-      for (let cIdx = 0; cIdx < corners.length; cIdx++) {
-        const [cx, cy] = corners[cIdx];
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(t * (cIdx % 2 === 0 ? 1.1 : -1.1));
-        for (let ring = 0; ring < 2; ring++) {
-          ctx.strokeStyle = ring === 0 ? '#FFD426' : palette.secondary;
-          ctx.globalAlpha = ring === 0 ? 0.45 : 0.35;
-          ctx.lineWidth = ring === 0 ? 1.8 : 1.3;
-          ctx.beginPath();
-          ctx.arc(0, 0, 26 + ring * 13, 0, Math.PI * 1.15);
-          ctx.stroke();
+        // 1. Braided Harmonic Flowing Plasma Currents along all 4 Viewport Edges
+        const sides: readonly ('top' | 'bottom' | 'left' | 'right')[] = [
+          'top',
+          'bottom',
+          'left',
+          'right',
+        ];
+        for (let sIdx = 0; sIdx < sides.length; sIdx++) {
+          const side = sides[sIdx];
+          const dir = sIdx % 2 === 0 ? 1 : -1;
+          drawEdgeWaveRibbon(side, t, 14, 7.5, 2.5, 1.5 * dir, palette.secondary, 10, 0.14);
+          drawEdgeWaveRibbon(side, t + 1.4, 18, 9, 2.0, -1.2 * dir, palette.accent, 8, 0.12);
+          drawEdgeWaveRibbon(side, t, 13, 6.5, 3.0, 1.8 * dir, palette.accent, 1.9, 0.48);
+          drawEdgeWaveRibbon(side, t + 0.8, 16, 8.2, 2.2, -1.6 * dir, palette.secondary, 1.6, 0.52);
+          drawEdgeWaveRibbon(side, t + 2.1, 11, 5.2, 3.8, 2.3 * dir, '#FFD426', 1.35, 0.58);
         }
-        ctx.restore();
-      }
 
-      // 3. Drifting Arcane Perimeter Motes & Mini Stars
-      for (let i = 0; i < motes.length; i++) {
-        const m = motes[i];
-        m.u = (m.u + m.speed * dt + 4) % 4;
-        const inward = m.inwardOffset + Math.sin(t * 2.2 + m.driftPhase) * 9;
-        const pt = getEdgePoint(m.u, inward, width, height);
-        const col = colors[m.colorIdx];
-        const pulse = 0.65 + 0.35 * Math.sin(t * 3.8 + m.driftPhase);
-
-        if (i % 4 === 0) {
-          drawFourPointStar(ctx, pt.x, pt.y, m.size * 2.3, t * 0.9 + m.driftPhase, col, m.alpha * pulse);
-        } else {
+        // 2. Corner Conduit Swirling Plasma Arcs
+        const corners: readonly [number, number][] = [
+          [24, 24],
+          [width - 24, 24],
+          [24, height - 24],
+          [width - 24, height - 24],
+        ];
+        for (let cIdx = 0; cIdx < corners.length; cIdx++) {
+          const [cx, cy] = corners[cIdx];
           ctx.save();
-          ctx.globalAlpha = m.alpha * pulse;
-          ctx.fillStyle = col;
-          ctx.shadowColor = col;
-          ctx.shadowBlur = 8;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, m.size, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (cIdx % 2 === 0 ? 1.1 : -1.1));
+          for (let ring = 0; ring < 2; ring++) {
+            ctx.strokeStyle = ring === 0 ? '#FFD426' : palette.secondary;
+            ctx.globalAlpha = ring === 0 ? 0.45 : 0.35;
+            ctx.lineWidth = ring === 0 ? 1.8 : 1.3;
+            ctx.beginPath();
+            ctx.arc(0, 0, 26 + ring * 13, 0, Math.PI * 1.15);
+            ctx.stroke();
+          }
           ctx.restore();
         }
-      }
 
-      // 4. Live Hover Target-Lock Energy Tether (Crystal Ball -> Hovered Inspectable Element!)
-      const hoveredEl = hoveredTargetRef.current;
-      if (hoveredEl && document.body.contains(hoveredEl)) {
-        const tRect = hoveredEl.getBoundingClientRect();
-        const lRect = lanternElRef.current?.getBoundingClientRect();
-        const fromPt: OriasInterpretationPoint = lRect
-          ? { x: lRect.left + lRect.width / 2, y: lRect.top + lRect.height / 2 }
-          : { x: width / 2, y: 36 };
-        const toPt: OriasInterpretationPoint = {
-          x: tRect.left + tRect.width / 2,
-          y: tRect.top + tRect.height / 2,
-        };
+        // 3. Drifting Arcane Perimeter Motes & Mini Stars (sprite-blitted — 0 shadowBlur!)
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.u = (m.u + m.speed * dt + 4) % 4;
+          const inward = m.inwardOffset + Math.sin(t * 2.2 + m.driftPhase) * 9;
+          const pt = getEdgePoint(m.u, inward, width, height);
+          const col = colors[m.colorIdx];
+          const pulse = 0.65 + 0.35 * Math.sin(t * 3.8 + m.driftPhase);
 
-        // Pre-charge braided double-helix tether streaming into the hovered card
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = palette.secondary;
-        ctx.lineWidth = 6;
-        ctx.globalAlpha = 0.16;
-        drawHelicalRibbon(ctx, fromPt, toPt, t * 8, 12, 2.5, 0, 1);
-
-        ctx.strokeStyle = palette.accent;
-        ctx.lineWidth = 1.65;
-        ctx.globalAlpha = 0.58;
-        drawHelicalRibbon(ctx, fromPt, toPt, t * 9, 10, 2.8, 0, 1);
-
-        ctx.strokeStyle = '#FFD426';
-        ctx.lineWidth = 1.35;
-        ctx.globalAlpha = 0.68;
-        drawHelicalRibbon(ctx, fromPt, toPt, t * 9, 10, 2.8, Math.PI, 1);
-
-        // Occasional micro pre-charge crackle arc
-        const crackleSeed = Math.floor(t * 14);
-        const microSegs = buildFractalLightningSegments(fromPt, toPt, crackleSeed, {
-          generations: 3,
-          displaceRatio: 0.09,
-          branchChance: 0.2,
-        });
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.1;
-        ctx.globalAlpha = 0.55;
-        drawStrokePolyline(ctx, microSegs[0].points);
-
-        // Glowing Target-Lock Orbiting Energy Spark Running Along Card Perimeter
-        const perim = 2 * (tRect.width + tRect.height);
-        for (let b = 0; b < 2; b++) {
-          const d = ((t * 360 + b * (perim / 2)) % perim + perim) % perim;
-          let bx = tRect.left;
-          let by = tRect.top;
-          if (d < tRect.width) {
-            bx = tRect.left + d;
-            by = tRect.top;
-          } else if (d < tRect.width + tRect.height) {
-            bx = tRect.right;
-            by = tRect.top + (d - tRect.width);
-          } else if (d < 2 * tRect.width + tRect.height) {
-            bx = tRect.right - (d - tRect.width - tRect.height);
-            by = tRect.bottom;
+          if (i % 4 === 0) {
+            drawFastStar4(ctx, pt.x, pt.y, m.size * 2.3, t * 0.9 + m.driftPhase, col, m.alpha * pulse);
           } else {
-            bx = tRect.left;
-            by = tRect.bottom - (d - 2 * tRect.width - tRect.height);
+            blitGlowOrb(ctx, pt.x, pt.y, m.size, col, m.alpha * pulse, false);
           }
-          drawFourPointStar(ctx, bx, by, 7.5, t * 4, b === 0 ? '#FFD426' : '#49A6F2', 0.92);
         }
+        ctx.globalAlpha = 1;
 
-        ctx.restore();
-      }
+        // 4. Live Hover Target-Lock Energy Tether (cached bounding rects, zero per-frame reflow!)
+        const hoveredEl = hoveredTargetRef.current;
+        if (hoveredEl && document.body.contains(hoveredEl)) {
+          if (rectsDirty) {
+            cachedTargetRect = hoveredEl.getBoundingClientRect();
+            cachedLanternRect = lanternElRef.current?.getBoundingClientRect() ?? null;
+            rectsDirty = false;
+          }
+          const tRect = cachedTargetRect;
+          if (!tRect) return;
+          const lRect = cachedLanternRect;
+          const fromPt: OriasInterpretationPoint = lRect
+            ? { x: lRect.left + lRect.width / 2, y: lRect.top + lRect.height / 2 }
+            : { x: width / 2, y: 36 };
+          const toPt: OriasInterpretationPoint = {
+            x: tRect.left + tRect.width / 2,
+            y: tRect.top + tRect.height / 2,
+          };
 
-      rafId = window.requestAnimationFrame(render);
-    };
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = palette.secondary;
+          ctx.lineWidth = 6;
+          ctx.globalAlpha = 0.16;
+          drawHelicalRibbon(ctx, fromPt, toPt, t * 8, 12, 2.5, 0, 1);
 
-    rafId = window.requestAnimationFrame(render);
+          ctx.strokeStyle = palette.accent;
+          ctx.lineWidth = 1.65;
+          ctx.globalAlpha = 0.58;
+          drawHelicalRibbon(ctx, fromPt, toPt, t * 9, 10, 2.8, 0, 1);
+
+          ctx.strokeStyle = '#FFD426';
+          ctx.lineWidth = 1.35;
+          ctx.globalAlpha = 0.68;
+          drawHelicalRibbon(ctx, fromPt, toPt, t * 9, 10, 2.8, Math.PI, 1);
+
+          const crackleSeed = Math.floor(t * 14);
+          const microSegs = buildFractalLightningSegments(fromPt, toPt, crackleSeed, {
+            generations: 3,
+            displaceRatio: 0.09,
+            branchChance: 0.2,
+          });
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.1;
+          ctx.globalAlpha = 0.55;
+          drawStrokePolyline(ctx, microSegs[0].points);
+
+          const perim = 2 * (tRect.width + tRect.height);
+          for (let b = 0; b < 2; b++) {
+            const d = ((t * 360 + b * (perim / 2)) % perim + perim) % perim;
+            let bx = tRect.left;
+            let by = tRect.top;
+            if (d < tRect.width) {
+              bx = tRect.left + d;
+              by = tRect.top;
+            } else if (d < tRect.width + tRect.height) {
+              bx = tRect.right;
+              by = tRect.top + (d - tRect.width);
+            } else if (d < 2 * tRect.width + tRect.height) {
+              bx = tRect.right - (d - tRect.width - tRect.height);
+              by = tRect.bottom;
+            } else {
+              bx = tRect.left;
+              by = tRect.bottom - (d - 2 * tRect.width - tRect.height);
+            }
+            drawFourPointStar(ctx, bx, by, 7.5, t * 4, b === 0 ? '#FFD426' : '#49A6F2', 0.92);
+          }
+
+          ctx.restore();
+        }
+      },
+      { targetFps: 48, rootMargin: '0px' },
+    );
+
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', invalidateRects, { capture: true });
       window.removeEventListener('pointermove', handlePointerMove);
       hoveredTargetRef.current = null;
     };
@@ -536,19 +529,19 @@ export function BrutalStrikeCanvas({
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(2, window.devicePixelRatio || 1);
+    let dpr = getAmbientDpr(1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = getAmbientDpr(1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     let rafId = 0;
     let lastTs = performance.now();

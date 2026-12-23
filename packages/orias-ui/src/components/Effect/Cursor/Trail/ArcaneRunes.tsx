@@ -1,3 +1,4 @@
+import { blitGlowGlyph } from '../../../../lib/utils/canvasRuntime';
 import { TRAIL_COLORS, type CursorTrailStyleModule } from './shared';
 
 const RUNE_GLYPHS = ['✦', '☾', '✧', '◈', '☉'] as const;
@@ -33,14 +34,6 @@ export const ArcaneRunesTrailEffect: CursorTrailStyleModule = {
 
   drawMote(ctx, m) {
     if (!m.glyph) return;
-    ctx.translate(m.x, m.y);
-    ctx.rotate(m.rot);
-    ctx.font = `800 ${Math.round(m.size)}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.shadowColor = m.color;
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = m.color;
-    ctx.fillText(m.glyph, 0, 0);
+    blitGlowGlyph(ctx, m.glyph, m.x, m.y, m.size, m.rot, m.color, ctx.globalAlpha);
   },
 };

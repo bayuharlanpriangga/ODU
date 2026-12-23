@@ -6,6 +6,10 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  getAmbientDpr,
+  isReducedMotion,
+} from '../../../../lib/utils/canvasRuntime';
+import {
   resolveClickEffectScale,
   type OriasClickEffectIntensity,
   type OriasCursorTrailSelection,
@@ -54,9 +58,9 @@ const MOTE_KIND_TO_STYLE: Record<TrailMote['kind'], OriasCursorTrailStyle> = {
 };
 
 /**
- * OriasCursorTrail — 60fps Weightless Trailing-Only Cursor Particle Engine (6 Styles)
- * Modular dispatcher mirroring all 6 web UI Cursor subtabs 1:1 (`CometRibbon`,
- * `StardustSprinkle`, `BubbleBeads`, `ConstellationThread`, `PrismTriangles`, `ArcaneRunesTrail`).
+ * OriasCursorTrail — Zero-Idle-Cost 60fps Weightless Cursor Particle Engine (6 Styles)
+ * Cached ctx & canvas size (zero pointermove reflows), in-place array compaction
+ * (zero per-frame GC), smart HiDPI cap, and automatic 0%-CPU idle shutdown.
  */
 export function OriasCursorTrail({
   variant = 'comet-ribbon',
@@ -68,6 +72,8 @@ export function OriasCursorTrail({
   testId = `orias-cursor-trail-${variant}`,
 }: OriasCursorTrailProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+  const sizeRef = useRef<{ w: number; h: number; dpr: number }>({ w: 0, h: 0, dpr: 1 });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastTsRef = useRef(0);
@@ -89,7 +95,7 @@ export function OriasCursorTrail({
   const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = getAmbientDpr(1.5);
     const width =
       scope === 'window'
         ? window.innerWidth
@@ -98,14 +104,17 @@ export function OriasCursorTrail({
       scope === 'window'
         ? window.innerHeight
         : containerRef.current?.clientHeight || 280;
-    if (
-      canvas.width !== Math.round(width * dpr) ||
-      canvas.height !== Math.round(height * dpr)
-    ) {
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
-    const ctx = canvas.getContext('2d');
+    sizeRef.current.w = width;
+    sizeRef.current.h = height;
+    sizeRef.current.dpr = dpr;
+    const ctx = ctxRef.current ?? canvas.getContext('2d', { alpha: true });
+    ctxRef.current = ctx;
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }, [scope]);
 
@@ -114,33 +123,35 @@ export function OriasCursorTrail({
     lastTsRef.current = performance.now();
 
     const tick = (now: number) => {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      if (!canvas || !ctx) {
+      const ctx = ctxRef.current;
+      if (!ctx) {
         rafRef.current = null;
         return;
       }
 
-      const dt = Math.min(0.045, Math.max(0.008, (now - lastTsRef.current) / 1000));
+      // Cap high-refresh 120/144/240Hz displays smoothly at ~60fps
+      const deltaMs = now - lastTsRef.current;
+      if (deltaMs < 14.5) {
+        rafRef.current = window.requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(0.045, Math.max(0.008, deltaMs / 1000));
       lastTsRef.current = now;
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cssW = canvas.width / dpr;
-      const cssH = canvas.height / dpr;
+      const { w: cssW, h: cssH } = sizeRef.current;
       ctx.clearRect(0, 0, cssW, cssH);
 
       const style = variantRef.current;
       const { sizeMultiplier } = resolveClickEffectScale(intensityRef.current);
       const buffers = buffersRef.current;
 
-      // 1. Render continuous layered styles (Comet Ribbon / Constellation Thread)
       if (style !== 'none') {
         CURSOR_STYLE_MODULES[style].renderLayer?.(ctx, dt, sizeMultiplier, buffers);
       }
 
-      // 2. Render individual trailing motes delegated to their dedicated style modules
+      // In-place array compaction (zero GC array allocation per frame!)
       const list = buffers.motes;
-      const survivors: TrailMote[] = [];
+      let writeIdx = 0;
       for (let i = 0; i < list.length; i += 1) {
         const m = list[i];
         m.age += dt;
@@ -156,16 +167,16 @@ export function OriasCursorTrail({
 
         const alpha = t < 0.14 ? t / 0.14 : 1 - (t - 0.14) / 0.86;
         ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.globalAlpha = alpha < 0 ? 0 : alpha > 1 ? 1 : alpha;
         mod.drawMote?.(ctx, m, t);
         ctx.restore();
 
-        survivors.push(m);
+        list[writeIdx++] = m;
       }
-      buffers.motes = survivors;
+      list.length = writeIdx;
 
       if (
-        survivors.length > 0 ||
+        writeIdx > 0 ||
         buffers.ribbon.length > 0 ||
         buffers.constellation.length > 0
       ) {
@@ -182,13 +193,9 @@ export function OriasCursorTrail({
   const handlePointerPosition = useCallback(
     (x: number, y: number) => {
       if (!enabledRef.current || variantRef.current === 'none') return;
-      if (
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        return;
-      }
-      syncCanvasSize();
+      if (isReducedMotion()) return;
+      if (sizeRef.current.w === 0) syncCanvasSize();
+
       const now = performance.now();
       const style = variantRef.current;
       const { countMultiplier, sizeMultiplier } = resolveClickEffectScale(
@@ -218,10 +225,17 @@ export function OriasCursorTrail({
 
   useEffect(() => {
     syncCanvasSize();
-    window.addEventListener('resize', syncCanvasSize);
+    window.addEventListener('resize', syncCanvasSize, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (scope === 'container' && containerRef.current && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncCanvasSize);
+      ro.observe(containerRef.current);
+    }
 
     if (scope !== 'window') {
       return () => {
+        ro?.disconnect();
         window.removeEventListener('resize', syncCanvasSize);
         if (rafRef.current !== null) {
           window.cancelAnimationFrame(rafRef.current);
@@ -236,6 +250,7 @@ export function OriasCursorTrail({
 
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => {
+      ro?.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointermove', onMove);
       if (rafRef.current !== null) {

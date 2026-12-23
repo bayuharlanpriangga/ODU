@@ -1,3 +1,4 @@
+import { blitGlowOrb } from '../../../lib/utils/canvasRuntime';
 import type { ActiveClickParticle, ClickEffectStyleModule } from './shared';
 
 /**
@@ -79,16 +80,7 @@ export const AuroraBloomEffect: ClickEffectStyleModule = {
     } else if (p.kind === 'firefly') {
       const pulse = 0.75 + 0.35 * Math.sin(elapsed * 14 + p.swayPhase);
       const r = p.size * pulse;
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 14;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r * 0.45, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
+      blitGlowOrb(ctx, p.x, p.y, r, p.color, ctx.globalAlpha, true);
     }
   },
 };

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasInput } from '../Forms/OriasInput';
@@ -213,7 +213,7 @@ export function OriasTopUpLayout({
                 {accountHandle}
               </span>
               <span data-testid={`${testId}-balance`}>
-                <OriasBadge shape="crystal" tone="citrine" size="sm">
+                <OriasBadge shape="crown" tone="citrine" size="sm">
                   <span className="inline-flex items-center gap-1">
                     <OriasBloopIcon size={15} />
                     <span>{balance.toLocaleString('id-ID')}</span>
@@ -262,7 +262,7 @@ export function OriasTopUpLayout({
                       <span className="absolute -top-2.5 right-3 z-10">
                         <OriasBadge
                           size="sm"
-                          shape="ribbon"
+                          shape="sprout"
                           tone={
                             pkg.tag === 'Terlaris'
                               ? 'citrine'
@@ -297,7 +297,7 @@ export function OriasTopUpLayout({
                         {formatRupiah(pkg.priceIdr)}
                       </p>
                       {pkg.bonus > 0 && (
-                        <OriasBadge shape="ticket" tone="emerald" size="sm">
+                        <OriasBadge shape="seal" tone="emerald" size="sm">
                           +{pkg.bonus}
                         </OriasBadge>
                       )}
@@ -360,7 +360,7 @@ export function OriasTopUpLayout({
                     </div>
 
                     {method.feeIdr === 0 ? (
-                      <OriasBadge shape="ticket" tone="emerald" size="sm">
+                      <OriasBadge shape="seal" tone="emerald" size="sm">
                         Rp 0
                       </OriasBadge>
                     ) : (
@@ -391,7 +391,7 @@ export function OriasTopUpLayout({
             <h3 className="font-display text-base font-extrabold text-[#1A1429]">
               Ringkasan
             </h3>
-            <OriasBadge shape="ticket" tone="prism" size="sm" sparkle>
+            <OriasBadge shape="seal" tone="prism" size="sm" sparkle>
               Instan
             </OriasBadge>
           </div>
@@ -435,7 +435,7 @@ export function OriasTopUpLayout({
               <p className="font-mono text-[10px] font-bold text-[#E11D48]">{promoError}</p>
             )}
             {summary.promoApplied && summary.promoLabel && (
-              <OriasBadge shape="ticket" tone="emerald" size="sm">
+              <OriasBadge shape="seal" tone="emerald" size="sm">
                 ✓ {summary.promoLabel}
               </OriasBadge>
             )}

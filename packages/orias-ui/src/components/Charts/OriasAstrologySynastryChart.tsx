@@ -18,7 +18,7 @@ import {
   type OriasSynastryAspect,
   type OriasSynastryPerson,
 } from '../../lib/utils/Charts/astrology';
-import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
 import { OriasTabs } from '../Tabs/OriasTabs';

@@ -11805,6 +11805,269 @@
   animation: orias-dash-radar-dash 3.2s linear infinite;
 }
 
+/* ============================================================================
+   ORIAS BADGE — 7 SCULPTED 3D ARCANE RELIC BADGES
+   Real high-voltage lightning bolts, flowing mana streams, rising spore motes,
+   levitating tiara gems & outward-traveling celestial sonar waves.
+   ============================================================================ */
+
+@keyframes orias-badge-lightning-crawl {
+  0% { stroke-dashoffset: 140; opacity: 0.95; }
+  45% { opacity: 1; }
+  50% { opacity: 0.45; }
+  55% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.95; }
+}
+
+@keyframes orias-badge-lightning-snap {
+  0%, 14%, 19%, 62%, 67%, 100% { opacity: 0; }
+  15%, 18% { opacity: 1; }
+  63%, 66% { opacity: 0.95; }
+}
+
+@keyframes orias-badge-mana-stream {
+  from { stroke-dashoffset: 180; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes orias-badge-mana-stream-rev {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 180; }
+}
+
+@keyframes orias-badge-mote-rise {
+  0% { transform: translateY(3px) scale(0.4); opacity: 0; }
+  30% { opacity: 0.95; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(-9px) scale(1); opacity: 0; }
+}
+
+@keyframes orias-badge-levitate {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.4px); }
+}
+
+@keyframes orias-badge-radar-out-l {
+  0% { transform: translateX(3px) scaleY(0.82); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translateX(-6px) scaleY(1.12); opacity: 0; }
+}
+
+@keyframes orias-badge-radar-out-r {
+  0% { transform: translateX(-3px) scaleY(0.82); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translateX(6px) scaleY(1.12); opacity: 0; }
+}
+
+@keyframes orias-badge-scan-beam {
+  0% { transform: translateX(-110%); opacity: 0; }
+  20% { opacity: 0.65; }
+  80% { opacity: 0.65; }
+  100% { transform: translateX(240%); opacity: 0; }
+}
+
+.orias-badge-lightning-flow {
+  stroke-dasharray: 26 20 12 18;
+  animation: orias-badge-lightning-crawl 0.9s linear infinite;
+}
+
+.orias-badge-lightning-flow-fast {
+  stroke-dasharray: 18 28 10 24;
+  animation: orias-badge-lightning-crawl 0.65s linear infinite reverse;
+}
+
+.orias-badge-lightning-fork {
+  animation: orias-badge-lightning-snap 1.35s steps(1, end) infinite;
+}
+
+.orias-badge-lightning-fork-alt {
+  animation: orias-badge-lightning-snap 1.7s steps(1, end) infinite 520ms;
+}
+
+.orias-badge-mana-flow {
+  stroke-dasharray: 24 36;
+  animation: orias-badge-mana-stream 2.4s linear infinite;
+}
+
+.orias-badge-mana-flow-slow {
+  stroke-dasharray: 30 60;
+  animation: orias-badge-mana-stream 3.6s linear infinite;
+}
+
+.orias-badge-mana-flow-rev {
+  stroke-dasharray: 20 44;
+  animation: orias-badge-mana-stream-rev 3.1s linear infinite;
+}
+
+.orias-badge-mote {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-badge-mote-rise 2.4s ease-out infinite;
+}
+
+.orias-badge-levitate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-badge-levitate 2.6s ease-in-out infinite;
+}
+
+.orias-badge-radar-out-l {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-badge-radar-out-l 1.7s ease-out infinite;
+}
+
+.orias-badge-radar-out-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-badge-radar-out-r 1.7s ease-out infinite;
+}
+
+.orias-badge-scan {
+  animation: orias-badge-scan-beam 3s ease-in-out infinite;
+}
+
+/* ============================================================================
+   ORIAS DASHBOARD — INTRICATE LIVING ARCANE SCENES
+   Orrery comet trails, shooting star streaks, chromatic photon streams,
+   harmonic reactor waves, ascending victory stardust & dual-wave telemetry.
+   ============================================================================ */
+
+@keyframes orias-scene-comet-trail {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes orias-scene-shooting-star {
+  0%, 62% { transform: translate(0, 0) scaleX(0.2); opacity: 0; }
+  68% { opacity: 1; }
+  84% { transform: translate(-110px, 44px) scaleX(1.15); opacity: 0.9; }
+  92%, 100% { transform: translate(-135px, 54px) scaleX(0.3); opacity: 0; }
+}
+
+@keyframes orias-scene-photon-drop {
+  0% { stroke-dashoffset: 96; opacity: 0.25; }
+  50% { opacity: 0.95; }
+  100% { stroke-dashoffset: 0; opacity: 0.25; }
+}
+
+@keyframes orias-scene-reactor-expand {
+  0% { transform: scale(0.45); opacity: 0.72; }
+  75% { opacity: 0.22; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+@keyframes orias-scene-stardust-drift {
+  0% { transform: translate(0, 14px) scale(0.45) rotate(0deg); opacity: 0; }
+  22% { opacity: 0.95; }
+  78% { opacity: 0.75; }
+  100% { transform: translate(-8px, -28px) scale(1.05) rotate(45deg); opacity: 0; }
+}
+
+@keyframes orias-scene-wave-race {
+  from { stroke-dashoffset: 280; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes orias-scene-node-ping {
+  0%, 100% { transform: scale(0.85); opacity: 0.45; }
+  50% { transform: scale(1.38); opacity: 1; }
+}
+
+@keyframes orias-scene-rune-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orias-scene-comet {
+  stroke-dasharray: 48 272;
+  animation: orias-scene-comet-trail 5.4s linear infinite;
+}
+
+.orias-scene-comet-fast {
+  stroke-dasharray: 28 292;
+  animation: orias-scene-comet-trail 3.8s linear infinite reverse;
+}
+
+.orias-scene-shooter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-scene-shooting-star 6.2s cubic-bezier(0.22, 0.8, 0.36, 1) infinite;
+}
+
+.orias-scene-photon {
+  stroke-dasharray: 14 34;
+  animation: orias-scene-photon-drop 2.2s linear infinite;
+}
+
+.orias-scene-reactor-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-scene-reactor-expand 3.6s ease-out infinite;
+}
+
+.orias-scene-stardust {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-scene-stardust-drift 4.2s ease-out infinite;
+}
+
+.orias-scene-wave-primary {
+  stroke-dasharray: 46 234;
+  animation: orias-scene-wave-race 2.8s linear infinite;
+}
+
+.orias-scene-wave-echo {
+  stroke-dasharray: 32 248;
+  animation: orias-scene-wave-race 3.9s linear infinite 900ms;
+}
+
+.orias-scene-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-scene-node-ping 2.6s ease-in-out infinite;
+}
+
+.orias-scene-rune-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-scene-rune-orbit 18s linear infinite;
+}
+
+.orias-scene-rune-ring-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-scene-rune-orbit 26s linear infinite reverse;
+}
+
+/* ============================================================================
+   ORIAS EXTREME RESPONSIVENESS & COMPOSITOR ISOLATION LAYER
+   Zero-delay touch taps + layout/style containment so rich animations inside
+   one card never trigger sibling/page-wide reflows or repaints.
+   ============================================================================ */
+
+button,
+[role="button"],
+[role="tab"],
+[role="switch"],
+[role="checkbox"],
+[role="radio"],
+a {
+  touch-action: manipulation;
+}
+
+.orias-card-prism,
+[data-testid="orias-stat-card"],
+[data-testid="orias-overview-card"],
+[data-testid="orias-quota-card"],
+[data-testid="orias-breakdown-card"],
+[data-testid="orias-top-list-card"],
+[data-testid="orias-activity-card"],
+[data-testid="orias-module-card"],
+[data-testid="orias-checklist-card"] {
+  contain: layout style;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

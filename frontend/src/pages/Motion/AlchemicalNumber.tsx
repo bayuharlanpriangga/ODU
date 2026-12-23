@@ -111,7 +111,7 @@ export function AlchemicalNumber() {
             <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#1A1429]">
               <OriasAlchemicalNumber value={resonance} decimals={1} suffix="%" />
             </div>
-            <OriasBadge shape="crystal" tone="amethyst" size="sm">
+            <OriasBadge shape="sprout" tone="amethyst" size="sm">
               <span>Desimal Presisi</span>
             </OriasBadge>
           </div>

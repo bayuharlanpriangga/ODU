@@ -5,6 +5,10 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  getAmbientDpr,
+  isReducedMotion,
+} from '../../../lib/utils/canvasRuntime';
+import {
   type OriasTypingEffectSelection,
   type OriasTypingEffectStyle,
 } from '../../../lib/utils/Effect/clickEffect';
@@ -22,6 +26,7 @@ import { FloatingEchoEffect } from './FloatingEcho';
 import { PrismKeystrokeEffect } from './PrismKeystroke';
 import { SparkleCaretEffect } from './SparkleCaret';
 import {
+  invalidateCaretStyleCache,
   resolveCaretCoords,
   type TypingEffectStyleModule,
   type TypingParticle,
@@ -51,9 +56,9 @@ const TYPING_STYLE_MODULES: Record<OriasTypingEffectStyle, TypingEffectStyleModu
 };
 
 /**
- * OriasTypingEffect — 60fps Caret-Tracking Typing Visual FX & Synthesized Keystroke Sound
- * Modular dispatcher mirroring all 4 web UI Ketik subtabs 1:1 (`SparkleCaret`,
- * `FloatingEcho`, `PrismKeystroke`, `CometTyping`).
+ * OriasTypingEffect — Ultra-Low-INP 60fps Caret-Tracking Typing Visual FX
+ * Cached computed styles per input (zero keystroke reflow storms), in-place
+ * array compaction, cached ctx, smart HiDPI cap, and zero-shadowBlur sprites.
  */
 export function OriasTypingEffect({
   variant = 'sparkle-caret',
@@ -67,6 +72,8 @@ export function OriasTypingEffect({
   testId = `orias-typing-effect-${variant}`,
 }: OriasTypingEffectProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+  const sizeRef = useRef<{ w: number; h: number; dpr: number }>({ w: 0, h: 0, dpr: 1 });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const particlesRef = useRef<TypingParticle[]>([]);
   const rafRef = useRef<number | null>(null);
@@ -88,7 +95,8 @@ export function OriasTypingEffect({
   const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    invalidateCaretStyleCache();
+    const dpr = getAmbientDpr(1.5);
     const width =
       scope === 'window'
         ? window.innerWidth
@@ -97,14 +105,17 @@ export function OriasTypingEffect({
       scope === 'window'
         ? window.innerHeight
         : containerRef.current?.clientHeight || 220;
-    if (
-      canvas.width !== Math.round(width * dpr) ||
-      canvas.height !== Math.round(height * dpr)
-    ) {
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
-    const ctx = canvas.getContext('2d');
+    sizeRef.current.w = width;
+    sizeRef.current.h = height;
+    sizeRef.current.dpr = dpr;
+    const ctx = ctxRef.current ?? canvas.getContext('2d', { alpha: true });
+    ctxRef.current = ctx;
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }, [scope]);
 
@@ -113,23 +124,27 @@ export function OriasTypingEffect({
     lastTsRef.current = performance.now();
 
     const tick = (now: number) => {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      if (!canvas || !ctx) {
+      const ctx = ctxRef.current;
+      if (!ctx) {
         rafRef.current = null;
         return;
       }
 
-      const dt = Math.min(0.045, Math.max(0.008, (now - lastTsRef.current) / 1000));
+      const deltaMs = now - lastTsRef.current;
+      if (deltaMs < 14.5) {
+        rafRef.current = window.requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(0.045, Math.max(0.008, deltaMs / 1000));
       lastTsRef.current = now;
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cssW = canvas.width / dpr;
-      const cssH = canvas.height / dpr;
+      const { w: cssW, h: cssH } = sizeRef.current;
       ctx.clearRect(0, 0, cssW, cssH);
 
+      // In-place compaction (zero GC array allocation per frame!)
       const list = particlesRef.current;
-      const survivors: TypingParticle[] = [];
+      const damp = Math.pow(0.94, dt * 60);
+      let writeIdx = 0;
 
       for (let i = 0; i < list.length; i += 1) {
         const p = list[i];
@@ -139,8 +154,8 @@ export function OriasTypingEffect({
 
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.vx *= Math.pow(0.94, dt * 60);
-        p.vy *= Math.pow(0.94, dt * 60);
+        p.vx *= damp;
+        p.vy *= damp;
         p.rot += p.vrot * dt;
 
         if (p.trail) {
@@ -150,15 +165,15 @@ export function OriasTypingEffect({
 
         const alpha = t < 0.14 ? t / 0.14 : 1 - (t - 0.14) / 0.86;
         ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.globalAlpha = alpha < 0 ? 0 : alpha > 1 ? 1 : alpha;
         TYPING_STYLE_MODULES[p.style].draw(ctx, p, t, alpha);
         ctx.restore();
 
-        survivors.push(p);
+        list[writeIdx++] = p;
       }
+      list.length = writeIdx;
 
-      particlesRef.current = survivors;
-      if (survivors.length > 0) {
+      if (writeIdx > 0) {
         rafRef.current = window.requestAnimationFrame(tick);
       } else {
         ctx.clearRect(0, 0, cssW, cssH);
@@ -186,14 +201,9 @@ export function OriasTypingEffect({
       onKeystrokeRef.current?.(keyChar);
 
       if (variantRef.current === 'none') return;
-      if (
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        return;
-      }
+      if (isReducedMotion()) return;
+      if (sizeRef.current.w === 0) syncCanvasSize();
 
-      syncCanvasSize();
       const coords = resolveCaretCoords(target);
       if (!coords) return;
 
@@ -221,9 +231,15 @@ export function OriasTypingEffect({
 
   useEffect(() => {
     syncCanvasSize();
-    window.addEventListener('resize', syncCanvasSize);
+    window.addEventListener('resize', syncCanvasSize, { passive: true });
     const visualViewport = typeof window !== 'undefined' ? window.visualViewport : null;
-    visualViewport?.addEventListener('resize', syncCanvasSize);
+    visualViewport?.addEventListener('resize', syncCanvasSize, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (scope === 'container' && containerRef.current && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncCanvasSize);
+      ro.observe(containerRef.current);
+    }
 
     const listenerRoot: Window | HTMLDivElement | null =
       scope === 'window' ? window : containerRef.current;
@@ -258,8 +274,6 @@ export function OriasTypingEffect({
       }
     };
 
-    // Primary handler for BOTH desktop AND mobile soft keyboards (IME / Gboard / iOS / swipe / emoji).
-    // Runs synchronously after DOM mutation so caret coords are exact and mobile Web Audio keeps user activation.
     const handleInput = (e: Event) => {
       const target = e.target;
       if (!(target instanceof HTMLElement)) return;
@@ -288,8 +302,6 @@ export function OriasTypingEffect({
       triggerKeystrokeOnTarget(target, char);
     };
 
-    // Fallback handler for non-mutating keys (e.g. Enter on single-line <input>, Backspace on empty input,
-    // or synthetic keydown events). Skips automatically if `input` already handled this keystroke.
     const handleKeyDown = (e: Event) => {
       const ke = e as KeyboardEvent;
       if (ke.ctrlKey || ke.metaKey || ke.altKey) return;
@@ -312,6 +324,7 @@ export function OriasTypingEffect({
     listenerRoot?.addEventListener('input', handleInput, true);
     listenerRoot?.addEventListener('keydown', handleKeyDown, true);
     return () => {
+      ro?.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
       visualViewport?.removeEventListener('resize', syncCanvasSize);
       listenerRoot?.removeEventListener('focusin', handleFocusIn, true);

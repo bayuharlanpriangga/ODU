@@ -1,3 +1,4 @@
+import { blitGlowGlyph } from '../../../lib/utils/canvasRuntime';
 import {
   TYPING_COLORS,
   drawTypingStar,
@@ -53,15 +54,17 @@ export const FloatingEchoEffect: TypingEffectStyleModule = {
 
   draw(ctx, p, t) {
     if (p.kind === 'echo' && p.text) {
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.font = `800 ${Math.round(p.size * (1 + t * 0.35))}px "Bricolage Grotesque", system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = p.color;
-      ctx.fillText(p.text, 0, 0);
+      blitGlowGlyph(
+        ctx,
+        p.text,
+        p.x,
+        p.y,
+        p.size * (1 + t * 0.35),
+        p.rot,
+        p.color,
+        ctx.globalAlpha,
+        '"Bricolage Grotesque", system-ui, sans-serif',
+      );
     } else if (p.kind === 'star') {
       drawTypingStar(
         ctx,

@@ -1,3 +1,4 @@
+import { blitGlowGlyph } from '../../../lib/utils/canvasRuntime';
 import {
   ORIAS_PARTICLE_COLORS,
   type ActiveClickParticle,
@@ -98,15 +99,7 @@ export const ArcaneRuneEffect: ClickEffectStyleModule = {
       ctx.closePath();
       ctx.stroke();
     } else if (p.kind === 'rune' && p.glyph) {
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.font = `800 ${Math.round(p.size)}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = p.color;
-      ctx.fillText(p.glyph, 0, 0);
+      blitGlowGlyph(ctx, p.glyph, p.x, p.y, p.size, p.rot, p.color, ctx.globalAlpha);
     }
   },
 };

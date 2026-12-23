@@ -4,6 +4,7 @@ import {
   getOriasBgPalette,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -54,7 +55,6 @@ export function StarlightDriftBg({
     }[] = [];
 
     let t = 0;
-    let rafId = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -161,21 +161,18 @@ export function StarlightDriftBg({
         }
         drawOriasStar4(ctx, sp.x, sp.y, sp.r, sp.color, sp.alpha);
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

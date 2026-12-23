@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 

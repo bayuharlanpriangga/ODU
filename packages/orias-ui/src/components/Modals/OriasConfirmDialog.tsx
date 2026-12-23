@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/OriasBadge';
+import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/Badge/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasInput } from '../Forms/OriasInput';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';

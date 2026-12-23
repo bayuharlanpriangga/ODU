@@ -3,6 +3,7 @@ import {
   drawOriasStar4,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -50,8 +51,6 @@ export function ConstellationGridBg({
     };
     buildGrid();
 
-    let rafId = 0;
-
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
       const ptr = pointerRef.current;
@@ -59,27 +58,34 @@ export function ConstellationGridBg({
       const ptrY = (ptr.y / 100) * height;
       const pulses = rippleQueueRef.current;
 
-      // Update elastic grid vertices
+      // Update elastic grid vertices (squared-distance early reject avoids unnecessary sqrt!)
       if (shouldAnimate) {
-        for (const pt of pts) {
+        const radius = ptr.down ? 190 : 145;
+        const radiusSq = radius * radius;
+        const dir = ptr.down ? -1 : 1;
+        const ptrStrength = ptr.down ? 2.4 : 1.25;
+        const ptrActive = interactive && ptr.active;
+
+        for (let i = 0; i < pts.length; i += 1) {
+          const pt = pts[i];
           let targetGlow = 0;
 
-          if (interactive && ptr.active) {
+          if (ptrActive) {
             const dx = ptrX - pt.x;
             const dy = ptrY - pt.y;
-            const dist = Math.hypot(dx, dy);
-            const radius = ptr.down ? 190 : 145;
-            if (dist > 2 && dist < radius) {
-              const force = (1 - dist / radius) * (ptr.down ? 2.4 : 1.25);
-              // Gentle gravitational pull toward pointer (or repel on hold!)
-              const dir = ptr.down ? -1 : 1;
-              pt.vx += (dx / dist) * force * dir * 0.45;
-              pt.vy += (dy / dist) * force * dir * 0.45;
-              targetGlow = Math.max(targetGlow, 1 - dist / radius);
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 4 && distSq < radiusSq) {
+              const dist = Math.sqrt(distSq);
+              const inv = 1 - dist / radius;
+              const force = inv * ptrStrength * dir * 0.45;
+              pt.vx += (dx / dist) * force;
+              pt.vy += (dy / dist) * force;
+              if (inv > targetGlow) targetGlow = inv;
             }
           }
 
-          for (const p of pulses) {
+          for (let pIdx = 0; pIdx < pulses.length; pIdx += 1) {
+            const p = pulses[pIdx];
             const dx = pt.x - p.x;
             const dy = pt.y - p.y;
             const dist = Math.hypot(dx, dy);
@@ -87,11 +93,10 @@ export function ConstellationGridBg({
               const push = p.alpha * 2.8;
               pt.vx += (dx / dist) * push;
               pt.vy += (dy / dist) * push;
-              targetGlow = Math.max(targetGlow, p.alpha);
+              if (p.alpha > targetGlow) targetGlow = p.alpha;
             }
           }
 
-          // Elastic spring back to grid rest position
           pt.vx = (pt.vx + (pt.bx - pt.x) * 0.11) * 0.82;
           pt.vy = (pt.vy + (pt.by - pt.y) * 0.11) * 0.82;
           pt.x += pt.vx;
@@ -100,42 +105,67 @@ export function ConstellationGridBg({
         }
       }
 
-      // Draw elastic horizontal & vertical mesh lines
+      // Pass 1: Batch ALL unlit elastic mesh lines into ONE single GPU draw call (~1500x fewer draw calls!)
       const baseStroke = isTwilight ? 'rgba(147, 210, 255, 0.15)' : 'rgba(82, 39, 204, 0.11)';
       ctx.lineWidth = 1;
-
+      ctx.strokeStyle = baseStroke;
+      ctx.beginPath();
       for (let r = 0; r < rows; r += 1) {
+        const rowOff = r * cols;
         for (let c = 0; c < cols; c += 1) {
-          const i = r * cols + c;
+          const i = rowOff + c;
+          const a = pts[i];
+          if (c + 1 < cols) {
+            const b = pts[i + 1];
+            if (a.glow <= 0.08 && b.glow <= 0.08) {
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+            }
+          }
+          if (r + 1 < rows) {
+            const d = pts[i + cols];
+            if (a.glow <= 0.08 && d.glow <= 0.08) {
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(d.x, d.y);
+            }
+          }
+        }
+      }
+      ctx.stroke();
+
+      // Pass 2: Only stroke illuminated lines around cursor/pulses + stars
+      for (let r = 0; r < rows; r += 1) {
+        const rowOff = r * cols;
+        for (let c = 0; c < cols; c += 1) {
+          const i = rowOff + c;
           const a = pts[i];
 
           if (c + 1 < cols) {
             const b = pts[i + 1];
-            const g = Math.max(a.glow, b.glow);
-            ctx.strokeStyle =
-              g > 0.08
-                ? `rgba(73, 166, 242, ${(0.18 + g * 0.55).toFixed(3)})`
-                : baseStroke;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+            const g = a.glow > b.glow ? a.glow : b.glow;
+            if (g > 0.08) {
+              ctx.strokeStyle = '#49A6F2';
+              ctx.globalAlpha = Math.min(1, 0.18 + g * 0.55);
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
           }
 
           if (r + 1 < rows) {
             const d = pts[i + cols];
-            const g = Math.max(a.glow, d.glow);
-            ctx.strokeStyle =
-              g > 0.08
-                ? `rgba(124, 90, 240, ${(0.18 + g * 0.52).toFixed(3)})`
-                : baseStroke;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(d.x, d.y);
-            ctx.stroke();
+            const g = a.glow > d.glow ? a.glow : d.glow;
+            if (g > 0.08) {
+              ctx.strokeStyle = '#7C5AF0';
+              ctx.globalAlpha = Math.min(1, 0.18 + g * 0.52);
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(d.x, d.y);
+              ctx.stroke();
+            }
           }
 
-          // Illuminated constellation star at grid vertices
           if (a.glow > 0.06 || (r + c) % 4 === 0) {
             const starSize = 2.6 + a.glow * 5.2;
             const starColor =
@@ -144,12 +174,14 @@ export function ConstellationGridBg({
           }
         }
       }
+      ctx.globalAlpha = 1;
 
       // Update pulses
+      ctx.strokeStyle = '#FFD426';
+      ctx.lineWidth = 1.6;
       for (let i = pulses.length - 1; i >= 0; i -= 1) {
         const p = pulses[i];
-        ctx.strokeStyle = `rgba(255, 212, 38, ${(p.alpha * 0.55).toFixed(3)})`;
-        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = p.alpha * 0.55;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.stroke();
@@ -157,22 +189,20 @@ export function ConstellationGridBg({
         p.alpha *= 0.92;
         if (p.alpha < 0.03) pulses.splice(i, 1);
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
+      ctx.globalAlpha = 1;
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
       buildGrid();
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

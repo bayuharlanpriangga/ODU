@@ -6,6 +6,10 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  getAmbientDpr,
+  isReducedMotion,
+} from '../../../lib/utils/canvasRuntime';
+import {
   resolveClickEffectScale,
   type OriasClickEffectIntensity,
   type OriasClickEffectSelection,
@@ -55,8 +59,8 @@ const CLICK_STYLE_MODULES: Record<OriasClickEffectStyle, ClickEffectStyleModule>
 
 /**
  * OriasClickEffect — 60fps Zero-Idle-Cost Magical Click Particle Engine
- * Modular dispatcher mirroring all 6 web UI Click subtabs 1:1 (`StarlightBurst`,
- * `PrismRipple`, `ArcaneRune`, `CrystalShards`, `CometSparks`, `AuroraBloom`).
+ * Cached ctx & viewport size (zero click reflows), in-place array compaction,
+ * smart HiDPI cap, and zero-shadowBlur sprite-blitted particles.
  */
 export function OriasClickEffect({
   variant = 'starlight-burst',
@@ -71,6 +75,8 @@ export function OriasClickEffect({
   testId = `orias-click-effect-${variant}`,
 }: OriasClickEffectProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+  const sizeRef = useRef<{ w: number; h: number; dpr: number }>({ w: 0, h: 0, dpr: 1 });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const particlesRef = useRef<ActiveClickParticle[]>([]);
   const rafRef = useRef<number | null>(null);
@@ -92,7 +98,7 @@ export function OriasClickEffect({
   const syncCanvasSize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = getAmbientDpr(1.5);
     const width =
       scope === 'window'
         ? window.innerWidth
@@ -101,17 +107,18 @@ export function OriasClickEffect({
       scope === 'window'
         ? window.innerHeight
         : containerRef.current?.clientHeight || 280;
-    if (
-      canvas.width !== Math.round(width * dpr) ||
-      canvas.height !== Math.round(height * dpr)
-    ) {
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    sizeRef.current.w = width;
+    sizeRef.current.h = height;
+    sizeRef.current.dpr = dpr;
+    const ctx = ctxRef.current ?? canvas.getContext('2d', { alpha: true });
+    ctxRef.current = ctx;
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }, [scope]);
 
   const startLoop = useCallback(() => {
@@ -119,29 +126,32 @@ export function OriasClickEffect({
     lastTsRef.current = performance.now();
 
     const tick = (now: number) => {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      if (!canvas || !ctx) {
+      const ctx = ctxRef.current;
+      if (!ctx) {
         rafRef.current = null;
         return;
       }
 
-      const dt = Math.min(0.045, Math.max(0.008, (now - lastTsRef.current) / 1000));
+      const deltaMs = now - lastTsRef.current;
+      if (deltaMs < 14.5) {
+        rafRef.current = window.requestAnimationFrame(tick);
+        return;
+      }
+      const dt = Math.min(0.045, Math.max(0.008, deltaMs / 1000));
       lastTsRef.current = now;
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cssW = canvas.width / dpr;
-      const cssH = canvas.height / dpr;
+      const { w: cssW, h: cssH } = sizeRef.current;
       ctx.clearRect(0, 0, cssW, cssH);
 
+      // In-place compaction (zero array allocation per frame!)
       const list = particlesRef.current;
-      const survivors: ActiveClickParticle[] = [];
+      let writeIdx = 0;
 
       for (let i = 0; i < list.length; i += 1) {
         const p = list[i];
         p.age += dt;
         if (p.age < p.delay) {
-          survivors.push(p);
+          list[writeIdx++] = p;
           continue;
         }
         const elapsed = p.age - p.delay;
@@ -151,7 +161,6 @@ export function OriasClickEffect({
         const alpha =
           t < 0.16 ? t / 0.16 : Math.pow(1 - (t - 0.16) / 0.84, 1.35);
 
-        // Core physics update
         if (p.curve !== 0) {
           const rotDelta = p.curve * dt;
           const cos = Math.cos(rotDelta);
@@ -177,18 +186,16 @@ export function OriasClickEffect({
           if (p.trail.length > 10) p.trail.shift();
         }
 
-        // Delegate rendering to the dedicated subtab style module
         ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.globalAlpha = alpha < 0 ? 0 : alpha > 1 ? 1 : alpha;
         mod.draw(ctx, p, t, elapsed, alpha);
         ctx.restore();
 
-        survivors.push(p);
+        list[writeIdx++] = p;
       }
+      list.length = writeIdx;
 
-      particlesRef.current = survivors;
-
-      if (survivors.length > 0) {
+      if (writeIdx > 0) {
         rafRef.current = window.requestAnimationFrame(tick);
       } else {
         ctx.clearRect(0, 0, cssW, cssH);
@@ -206,13 +213,9 @@ export function OriasClickEffect({
         playOriasClickSound(soundRef.current, soundVolumeRef.current);
       }
       if (variantRef.current === 'none') return;
-      if (
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        return;
-      }
-      syncCanvasSize();
+      if (isReducedMotion()) return;
+      if (sizeRef.current.w === 0) syncCanvasSize();
+
       const activeStyle = variantRef.current;
       const { countMultiplier, sizeMultiplier } = resolveClickEffectScale(
         intensityRef.current
@@ -236,13 +239,19 @@ export function OriasClickEffect({
     [syncCanvasSize, startLoop]
   );
 
-  // Window-scoped global click listener
   useEffect(() => {
     syncCanvasSize();
-    window.addEventListener('resize', syncCanvasSize);
+    window.addEventListener('resize', syncCanvasSize, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (scope === 'container' && containerRef.current && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncCanvasSize);
+      ro.observe(containerRef.current);
+    }
 
     if (scope !== 'window') {
       return () => {
+        ro?.disconnect();
         window.removeEventListener('resize', syncCanvasSize);
         if (rafRef.current !== null) {
           window.cancelAnimationFrame(rafRef.current);
@@ -260,6 +269,7 @@ export function OriasClickEffect({
       passive: true,
     });
     return () => {
+      ro?.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
       window.removeEventListener('pointerdown', handleWindowPointerDown);
       if (rafRef.current !== null) {
@@ -282,7 +292,6 @@ export function OriasClickEffect({
     );
   }
 
-  // Container-scoped interactive playground wrapper
   const handleContainerPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;

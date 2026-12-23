@@ -1,14 +1,27 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { OriasAvatar } from '../../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../../AvatarTag/OriasBadge';
+import {
+  OriasBadge,
+  type OriasBadgeShape,
+} from '../../AvatarTag/Badge/OriasBadge';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import {
   computeTopListBarWidth,
   type OriasDashboardTone,
 } from '../../../lib/utils/Cards/dashboard';
+import {
+  blitGlowOrb,
+  drawFastStar4,
+  getAmbientDpr,
+  observeOriasCanvas,
+} from '../../../lib/utils/canvasRuntime';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { SparkleBurstLayer, StarFourIcon } from './shared';
+import {
+  ORIAS_DASHBOARD_SHELL,
+  SparkleBurstLayer,
+  StarFourIcon,
+} from './shared';
 
 export interface OriasTopListItem {
   id: string;
@@ -45,6 +58,8 @@ export interface OriasTopListCardProps {
   showRank?: boolean;
   /** Default tone for progress bars (default `'prism'`) */
   tone?: OriasDashboardTone;
+  /** Unified badge shape for every delta badge inside this card (default `'sprout'`) */
+  badgeShape?: OriasBadgeShape;
   /** Optional right-hand header slot */
   headerAction?: ReactNode;
   /** Optional footer slot */
@@ -57,6 +72,138 @@ export interface OriasTopListCardProps {
   emptyText?: string;
   className?: string;
   testId?: string;
+}
+
+/**
+ * Self-contained full-width Gilded Laurel & Ascending Stardust canvas:
+ * triple flowing Orias Prism silk ribbons spanning edge-to-edge with sprite-blitted
+ * riding luminous pearls + evenly distributed rising stars — zero shadowBlur, zero GC.
+ */
+function TopListAureoleCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof window === 'undefined') return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let w = Math.max(150, canvas.clientWidth || 360);
+    let h = Math.max(110, canvas.clientHeight || 168);
+    let dpr = getAmbientDpr(1.5);
+
+    const resize = () => {
+      w = Math.max(150, canvas.clientWidth || 360);
+      h = Math.max(110, canvas.clientHeight || 168);
+      dpr = getAmbientDpr(1.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    };
+    resize();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
+
+    const dust = Array.from({ length: 22 }, (_, i) => ({
+      x: (i + 0.5) / 22,
+      y: Math.random(),
+      vy: 0.07 + Math.random() * 0.11,
+      phase: Math.random() * Math.PI * 2,
+      size: 1.7 + Math.random() * 2.4,
+      kind: (i % 3) as 0 | 1 | 2,
+    }));
+
+    const ribbonPearls = Array.from({ length: 6 }, (_, i) => ({
+      u: i / 6,
+      ribbonIdx: i % 3,
+      speed: 0.12 + (i % 3) * 0.035,
+    }));
+
+    const ribbonStyles = [
+      { stroke: 'rgba(124, 90, 240, 0.28)', width: 1.9 },
+      { stroke: 'rgba(73, 166, 242, 0.26)', width: 1.45 },
+      { stroke: 'rgba(234, 179, 8, 0.22)', width: 1.15 },
+    ] as const;
+
+    const stopLoop = observeOriasCanvas(
+      canvas,
+      ({ dt, elapsed: t }) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const evalRibbonY = (frac: number, r: number) =>
+          24 +
+          r * 20 +
+          Math.sin(frac * 5.2 - t * (1.15 + r * 0.32) + r * 1.3) * 13 +
+          Math.cos(frac * 2.6 + t * 0.85) * 7;
+
+        // Layer A: Full-width flowing Orias Prism silk ribbons
+        ctx.lineCap = 'round';
+        for (let r = 0; r < 3; r++) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 10) {
+            const y = evalRibbonY(x / w, r);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = ribbonStyles[r].stroke;
+          ctx.lineWidth = ribbonStyles[r].width;
+          ctx.stroke();
+        }
+
+        // Layer B: Sprite-blitted crest pearls surfing smoothly across silk waves
+        for (let i = 0; i < ribbonPearls.length; i++) {
+          const p = ribbonPearls[i];
+          p.u = (p.u + p.speed * dt) % 1;
+          const px = p.u * w;
+          const py = evalRibbonY(p.u, p.ribbonIdx);
+          const alpha = Math.sin(p.u * Math.PI) * 0.85;
+          const col = p.ribbonIdx === 0 ? '#7C5AF0' : p.ribbonIdx === 1 ? '#49A6F2' : '#EAB308';
+          blitGlowOrb(ctx, px, py, 2.0, col, alpha, false);
+        }
+
+        // Layer C: Balanced full-width ascending Prism stardust & soft bokeh
+        for (let i = 0; i < dust.length; i++) {
+          const d = dust[i];
+          d.y -= d.vy * dt;
+          if (d.y < -0.08) {
+            d.y = 1.04;
+            d.x = 0.04 + Math.random() * 0.92;
+          }
+          const px = d.x * w + Math.sin(t * 1.9 + d.phase) * 11;
+          const py = d.y * h * 0.9;
+          const clampedY = d.y < 0 ? 0 : d.y > 1 ? 1 : d.y;
+          const alpha = Math.sin(clampedY * Math.PI) * 0.78;
+          const col = d.kind === 0 ? '#7C5AF0' : d.kind === 1 ? '#49A6F2' : '#EAB308';
+
+          if (d.kind === 2) {
+            blitGlowOrb(ctx, px, py, d.size * 0.7, col, alpha * 0.55, false);
+          } else {
+            drawFastStar4(ctx, px, py, d.size, t * 1.4 + d.phase, col, alpha);
+          }
+        }
+        ctx.globalAlpha = 1;
+      },
+      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 14 },
+    );
+
+    return () => {
+      stopLoop();
+      ro?.disconnect();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[168px] select-none"
+    />
+  );
 }
 
 function RankCrest({ rank }: { rank: number }) {
@@ -115,7 +262,8 @@ function RankCrest({ rank }: { rank: number }) {
 /**
  * OriasTopListCard — Gilded Astral Podium & Starlight Ledger
  * Highlights the #1 champion in an illuminated Citrine-rimmed podium stage with
- * ambient prism sheen and star-tipped proportional energy rails.
+ * ambient prism sheen, unified single badge silhouette per card, generous value
+ * spacing, and star-tipped proportional energy rails.
  */
 export function OriasTopListCard({
   title,
@@ -125,6 +273,7 @@ export function OriasTopListCard({
   items,
   showRank = true,
   tone = 'prism',
+  badgeShape = 'sprout',
   headerAction,
   footer,
   onItemClick,
@@ -142,27 +291,19 @@ export function OriasTopListCard({
   return (
     <article
       data-testid={testId}
-      className={`relative rounded-[24px] p-[1.5px] shadow-[0_6px_0_rgba(234,179,8,0.16),0_22px_44px_-28px_rgba(122,84,0,0.26)] ${className}`}
+      className={`relative rounded-[24px] p-[1.5px] ${className}`}
       style={{
-        background:
-          'linear-gradient(140deg, rgba(255,212,38,0.72), rgba(245,158,11,0.42), rgba(124,90,240,0.34))',
+        background: ORIAS_DASHBOARD_SHELL.rim,
+        boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
       }}
     >
-      <div className="relative rounded-[22.5px] bg-white overflow-hidden h-full flex flex-col justify-between text-[#1A1429]">
-        {/* Domain-Matched Sunlit Trophy Rays & Podium Steps */}
-        <svg
-          aria-hidden="true"
-          width="160"
-          height="92"
-          viewBox="0 0 160 92"
-          fill="none"
-          className="pointer-events-none absolute top-0 right-0 z-0 opacity-50"
-        >
-          <path d="M126 16L94 0M126 16L114 0M126 16L144 0M126 16L160 12M126 16L160 36" stroke="#F5CE42" strokeWidth="1.2" strokeLinecap="round" />
-          <rect x="114" y="42" width="12" height="22" rx="3" fill="#FFF2B2" opacity="0.8" />
-          <rect x="129" y="34" width="12" height="30" rx="3" fill="#FFE270" opacity="0.85" />
-          <rect x="144" y="48" width="12" height="16" rx="3" fill="#F1ECFF" opacity="0.85" />
-        </svg>
+      <div
+        className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between text-[#1A1429]"
+        style={{
+          background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
+        }}
+      >
+        <TopListAureoleCanvas />
         <SparkleBurstLayer burstKey={burstKey} className="top-6 right-8" />
 
         {loading ? (
@@ -178,27 +319,21 @@ export function OriasTopListCard({
           </div>
         ) : (
           <>
-            {/* Warm Golden-Ivory Header */}
-            <div
-              className="px-6 py-4 border-b border-[#F2E7BE] flex items-center justify-between gap-3"
-              style={{
-                background:
-                  'linear-gradient(125deg, #FFFCE8 0%, #FFFFFF 60%, #F7F4FF 100%)',
-              }}
-            >
+            {/* Seamless Orias Prism Header (No Rigid Divider) */}
+            <div className="relative z-10 px-6 pt-5 pb-2 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 {iconId && (
                   <span
-                    className="shrink-0 w-10 h-10 rounded-[13px] border border-[#F5CE42] inline-flex items-center justify-center shadow-[0_3px_0_rgba(245,158,11,0.2)]"
+                    className="shrink-0 w-10 h-10 rounded-[13px] border inline-flex items-center justify-center shadow-[0_3px_0_rgba(82,39,204,0.14)]"
                     style={{
-                      background:
-                        'linear-gradient(145deg, #FFFDE0 0%, #FFF0A6 100%)',
+                      background: ORIAS_DASHBOARD_SHELL.medallionBg,
+                      borderColor: ORIAS_DASHBOARD_SHELL.medallionBorder,
                     }}
                   >
                     <OriasAnimatedIcon
                       iconId={iconId}
                       size={19}
-                      variant="citrine-accent"
+                      variant="duotone-purple"
                       compact
                     />
                   </span>
@@ -221,7 +356,7 @@ export function OriasTopListCard({
             </div>
 
             {/* Podium #1 + Clean Runner-Up Ledger */}
-            <div className="p-4 sm:p-5 flex-1">
+            <div className="relative z-10 p-4 sm:p-5 flex-1">
               {items.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-[#E8DCA8] bg-[#FFFDF7] p-5 text-center text-xs text-[#6F7894]">
                   {emptyText}
@@ -299,13 +434,17 @@ export function OriasTopListCard({
                             </div>
                           </div>
 
-                          <div className="shrink-0 flex items-center gap-2">
+                          <div className="shrink-0 flex items-center gap-3.5">
                             {item.delta && (
-                              <OriasBadge shape="cloud" tone={deltaTone} size="sm">
+                              <OriasBadge
+                                shape={badgeShape}
+                                tone={deltaTone}
+                                size="sm"
+                              >
                                 {item.delta}
                               </OriasBadge>
                             )}
-                            <span className="font-display text-sm font-extrabold tabular-nums text-[#1A1429]">
+                            <span className="font-display text-sm font-extrabold tabular-nums text-[#1A1429] whitespace-nowrap">
                               {item.formattedValue ??
                                 item.value.toLocaleString('id-ID')}
                             </span>
@@ -345,8 +484,8 @@ export function OriasTopListCard({
                     );
 
                     const cardSurface = isChampion
-                      ? 'relative overflow-hidden rounded-[17px] p-4 border-[1.5px] border-[#F5CE42] bg-gradient-to-r from-[#FFFDF0] via-[#FFF9DC]/75 to-[#F9F6FF] shadow-[0_4px_0_rgba(245,158,11,0.18)]'
-                      : 'relative rounded-[14px] p-3.5 border border-[#ECEFF6] bg-[#FAFBFD] hover:border-[#CFE0FA] hover:bg-[#F7FAFF]';
+                      ? 'relative overflow-hidden rounded-[17px] p-4 border-[1.5px] border-[#C4B5FD] bg-gradient-to-r from-[#F7F3FF] via-[#F9FAFF] to-[#FFFDF4] shadow-[0_4px_0_rgba(124,90,240,0.14)]'
+                      : 'relative rounded-[14px] p-3.5 border border-[#ECEFF6] bg-[#FAFBFD] hover:border-[#D4C5FC] hover:bg-[#FAF8FF]';
 
                     return (
                       <li key={item.id}>
@@ -372,7 +511,13 @@ export function OriasTopListCard({
             </div>
 
             {footer && (
-              <div className="px-6 py-3 bg-[#FFFDF7] border-t border-[#F3E7B8] text-xs text-[#646E8A]">
+              <div
+                className="px-6 py-3 border-t text-xs text-[#646E8A]"
+                style={{
+                  background: ORIAS_DASHBOARD_SHELL.footerBg,
+                  borderColor: ORIAS_DASHBOARD_SHELL.footerBorder,
+                }}
+              >
                 {footer}
               </div>
             )}

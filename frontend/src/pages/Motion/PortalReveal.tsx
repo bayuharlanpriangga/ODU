@@ -99,7 +99,7 @@ export function PortalReveal() {
 
               <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="space-y-2.5 max-w-md">
-                  <OriasBadge shape="crystal" tone="citrine" size="sm" sparkle>
+                  <OriasBadge shape="crown" tone="citrine" size="sm" sparkle>
                     <span>Astral Aperture</span>
                   </OriasBadge>
                   <h3 className="font-display text-2xl font-extrabold tracking-tight">

@@ -4,6 +4,7 @@ import {
   getOriasBgPalette,
   setupHiDpiCanvas,
   shouldRunBgAnimation,
+  startBackgroundLoop,
   type BackgroundLayerProps,
 } from './shared';
 
@@ -60,7 +61,6 @@ export function MeteorShowerBg({
 
     const meteors: MeteorBody[] = Array.from({ length: 11 }, (_, i) => spawnAmbientMeteor(i, false));
     let holdTick = 0;
-    let rafId = 0;
 
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -154,40 +154,40 @@ export function MeteorShowerBg({
         const speed = Math.hypot(m.vx, m.vy) || 1;
         const tailX = m.x - (m.vx / speed) * m.len;
         const tailY = m.y - (m.vy / speed) * m.len;
+        const midX = (m.x + tailX) * 0.5;
+        const midY = (m.y + tailY) * 0.5;
 
-        const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-        grad.addColorStop(0, m.color);
-        grad.addColorStop(0.45, `${m.color}66`);
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-
-        ctx.save();
-        ctx.globalAlpha = m.alpha;
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = m.summoned ? 2.6 : 2;
+        // 2-segment fading streak (eliminates per-meteor createLinearGradient every frame!)
+        ctx.strokeStyle = m.color;
         ctx.lineCap = 'round';
+        ctx.lineWidth = m.summoned ? 2.6 : 2;
+        ctx.globalAlpha = m.alpha * 0.3;
         ctx.beginPath();
-        ctx.moveTo(m.x, m.y);
+        ctx.moveTo(midX, midY);
         ctx.lineTo(tailX, tailY);
         ctx.stroke();
-        ctx.restore();
+
+        ctx.globalAlpha = m.alpha * 0.92;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(midX, midY);
+        ctx.stroke();
 
         drawOriasStar4(ctx, m.x, m.y, m.summoned ? 6.2 : 4.6, '#FFD426', m.alpha);
       }
-
-      if (shouldAnimate) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
+      ctx.globalAlpha = 1;
     };
 
     const onResize = () => {
       ({ width, height } = setupHiDpiCanvas(canvas, ctx));
+      if (!shouldAnimate) renderFrame();
     };
 
-    renderFrame();
-    window.addEventListener('resize', onResize);
+    const stopLoop = startBackgroundLoop(canvas, renderFrame, shouldAnimate, 45);
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('resize', onResize);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
     };
   }, [isTwilight, animated, interactive, pointerRef, rippleQueueRef]);
 

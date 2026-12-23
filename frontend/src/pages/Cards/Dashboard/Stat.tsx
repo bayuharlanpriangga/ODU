@@ -140,6 +140,7 @@ export function Stat() {
             loading={loading}
             trend={{ value: data.usersDelta, direction: 'up', label: 'retensi harian' }}
             sparkline={data.userSpark}
+            progress={74}
             onClick={() => setSelectedMetric('Pengguna Aktif')}
           />
           <OriasStatCard
@@ -148,7 +149,7 @@ export function Stat() {
             tone="citrine"
             iconId="wand"
             loading={loading}
-            trend={{ value: '+0,6%', direction: 'up', label: 'checkout lancar' }}
+            trend={{ value: '+0,6%', direction: 'up', label: 'konversi naik' }}
             sparkline={[3.8, 4.1, 4.0, 4.3, 4.6, 4.7, 4.86]}
             progress={68}
             onClick={() => setSelectedMetric('Tingkat Konversi')}
@@ -161,6 +162,7 @@ export function Stat() {
             loading={loading}
             trend={{ value: '-0,4%', direction: 'down', label: 'lebih rendah' }}
             sparkline={[2.1, 1.9, 1.8, 1.6, 1.5, 1.35, 1.24]}
+            progress={24}
             onClick={() => setSelectedMetric('Rasio Pembatalan')}
           />
         </div>

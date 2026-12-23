@@ -1,4 +1,10 @@
 import type { RefObject } from 'react';
+import {
+  drawFastStar4,
+  getAmbientDpr,
+  isReducedMotion,
+  observeOriasCanvas,
+} from '../../lib/utils/canvasRuntime';
 
 export interface BackgroundPointerState {
   /** Normalized 0..100 horizontal coordinate */
@@ -44,7 +50,7 @@ export function getOriasBgPalette(isTwilight: boolean): readonly [string, string
     : ['#5227CC', '#49A6F2', '#E5B800', '#7C5AF0'];
 }
 
-/** Crisp 4-point Orias sparkle star helper for 60fps Canvas 2D renderers */
+/** Ultra-fast 4-point Orias sparkle star (zero ctx.save/restore, hardware sprite-blitted) */
 export function drawOriasStar4(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -53,42 +59,50 @@ export function drawOriasStar4(
   fill: string,
   alpha = 1
 ) {
-  ctx.save();
-  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  const ir = r * 0.34;
-  ctx.moveTo(x, y - r);
-  ctx.lineTo(x + ir, y - ir);
-  ctx.lineTo(x + r, y);
-  ctx.lineTo(x + ir, y + ir);
-  ctx.lineTo(x, y + r);
-  ctx.lineTo(x - ir, y + ir);
-  ctx.lineTo(x - r, y);
-  ctx.lineTo(x - ir, y - ir);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  drawFastStar4(ctx, x, y, r, 0, fill, alpha);
+  ctx.globalAlpha = 1;
 }
 
-/** Shared canvas HiDPI resize helper */
+/** Shared canvas HiDPI resize helper with smart ambient DPR cap (cuts 4K/Retina fillrate 44-75%) */
 export function setupHiDpiCanvas(
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D
 ): { width: number; height: number } {
   const parent = canvas.parentElement;
-  const dpr = Math.min(2, typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1);
+  const dpr = getAmbientDpr(1.5);
   const width = parent?.clientWidth || 640;
   const height = parent?.clientHeight || 360;
-  canvas.width = Math.round(width * dpr);
-  canvas.height = Math.round(height * dpr);
+  const targetW = Math.round(width * dpr);
+  const targetH = Math.round(height * dpr);
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { width, height };
 }
 
-/** Whether motion should animate continuously (respects prefers-reduced-motion) */
+/** Whether motion should animate continuously (respects cached prefers-reduced-motion) */
 export function shouldRunBgAnimation(animated: boolean): boolean {
   if (!animated) return false;
   if (typeof window === 'undefined') return false;
-  return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  return !isReducedMotion();
+}
+
+/**
+ * Subscribe a background canvas to Orias's single global master rAF loop with
+ * automatic offscreen IntersectionObserver pause, tab-hidden pause, and adaptive FPS cap.
+ */
+export function startBackgroundLoop(
+  canvas: HTMLCanvasElement,
+  renderFrame: () => void,
+  shouldAnimate: boolean,
+  targetFps = 45,
+): () => void {
+  renderFrame();
+  if (!shouldAnimate) return () => {};
+  return observeOriasCanvas(canvas, () => renderFrame(), {
+    targetFps,
+    rootMargin: '80px',
+  });
 }

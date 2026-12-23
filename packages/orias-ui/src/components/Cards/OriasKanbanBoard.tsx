@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from 'react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../AvatarTag/OriasBadge';
+import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { moveKanbanCard } from '../../lib/utils/Cards/interactive';
@@ -185,7 +185,7 @@ export function OriasKanbanBoard({
                   </h3>
                 </div>
 
-                <OriasBadge shape="crystal" tone={spec.badgeTone} size="sm">
+                <OriasBadge shape="seal" tone={spec.badgeTone} size="sm">
                   {col.cards.length}
                 </OriasBadge>
               </div>
