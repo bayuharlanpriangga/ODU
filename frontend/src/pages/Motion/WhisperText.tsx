@@ -85,7 +85,7 @@ export function WhisperText() {
         <div className="w-full max-w-2xl mx-auto py-6">
           <div className="rounded-[24px] border-2 border-[#DCE5F5] bg-gradient-to-br from-[#FBF9FF] via-white to-[#F4FAFF] p-7 sm:p-8 text-center space-y-4 shadow-[0_16px_40px_-24px_rgba(82,39,204,0.22)]">
             <div className="flex justify-center">
-              <OriasBadge shape="cloud" tone="amethyst" size="sm" sparkle>
+              <OriasBadge tone="amethyst" size="sm" sparkle>
                 <span>{mode === 'starlight-ink' ? 'Tinta Cahaya Bintang' : 'Dekode Rune Astral'}</span>
               </OriasBadge>
             </div>

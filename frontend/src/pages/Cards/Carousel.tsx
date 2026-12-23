@@ -100,7 +100,7 @@ export function Carousel() {
         </svg>
 
         <div className="relative z-10 space-y-3 max-w-md text-center sm:text-left">
-          <OriasBadge shape="cloud" tone="glass" size="sm" sparkle>
+          <OriasBadge tone="glass" size="sm" sparkle>
             {item.tag}
           </OriasBadge>
           <h3 className="font-display text-xl sm:text-2xl font-extrabold leading-tight">

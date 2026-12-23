@@ -1,27 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  OriasBadge,
-  type OriasBadgeShape,
-} from '../../AvatarTag/Badge/OriasBadge';
+import type { ReactNode } from 'react';
+import { OriasBadge } from '../../AvatarTag/OriasBadge';
 import { OriasSparkline } from '../../Charts/OriasSparkline';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import { useOriasSize, type OriasGlobalSize } from '../../../lib/context/OriasProvider';
 import type { OriasChartTone } from '../../../lib/utils/Charts/base';
 import { clampDashboardPercent } from '../../../lib/utils/Cards/dashboard';
-import {
-  createTrailBuffer,
-  drawFastStar4,
-  drawTrailBuffer,
-  getAmbientDpr,
-  observeOriasCanvas,
-  pushTrailPoint,
-} from '../../../lib/utils/canvasRuntime';
-import {
-  ORIAS_DASHBOARD_SHELL,
-  SparkleBurstLayer,
-  StarFourIcon,
-} from './shared';
+import { ORIAS_DASHBOARD_SHELL, StarFourIcon } from './shared';
 
 export type OriasStatTone = 'prism' | 'ice' | 'citrine' | 'emerald' | 'rose';
 export type OriasStatTrendDirection = 'up' | 'down' | 'neutral';
@@ -41,8 +26,6 @@ export interface OriasStatCardProps {
   caption?: string;
   /** Semantic color palette (default `'prism'`) */
   tone?: OriasStatTone;
-  /** Unified badge shape for the trend badge (default `'sprout'`) */
-  badgeShape?: OriasBadgeShape;
   /** Optional OriasAnimatedIcon ID inside the sculpted jewel medallion */
   iconId?: string;
   /** Optional custom icon element overriding `iconId` */
@@ -141,120 +124,15 @@ export const DASHBOARD_TONE_SPEC: Record<
 };
 
 /**
- * Self-contained full-width Micro-Nebula & Orbiting Comet canvas:
- * cached horizon gradient, ring-buffer micro-comet, sprite-blitted stardust,
- * zero shadowBlur, zero per-frame allocations.
- */
-function StatNebulaCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || typeof window === 'undefined') return;
-
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    let w = Math.max(120, canvas.clientWidth || 240);
-    let h = Math.max(84, canvas.clientHeight || 110);
-    let dpr = getAmbientDpr(1.5);
-    let filGrad: CanvasGradient | null = null;
-
-    const resize = () => {
-      w = Math.max(120, canvas.clientWidth || 240);
-      h = Math.max(84, canvas.clientHeight || 110);
-      dpr = getAmbientDpr(1.5);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      filGrad = ctx.createLinearGradient(0, 0, w, 0);
-      filGrad.addColorStop(0, 'rgba(124, 90, 240, 0.14)');
-      filGrad.addColorStop(0.55, 'rgba(73, 166, 242, 0.18)');
-      filGrad.addColorStop(1, 'rgba(234, 179, 8, 0.16)');
-    };
-    resize();
-
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(resize);
-      ro.observe(canvas);
-    }
-
-    const trail = createTrailBuffer(18);
-    const motes = Array.from({ length: 12 }, (_, i) => ({
-      x: (i + 0.5) / 12,
-      y: 0.12 + Math.random() * 0.72,
-      vx: (Math.random() - 0.5) * 0.025,
-      phase: Math.random() * Math.PI * 2,
-      size: 1.2 + Math.random() * 1.4,
-      color: i % 3 === 0 ? '#7C5AF0' : i % 3 === 1 ? '#49A6F2' : '#EAB308',
-    }));
-
-    const stopLoop = observeOriasCanvas(
-      canvas,
-      ({ dt, elapsed: t }) => {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-
-        if (filGrad) {
-          ctx.strokeStyle = filGrad;
-          ctx.lineWidth = 1.15;
-          ctx.beginPath();
-          ctx.moveTo(0, h * 0.58);
-          ctx.quadraticCurveTo(w * 0.5, h * 0.16 + Math.sin(t * 1.1) * 7, w, h * 0.34);
-          ctx.stroke();
-        }
-
-        for (let i = 0; i < motes.length; i++) {
-          const m = motes[i];
-          m.x = (m.x + m.vx * dt + 1) % 1;
-          const mx = m.x * w;
-          const my = m.y * h + Math.sin(t * 1.8 + m.phase) * 3.5;
-          const alpha = 0.2 + 0.34 * Math.abs(Math.sin(t * 2.2 + m.phase));
-          drawFastStar4(ctx, mx, my, m.size, t + m.phase, m.color, alpha);
-        }
-
-        const cx = w - 30;
-        const cy = 30;
-        const angle = t * 1.5;
-        const rx = 34 + Math.sin(t * 2) * 3;
-        const ry = 20 + Math.cos(t * 1.7) * 2;
-        const px = cx + Math.cos(angle) * rx;
-        const py = cy + Math.sin(angle) * ry;
-        pushTrailPoint(trail, px, py);
-        drawTrailBuffer(ctx, trail, '#7C5AF0', 2.1, 0.52);
-        drawFastStar4(ctx, px, py, 3.3, t * 3, '#49A6F2', 0.88);
-        ctx.globalAlpha = 1;
-      },
-      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 15 },
-    );
-
-    return () => {
-      stopLoop();
-      ro?.disconnect();
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[110px] select-none"
-    />
-  );
-}
-
-/**
  * OriasStatCard — Luminous Telemetry Crystal Plaque
- * Compact kinetic metric crystal featuring a self-contained micro-nebula canvas,
- * prismatic hover sheen, click sparkle burst, sculpted jewel medallion, unified
- * trend badge style, sparkline, and beacon-tipped progress beam.
+ * Clean static Orias Prism metric card featuring a sculpted jewel medallion,
+ * bouncy cloud trend badge, sparkline, and beacon-tipped progress beam.
  */
 export function OriasStatCard({
   label,
   value,
   caption,
   tone = 'prism',
-  badgeShape = 'sprout',
   iconId,
   icon,
   trend,
@@ -267,8 +145,6 @@ export function OriasStatCard({
   testId = 'orias-stat-card',
 }: OriasStatCardProps) {
   const size = useOriasSize(rawSize);
-  const [burstKey, setBurstKey] = useState(0);
-  const [sheenKey, setSheenKey] = useState(0);
 
   const pad = size === 'lg' ? 'p-5' : size === 'md' ? 'p-4' : 'p-4';
   const valueText =
@@ -300,7 +176,6 @@ export function OriasStatCard({
 
   const handleClick = () => {
     if (loading || !onClick) return;
-    setBurstKey((k) => k + 1);
     onClick();
   };
 
@@ -308,11 +183,10 @@ export function OriasStatCard({
     <Tag
       type={onClick && !loading ? 'button' : undefined}
       onClick={handleClick}
-      onMouseEnter={() => setSheenKey((k) => k + 1)}
       data-testid={testId}
       data-tone={tone}
       data-loading={loading ? 'true' : 'false'}
-      className={`group relative block w-full text-left rounded-[20px] p-[1.5px] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_7px_0_rgba(147,210,255,0.5),0_22px_38px_-16px_rgba(82,39,204,0.34)] ${
+      className={`group relative block w-full text-left rounded-[20px] p-[1.5px] transition-shadow duration-150 ${
         onClick && !loading
           ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5227CC]/40'
           : ''
@@ -322,32 +196,10 @@ export function OriasStatCard({
         boxShadow: ORIAS_DASHBOARD_SHELL.compactShadow,
       }}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-1.5 -right-1.5 z-20 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200"
-      >
-        <StarFourIcon size={15} fill="#FFD426" stroke="#1A1429" />
-      </span>
-
-      <SparkleBurstLayer burstKey={burstKey} className="top-4 right-5" />
-
       <div
         className={`relative rounded-[18.5px] overflow-hidden h-full flex flex-col gap-3.5 ${pad}`}
         style={{ background: ORIAS_DASHBOARD_SHELL.statSurface }}
       >
-        <StatNebulaCanvas />
-
-        {sheenKey > 0 && !loading && (
-          <span
-            key={sheenKey}
-            aria-hidden="true"
-            className="orias-dash-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 z-10"
-            style={{
-              background:
-                'linear-gradient(90deg, transparent, rgba(255,255,255,0.75), rgba(147,210,255,0.22), transparent)',
-            }}
-          />
-        )}
 
         {loading ? (
           <div className="space-y-3" role="status" aria-label={`Memuat ${label}`}>
@@ -401,11 +253,7 @@ export function OriasStatCard({
               <div className="relative z-10 flex items-end justify-between gap-3">
                 <div className="flex flex-col items-start gap-1 min-w-0">
                   {trend && (
-                    <OriasBadge
-                      shape={badgeShape}
-                      tone={trendTone}
-                      size="sm"
-                    >
+                    <OriasBadge tone={trendTone} size="sm">
                       {trendArrow} {trend.value}
                     </OriasBadge>
                   )}

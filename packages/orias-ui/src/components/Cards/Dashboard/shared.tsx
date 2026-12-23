@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-
 /**
  * Canonical Orias Prism Shell Tokens shared by all 8 Dashboard Cards.
  * Guarantees 100% visual cohesion (signature Amethyst -> Ice -> subtle Citrine rim
@@ -53,44 +51,5 @@ export function StarFourIcon({
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-const BURST_VECTORS: readonly { sx: string; sy: string; color: string; size: number }[] = [
-  { sx: '-22px', sy: '-18px', color: '#FFD426', size: 11 },
-  { sx: '24px', sy: '-16px', color: '#49A6F2', size: 10 },
-  { sx: '-18px', sy: '18px', color: '#8B5CF6', size: 9 },
-  { sx: '20px', sy: '16px', color: '#10B981', size: 10 },
-];
-
-export function SparkleBurstLayer({
-  burstKey,
-  className = 'top-3 right-3',
-}: {
-  burstKey: number;
-  className?: string;
-}) {
-  if (burstKey <= 0) return null;
-  return (
-    <span
-      key={burstKey}
-      aria-hidden="true"
-      className={`pointer-events-none absolute z-20 ${className}`}
-    >
-      {BURST_VECTORS.map((v, i) => (
-        <span
-          key={i}
-          className="orias-dash-spark-burst absolute left-0 top-0"
-          style={
-            {
-              '--orias-sx': v.sx,
-              '--orias-sy': v.sy,
-            } as CSSProperties
-          }
-        >
-          <StarFourIcon size={v.size} fill={v.color} />
-        </span>
-      ))}
-    </span>
   );
 }

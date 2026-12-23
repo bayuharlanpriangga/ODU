@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
-import { OriasBadge } from '../../AvatarTag/Badge/OriasBadge';
+import { OriasBadge } from '../../AvatarTag/OriasBadge';
 import { useOriasSize, type OriasGlobalSize } from '../../../lib/context/OriasProvider';
 
 export type OriasRatingStyle = 'stars' | 'crystal' | 'potion';
@@ -218,7 +218,7 @@ export function OriasRatingEngine({
         )}
 
         {activeCaption && (
-          <OriasBadge shape="cloud" tone={badgeTone} size="sm" sparkle>
+          <OriasBadge tone={badgeTone} size="sm" sparkle>
             {activeCaption}
           </OriasBadge>
         )}

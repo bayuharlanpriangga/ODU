@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { OriasTabPanel, OriasTabs } from '@orias/ui';
 import { Mayor } from './Major';
 import { Minor } from './Minor';
+import { TarotInterpretation } from './Interpretation';
 
-type TarotSubTab = 'minor' | 'mayor';
+type TarotSubTab = 'minor' | 'mayor' | 'interpretation';
 
 const TAROT_SUBTABS: readonly { id: TarotSubTab; label: string }[] = [
   { id: 'minor', label: 'Minor' },
   { id: 'mayor', label: 'Mayor' },
+  { id: 'interpretation', label: 'Interpretation' },
 ];
 
 export function Tarot() {
@@ -30,7 +32,13 @@ export function Tarot() {
       </div>
 
       <OriasTabPanel panelKey={activeTab} direction={direction}>
-        {activeTab === 'minor' ? <Minor /> : <Mayor />}
+        {activeTab === 'minor' ? (
+          <Minor />
+        ) : activeTab === 'mayor' ? (
+          <Mayor />
+        ) : (
+          <TarotInterpretation />
+        )}
       </OriasTabPanel>
     </div>
   );

@@ -119,7 +119,7 @@ export function Levitate() {
                         <OriasSvgIcon id={relic.icon} size={22} />
                       )}
                     </div>
-                    <OriasBadge shape="cloud" tone={relic.tone} size="sm" sparkle>
+                    <OriasBadge tone={relic.tone} size="sm" sparkle>
                       <span>{relic.badge}</span>
                     </OriasBadge>
                   </div>

@@ -1,8 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
-import {
-  OriasBadge,
-  type OriasBadgeShape,
-} from '../../AvatarTag/Badge/OriasBadge';
+import { useId, type ReactNode } from 'react';
+import { OriasBadge } from '../../AvatarTag/OriasBadge';
 import { OriasButton } from '../../Buttons/OriasButton';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
@@ -10,12 +7,6 @@ import {
   resolveQuotaMetrics,
   type OriasQuotaStatus,
 } from '../../../lib/utils/Cards/dashboard';
-import {
-  blitGlowOrb,
-  getAmbientDpr,
-  observeOriasCanvas,
-} from '../../../lib/utils/canvasRuntime';
-import { buildFractalLightningSegments } from '../../../lib/utils/Modals/interpretation';
 import { ORIAS_DASHBOARD_SHELL } from './shared';
 
 export interface OriasQuotaCardProps {
@@ -39,8 +30,6 @@ export interface OriasQuotaCardProps {
   criticalAt?: number;
   /** Optional custom status text overrides */
   statusLabels?: Partial<Record<OriasQuotaStatus, string>>;
-  /** Unified badge shape across all quota states (default `'shield'`) */
-  badgeShape?: OriasBadgeShape;
   /** Optional OriasAnimatedIcon ID */
   iconId?: string;
   /** Optional helper footnote */
@@ -117,207 +106,9 @@ const QUOTA_STATUS_STYLE: Record<
 const CELL_COUNT = 10;
 
 /**
- * Self-contained full-width Plasma Reactor & Magnetic Field canvas:
- * spans edge-to-edge with harmonic Orias Prism flux waves, sprite-blitted ions,
- * breathing magnetic containment loops, and multi-pass zero-shadowBlur fractal
- * lightning surges when critical.
- */
-function QuotaReactorCanvas({ status }: { status: OriasQuotaStatus }) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || typeof window === 'undefined') return;
-
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    let w = Math.max(140, canvas.clientWidth || 300);
-    let h = Math.max(110, canvas.clientHeight || 175);
-    let dpr = getAmbientDpr(1.5);
-
-    const resize = () => {
-      w = Math.max(140, canvas.clientWidth || 300);
-      h = Math.max(110, canvas.clientHeight || 175);
-      dpr = getAmbientDpr(1.5);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-    };
-    resize();
-
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(resize);
-      ro.observe(canvas);
-    }
-
-    const baseColor = '#7C5AF0';
-    const secColor = '#49A6F2';
-    const speedMult =
-      status === 'critical' ? 2.25 : status === 'warning' ? 1.45 : 0.9;
-
-    const coreIons = Array.from({ length: 14 }, (_, i) => ({
-      angle: (i / 14) * Math.PI * 2,
-      radius: 24 + (i % 4) * 16 + Math.random() * 10,
-      speed: 0.72 + Math.random() * 0.95,
-      size: 1.4 + Math.random() * 1.5,
-      phase: Math.random() * Math.PI * 2,
-    }));
-
-    const fieldCharges = Array.from({ length: 14 }, (_, i) => ({
-      x: (i + 0.5) / 14,
-      y: 0.12 + Math.random() * 0.72,
-      vx: (0.04 + Math.random() * 0.05) * (i % 2 === 0 ? 1 : -1),
-      phase: Math.random() * Math.PI * 2,
-      size: 1.3 + Math.random() * 1.4,
-      useSec: i % 2 === 0,
-    }));
-
-    let boltSeed = Math.random() * 500;
-    let lastBolt = 0;
-    let bolts: ReturnType<typeof buildFractalLightningSegments>[] = [];
-
-    const stopLoop = observeOriasCanvas(
-      canvas,
-      ({ now, dt, elapsed: t }) => {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-
-        // Layer A: Full-width harmonic magnetic flux ribbons
-        ctx.lineWidth = 1.3;
-        ctx.globalAlpha = 0.16;
-        for (let line = 0; line < 2; line++) {
-          ctx.beginPath();
-          const amp = status === 'critical' ? 11 : 7;
-          for (let x = 0; x <= w; x += 10) {
-            const k = x / w;
-            const y =
-              h * (0.28 + line * 0.24) +
-              Math.sin(k * 7.5 - t * (1.8 * speedMult) + line * 2) * amp +
-              Math.cos(k * 13 + t * 1.4) * 3;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = line === 0 ? baseColor : secColor;
-          ctx.stroke();
-        }
-
-        // Layer B: Breathing magnetic containment rings
-        const cx = w * 0.78;
-        const cy = h * 0.34;
-        ctx.lineWidth = 1.2;
-        for (let r = 0; r < 3; r++) {
-          const rad = 26 + r * 22 + Math.sin(t * 2.1 + r * 1.3) * 3.5;
-          ctx.strokeStyle = r === 1 ? secColor : baseColor;
-          ctx.globalAlpha = 0.2 - r * 0.035;
-          ctx.beginPath();
-          for (let a = 0; a <= Math.PI * 2 + 0.18; a += 0.22) {
-            const wobble =
-              Math.sin(a * 4 + t * 2.3 * speedMult + r) *
-              (status === 'critical' ? 4.2 : 2.1);
-            const px = cx + Math.cos(a) * (rad + wobble);
-            const py = cy + Math.sin(a) * (rad + wobble) * 0.8;
-            if (a === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.stroke();
-        }
-
-        // Orbiting reactor core ions (sprite-blitted, zero shadowBlur)
-        for (let i = 0; i < coreIons.length; i++) {
-          const ion = coreIons[i];
-          ion.angle += ion.speed * speedMult * dt;
-          const r = ion.radius + Math.sin(t * 2.8 + ion.phase) * 4.5;
-          const px = cx + Math.cos(ion.angle) * r;
-          const py = cy + Math.sin(ion.angle) * r * 0.72;
-          blitGlowOrb(ctx, px, py, ion.size, ion.phase > 3 ? secColor : baseColor, 0.65, false);
-        }
-
-        // Layer C: Balanced full-width drifting charged ions
-        for (let i = 0; i < fieldCharges.length; i++) {
-          const fc = fieldCharges[i];
-          fc.x = (fc.x + fc.vx * speedMult * dt + 1) % 1;
-          const fx = fc.x * w;
-          const fy = fc.y * h + Math.sin(t * 2 + fc.phase) * 6;
-          const alpha = 0.25 + 0.35 * Math.sin(fc.x * Math.PI);
-          blitGlowOrb(ctx, fx, fy, fc.size, fc.useSec ? secColor : baseColor, alpha, false);
-        }
-
-        // Layer D: Multi-pass zero-shadowBlur fractal lightning when critical
-        if (status === 'critical') {
-          if (now - lastBolt > 88) {
-            lastBolt = now;
-            boltSeed += 2.37;
-            bolts = [
-              buildFractalLightningSegments(
-                { x: w * 0.12, y: 14 },
-                { x: cx + 16, y: cy + 6 },
-                boltSeed,
-                { generations: 3, displaceRatio: 0.18, branchChance: 0.54 },
-              ),
-              buildFractalLightningSegments(
-                { x: w * 0.52, y: 8 },
-                { x: w * 0.92, y: h * 0.42 },
-                boltSeed + 51.4,
-                { generations: 3, displaceRatio: 0.2, branchChance: 0.48 },
-              ),
-            ];
-          }
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          for (let b = 0; b < bolts.length; b++) {
-            const segList = bolts[b];
-            for (let sIdx = 0; sIdx < segList.length; sIdx++) {
-              const seg = segList[sIdx];
-              const pts = seg.points;
-              if (pts.length < 2) continue;
-              const isMain = seg.depth === 0;
-              ctx.beginPath();
-              ctx.moveTo(pts[0].x, pts[0].y);
-              for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-
-              ctx.strokeStyle = isMain ? '#7C5AF0' : '#49A6F2';
-              ctx.globalAlpha = isMain ? 0.2 : 0.14;
-              ctx.lineWidth = isMain ? 6.2 : 3.4;
-              ctx.stroke();
-
-              ctx.globalAlpha = isMain ? 0.8 : 0.54;
-              ctx.lineWidth = isMain ? 2.2 : 1.15;
-              ctx.stroke();
-
-              ctx.strokeStyle = '#FFFFFF';
-              ctx.globalAlpha = 0.88;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        }
-        ctx.globalAlpha = 1;
-      },
-      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 18 },
-    );
-
-    return () => {
-      stopLoop();
-      ro?.disconnect();
-    };
-  }, [status]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[175px] select-none"
-    />
-  );
-}
-
-/**
- * OriasQuotaCard — Arcane Energy Capacitor & Orbital Crystal Dial
- * Features a full-width plasma reactor canvas, orbiting energy bead synced to the
- * exact arc angle, rotating celestial rune tick ring, unified status badge style,
- * and 10 faceted diamond crystal energy cells.
+ * OriasQuotaCard — Clean Orbital Crystal Capacitor Card
+ * Static Orias Prism quota monitor with an orbital progress dial, bouncy cloud
+ * status badge, and 10 faceted diamond energy cells.
  */
 export function OriasQuotaCard({
   title,
@@ -330,7 +121,6 @@ export function OriasQuotaCard({
   warningAt = 75,
   criticalAt = 90,
   statusLabels,
-  badgeShape = 'shield',
   iconId = 'database',
   helperText,
   actionLabel,
@@ -369,7 +159,7 @@ export function OriasQuotaCard({
     <article
       data-testid={testId}
       data-status={status}
-      className={`group relative rounded-[24px] p-[1.5px] transition-transform duration-200 hover:-translate-y-1 ${className}`}
+      className={`group relative rounded-[24px] p-[1.5px] ${className}`}
       style={{
         background: ORIAS_DASHBOARD_SHELL.rim,
         boxShadow: ORIAS_DASHBOARD_SHELL.shadow,
@@ -379,8 +169,6 @@ export function OriasQuotaCard({
         className="relative rounded-[22.5px] overflow-hidden h-full flex flex-col justify-between"
         style={{ background: ORIAS_DASHBOARD_SHELL.surfaceMelt }}
       >
-        <QuotaReactorCanvas status={status} />
-
         {loading ? (
           <div className="p-5 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center gap-4">
@@ -410,7 +198,6 @@ export function OriasQuotaCard({
                 </div>
                 <div className="shrink-0">
                   <OriasBadge
-                    shape={badgeShape}
                     tone={styleSpec.tone}
                     size="sm"
                     live={status === 'critical'}
@@ -453,7 +240,6 @@ export function OriasQuotaCard({
                       strokeOpacity="0.32"
                       strokeWidth="1"
                       strokeDasharray="2 5"
-                      className="orias-dash-orbit"
                     />
 
                     <circle
@@ -500,7 +286,7 @@ export function OriasQuotaCard({
                     )}
 
                     {status === 'critical' && (
-                      <g className="orias-dash-crackle">
+                      <g>
                         <path
                           d={`M ${orbX - 10} ${orbY - 8} L ${orbX - 4} ${orbY - 12} L ${orbX - 6} ${orbY - 5}`}
                           stroke="#FB7185"

@@ -87,7 +87,7 @@ export function AlchemicalNumber() {
             <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#5227CC]">
               <OriasAlchemicalNumber value={bloop} />
             </div>
-            <OriasBadge shape="cloud" tone="citrine" size="sm">
+            <OriasBadge tone="citrine" size="sm">
               <span>Mata Uang Tunggal</span>
             </OriasBadge>
           </div>
@@ -99,7 +99,7 @@ export function AlchemicalNumber() {
             <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#1A1429]">
               <OriasAlchemicalNumber value={exp} suffix={<span className="text-sm font-bold text-[#49A6F2] ml-1">XP</span>} />
             </div>
-            <OriasBadge shape="cloud" tone="ice" size="sm">
+            <OriasBadge tone="ice" size="sm">
               <span>Lintas Ekosistem</span>
             </OriasBadge>
           </div>
@@ -111,7 +111,7 @@ export function AlchemicalNumber() {
             <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#1A1429]">
               <OriasAlchemicalNumber value={resonance} decimals={1} suffix="%" />
             </div>
-            <OriasBadge shape="sprout" tone="amethyst" size="sm">
+            <OriasBadge tone="amethyst" size="sm">
               <span>Desimal Presisi</span>
             </OriasBadge>
           </div>

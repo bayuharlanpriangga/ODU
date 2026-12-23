@@ -151,7 +151,7 @@ export function TopList() {
             items={TOP_PRODUCTS}
             onItemClick={(item, rank) => setSelected(`#${rank} ${item.label}`)}
             headerAction={
-              <OriasBadge shape="sprout" tone="citrine" size="sm">
+              <OriasBadge tone="citrine" size="sm">
                 Top 4
               </OriasBadge>
             }
@@ -165,7 +165,7 @@ export function TopList() {
             items={TOP_CONTRIBUTORS}
             onItemClick={(item, rank) => setSelected(`#${rank} ${item.label}`)}
             headerAction={
-              <OriasBadge shape="crown" tone="citrine" size="sm">
+              <OriasBadge tone="citrine" size="sm">
                 Juara Q4
               </OriasBadge>
             }

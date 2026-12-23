@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 
@@ -162,7 +162,6 @@ export function OriasTimeline({
           )}
           {item.tag && (
             <OriasBadge
-              shape="cloud"
               tone={spec.badgeTone}
               size="sm"
               live={status === 'active'}

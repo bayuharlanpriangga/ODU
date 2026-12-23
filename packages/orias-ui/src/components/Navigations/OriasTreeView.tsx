@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import { collectTreeBranchIds, filterTreeNodes } from '../../lib/utils/Cards/interactive';
@@ -249,7 +249,7 @@ export function OriasTreeView({
                 </span>
               )}
               {node.badge && (
-                <OriasBadge shape="seal" tone={isSelected ? 'citrine' : 'prism'} size="sm">
+                <OriasBadge tone={isSelected ? 'citrine' : 'prism'} size="sm">
                   {node.badge}
                 </OriasBadge>
               )}

@@ -10,7 +10,7 @@ import {
 } from 'react';
 import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { createPortal } from 'react-dom';
-import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasNumberInput } from '../Forms/OriasNumberInput';
 import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
 
@@ -389,7 +389,7 @@ export function OriasLightbox({
           />
 
           <div className="flex items-center gap-2.5 min-w-0">
-            <OriasBadge shape="crown" tone="amethyst" size="sm" sparkle>
+            <OriasBadge tone="amethyst" size="sm" sparkle>
               {safeIndex + 1} / {count}
             </OriasBadge>
             {current.title && (
@@ -399,7 +399,7 @@ export function OriasLightbox({
             )}
             {current.tag && (
               <span className="hidden md:inline-flex">
-                <OriasBadge shape="cloud" tone="ice" size="sm">
+                <OriasBadge tone="ice" size="sm">
                   {current.tag}
                 </OriasBadge>
               </span>

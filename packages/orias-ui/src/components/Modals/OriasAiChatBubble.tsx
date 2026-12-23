@@ -7,7 +7,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
-import { OriasBadge, OriasCounterBadge } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge, OriasCounterBadge } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasDropDown } from '../Dropdown/OriasDropDown';
 import { OriasEmptyState } from '../Notifications/OriasEmptyState';
@@ -988,7 +988,7 @@ export function OriasAiKeyVault({
                 <span className="font-display text-xs font-extrabold text-[#1A1429]">
                   Pengaturan Model
                 </span>
-                <OriasBadge shape="cloud" tone={provider.badgeTone} size="sm">
+                <OriasBadge tone={provider.badgeTone} size="sm">
                   {provider.models.length}
                 </OriasBadge>
               </div>
@@ -1189,7 +1189,7 @@ export function OriasAiKeyVault({
                         {item.label}
                       </p>
                       {isActive && (
-                        <OriasBadge shape="cloud" tone="emerald" size="sm" live>
+                        <OriasBadge tone="emerald" size="sm" live>
                           Aktif
                         </OriasBadge>
                       )}
@@ -1655,7 +1655,7 @@ export function OriasAiKeyForm({
                         <p className="font-display text-xs font-extrabold text-[#1A1429] truncate">
                           {provider.name}
                         </p>
-                        <OriasBadge shape="cloud" tone={provider.badgeTone} size="sm">
+                        <OriasBadge tone={provider.badgeTone} size="sm">
                           Siap
                         </OriasBadge>
                       </div>
@@ -2444,7 +2444,6 @@ export function OriasAiChatBubble({
                   </h3>
                   {panelView === 'chat' && (
                     <OriasBadge
-                      shape="cloud"
                       tone={activeKey ? 'glass' : 'citrine'}
                       size="sm"
                       live={Boolean(activeKey)}
@@ -2611,7 +2610,7 @@ export function OriasAiChatBubble({
                           {thread.title}
                         </p>
                         {isCurrent && (
-                          <OriasBadge shape="cloud" tone="amethyst" size="sm">
+                          <OriasBadge tone="amethyst" size="sm">
                             Aktif
                           </OriasBadge>
                         )}

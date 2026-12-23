@@ -1,4 +1,4 @@
-import type { OriasBadgeTone } from '../../../components/AvatarTag/Badge/OriasBadge';
+import type { OriasBadgeTone } from '../../../components/AvatarTag/OriasBadge';
 
 export type OriasAiProviderId =
   | 'gemini'

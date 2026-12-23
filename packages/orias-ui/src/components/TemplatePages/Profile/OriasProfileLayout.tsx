@@ -9,7 +9,7 @@ import {
   type OriasAvatarGroupItem,
   type OriasAvatarStatus,
 } from '../../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../../AvatarTag/Badge/OriasBadge';
+import { OriasBadge } from '../../AvatarTag/OriasBadge';
 import { OriasButton } from '../../Buttons/OriasButton';
 import { OriasBloopIcon } from '../../Icons/UIIcons/OriasBloopIcon';
 import {
@@ -910,7 +910,7 @@ export function OriasProfileLayout({
                               {item.name}
                             </span>
                             {isActive && (
-                              <OriasBadge size="sm" tone="amethyst" shape="cloud">
+                              <OriasBadge size="sm" tone="amethyst">
                                 Dipakai
                               </OriasBadge>
                             )}
@@ -1070,7 +1070,7 @@ export function OriasProfileLayout({
                         </p>
                       </div>
                       {isEquipped && (
-                        <OriasBadge size="sm" tone="amethyst" shape="cloud">
+                        <OriasBadge size="sm" tone="amethyst">
                           Dipakai
                         </OriasBadge>
                       )}

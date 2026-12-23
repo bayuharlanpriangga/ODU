@@ -74,7 +74,7 @@ export function Breakdown() {
             segments={TRAFFIC_SEGMENTS}
             onSegmentClick={(seg) => setPicked(seg.label)}
             headerAction={
-              <OriasBadge shape="radar" tone="ice" size="sm">
+              <OriasBadge tone="ice" size="sm">
                 30 Hari
               </OriasBadge>
             }

@@ -103,7 +103,7 @@ export function Presence() {
                   <h3 className="font-display text-base font-extrabold text-[#1A1429]">
                     Peti Hadiah Quest Tersingkap
                   </h3>
-                  <OriasBadge shape="seal" tone="citrine" size="sm">
+                  <OriasBadge tone="citrine" size="sm">
                     <span>+150 Bloop</span>
                   </OriasBadge>
                 </div>

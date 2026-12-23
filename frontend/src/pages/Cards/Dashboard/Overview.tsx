@@ -121,7 +121,7 @@ export function Overview() {
               footer={
                 <>
                   <span>Sinkronisasi setiap 5 menit</span>
-                  <OriasBadge shape="radar" tone="emerald" size="sm" live>
+                  <OriasBadge tone="emerald" size="sm" live>
                     Data Live
                   </OriasBadge>
                 </>
@@ -137,7 +137,7 @@ export function Overview() {
               loading={loading}
               className="h-full"
               headerAction={
-                <OriasBadge shape="sprout" tone="prism" size="sm">
+                <OriasBadge tone="prism" size="sm">
                   Surplus
                 </OriasBadge>
               }

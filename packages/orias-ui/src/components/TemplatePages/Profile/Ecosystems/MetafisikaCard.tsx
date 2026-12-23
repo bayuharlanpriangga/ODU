@@ -1,10 +1,10 @@
-import { OriasAstrologyIcon } from '../../../Icons/Astrology/OriasAstrologyIcon';
+import { OriasAstrologyIcon } from '../../../Metaphysics/Astrology/Icons/OriasAstrologyIcon';
 import { OriasBaziArtwork } from '../../../Metaphysics/OriasBaziArtwork';
 import { OriasTooltip } from '../../../Modals/OriasTooltip';
 import {
   getAstrologyIconById,
   type OriasAstrologyPlanetId,
-} from '../../../../lib/catalogs/Icons/astrology';
+} from '../../../../lib/catalogs/Metaphysics/astrology';
 import { resolveBaziSymbolFromText } from '../../../../lib/catalogs/Metaphysics/bazi';
 import {
   clampTzolkinKin,

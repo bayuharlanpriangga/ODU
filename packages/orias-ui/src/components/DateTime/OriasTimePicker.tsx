@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasAstrologyIcon } from '../Icons/Astrology/OriasAstrologyIcon';
+import { OriasAstrologyIcon } from '../Metaphysics/Astrology/Icons/OriasAstrologyIcon';
 import { OriasScrollArea } from '../Bars/OriasScrollBar';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
 import {

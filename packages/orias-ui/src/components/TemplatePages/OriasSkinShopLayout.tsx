@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
-import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasChatBubbleSkin } from '../Skins/ChatBubble/OriasChatBubbleSkin';
@@ -185,7 +185,7 @@ export function OriasSkinShopLayout({
                 <h2 className="font-display text-2xl font-extrabold text-[#1A1429] tracking-tight">
                   Toko Skin
                 </h2>
-                <OriasBadge shape="cloud" tone="prism" size="sm" sparkle>
+                <OriasBadge tone="prism" size="sm" sparkle>
                   {ORIAS_AVATAR_FRAMES.length} Tema
                 </OriasBadge>
               </div>
@@ -197,7 +197,7 @@ export function OriasSkinShopLayout({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div data-testid={`${testId}-balance`}>
-              <OriasBadge shape="crown" tone="citrine" size="md">
+              <OriasBadge tone="citrine" size="md">
                 <span className="inline-flex items-center gap-1.5">
                   <OriasBloopIcon size={16} />
                   <span>
@@ -360,14 +360,14 @@ export function OriasSkinShopLayout({
           <div className="relative z-10 lg:col-span-5 space-y-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <OriasBadge shape="crown" tone={RARITY_TONE[selectedPricing.rarity]} size="sm" sparkle>
+                <OriasBadge tone={RARITY_TONE[selectedPricing.rarity]} size="sm" sparkle>
                   {selectedPricing.rarity}
                 </OriasBadge>
-                <OriasBadge shape="cloud" tone="prism" size="sm">
+                <OriasBadge tone="prism" size="sm">
                   {selectedMeta.category}
                 </OriasBadge>
                 {slot === 'bundle' && (
-                  <OriasBadge shape="bolt" tone="citrine" size="sm">
+                  <OriasBadge tone="citrine" size="sm">
                     5 Slot · -25%
                   </OriasBadge>
                 )}
@@ -403,7 +403,7 @@ export function OriasSkinShopLayout({
             <div className="flex flex-wrap items-center gap-2.5">
               {selectedOwned ? (
                 <>
-                  <OriasBadge shape="seal" tone="emerald" size="md">
+                  <OriasBadge tone="emerald" size="md">
                     Dimiliki ✓
                   </OriasBadge>
                   {onEquipSkin && (
@@ -625,11 +625,11 @@ export function OriasSkinShopLayout({
                     </div>
 
                     {owned ? (
-                      <OriasBadge shape="shield" tone="emerald" size="sm">
+                      <OriasBadge tone="emerald" size="sm">
                         Dimiliki
                       </OriasBadge>
                     ) : (
-                      <OriasBadge shape="cloud" tone="amethyst" size="sm">
+                      <OriasBadge tone="amethyst" size="sm">
                         <span className="inline-flex items-center gap-1">
                           <OriasBloopIcon size={13} />
                           <span>{pricing.price.toLocaleString('id-ID')}</span>

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasInput } from '../Forms/OriasInput';
 import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
@@ -332,7 +332,7 @@ export function OriasConfirmDialog({
             <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 rounded-tr-[4px] opacity-40" style={{ borderColor: theme.accentColor }} />
 
             <div className="flex justify-center">
-              <OriasBadge shape="cloud" tone={theme.badgeTone} size="sm" sparkle>
+              <OriasBadge tone={theme.badgeTone} size="sm" sparkle>
                 {theme.sealLabel}
               </OriasBadge>
             </div>

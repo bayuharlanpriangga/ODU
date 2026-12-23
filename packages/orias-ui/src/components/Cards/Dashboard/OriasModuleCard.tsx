@@ -1,25 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  OriasBadge,
-  type OriasBadgeShape,
-  type OriasBadgeTone,
-} from '../../AvatarTag/Badge/OriasBadge';
+import { useState, type ReactNode } from 'react';
+import { OriasBadge, type OriasBadgeTone } from '../../AvatarTag/OriasBadge';
 import { OriasButton, type OriasButtonVariant } from '../../Buttons/OriasButton';
 import { OriasToggle } from '../../Buttons/OriasToggle';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import type { OriasDashboardTone } from '../../../lib/utils/Cards/dashboard';
-import {
-  blitGlowOrb,
-  createTrailBuffer,
-  drawTrailBuffer,
-  getAmbientDpr,
-  observeOriasCanvas,
-  pushTrailPoint,
-  resetTrailBuffer,
-} from '../../../lib/utils/canvasRuntime';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
-import { ORIAS_DASHBOARD_SHELL, SparkleBurstLayer } from './shared';
+import { ORIAS_DASHBOARD_SHELL } from './shared';
 
 export type OriasModuleStatus = 'connected' | 'inactive' | 'warning' | 'beta';
 
@@ -38,8 +25,6 @@ export interface OriasModuleCardProps {
   status?: OriasModuleStatus;
   /** Optional custom status text overriding default label */
   statusLabel?: string;
-  /** Unified floating badge silhouette perched on top rim (default `'cloud'`) */
-  badgeShape?: OriasBadgeShape;
   /** Optional interactive enable/disable toggle */
   toggleable?: boolean;
   /** Controlled enabled state for toggle */
@@ -104,218 +89,9 @@ const MODULE_STATUS_SPEC: Record<
 };
 
 /**
- * Self-contained full-width Arcane Rune Circuit Matrix canvas:
- * pre-computed PCB rune traces on resize, ring-buffer autonomous mana packets,
- * sprite-blitted vortex orbs, and zero shadowBlur / zero GC allocations.
- */
-function ModuleRuneCanvas({
-  powered,
-  color,
-}: {
-  powered: boolean;
-  color: string;
-}) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || typeof window === 'undefined') return;
-
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    let w = Math.max(150, canvas.clientWidth || 300);
-    let h = Math.max(96, canvas.clientHeight || 135);
-    let dpr = getAmbientDpr(1.5);
-
-    const sx = 44;
-    const sy = 44;
-    let routes: { x: number; y: number }[][] = [];
-
-    const rebuildRoutes = () => {
-      const ex = w - 34;
-      routes = [
-        [
-          { x: sx, y: sy - 10 },
-          { x: w * 0.34, y: sy - 10 },
-          { x: w * 0.42, y: sy - 24 },
-          { x: w * 0.72, y: sy - 24 },
-          { x: ex, y: sy - 8 },
-        ],
-        [
-          { x: sx, y: sy + 4 },
-          { x: w * 0.48, y: sy + 4 },
-          { x: w * 0.56, y: sy + 18 },
-          { x: w * 0.8, y: sy + 18 },
-          { x: ex, y: sy + 4 },
-        ],
-        [
-          { x: sx, y: sy + 16 },
-          { x: w * 0.28, y: sy + 16 },
-          { x: w * 0.38, y: sy + 36 },
-          { x: w * 0.68, y: sy + 36 },
-          { x: w * 0.78, y: sy + 24 },
-        ],
-        [
-          { x: sx + 8, y: sy - 18 },
-          { x: w * 0.24, y: sy - 28 },
-          { x: w * 0.58, y: sy - 28 },
-          { x: w * 0.66, y: sy - 12 },
-          { x: ex - 10, y: sy - 12 },
-        ],
-      ];
-    };
-
-    const drawStaticTracks = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = powered
-        ? 'rgba(148, 163, 184, 0.26)'
-        : 'rgba(148, 163, 184, 0.16)';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      for (let r = 0; r < routes.length; r++) {
-        const route = routes[r];
-        ctx.moveTo(route[0].x, route[0].y);
-        for (let i = 1; i < route.length; i++) ctx.lineTo(route[i].x, route[i].y);
-      }
-      ctx.stroke();
-
-      ctx.fillStyle = powered ? '#FFFFFF' : '#E2E8F0';
-      ctx.strokeStyle = powered ? color : '#CBD5E1';
-      ctx.globalAlpha = powered ? 0.52 : 0.32;
-      ctx.lineWidth = 1;
-      for (let r = 0; r < routes.length; r++) {
-        const route = routes[r];
-        for (let i = 1; i < route.length - 1; i++) {
-          ctx.beginPath();
-          ctx.arc(route[i].x, route[i].y, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    const resize = () => {
-      w = Math.max(150, canvas.clientWidth || 300);
-      h = Math.max(96, canvas.clientHeight || 135);
-      dpr = getAmbientDpr(1.5);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      rebuildRoutes();
-      if (!powered) drawStaticTracks();
-    };
-    resize();
-
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(resize);
-      ro.observe(canvas);
-    }
-
-    // When toggled OFF: draw static dormant PCB tracks ONCE and use 0.00% CPU!
-    if (!powered) {
-      drawStaticTracks();
-      return () => {
-        ro?.disconnect();
-      };
-    }
-
-    const orbs = Array.from({ length: 7 }, (_, i) => ({
-      u: i / 7,
-      speed: 0.2 + (i % 3) * 0.08,
-      branch: i % 4,
-      trail: createTrailBuffer(14),
-    }));
-
-    const vortexMotes = Array.from({ length: 14 }, (_, i) => ({
-      angle: (i / 14) * Math.PI * 2,
-      radius: 19 + (i % 3) * 8 + Math.random() * 6,
-      speed: (i % 2 === 0 ? 1 : -1) * (1.0 + Math.random() * 1.1),
-      size: 1.2 + Math.random() * 1.4,
-      isGold: i % 4 === 0,
-    }));
-
-    const stopLoop = observeOriasCanvas(
-      canvas,
-      ({ dt, elapsed: t }) => {
-        drawStaticTracks();
-
-        for (let i = 0; i < orbs.length; i++) {
-          const orb = orbs[i];
-          orb.u += orb.speed * dt;
-          if (orb.u >= 1) {
-            orb.u -= 1;
-            orb.branch = Math.floor(Math.random() * routes.length);
-            resetTrailBuffer(orb.trail);
-          }
-          const route = routes[orb.branch];
-          const segCount = route.length - 1;
-          const scaled = (orb.u < 0 ? 0 : orb.u > 0.999 ? 0.999 : orb.u) * segCount;
-          const idx = Math.floor(scaled);
-          const frac = scaled - idx;
-          const a = route[idx];
-          const b = route[idx + 1];
-          const px = a.x + (b.x - a.x) * frac;
-          const py = a.y + (b.y - a.y) * frac;
-
-          pushTrailPoint(orb.trail, px, py);
-          const col = orb.branch === 1 ? '#FFD426' : color;
-          drawTrailBuffer(ctx, orb.trail, col, 2.5, 0.88);
-          blitGlowOrb(ctx, px, py, 2.2, col, 0.96, true);
-        }
-
-        // Rotating dashed rune halo ring behind 3D icon socket
-        ctx.save();
-        ctx.translate(sx, sy);
-        ctx.rotate(t * 0.55);
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = 0.28;
-        ctx.lineWidth = 1.1;
-        ctx.setLineDash([4, 6]);
-        ctx.beginPath();
-        ctx.arc(0, 0, 32, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.restore();
-
-        // Swirling live arcane vortex (sprite-blitted, zero shadowBlur)
-        for (let i = 0; i < vortexMotes.length; i++) {
-          const vm = vortexMotes[i];
-          vm.angle += vm.speed * dt;
-          const r = vm.radius + Math.sin(t * 2.5 + vm.angle) * 3;
-          const px = sx + Math.cos(vm.angle) * r;
-          const py = sy + Math.sin(vm.angle) * r;
-          blitGlowOrb(ctx, px, py, vm.size, vm.isGold ? '#FFD426' : color, 0.72, false);
-        }
-        ctx.globalAlpha = 1;
-      },
-      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 12 },
-    );
-
-    return () => {
-      stopLoop();
-      ro?.disconnect();
-    };
-  }, [powered, color]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[135px] select-none"
-    />
-  );
-}
-
-/**
- * OriasModuleCard — Arcane Rune Socket & Power-Up Cartridge
- * Features live autonomous circuit packets linking the OriasToggle power switch
- * directly into the sculpted 3D icon socket, a unified floating Cloud badge
- * perched cleanly on the top rim, and gold hardware contact pins below.
+ * OriasModuleCard — Clean Integration & Module Cartridge Card
+ * Static Orias Prism module card with a sculpted icon socket, bouncy cloud
+ * status badge perched cleanly on the top rim, toggle switch, and contact pins.
  */
 export function OriasModuleCard({
   category,
@@ -325,7 +101,6 @@ export function OriasModuleCard({
   tone = 'ice',
   status,
   statusLabel,
-  badgeShape = 'cloud',
   toggleable = false,
   enabled,
   defaultEnabled = true,
@@ -342,7 +117,6 @@ export function OriasModuleCard({
   testId = 'orias-module-card',
 }: OriasModuleCardProps) {
   const [internalEnabled, setInternalEnabled] = useState(defaultEnabled);
-  const [powerBurst, setPowerBurst] = useState(0);
   const isEnabled = enabled ?? internalEnabled;
   const spec = DASHBOARD_TONE_SPEC[tone];
 
@@ -350,14 +124,10 @@ export function OriasModuleCard({
     status ?? (toggleable ? (isEnabled ? 'connected' : 'inactive') : undefined);
   const statusSpec = resolvedStatus ? MODULE_STATUS_SPEC[resolvedStatus] : null;
   const isPowered = !toggleable || isEnabled;
-  const circuitColor = isPowered ? '#7C5AF0' : '#CBD5E1';
 
   const handleToggle = (next: boolean) => {
     if (enabled === undefined) {
       setInternalEnabled(next);
-    }
-    if (next) {
-      setPowerBurst((k) => k + 1);
     }
     onToggle?.(next);
   };
@@ -366,7 +136,7 @@ export function OriasModuleCard({
     <article
       data-testid={testId}
       data-enabled={toggleable ? (isEnabled ? 'true' : 'false') : undefined}
-      className={`group relative rounded-[24px] p-[1.5px] transition-all duration-300 hover:-translate-y-1 ${className}`}
+      className={`group relative rounded-[24px] p-[1.5px] ${className}`}
       style={{
         background: isPowered
           ? ORIAS_DASHBOARD_SHELL.rim
@@ -376,13 +146,10 @@ export function OriasModuleCard({
           : ORIAS_DASHBOARD_SHELL.dormantShadow,
       }}
     >
-      <SparkleBurstLayer burstKey={powerBurst} className="top-7 left-9" />
-
-      {/* Unified Floating Status Badge Perched on Top Rim */}
+      {/* Unified Floating Cloud Status Badge Perched on Top Rim */}
       {statusSpec && (
         <div className="pointer-events-none absolute -top-4 right-5 z-20">
           <OriasBadge
-            shape={badgeShape}
             tone={statusSpec.tone}
             size="sm"
             live={statusSpec.live}
@@ -400,8 +167,6 @@ export function OriasModuleCard({
             : ORIAS_DASHBOARD_SHELL.dormantSurfaceMelt,
         }}
       >
-        <ModuleRuneCanvas powered={isPowered} color={circuitColor} />
-
         {loading ? (
           <div className="p-6 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-start justify-between gap-3">

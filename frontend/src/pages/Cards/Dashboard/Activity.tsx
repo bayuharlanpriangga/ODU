@@ -154,7 +154,6 @@ export function Activity() {
           <OriasActivityCard
             title="Jejak Aktivitas Tim"
             iconId="users"
-            badgeShape="shield"
             loading={loading}
             items={TEAM_AUDIT_FEED}
             onItemClick={(item) => setLastClicked(item.title)}

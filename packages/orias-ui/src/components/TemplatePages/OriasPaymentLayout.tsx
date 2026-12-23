@@ -10,7 +10,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { OriasAvatar } from '../AvatarTag/OriasAvatar';
-import { OriasBadge } from '../AvatarTag/Badge/OriasBadge';
+import { OriasBadge } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasTabs } from '../Tabs/OriasTabs';
@@ -602,7 +602,6 @@ export function OriasPaymentLayout({
                   {stageHeadline[currentStatus]}
                 </h2>
                 <OriasBadge
-                  shape="cloud"
                   tone={statusBadgeMeta[currentStatus].tone}
                   size="sm"
                   live={currentStatus !== 'success'}
@@ -850,7 +849,7 @@ export function OriasPaymentLayout({
                     </div>
                   </div>
 
-                  <OriasBadge shape="shield" tone="glass" size="md" sparkle>
+                  <OriasBadge tone="glass" size="md" sparkle>
                     <span className="text-white/75 mr-1">Batas</span>
                     <span
                       data-testid={`${testId}-countdown`}
@@ -1164,7 +1163,7 @@ export function OriasPaymentLayout({
             <h3 className="font-display text-base font-extrabold text-[#1A1429]">
               Rincian Pesanan
             </h3>
-            <OriasBadge shape="seal" tone="prism" size="sm">
+            <OriasBadge tone="prism" size="sm">
               {orderId}
             </OriasBadge>
           </div>
@@ -1182,7 +1181,7 @@ export function OriasPaymentLayout({
                 </p>
               </div>
             </div>
-            <OriasBadge shape="crown" tone="citrine" size="sm" sparkle>
+            <OriasBadge tone="citrine" size="sm" sparkle>
               +{summary.totalCurrency.toLocaleString('id-ID')}
             </OriasBadge>
           </div>

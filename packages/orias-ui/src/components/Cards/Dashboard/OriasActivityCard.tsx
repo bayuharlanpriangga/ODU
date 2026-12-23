@@ -1,18 +1,9 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { OriasAvatar } from '../../AvatarTag/OriasAvatar';
-import {
-  OriasBadge,
-  type OriasBadgeShape,
-  type OriasBadgeTone,
-} from '../../AvatarTag/Badge/OriasBadge';
+import { OriasBadge, type OriasBadgeTone } from '../../AvatarTag/OriasBadge';
 import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import { OriasSkeleton } from '../../Loading/OriasSkeleton';
 import type { OriasDashboardTone } from '../../../lib/utils/Cards/dashboard';
-import {
-  blitGlowOrb,
-  getAmbientDpr,
-  observeOriasCanvas,
-} from '../../../lib/utils/canvasRuntime';
 import { DASHBOARD_TONE_SPEC } from './OriasStatCard';
 import { ORIAS_DASHBOARD_SHELL } from './shared';
 
@@ -41,10 +32,8 @@ export interface OriasActivityCardProps {
   title: string;
   /** Optional eyebrow (omitted by default for clean typography) */
   eyebrow?: string;
-  /** Show pulsing live indicator badge next to header */
+  /** Show live indicator badge next to header */
   liveLabel?: string;
-  /** Unified badge shape applied consistently to every badge in this card (default `'radar'`) */
-  badgeShape?: OriasBadgeShape;
   /** Optional header icon medallion */
   iconId?: string;
   /** Activity events list */
@@ -72,192 +61,14 @@ const ORB_GRADIENT: Record<OriasDashboardTone, string> = {
 };
 
 /**
- * Self-contained full-width Bioluminescent Telemetry Ocean canvas:
- * triple edge-to-edge harmonic superposition waves with cached veil gradient,
- * sprite-blitted surfing fireflies, and expanding sonar ripples — zero shadowBlur.
- */
-function ActivityTelemetryCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || typeof window === 'undefined') return;
-
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    let w = Math.max(150, canvas.clientWidth || 360);
-    let h = Math.max(100, canvas.clientHeight || 145);
-    let dpr = getAmbientDpr(1.5);
-    let veilGrad: CanvasGradient | null = null;
-
-    const resize = () => {
-      w = Math.max(150, canvas.clientWidth || 360);
-      h = Math.max(100, canvas.clientHeight || 145);
-      dpr = getAmbientDpr(1.5);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      veilGrad = ctx.createLinearGradient(0, h * 0.2, 0, h);
-      veilGrad.addColorStop(0, 'rgba(73, 166, 242, 0.08)');
-      veilGrad.addColorStop(1, 'rgba(73, 166, 242, 0)');
-    };
-    resize();
-
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(resize);
-      ro.observe(canvas);
-    }
-
-    const fireflies = Array.from({ length: 12 }, (_, i) => ({
-      u: i / 12,
-      speed: 0.085 + (i % 4) * 0.028,
-      waveIdx: i % 3,
-      size: 1.9 + (i % 3) * 0.6,
-    }));
-
-    const ripples = Array.from({ length: 5 }, (_, i) => ({
-      u: 0.12 + ((i * 0.19) % 0.8),
-      waveIdx: i % 2,
-      life: (i / 5) * 1.6,
-      maxLife: 1.4 + Math.random() * 0.6,
-    }));
-
-    const waveStroke = [
-      'rgba(73, 166, 242, 0.36)',
-      'rgba(139, 92, 246, 0.25)',
-      'rgba(16, 185, 129, 0.2)',
-    ] as const;
-    const flyColors = ['#2594E8', '#7C5AF0', '#10B981'] as const;
-
-    const stopLoop = observeOriasCanvas(
-      canvas,
-      ({ dt, elapsed: t }) => {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-
-        const evalWave = (x: number, waveIdx: number) => {
-          const k = x / w;
-          if (waveIdx === 0) {
-            return (
-              h * 0.36 +
-              Math.sin(k * 8.5 - t * 2.15) * 12 +
-              Math.sin(k * 16 + t * 1.45) * 4.5
-            );
-          }
-          if (waveIdx === 1) {
-            return (
-              h * 0.48 +
-              Math.cos(k * 6.8 - t * 1.65) * 10 +
-              Math.sin(k * 13 - t * 2.5) * 4
-            );
-          }
-          return (
-            h * 0.28 +
-            Math.sin(k * 5.2 + t * 1.3) * 8 +
-            Math.cos(k * 11 - t * 1.8) * 3.5
-          );
-        };
-
-        // Cached veil beneath primary wave
-        if (veilGrad) {
-          ctx.beginPath();
-          ctx.moveTo(0, h);
-          for (let x = 0; x <= w; x += 10) {
-            ctx.lineTo(x, evalWave(x, 0));
-          }
-          ctx.lineTo(w, h);
-          ctx.closePath();
-          ctx.fillStyle = veilGrad;
-          ctx.fill();
-        }
-
-        // Triple harmonic telemetry streams
-        for (let wIdx = 0; wIdx < 3; wIdx++) {
-          ctx.beginPath();
-          for (let x = 0; x <= w; x += 9) {
-            const y = evalWave(x, wIdx);
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = waveStroke[wIdx];
-          ctx.lineWidth = wIdx === 0 ? 1.8 : 1.2;
-          ctx.stroke();
-        }
-
-        // Expanding concentric sonar ping ripples
-        for (let i = 0; i < ripples.length; i++) {
-          const rp = ripples[i];
-          rp.life += dt;
-          if (rp.life >= rp.maxLife) {
-            rp.life = 0;
-            rp.u = 0.08 + Math.random() * 0.84;
-            rp.waveIdx = Math.random() > 0.5 ? 0 : 1;
-          }
-          const p = rp.life / rp.maxLife;
-          const rx = rp.u * w;
-          const ry = evalWave(rx, rp.waveIdx);
-          ctx.strokeStyle = rp.waveIdx === 0 ? '#49A6F2' : '#8B5CF6';
-          ctx.globalAlpha = Math.sin(p * Math.PI) * 0.55;
-          ctx.lineWidth = Math.max(0.5, 1.4 - p * 0.9);
-          ctx.beginPath();
-          ctx.arc(rx, ry, 2 + p * 14, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Surfing bioluminescent energy fireflies (sprite-blitted, zero shadowBlur)
-        ctx.lineCap = 'round';
-        for (let i = 0; i < fireflies.length; i++) {
-          const f = fireflies[i];
-          f.u = (f.u + f.speed * dt) % 1;
-          const fx = f.u * w;
-          const fy = evalWave(fx, f.waveIdx);
-          const prevX = fx > 14 ? fx - 14 : 0;
-          const prevY = evalWave(prevX, f.waveIdx);
-          const alpha = Math.sin(f.u * Math.PI) * 0.88;
-          const col = flyColors[f.waveIdx];
-
-          ctx.strokeStyle = col;
-          ctx.globalAlpha = alpha * 0.4;
-          ctx.lineWidth = f.size * 0.9;
-          ctx.beginPath();
-          ctx.moveTo(prevX, prevY);
-          ctx.lineTo(fx, fy);
-          ctx.stroke();
-
-          blitGlowOrb(ctx, fx, fy, f.size, col, alpha, false);
-        }
-        ctx.globalAlpha = 1;
-      },
-      { targetFps: 45, rootMargin: '60px', initialElapsed: Math.random() * 16 },
-    );
-
-    return () => {
-      stopLoop();
-      ro?.disconnect();
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute top-0 inset-x-0 w-full h-[145px] select-none"
-    />
-  );
-}
-
-/**
- * OriasActivityCard — Constellation Pulse Conduit Feed
- * Features a full-width telemetry ocean canvas, live traveling starlight pulse
- * gliding down the vertical constellation conduit, sonar-ringed newest orb, and
- * one unified badge silhouette across the entire card.
+ * OriasActivityCard — Clean Constellation Activity Feed
+ * Static Orias Prism activity ledger with vertical constellation conduit,
+ * actor orbs, and bouncy cloud status badges.
  */
 export function OriasActivityCard({
   title,
   eyebrow,
   liveLabel,
-  badgeShape = 'radar',
   iconId = 'clock',
   items,
   headerAction,
@@ -283,8 +94,6 @@ export function OriasActivityCard({
           background: ORIAS_DASHBOARD_SHELL.surfaceMelt,
         }}
       >
-        <ActivityTelemetryCanvas />
-
         {loading ? (
           <div className="p-6 space-y-4" role="status" aria-label={`Memuat ${title}`}>
             <div className="flex items-center justify-between gap-3">
@@ -332,7 +141,7 @@ export function OriasActivityCard({
                       {title}
                     </h3>
                     {liveLabel && (
-                      <OriasBadge shape={badgeShape} tone="emerald" size="sm" live>
+                      <OriasBadge tone="emerald" size="sm" live>
                         {liveLabel}
                       </OriasBadge>
                     )}
@@ -360,20 +169,12 @@ export function OriasActivityCard({
                   {items.length > 1 && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-[15.5px] top-4 bottom-6 w-[3px] rounded-full overflow-hidden"
+                      className="pointer-events-none absolute left-[15.5px] top-4 bottom-6 w-[3px] rounded-full"
                       style={{
                         background:
                           'linear-gradient(180deg, rgba(82,39,204,0.26) 0%, rgba(73,166,242,0.34) 55%, rgba(255,212,38,0.28) 100%)',
                       }}
-                    >
-                      <span
-                        className="orias-dash-pulse-packet block w-full h-14 rounded-full"
-                        style={{
-                          background:
-                            'linear-gradient(180deg, transparent, #49A6F2, #FFD426, transparent)',
-                        }}
-                      />
-                    </div>
+                    />
                   )}
 
                   <ul className="relative space-y-3">
@@ -385,12 +186,6 @@ export function OriasActivityCard({
                       const bubbleContent = (
                         <div className="relative flex items-start gap-3.5">
                           <div className="relative z-10 shrink-0 mt-1">
-                            {isNewest && !item.actorName && !item.actorSrc && (
-                              <span
-                                aria-hidden="true"
-                                className="orias-badge-sonar pointer-events-none absolute inset-0 rounded-full bg-[#49A6F2]/55"
-                              />
-                            )}
                             {item.actorName || item.actorSrc ? (
                               <OriasAvatar
                                 name={item.actorName}
@@ -443,7 +238,6 @@ export function OriasActivityCard({
                               </span>
                               {item.badge && (
                                 <OriasBadge
-                                  shape={badgeShape}
                                   tone={item.badgeTone ?? itemTone}
                                   size="sm"
                                 >

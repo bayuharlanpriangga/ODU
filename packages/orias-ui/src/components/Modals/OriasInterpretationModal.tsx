@@ -26,6 +26,13 @@ import {
   type OriasInterpretationTone,
 } from '../../lib/utils/Modals/interpretation';
 import { Star4 } from '../Metaphysics/shared';
+import { type OriasMetaphysicsSystem } from '../Metaphysics/modalShared';
+import { OriasAstrologyModal } from '../Metaphysics/Astrology/OriasAstrologyModal';
+import { OriasHumanDesignModal } from '../Metaphysics/HumanDesign/OriasHumanDesignModal';
+import { OriasTarotModal } from '../Metaphysics/Tarot/OriasTarotModal';
+import { OriasTzolkinModal } from '../Metaphysics/Tzolkin/OriasTzolkinModal';
+import { OriasBaziModal } from '../Metaphysics/Bazi/OriasBaziModal';
+import { OriasNumerologyModal } from '../Metaphysics/Numerology/OriasNumerologyModal';
 import {
   ArcaneViewportFlowCanvas,
   BrutalStrikeCanvas,
@@ -658,6 +665,14 @@ function EnergyBoltStrikeOverlay({ strikes }: { strikes: readonly ActiveCanvasSt
 export interface OriasInterpretationProviderProps {
   /** Optional ordered list of items to enable Prev/Next navigation inside the modal */
   items?: readonly OriasInterpretationItem[];
+  /**
+   * Selects a bespoke Metaphysics interpretation modal style:
+   * `'astrology' | 'human-design' | 'tarot' | 'tzolkin' | 'bazi' | 'numerology'`.
+   * Falls back to `OriasInterpretationModal` when omitted.
+   */
+  system?: OriasMetaphysicsSystem;
+  /** Optional custom modal renderer overriding the default system modal */
+  renderModal?: (props: OriasInterpretationModalProps) => ReactNode;
   /** Accent tone for the viewport edge energy aura while inspecting (default `'prism'`) */
   auraTone?: OriasInterpretationTone;
   /** Duration of the energy bolt animation before opening the modal in ms (default `380`) */
@@ -674,6 +689,8 @@ export interface OriasInterpretationProviderProps {
 
 export function OriasInterpretationProvider({
   items = [],
+  system,
+  renderModal,
   auraTone = 'prism',
   strikeDelayMs = 380,
   allowDirectOpen = false,
@@ -784,6 +801,7 @@ export function OriasInterpretationProvider({
       if (lanternElRef.current?.contains(target)) return;
       if (target.closest('[data-orias-inspectable="true"]')) return;
       if (target.closest('[data-testid^="orias-interpretation-modal"]')) return;
+      if (target.closest('[data-metaphysics-system]')) return;
 
       launchEnergyBolt({ x: e.clientX, y: e.clientY }, auraTone, false);
     };
@@ -917,15 +935,34 @@ export function OriasInterpretationProvider({
 
       <EnergyBoltStrikeOverlay strikes={strikes} />
 
-      <OriasInterpretationModal
-        open={isModalOpen}
-        onClose={closeModal}
-        item={activeItem}
-        currentIndex={currentIndex >= 0 ? currentIndex : undefined}
-        totalCount={items.length > 0 ? items.length : undefined}
-        onPrev={items.length > 1 ? () => handleNavigate(-1) : undefined}
-        onNext={items.length > 1 ? () => handleNavigate(1) : undefined}
-      />
+      {(() => {
+        const modalProps: OriasInterpretationModalProps = {
+          open: isModalOpen,
+          onClose: closeModal,
+          item: activeItem,
+          currentIndex: currentIndex >= 0 ? currentIndex : undefined,
+          totalCount: items.length > 0 ? items.length : undefined,
+          onPrev: items.length > 1 ? () => handleNavigate(-1) : undefined,
+          onNext: items.length > 1 ? () => handleNavigate(1) : undefined,
+        };
+        if (renderModal) return renderModal(modalProps);
+        switch (system) {
+          case 'astrology':
+            return <OriasAstrologyModal {...modalProps} />;
+          case 'human-design':
+            return <OriasHumanDesignModal {...modalProps} />;
+          case 'tarot':
+            return <OriasTarotModal {...modalProps} />;
+          case 'tzolkin':
+            return <OriasTzolkinModal {...modalProps} />;
+          case 'bazi':
+            return <OriasBaziModal {...modalProps} />;
+          case 'numerology':
+            return <OriasNumerologyModal {...modalProps} />;
+          default:
+            return <OriasInterpretationModal {...modalProps} />;
+        }
+      })()}
     </OriasInterpretationContext.Provider>
   );
 }

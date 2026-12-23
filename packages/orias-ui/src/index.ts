@@ -9,7 +9,7 @@ export * from './lib/context/OriasProvider';
 
 // AvatarTag
 export * from './components/AvatarTag/OriasAvatar';
-export * from './components/AvatarTag/Badge/OriasBadge';
+export * from './components/AvatarTag/OriasBadge';
 export * from './components/AvatarTag/Tag/OriasTag';
 
 // Backgrounds
@@ -50,16 +50,12 @@ export * from './components/Cards/Dashboard/OriasModuleCard';
 export * from './components/Cards/Dashboard/OriasChecklistCard';
 
 // Charts
-export * from './components/Charts/OriasAstrologyChart';
-export * from './components/Charts/OriasAstrologySynastryChart';
 export * from './components/Charts/OriasBarChart';
 export * from './components/Charts/OriasDiagramChart';
 export * from './components/Charts/OriasBoxPlotChart';
 export * from './components/Charts/OriasDonutChart';
 export * from './components/Charts/OriasHeatmapChart';
 export * from './components/Charts/OriasHistogramChart';
-export * from './components/Charts/OriasHumanDesignChart';
-export * from './components/Charts/OriasHumanDesignSynastryChart';
 export * from './components/Charts/OriasQQPlotChart';
 export * from './components/Charts/OriasScatterChart';
 export * from './components/Charts/OriasSparkline';
@@ -96,7 +92,6 @@ export * from './components/Home/OriasPageStage';
 // Icons
 export * from './components/Icons/UIIcons/OriasBloopIcon';
 export * from './components/Icons/UIIcons/OriasIcon';
-export * from './components/Icons/Astrology/OriasAstrologyIcon';
 export * from './components/Icons/HabitTracker/OriasHabitIcon';
 
 // Loading
@@ -105,6 +100,18 @@ export * from './components/Loading/OriasProgress';
 export * from './components/Loading/OriasSkeleton';
 
 // Metaphysics
+export * from './components/Metaphysics/modalShared';
+export * from './components/Metaphysics/Astrology/Icons/OriasAstrologyIcon';
+export * from './components/Metaphysics/Astrology/OriasAstrologyChart';
+export * from './components/Metaphysics/Astrology/OriasAstrologySynastryChart';
+export * from './components/Metaphysics/Astrology/OriasAstrologyModal';
+export * from './components/Metaphysics/HumanDesign/OriasHumanDesignChart';
+export * from './components/Metaphysics/HumanDesign/OriasHumanDesignSynastryChart';
+export * from './components/Metaphysics/HumanDesign/OriasHumanDesignModal';
+export * from './components/Metaphysics/Tarot/OriasTarotModal';
+export * from './components/Metaphysics/Tzolkin/OriasTzolkinModal';
+export * from './components/Metaphysics/Bazi/OriasBaziModal';
+export * from './components/Metaphysics/Numerology/OriasNumerologyModal';
 export * from './components/Metaphysics/OriasBaziArtwork';
 export * from './components/Metaphysics/Numerology/OriasNumerologyArtwork';
 export * from './components/Metaphysics/OriasTarotArtwork';
@@ -204,9 +211,9 @@ export * from './lib/tokens/Icons/kinetics';
 export * from './lib/tokens/Typography/typography';
 
 // Domain Catalogs
-export * from './lib/catalogs/Icons/astrology';
 export * from './lib/catalogs/Icons/habitTracker';
 export * from './lib/catalogs/Icons/uiIcons';
+export * from './lib/catalogs/Metaphysics/astrology';
 export * from './lib/catalogs/Metaphysics/bazi';
 export * from './lib/catalogs/Metaphysics/numerology';
 export * from './lib/catalogs/Metaphysics/tarot';
@@ -226,10 +233,10 @@ export * from './lib/utils/Cards/article';
 export * from './lib/utils/Cards/dashboard';
 export * from './lib/utils/Cards/interactive';
 export * from './lib/utils/Cards/product';
-export * from './lib/utils/Charts/astrology';
 export * from './lib/utils/Charts/base';
-export * from './lib/utils/Charts/humanDesign';
 export * from './lib/utils/Charts/stat';
+export * from './lib/utils/Metaphysics/astrology';
+export * from './lib/utils/Metaphysics/humanDesign';
 export * from './lib/utils/Colors/contrast';
 export * from './lib/utils/DateTime/calendar';
 export * from './lib/utils/DateTime/time';

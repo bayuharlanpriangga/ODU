@@ -1,13 +1,23 @@
 import { useState } from 'react';
 import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
-import { Bazi } from './Bazi';
-import { Numerology } from './Numerology';
+import { Astrology } from './Astrology/Astrology';
+import { HumanDesign } from './HumanDesign/HumanDesign';
 import { Tarot } from './Tarot/Tarot';
 import { Tzolkin } from './Tzolkin/Tzolkin';
+import { BaziPage } from './Bazi/Bazi';
+import { NumerologyPage } from './Numerology/Numerology';
 
-type MetafisikaSubPage = 'tarot' | 'tzolkin' | 'bazi' | 'numerology';
+type MetafisikaSubPage =
+  | 'astrology'
+  | 'human-design'
+  | 'tarot'
+  | 'tzolkin'
+  | 'bazi'
+  | 'numerology';
 
 const METAFISIKA_SUBPAGE_TABS: readonly { id: MetafisikaSubPage; label: string }[] = [
+  { id: 'astrology', label: 'Astrology' },
+  { id: 'human-design', label: 'Human Design' },
   { id: 'tarot', label: 'Tarot' },
   { id: 'tzolkin', label: 'Tzolkin' },
   { id: 'bazi', label: 'BaZi' },
@@ -15,12 +25,12 @@ const METAFISIKA_SUBPAGE_TABS: readonly { id: MetafisikaSubPage; label: string }
 ];
 
 export function MetaphysicsPage() {
-  const [activeSubPage, setActiveSubPage] = useState<MetafisikaSubPage>('tarot');
+  const [activeSubPage, setActiveSubPage] = useState<MetafisikaSubPage>('astrology');
   const [direction, setDirection] = useState<1 | -1>(1);
 
   return (
     <div className="space-y-6">
-      {/* Standalone Page-Level Magic Wand Category Tabs */}
+      {/* Standalone Page-Level Magic Wand Category Tabs (6 Metaphysics Systems) */}
       <div
         data-testid="metafisika-subpage-nav"
         className="flex flex-wrap items-center justify-between gap-3"
@@ -28,10 +38,10 @@ export function MetaphysicsPage() {
         <OriasMagicTabs
           tabs={METAFISIKA_SUBPAGE_TABS}
           value={activeSubPage}
-          defaultTabId="tarot"
-          ariaLabel="Sub-halaman kategori aset Metafisika Orias"
-          wandAriaLabelOpen="Sembunyikan tab kategori Metafisika"
-          wandAriaLabelClosed="Tampilkan tab kategori Metafisika dengan tongkat sihir"
+          defaultTabId="astrology"
+          ariaLabel="Sub-halaman 6 sistem Metafisika Orias"
+          wandAriaLabelOpen="Sembunyikan tab sistem Metafisika"
+          wandAriaLabelClosed="Tampilkan tab sistem Metafisika dengan tongkat sihir"
           wandTestId="metafisika-magic-wand"
           tabsTestId="metafisika-magic-tabs"
           onChange={(next, dir) => {
@@ -43,14 +53,18 @@ export function MetaphysicsPage() {
 
       {/* Dedicated Sub-Page View */}
       <OriasTabPanel panelKey={activeSubPage} direction={direction}>
-        {activeSubPage === 'tarot' ? (
+        {activeSubPage === 'astrology' ? (
+          <Astrology />
+        ) : activeSubPage === 'human-design' ? (
+          <HumanDesign />
+        ) : activeSubPage === 'tarot' ? (
           <Tarot />
         ) : activeSubPage === 'tzolkin' ? (
           <Tzolkin />
         ) : activeSubPage === 'bazi' ? (
-          <Bazi />
+          <BaziPage />
         ) : (
-          <Numerology />
+          <NumerologyPage />
         )}
       </OriasTabPanel>
     </div>
