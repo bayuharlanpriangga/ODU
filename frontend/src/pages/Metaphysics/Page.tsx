@@ -6,6 +6,7 @@ import { Tarot } from './Tarot/Tarot';
 import { Tzolkin } from './Tzolkin/Tzolkin';
 import { BaziPage } from './Bazi/Bazi';
 import { NumerologyPage } from './Numerology/Numerology';
+import { ZiWeiPage } from './ZiWei/ZiWei';
 
 type MetafisikaSubPage =
   | 'astrology'
@@ -13,7 +14,8 @@ type MetafisikaSubPage =
   | 'tarot'
   | 'tzolkin'
   | 'bazi'
-  | 'numerology';
+  | 'numerology'
+  | 'ziwei';
 
 const METAFISIKA_SUBPAGE_TABS: readonly { id: MetafisikaSubPage; label: string }[] = [
   { id: 'astrology', label: 'Astrology' },
@@ -22,6 +24,7 @@ const METAFISIKA_SUBPAGE_TABS: readonly { id: MetafisikaSubPage; label: string }
   { id: 'tzolkin', label: 'Tzolkin' },
   { id: 'bazi', label: 'BaZi' },
   { id: 'numerology', label: 'Numerology' },
+  { id: 'ziwei', label: 'Zi Wei Dou Shu' },
 ];
 
 export function MetaphysicsPage() {
@@ -63,8 +66,10 @@ export function MetaphysicsPage() {
           <Tzolkin />
         ) : activeSubPage === 'bazi' ? (
           <BaziPage />
-        ) : (
+        ) : activeSubPage === 'numerology' ? (
           <NumerologyPage />
+        ) : (
+          <ZiWeiPage />
         )}
       </OriasTabPanel>
     </div>

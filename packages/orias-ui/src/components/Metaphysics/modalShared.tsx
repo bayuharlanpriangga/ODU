@@ -13,7 +13,8 @@ export type OriasMetaphysicsSystem =
   | 'tarot'
   | 'tzolkin'
   | 'bazi'
-  | 'numerology';
+  | 'numerology'
+  | 'ziwei';
 
 export interface OriasSystemInterpretationModalProps {
   open: boolean;

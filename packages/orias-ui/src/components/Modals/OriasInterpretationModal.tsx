@@ -33,6 +33,7 @@ import { OriasInterpretationTarotModal } from '../Metaphysics/Tarot/OriasInterpr
 import { OriasInterpretationTzolkinModal } from '../Metaphysics/Tzolkin/OriasInterpretationTzolkinModal';
 import { OriasInterpretationBaziModal } from '../Metaphysics/Bazi/OriasInterpretationBaziModal';
 import { OriasInterpretationNumerologyModal } from '../Metaphysics/Numerology/OriasInterpretationNumerologyModal';
+import { OriasInterpretationZiWeiModal } from '../Metaphysics/ZiWei/OriasInterpretationZiWeiModal';
 import {
   ArcaneViewportFlowCanvas,
   BrutalStrikeCanvas,
@@ -959,6 +960,8 @@ export function OriasInterpretationProvider({
             return <OriasInterpretationBaziModal {...modalProps} />;
           case 'numerology':
             return <OriasInterpretationNumerologyModal {...modalProps} />;
+          case 'ziwei':
+            return <OriasInterpretationZiWeiModal {...modalProps} />;
           default:
             return <OriasInterpretationModal {...modalProps} />;
         }

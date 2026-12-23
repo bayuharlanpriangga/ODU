@@ -148,6 +148,12 @@ export * from './components/Metaphysics/Numerology/OriasNumerologyArtwork';
 export * from './components/Metaphysics/Tarot/OriasTarotArtwork';
 export * from './components/Metaphysics/Tarot/OriasTarotCard';
 export * from './components/Metaphysics/Tzolkin/OriasTzolkinArtwork';
+export * from './components/Metaphysics/ZiWei/OriasInterpretationZiWeiModal';
+export * from './components/Metaphysics/ZiWei/OriasZiWeiArtwork';
+export * from './components/Metaphysics/ZiWei/Components/OriasZiWeiProfileBanner';
+export * from './components/Metaphysics/ZiWei/Components/OriasZiWeiMingPanBoard';
+export * from './components/Metaphysics/ZiWei/Components/OriasZiWeiDaXianBoard';
+export * from './components/Metaphysics/ZiWei/Components/OriasZiWeiSiHuaCard';
 
 // Modals
 export * from './components/Modals/OriasAiChatBubble';
@@ -248,6 +254,7 @@ export * from './lib/catalogs/Metaphysics/bazi';
 export * from './lib/catalogs/Metaphysics/numerology';
 export * from './lib/catalogs/Metaphysics/tarot';
 export * from './lib/catalogs/Metaphysics/tzolkin';
+export * from './lib/catalogs/Metaphysics/ziWei';
 export * from './lib/catalogs/Skins/avatarFrames';
 export * from './lib/catalogs/Typology/typology';
 
