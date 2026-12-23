@@ -1,67 +1,39 @@
 import type { OriasTzolkinPalette } from '../../../../lib/catalogs/Metaphysics/tzolkin';
-import { Star4 } from '../../shared';
-import { TzolkinJewel, type TzolkinGradRefs } from '../sharedTzolkinArt';
+import type { TzolkinGradRefs } from '../sharedTzolkinArt';
 
+/**
+ * Green Castle of Enchantment (Tengah · Synchronization)
+ * Central Emerald-Jade Tree-of-Life Citadel with Crystal Sanctuary Dome & Twin Guardian Wings
+ */
 export function GreenCastleArt({ p, g }: { p: OriasTzolkinPalette; g: TzolkinGradRefs }) {
   return (
-    <g stroke={p.deep} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {/* Grand Cosmic Matrix Orbital Ring */}
-      <ellipse
-        cx="110"
-        cy="96"
-        rx="76"
-        ry="24"
-        fill="none"
-        stroke={g.gold}
-        strokeWidth="2.4"
-      />
-      <ellipse
-        cx="110"
-        cy="96"
-        rx="68"
-        ry="19"
-        fill="none"
-        stroke={p.primary}
-        strokeWidth="1.4"
-        strokeDasharray="5 4"
-      />
+    <g>
+      {/* Twin Enchanted Jade Wing Pavilions */}
+      <rect x="54" y="114" width="38" height="40" rx="7" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
+      <path d="M 50 114 L 73 92 L 96 114 Z" fill={g.main} stroke={p.ink} strokeWidth="3" strokeLinejoin="round" />
 
-      {/* Emerald Crystal Garden Balconies */}
-      <rect x="42" y="114" width="18" height="32" rx="5" fill={g.pearl} />
-      <path d="M 42 114 L 51 96 L 60 114 Z" fill={g.main} />
-      <rect x="160" y="114" width="18" height="32" rx="5" fill={g.pearl} />
-      <path d="M 160 114 L 169 96 L 178 114 Z" fill={g.main} />
+      <rect x="168" y="114" width="38" height="40" rx="7" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
+      <path d="M 164 114 L 187 92 L 210 114 Z" fill={g.main} stroke={p.ink} strokeWidth="3" strokeLinejoin="round" />
 
-      {/* Twin Emerald Cathedral Spires */}
-      <rect x="60" y="88" width="22" height="58" rx="5" fill={g.pearl} />
-      <rect x="58" y="88" width="26" height="7" rx="2.5" fill={g.gold} />
-      <path d="M 58 88 L 71 52 L 84 88 Z" fill={g.main} />
-      <rect x="138" y="88" width="22" height="58" rx="5" fill={g.pearl} />
-      <rect x="136" y="88" width="26" height="7" rx="2.5" fill={g.gold} />
-      <path d="M 136 88 L 149 52 L 162 88 Z" fill={g.main} />
+      {/* Central Emerald Stepped Citadel */}
+      <rect x="84" y="102" width="92" height="52" rx="8" fill={g.main} stroke={p.ink} strokeWidth="3" />
+      <rect x="96" y="72" width="68" height="32" rx="7" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
 
-      {/* Central Jade Heart Sanctuary */}
-      <rect x="82" y="66" width="56" height="80" rx="7" fill="#FFFFFF" />
-      <rect x="80" y="66" width="60" height="8" rx="3" fill={g.gold} />
-      <path d="M 78 66 L 110 28 L 142 66 Z" fill={g.main} />
-      <path d="M 92 64 L 110 38 L 128 64" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
+      {/* Enchanted Crystal Sanctuary Dome */}
+      <path d="M 102 72 A 28 28 0 0 1 158 72 Z" fill={g.main} stroke={p.ink} strokeWidth="3" />
+      <path d="M 114 60 A 18 18 0 0 1 134 50" fill="none" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" opacity="0.82" />
+      {/* Crown Lotus Finial */}
+      <path d="M 130 22 L 139 36 L 130 48 L 121 36 Z" fill={g.gold} stroke={p.ink} strokeWidth="2.6" strokeLinejoin="round" />
 
-      {/* 4-Color Directional Matrix Jewels Orbiting Green Castle */}
-      <TzolkinJewel x={38} y={84} r={6} fill="#D93829" stroke="#FFFFFF" />
-      <TzolkinJewel x={58} y={48} r={6} fill="#E2E8F0" stroke="#475569" />
-      <TzolkinJewel x={162} y={48} r={6} fill="#1D63D8" stroke="#FFFFFF" />
-      <TzolkinJewel x={182} y={84} r={6} fill="#FFD426" stroke="#854D0E" />
+      {/* Central Jade Portal Arch & Tree-of-Life Gem */}
+      <path d="M 114 154 V 122 A 16 16 0 0 1 146 122 V 154 Z" fill={p.ink} stroke={g.gold} strokeWidth="3" />
+      <circle cx="130" cy="126" r="6" fill={g.gold} />
+      <path d="M 130 132 V 150 M 122 140 L 130 134 L 138 140" stroke={g.gold} strokeWidth="2.4" strokeLinecap="round" />
 
-      {/* Harmonic Emerald Heart Gate */}
-      <circle cx="110" cy="88" r="10" fill={g.pearl} stroke={g.gold} strokeWidth="1.8" />
-      <Star4 cx={110} cy={88} r={5.5} fill={p.spark} stroke={p.deep} strokeWidth={0.75} />
-      <path d="M 94 146 V 112 C 94 102, 126 102, 126 112 V 146 Z" fill={g.main} stroke={g.gold} strokeWidth="2.2" />
-      <Star4 cx={110} cy={124} r={7.5} fill={p.spark} stroke={p.deep} strokeWidth={0.85} />
-
-      {/* Zenith Crown Star */}
-      <TzolkinJewel x={71} y={49} r={4.2} fill={p.spark} stroke={p.deep} />
-      <TzolkinJewel x={149} y={49} r={4.2} fill={p.spark} stroke={p.deep} />
-      <Star4 cx={110} cy={20} r={9} fill={p.spark} stroke={p.deep} strokeWidth={0.9} />
+      {/* Golden Windows on Wing Pavilions */}
+      <circle cx="73" cy="132" r="5.5" fill={g.gold} stroke={p.ink} strokeWidth="2.2" />
+      <circle cx="187" cy="132" r="5.5" fill={g.gold} stroke={p.ink} strokeWidth="2.2" />
+      <circle cx="130" cy="88" r="6.5" fill={g.gold} stroke={p.ink} strokeWidth="2.2" />
     </g>
   );
 }

@@ -1,49 +1,42 @@
 import type { OriasTzolkinPalette } from '../../../../lib/catalogs/Metaphysics/tzolkin';
-import { Star4 } from '../../shared';
-import { TzolkinAuroraRibbon, TzolkinJewel, type TzolkinGradRefs } from '../sharedTzolkinArt';
+import type { TzolkinGradRefs } from '../sharedTzolkinArt';
 
+/**
+ * White Castle of Crossing (Utara · Refinement)
+ * Alabaster-Pearl Wind Observatory Temple with Twin Sky Spires & Ik Breath Portal
+ */
 export function WhiteCastleArt({ p, g }: { p: OriasTzolkinPalette; g: TzolkinGradRefs }) {
   return (
-    <g stroke={p.deep} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {/* Ethereal Crystal Aurora Bridges */}
-      <TzolkinAuroraRibbon
-        d="M 38 110 Q 110 74 182 110"
-        colorA={p.spark}
-        colorB="#FFFFFF"
-        width={3.6}
-        opacity={0.86}
+    <g>
+      {/* Left & Right Slender Sky Observatory Spires */}
+      <rect x="64" y="88" width="24" height="66" rx="6" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
+      <path d="M 60 88 L 76 58 L 92 88 Z" fill={g.main} stroke={p.ink} strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="76" cy="54" r="5" fill={g.gold} stroke={p.ink} strokeWidth="2.2" />
+
+      <rect x="172" y="88" width="24" height="66" rx="6" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
+      <path d="M 168 88 L 184 58 L 200 88 Z" fill={g.main} stroke={p.ink} strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="184" cy="54" r="5" fill={g.gold} stroke={p.ink} strokeWidth="2.2" />
+
+      {/* Central Stepped Alabaster Sanctuary */}
+      <rect x="86" y="108" width="88" height="46" rx="7" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
+      <rect x="98" y="76" width="64" height="34" rx="6" fill={g.main} stroke={p.ink} strokeWidth="3" />
+      {/* Crowned Wind Observatory Dome */}
+      <path d="M 104 76 A 26 26 0 0 1 156 76 Z" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
+      <path d="M 130 50 V 32" stroke={p.ink} strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M 130 24 L 136 34 L 130 44 L 124 34 Z" fill={g.gold} stroke={p.ink} strokeWidth="2.4" strokeLinejoin="round" />
+
+      {/* Carved Mayan T-Shaped Ik Wind Portal */}
+      <path
+        d="M 114 118 H 146 V 130 H 138 V 154 H 122 V 130 H 114 Z"
+        fill={p.ink}
+        stroke={g.gold}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
       />
-
-      {/* Outer Alabaster Pavilion Galleries */}
-      <rect x="44" y="114" width="20" height="32" rx="4" fill={g.pearl} />
-      <path d="M 42 114 L 54 92 L 66 114 Z" fill={g.gold} />
-      <rect x="156" y="114" width="20" height="32" rx="4" fill={g.pearl} />
-      <path d="M 154 114 L 166 92 L 178 114 Z" fill={g.gold} />
-
-      {/* Twin Crystal Needle Spires */}
-      <rect x="64" y="84" width="22" height="62" rx="4" fill="#FFFFFF" />
-      <rect x="62" y="84" width="26" height="7" rx="2.5" fill={g.gold} />
-      <path d="M 62 84 L 75 46 L 88 84 Z" fill={p.midTint} />
-      <rect x="134" y="84" width="22" height="62" rx="4" fill="#FFFFFF" />
-      <rect x="132" y="84" width="26" height="7" rx="2.5" fill={g.gold} />
-      <path d="M 132 84 L 145 46 L 158 84 Z" fill={p.midTint} />
-
-      {/* Grand Central Alabaster Cathedral Sanctuary */}
-      <rect x="86" y="64" width="48" height="82" rx="6" fill="#FFFFFF" />
-      <rect x="84" y="64" width="52" height="8" rx="3" fill={g.gold} />
-      <path d="M 82 64 L 110 26 L 138 64 Z" fill="#E5F4FF" />
-      <path d="M 94 62 L 110 36 L 126 62" stroke={p.spark} strokeWidth="1.5" fill="none" />
-
-      {/* Rose Prism Window & Arched Crossing Bridge Portal */}
-      <circle cx="110" cy="86" r="10" fill="#E5F4FF" stroke={g.gold} strokeWidth="1.8" />
-      <Star4 cx={110} cy={86} r={5.8} fill={p.spark} stroke={p.deep} strokeWidth={0.75} />
-      <path d="M 94 146 V 114 C 94 102, 126 102, 126 114 V 146 Z" fill="#E5F4FF" stroke={p.spark} strokeWidth="2.2" />
-      <path d="M 74 124 Q 110 98 146 124" stroke={g.gold} strokeWidth="2.4" fill="none" />
-
-      {/* Finials */}
-      <TzolkinJewel x={75} y={43} r={4.2} fill={p.spark} stroke={p.deep} />
-      <TzolkinJewel x={145} y={43} r={4.2} fill={p.spark} stroke={p.deep} />
-      <Star4 cx={110} cy={18} r={8.5} fill={p.spark} stroke={p.deep} strokeWidth={0.9} />
+      {/* Glowing Crystal Windows */}
+      <circle cx="130" cy="92" r="7.5" fill={g.gold} stroke={p.ink} strokeWidth="2.4" />
+      <circle cx="76" cy="112" r="4.5" fill={g.gold} stroke={p.ink} strokeWidth="2" />
+      <circle cx="184" cy="112" r="4.5" fill={g.gold} stroke={p.ink} strokeWidth="2" />
     </g>
   );
 }

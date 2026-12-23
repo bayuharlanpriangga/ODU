@@ -1,6 +1,3 @@
-import type { OriasTzolkinPalette } from '../../../lib/catalogs/Metaphysics/tzolkin';
-import { Star4 } from '../shared';
-
 export interface TzolkinGradRefs {
   main: string;
   gold: string;
@@ -8,214 +5,123 @@ export interface TzolkinGradRefs {
   deep: string;
 }
 
-export type TzolkinNawalRenderProps = {
-  p: OriasTzolkinPalette;
-  g: TzolkinGradRefs;
-};
-
 /**
- * Tapered Luxury Sunburst Rays behind Nawal medallions & Castle spires
+ * Crisp Static 3D Mayan Enamel Starlight Gem (Zero blinking animations)
  */
-export function TzolkinSunburst({
+export function TzolkinGemSpark({
   cx,
   cy,
-  inner = 34,
-  outer = 74,
-  count = 20,
-  colorA,
-  colorB = '#FFD426',
-  opacity = 0.72,
+  r = 6,
+  fill = '#FFD426',
+  stroke = '#B45309',
 }: {
   cx: number;
   cy: number;
-  inner?: number;
-  outer?: number;
-  count?: number;
-  colorA: string;
-  colorB?: string;
-  opacity?: number;
+  r?: number;
+  fill?: string;
+  stroke?: string;
 }) {
+  const k = r * 0.3;
+  const d = [
+    `M ${cx} ${cy - r}`,
+    `Q ${cx + k * 0.5} ${cy - k * 0.5} ${cx + r} ${cy}`,
+    `Q ${cx + k * 0.5} ${cy + k * 0.5} ${cx} ${cy + r}`,
+    `Q ${cx - k * 0.5} ${cy + k * 0.5} ${cx - r} ${cy}`,
+    `Q ${cx - k * 0.5} ${cy - k * 0.5} ${cx} ${cy - r} Z`,
+  ].join(' ');
   return (
-    <g opacity={opacity}>
-      {Array.from({ length: count }).map((_, i) => {
-        const deg = i * (360 / count);
-        const rad = (deg * Math.PI) / 180;
-        const spread = (3.2 * Math.PI) / 180;
-        const isPrimary = i % 2 === 0;
-        const tipR = isPrimary ? outer : inner + (outer - inner) * 0.62;
-
-        if (isPrimary) {
-          const x1 = cx + Math.cos(rad - spread) * inner;
-          const y1 = cy + Math.sin(rad - spread) * inner;
-          const x2 = cx + Math.cos(rad + spread) * inner;
-          const y2 = cy + Math.sin(rad + spread) * inner;
-          const tipX = cx + Math.cos(rad) * tipR;
-          const tipY = cy + Math.sin(rad) * tipR;
-          return (
-            <path
-              key={i}
-              d={`M ${x1} ${y1} L ${tipX} ${tipY} L ${x2} ${y2} Z`}
-              fill={colorB}
-              fillOpacity="0.46"
-            />
-          );
-        }
-
-        return (
-          <line
-            key={i}
-            x1={cx + Math.cos(rad) * inner}
-            y1={cy + Math.sin(rad) * inner}
-            x2={cx + Math.cos(rad) * tipR}
-            y2={cy + Math.sin(rad) * tipR}
-            stroke={colorA}
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeOpacity="0.55"
-          />
-        );
-      })}
-    </g>
+    <path
+      d={d}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth="1.25"
+      strokeLinejoin="round"
+    />
   );
 }
 
 /**
- * Ornate 20-Notch Mayan Solar Calendar Astrolabe Bezel Ring (Borderless)
+ * Precision Carved Mayan Sun-Stone Medallion Rim (Static 3D Enamel)
  */
-export function MayanAstrolabeRing({
+export function MayanEnamelRing({
   cx = 100,
   cy = 100,
-  r = 76,
-  p,
-  goldUrl,
+  radius = 84,
+  primary,
+  deep,
+  softBg,
+  spark,
 }: {
   cx?: number;
   cy?: number;
-  r?: number;
-  p: OriasTzolkinPalette;
-  goldUrl: string;
+  radius?: number;
+  primary: string;
+  deep: string;
+  softBg: string;
+  spark: string;
 }) {
+  const inner = radius - 12;
+  const ticks = Array.from({ length: 16 }, (_, idx) => {
+    const rad = (idx * 22.5 * Math.PI) / 180;
+    const isCardinal = idx % 4 === 0;
+    const rDot = radius - 6;
+    return {
+      idx,
+      isCardinal,
+      x: cx + Math.cos(rad) * rDot,
+      y: cy + Math.sin(rad) * rDot,
+    };
+  });
+
   return (
     <g>
-      {/* Outer Shimmering Celestial Ring */}
+      {/* 3D Bottom Extrude Plinth Lip */}
+      <circle cx={cx} cy={cy + 6} r={radius} fill={deep} opacity="0.32" />
+      {/* Outer Chunky Beveled Rim */}
+      <circle cx={cx} cy={cy} r={radius} fill={softBg} stroke={deep} strokeWidth="3.5" />
+      {/* Colored Enamel Channel Band */}
       <circle
         cx={cx}
         cy={cy}
-        r={r}
-        stroke={goldUrl}
-        strokeWidth="2.4"
-        strokeOpacity="0.92"
+        r={radius - 6}
         fill="none"
+        stroke={primary}
+        strokeWidth="8.5"
+        opacity="0.22"
       />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={r - 6}
-        stroke={p.primary}
-        strokeWidth="1.2"
-        strokeDasharray="3 5"
-        strokeOpacity="0.6"
-        fill="none"
-      />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={r - 12}
-        stroke="#FFFFFF"
-        strokeWidth="1.2"
-        strokeOpacity="0.85"
-        fill="none"
-      />
-
-      {/* 20 Precision Maya Day-Seal Calendar Notches */}
-      {Array.from({ length: 20 }).map((_, idx) => {
-        const rad = ((idx * 18 - 90) * Math.PI) / 180;
-        const isCardinal = idx % 5 === 0;
-        const r1 = r - 4.5;
-        const r2 = isCardinal ? r + 5.5 : r + 2.2;
-        return (
-          <line
-            key={idx}
-            x1={cx + Math.cos(rad) * r1}
-            y1={cy + Math.sin(rad) * r1}
-            x2={cx + Math.cos(rad) * r2}
-            y2={cy + Math.sin(rad) * r2}
-            stroke={isCardinal ? goldUrl : p.primary}
-            strokeWidth={isCardinal ? 2.4 : 1.3}
-            strokeLinecap="round"
-            strokeOpacity={isCardinal ? 0.95 : 0.6}
-          />
-        );
-      })}
-
-      {/* 4 Cardinal Diamond Jewel Finials (East, South, West, North) */}
-      {[
-        [cx, cy - r - 3],
-        [cx + r + 3, cy],
-        [cx, cy + r + 3],
-        [cx - r - 3, cy],
-      ].map(([jx, jy], idx) => (
-        <g key={idx}>
-          <circle cx={jx} cy={jy} r="6.2" fill="#FFFFFF" stroke={goldUrl} strokeWidth="1.6" />
-          <Star4 cx={jx} cy={jy} r={4.5} fill={idx % 2 === 0 ? p.spark : p.primary} stroke={p.deep} strokeWidth={0.65} />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-/**
- * Faceted Jewel Cabochon Accent
- */
-export function TzolkinJewel({
-  x,
-  y,
-  r = 6,
-  fill,
-  stroke,
-}: {
-  x: number;
-  y: number;
-  r?: number;
-  fill: string;
-  stroke: string;
-}) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle cx="0" cy="0" r={r} fill={fill} stroke={stroke} strokeWidth="1.4" />
-      <ellipse cx={-r * 0.25} cy={-r * 0.28} rx={r * 0.42} ry={r * 0.24} fill="#FFFFFF" fillOpacity="0.72" />
-    </g>
-  );
-}
-
-/**
- * Sweeping Luxury Cosmic Energy Ribbon
- */
-export function TzolkinAuroraRibbon({
-  d,
-  colorA,
-  colorB = '#FFFFFF',
-  width = 4.2,
-  opacity = 0.8,
-}: {
-  d: string;
-  colorA: string;
-  colorB?: string;
-  width?: number;
-  opacity?: number;
-}) {
-  return (
-    <g opacity={opacity}>
-      <path d={d} stroke={colorA} strokeWidth={width + 4} strokeOpacity="0.24" strokeLinecap="round" fill="none" />
-      <path d={d} stroke={colorA} strokeWidth={width} strokeLinecap="round" fill="none" />
+      {/* Top-left Glossy Rim Specular Arc */}
       <path
-        d={d}
-        stroke={colorB}
-        strokeWidth={Math.max(1.4, width * 0.4)}
-        strokeDasharray="6 6"
-        strokeLinecap="round"
+        d={`M ${(cx - radius * 0.72).toFixed(1)} ${(cy - radius * 0.56).toFixed(1)} A ${(radius - 2).toFixed(1)} ${(radius - 2).toFixed(1)} 0 0 1 ${(cx + radius * 0.56).toFixed(1)} ${(cy - radius * 0.72).toFixed(1)}`}
         fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        opacity="0.9"
       />
+      {/* Inner Bevel Ring */}
+      <circle cx={cx} cy={cy} r={inner} fill="none" stroke={primary} strokeWidth="2.4" opacity="0.72" />
+      {/* 16 Precision Mayan Rim Studs (4 Cardinal Gold Diamonds + 12 Pearls) */}
+      {ticks.map((t) =>
+        t.isCardinal ? (
+          <path
+            key={t.idx}
+            d={`M ${t.x.toFixed(1)} ${(t.y - 4.4).toFixed(1)} L ${(t.x + 4.4).toFixed(1)} ${t.y.toFixed(1)} L ${t.x.toFixed(1)} ${(t.y + 4.4).toFixed(1)} L ${(t.x - 4.4).toFixed(1)} ${t.y.toFixed(1)} Z`}
+            fill={spark}
+            stroke={deep}
+            strokeWidth="1.35"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <circle
+            key={t.idx}
+            cx={t.x.toFixed(1)}
+            cy={t.y.toFixed(1)}
+            r="2.1"
+            fill={primary}
+            opacity="0.55"
+          />
+        ),
+      )}
     </g>
   );
 }

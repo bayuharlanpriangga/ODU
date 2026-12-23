@@ -1,39 +1,35 @@
 import type { OriasTzolkinPalette } from '../../../../lib/catalogs/Metaphysics/tzolkin';
-import { Star4 } from '../../shared';
-import { TzolkinJewel, type TzolkinGradRefs } from '../sharedTzolkinArt';
+import type { TzolkinGradRefs } from '../sharedTzolkinArt';
 
+/**
+ * Yellow Castle of Giving (Selatan · Ripening)
+ * Golden Solar Harvest Temple with Blossoming Lotus Pillars & Sunburst Rotunda
+ */
 export function YellowCastleArt({ p, g }: { p: OriasTzolkinPalette; g: TzolkinGradRefs }) {
   return (
-    <g stroke={p.deep} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {/* Flanking Golden Torch Obelisks */}
-      <path d="M 40 146 L 44 102 L 52 102 L 56 146 Z" fill={g.pearl} />
-      <Star4 cx={48} cy={94} r={6} fill={p.spark} stroke="#FFFFFF" strokeWidth={0.8} />
-      <path d="M 164 146 L 168 102 L 176 102 L 180 146 Z" fill={g.pearl} />
-      <Star4 cx={172} cy={94} r={6} fill={p.spark} stroke="#FFFFFF" strokeWidth={0.8} />
+    <g>
+      {/* Radiant Golden Sunburst Halo Behind Rotunda */}
+      <circle cx="130" cy="64" r="34" fill={g.gold} opacity="0.32" />
 
-      {/* Four-Tiered Mayan-Orias Golden Sun Pyramid */}
-      <rect x="46" y="124" width="128" height="22" rx="4" fill={g.gold} />
-      <rect x="60" y="102" width="100" height="22" rx="4" fill="#FFE678" />
-      <rect x="74" y="80" width="72" height="22" rx="4" fill={g.pearl} />
+      {/* Broad Golden Stepped Plinth */}
+      <rect x="58" y="130" width="144" height="24" rx="6" fill={g.gold} stroke={p.ink} strokeWidth="3" />
+      <rect x="74" y="106" width="112" height="24" rx="6" fill={g.pearl} stroke={p.ink} strokeWidth="3" />
 
-      {/* Golden Sun Temple Pavilion */}
-      <rect x="88" y="52" width="44" height="28" rx="4" fill={g.gold} />
-      <path d="M 84 52 L 94 36 L 102 46 L 110 28 L 118 46 L 126 36 L 136 52 Z" fill={g.pearl} stroke={p.deep} />
-      <path d="M 102 80 V 64 C 102 58, 118 58, 118 64 V 80 Z" fill={p.deep} />
+      {/* 4 Sculpted Golden Lotus Columns */}
+      <rect x="82" y="72" width="14" height="36" rx="5" fill={g.gold} stroke={p.ink} strokeWidth="2.8" />
+      <rect x="108" y="72" width="14" height="36" rx="5" fill={g.gold} stroke={p.ink} strokeWidth="2.8" />
+      <rect x="138" y="72" width="14" height="36" rx="5" fill={g.gold} stroke={p.ink} strokeWidth="2.8" />
+      <rect x="164" y="72" width="14" height="36" rx="5" fill={g.gold} stroke={p.ink} strokeWidth="2.8" />
 
-      {/* Monumental Grand Staircase with Balustrades */}
-      <path d="M 94 146 L 100 80 H 120 L 126 146 Z" fill="#FFFCE6" stroke={p.deep} strokeWidth="1.8" />
-      <line x1="99" y1="92" x2="121" y2="92" stroke={p.primary} />
-      <line x1="98" y1="104" x2="122" y2="104" stroke={p.primary} />
-      <line x1="97" y1="116" x2="123" y2="116" stroke={p.primary} />
-      <line x1="96" y1="128" x2="124" y2="128" stroke={p.primary} />
-      <line x1="95" y1="138" x2="125" y2="138" stroke={p.primary} />
+      {/* Curved Harvest Roof & Solar Crown */}
+      <rect x="74" y="64" width="112" height="12" rx="6" fill={g.main} stroke={p.ink} strokeWidth="3" />
+      <path d="M 94 64 C 98 38 162 38 166 64 Z" fill={g.gold} stroke={p.ink} strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="130" cy="34" r="11" fill={g.gold} stroke={p.ink} strokeWidth="2.8" />
+      <circle cx="127" cy="31" r="3.2" fill="#FFFFFF" />
 
-      {/* Amethyst & Gold Jewels */}
-      <TzolkinJewel x={110} y={66} r={5} fill={p.spark} stroke="#FFFFFF" />
-      <TzolkinJewel x={66} y={135} r={4.5} fill={p.spark} stroke="#FFFFFF" />
-      <TzolkinJewel x={154} y={135} r={4.5} fill={p.spark} stroke="#FFFFFF" />
-      <Star4 cx={110} cy={18} r={8.5} fill={p.spark} stroke="#FFFFFF" strokeWidth={0.9} />
+      {/* Central Golden Harvest Arch & Steps */}
+      <path d="M 118 154 V 124 A 12 12 0 0 1 142 124 V 154 Z" fill={p.ink} stroke={g.gold} strokeWidth="2.6" />
+      <path d="M 130 130 L 134 139 L 130 148 L 126 139 Z" fill={g.gold} />
     </g>
   );
 }
