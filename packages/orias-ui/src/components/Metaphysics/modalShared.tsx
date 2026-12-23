@@ -41,7 +41,7 @@ export interface OriasSystemInterpretationModalProps {
  */
 export const ORIAS_METAPHYSICS_MODAL_SURFACE = {
   bg: 'linear-gradient(172deg, #FFFFFF 0%, #FAF8FF 52%, #F1F7FF 100%)',
-  borderGrad: 'linear-gradient(135deg, #C7B6F8 0%, #8FD0FA 50%, #F5DE85 100%)',
+  borderGrad: 'linear-gradient(135deg, #6A3EE6 0%, #49A6F2 48%, #FFD426 100%)',
   border: '#D9CEF7',
   hairline: '#E8E2FA',
   accent: '#5227CC',

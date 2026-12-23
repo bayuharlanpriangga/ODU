@@ -6,10 +6,10 @@ import type { ReactNode } from 'react';
  * — 100% static, crisp, and harmonious side-by-side.
  */
 export const ORIAS_DASHBOARD_SHELL = {
-  rim: 'linear-gradient(135deg, #C7B6F8 0%, #8ED0FA 52%, #F5DE85 100%)',
+  rim: 'linear-gradient(135deg, #6A3EE6 0%, #49A6F2 48%, #FFD426 100%)',
   dormantRim: 'linear-gradient(135deg, #D8D1F2 0%, #C8DFF6 100%)',
   shadow:
-    '0 7px 0 rgba(202, 190, 240, 0.62), 0 22px 44px -22px rgba(64, 34, 152, 0.28)',
+    '0 6px 0 rgba(196, 184, 240, 0.72), 0 18px 34px -22px rgba(64, 34, 152, 0.28)',
   compactShadow:
     '0 5px 0 rgba(202, 190, 240, 0.58), 0 18px 32px -18px rgba(64, 34, 152, 0.24)',
   dormantShadow: '0 5px 0 rgba(196, 188, 224, 0.48)',

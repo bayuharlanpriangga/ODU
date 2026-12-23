@@ -35,6 +35,7 @@ export * from './components/Cards/OriasCard';
 export * from './components/Cards/OriasCarousel';
 export * from './components/Cards/OriasCodeBlock';
 export * from './components/Cards/OriasKanbanBoard';
+export * from './components/Cards/OriasMetaphysicsLibraryCard';
 export * from './components/Cards/OriasPlaygroundCard';
 export * from './components/Cards/OriasProductCard';
 export * from './components/Cards/OriasTimeline';

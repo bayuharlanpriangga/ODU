@@ -2,10 +2,11 @@ import { useOptionalOriasInterpretation } from '../../../../lib/context/OriasInt
 import type { OriasInterpretationItem } from '../../../../lib/utils/Modals/interpretation';
 
 export const TZOLKIN_CARD_SHELL = {
-  rim: 'linear-gradient(135deg, #C7B6F8 0%, #8ED0FA 48%, #F5D47A 100%)',
-  surface: 'linear-gradient(172deg, #FBF9FF 0%, #F7FAFF 40%, #FFFFFF 78%)',
+  rim: 'linear-gradient(135deg, #6A3EE6 0%, #49A6F2 48%, #FFD426 100%)',
+  surface:
+    'linear-gradient(172deg, #FFFFFF 0%, #FAF8FF 52%, #F3F8FF 88%, #FFFDF5 100%)',
   shadow:
-    '0 7px 0 rgba(202, 190, 240, 0.62), 0 22px 44px -22px rgba(64, 34, 152, 0.28)',
+    '0 6px 0 rgba(196, 184, 240, 0.72), 0 18px 34px -22px rgba(64, 34, 152, 0.28)',
   subCardShadow: '0 3.5px 0 rgba(218, 208, 246, 0.68)',
 } as const;
 

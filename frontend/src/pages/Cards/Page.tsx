@@ -8,6 +8,7 @@ import { TopList } from './Dashboard/TopList';
 import { Activity } from './Dashboard/Activity';
 import { Module } from './Dashboard/Module';
 import { Checklist } from './Dashboard/Checklist';
+import { Metaphysics as LibraryMetaphysics } from './Metaphysics';
 import { Product } from './Product';
 import { Article } from './Article';
 import { Accordion } from './Accordion';
@@ -17,12 +18,15 @@ import { Kanban } from './Kanban';
 
 type CardSubPage =
   | 'dashboard'
+  | 'library'
   | 'produk'
   | 'artikel'
   | 'accordion'
   | 'carousel'
   | 'timeline'
   | 'kanban';
+
+type LibraryCardTab = 'metaphysics';
 
 type DashboardCardTab =
   | 'stat'
@@ -36,12 +40,17 @@ type DashboardCardTab =
 
 const CARD_SUBPAGE_TABS: readonly { id: CardSubPage; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
+  { id: 'library', label: 'Library' },
   { id: 'produk', label: 'Product' },
   { id: 'artikel', label: 'Article & Wiki' },
   { id: 'accordion', label: 'Accordion' },
   { id: 'carousel', label: 'Carousel' },
   { id: 'timeline', label: 'Timeline' },
   { id: 'kanban', label: 'Kanban' },
+];
+
+const LIBRARY_SUB_TABS: readonly { id: LibraryCardTab; label: string }[] = [
+  { id: 'metaphysics', label: 'Metaphysics' },
 ];
 
 const DASHBOARD_SUB_TABS: readonly { id: DashboardCardTab; label: string }[] = [
@@ -61,6 +70,9 @@ export function CardsPage() {
 
   const [dashboardTab, setDashboardTab] = useState<DashboardCardTab>('stat');
   const [dashboardDir, setDashboardDir] = useState<1 | -1>(1);
+
+  const [libraryTab, setLibraryTab] = useState<LibraryCardTab>('metaphysics');
+  const [libraryDir, setLibraryDir] = useState<1 | -1>(1);
 
   const renderDashboardCard = () => {
     switch (dashboardTab) {
@@ -122,6 +134,23 @@ export function CardsPage() {
 
             <OriasTabPanel panelKey={dashboardTab} direction={dashboardDir}>
               {renderDashboardCard()}
+            </OriasTabPanel>
+          </div>
+        ) : activeSubPage === 'library' ? (
+          <div className="space-y-6" data-testid="cards-subpage-library">
+            <OriasTabs<LibraryCardTab>
+              tabs={LIBRARY_SUB_TABS}
+              value={libraryTab}
+              size="sm"
+              ariaLabel="Sub-tab komponen kartu library Orias"
+              onChange={(next, dir) => {
+                setLibraryDir(dir);
+                setLibraryTab(next);
+              }}
+            />
+
+            <OriasTabPanel panelKey={libraryTab} direction={libraryDir}>
+              <LibraryMetaphysics />
             </OriasTabPanel>
           </div>
         ) : activeSubPage === 'produk' ? (
