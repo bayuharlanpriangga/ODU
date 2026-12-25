@@ -159,12 +159,12 @@ export * from './components/Metaphysics/ZiWei/Components/OriasZiWeiSiHuaCard';
 // Modals
 export * from './components/Modals/OriasAiChatBubble';
 export * from './components/Modals/OriasMarkdownContent';
-export * from './components/Modals/OriasAtelierPanel';
+export * from './components/Modals/Atelier/OriasAtelierPanel';
 export * from './components/Modals/OriasBottomSheet';
 export * from './components/Modals/OriasConfirmDialog';
 export * from './components/Modals/OriasDrawer';
 export * from './components/Modals/OriasGuideBookModal';
-export * from './components/Modals/OriasInterpretationModal';
+export * from './components/Modals/Interpretation/OriasInterpretationModal';
 export * from './components/Modals/OriasLightbox';
 export * from './components/Modals/OriasModal';
 export * from './components/Modals/OriasPopover';
@@ -191,8 +191,8 @@ export * from './components/Navigations/OriasSwitchMenu';
 export * from './components/Navigations/OriasTreeView';
 
 // Notifications
-export * from './components/Notifications/OriasBanner';
-export * from './components/Notifications/OriasEmptyState';
+export * from './components/Notifications/Banner/OriasBanner';
+export * from './components/Notifications/Empty/OriasEmptyState';
 export * from './components/Notifications/OriasToast';
 
 // SecurityScan
@@ -210,7 +210,7 @@ export * from './components/Skins/ProfileTransition/OriasProfileEffect';
 export * from './components/Table/OriasTable';
 
 // Tabs
-export * from './components/Tabs/OriasMagicTabs';
+export * from './components/Tabs/Magic/OriasMagicTabs';
 export * from './components/Tabs/OriasTabs';
 
 // TemplatePages
@@ -218,8 +218,12 @@ export * from './components/TemplatePages/OriasDashboardLayout';
 export * from './components/TemplatePages/OriasLoginLayout';
 export * from './components/TemplatePages/OriasLoginMascots';
 export * from './components/TemplatePages/OriasPaymentLayout';
-export * from './components/TemplatePages/OriasPersonalityControls';
-export * from './components/TemplatePages/OriasPersonalityTest';
+export * from './components/TemplatePages/Personality/OriasPersonalityCloudOrb';
+export * from './components/TemplatePages/Personality/OriasPersonalityControls';
+export * from './components/TemplatePages/Personality/OriasPersonalityMagicFx';
+export * from './components/TemplatePages/Personality/OriasPersonalityRelicTurntable';
+export * from './components/TemplatePages/Personality/OriasPersonalityScryingTrail';
+export * from './components/TemplatePages/Personality/OriasPersonalityTest';
 export * from './components/TemplatePages/OriasSkinShopLayout';
 export * from './components/TemplatePages/OriasTopUpLayout';
 export * from './components/TemplatePages/Profile/OriasProfileLayout';

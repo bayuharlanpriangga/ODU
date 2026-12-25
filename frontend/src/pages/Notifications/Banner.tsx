@@ -47,14 +47,31 @@ const BANNER_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Banner',
-    title: 'OriasNotification.css — Banner Status Kristal Bersih',
-    code: `/* Banner Status Kristal Bersih tanpa Garis Sisi */
-.orias-banner-card {
-  border-radius: 16px;
-  border: 1.5px solid #7B57E8;
-  padding: 14px 16px;
-  background: linear-gradient(90deg, #F5F0FF 0%, #F4FAFF 54%, #FFFCE8 100%);
-  box-shadow: 0 3px 0 rgba(147, 210, 255, 0.34), 0 12px 24px -16px rgba(82, 39, 204, 0.2);
+    title: 'OriasBanner.css — Crystal Herald Ticket, Sobekan Perforasi & Api Sihir',
+    code: `/* Crystal Herald Ticket: Notch Setengah Lingkaran Transparan + Rim Prisma 3 Warna */
+.orias-banner-ticket {
+  border-radius: 18px;
+  border: 1.75px solid transparent;
+  background-image:
+    radial-gradient(circle at var(--orias-mx) var(--orias-my), rgba(255,255,255,0.96), transparent 32%),
+    var(--orias-banner-surface),
+    var(--orias-banner-rim);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+}
+
+.orias-banner-ticket-notched {
+  mask-image:
+    radial-gradient(circle 7.5px at var(--orias-notch-x) 0, transparent 7px, #000 7.5px),
+    radial-gradient(circle 7.5px at var(--orias-notch-x) 100%, transparent 7px, #000 7.5px);
+  mask-composite: intersect;
+}
+
+/* Saat ditutup: kedua potongan tiket terpisah + clip-path sobekan bergerigi + Canvas 60fps api sihir */
+.orias-banner-half-shadow {
+  filter:
+    drop-shadow(0 3.5px 0 var(--orias-banner-lip))
+    drop-shadow(0 14px 24px var(--orias-banner-glow));
 }`,
   },
   {
@@ -114,7 +131,7 @@ export function Banner() {
           </div>
         }
       >
-        <div className="space-y-3" data-testid="banner-showcase-list">
+        <div className="space-y-3.5" data-testid="banner-showcase-list">
           {visibleBanners.length > 0 ? (
             visibleBanners.map((banner) => (
               <OriasBanner

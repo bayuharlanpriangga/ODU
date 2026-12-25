@@ -2,7 +2,7 @@ import { useId, type CSSProperties } from 'react';
 import {
   ORIAS_BACKGROUND_CATALOG,
   type OriasBackgroundStyle,
-} from '../../lib/utils/Backgrounds/background';
+} from '../../../lib/utils/Backgrounds/background';
 import {
   ORIAS_CLICK_EFFECT_CATALOG,
   ORIAS_CURSOR_TRAIL_CATALOG,
@@ -10,7 +10,7 @@ import {
   type OriasClickEffectSelection,
   type OriasCursorTrailSelection,
   type OriasTypingEffectSelection,
-} from '../../lib/utils/Effect/clickEffect';
+} from '../../../lib/utils/Effect/clickEffect';
 
 export interface OriasAtelierCauldronProps {
   /** Active background style swirling inside the cauldron */
@@ -521,6 +521,13 @@ export function OriasAtelierCauldron({
           <circle cx={CX} cy={CY} r={R} />
         </clipPath>
 
+        {/* Soft Sculpted Crystal Rim Gradient */}
+        <linearGradient id={`${uid}-crystal-rim`} x1="20" y1="28" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6E42EE" />
+          <stop offset="52%" stopColor="#49A6F2" />
+          <stop offset="100%" stopColor="#FFD426" />
+        </linearGradient>
+
         {/* Translucent crystal glass base fill */}
         <radialGradient id={`${uid}-glass-bg`} cx="42%" cy="34%" r="68%">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.62" />
@@ -614,41 +621,40 @@ export function OriasAtelierCauldron({
 
       {/* 4. PLAYFUL SACRED CAULDRON VESSEL GROUP */}
       <g className="orias-cauldron-vessel-bob">
-        {/* Chunky Sculpted Tripod Feet */}
+        {/* Sculpted Crystal-Amethyst Tripod Feet */}
         <path
           d="M 30 76 C 26 82 26 89 31 90 C 35 90 37 85 39 81 Z"
           fill={`url(#${uid}-sacred-metal)`}
-          stroke="#1A1429"
-          strokeWidth="1.9"
+          stroke="#4620B3"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M 70 76 C 74 82 74 89 69 90 C 65 90 63 85 61 81 Z"
           fill={`url(#${uid}-sacred-metal)`}
-          stroke="#1A1429"
-          strokeWidth="1.9"
+          stroke="#4620B3"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        {/* Center Sacred Cradle Gem Pedestal */}
+        {/* Center Brushed-Gold Pedestal */}
         <path
           d="M 44 82 L 56 82 L 53.5 91 Q 50 93 46.5 91 Z"
           fill={`url(#${uid}-sacred-gold)`}
-          stroke="#1A1429"
-          strokeWidth="1.7"
+          stroke="#D69E00"
+          strokeWidth="1.1"
           strokeLinejoin="round"
         />
 
-        {/* Twin Sacred Side Ring Handles */}
+        {/* Twin Brushed-Gold Side Ring Handles */}
         <circle
           cx={21}
           cy={50}
           r={5.5}
           fill="none"
           stroke={`url(#${uid}-sacred-gold)`}
-          strokeWidth="3.2"
+          strokeWidth="3"
         />
-        <circle cx={21} cy={50} r={6.8} fill="none" stroke="#1A1429" strokeWidth="1.35" />
-        <circle cx={21} cy={50} r={4.1} fill="none" stroke="#1A1429" strokeWidth="1.1" />
+        <circle cx={21} cy={50} r={6.8} fill="none" stroke="#E0AA00" strokeOpacity="0.65" strokeWidth="0.9" />
 
         <circle
           cx={79}
@@ -656,10 +662,9 @@ export function OriasAtelierCauldron({
           r={5.5}
           fill="none"
           stroke={`url(#${uid}-sacred-gold)`}
-          strokeWidth="3.2"
+          strokeWidth="3"
         />
-        <circle cx={79} cy={50} r={6.8} fill="none" stroke="#1A1429" strokeWidth="1.35" />
-        <circle cx={79} cy={50} r={4.1} fill="none" stroke="#1A1429" strokeWidth="1.1" />
+        <circle cx={79} cy={50} r={6.8} fill="none" stroke="#E0AA00" strokeOpacity="0.65" strokeWidth="0.9" />
 
         {/* Back Glass Fill (Translucent Crystal Belly) */}
         <circle cx={CX} cy={CY} r={R + 0.5} fill={`url(#${uid}-glass-bg)`} />
@@ -679,7 +684,7 @@ export function OriasAtelierCauldron({
           <TypingFxBrewLayer styleId={typingEffect} />
 
           {/* Subtle curved potion meniscus shadow right below the collar */}
-          <ellipse cx={CX} cy={35} rx={21} ry={4.5} fill="#FFFFFF" opacity="0.28" />
+          <ellipse cx={CX} cy={35} rx={21} ry={4.5} fill="#FFFFFF" opacity="0.34" />
         </g>
 
         {/* === FRONT TRANSPARENT GLASS DOME REFLECTIONS & CONTOUR === */}
@@ -690,8 +695,8 @@ export function OriasAtelierCauldron({
           r={R - 0.8}
           fill="none"
           stroke="#FFFFFF"
-          strokeOpacity="0.62"
-          strokeWidth="1.6"
+          strokeOpacity="0.78"
+          strokeWidth="1.7"
         />
         {/* Crisp Playful Top-Left Glass Crescent Reflection */}
         <path
@@ -699,50 +704,48 @@ export function OriasAtelierCauldron({
           stroke="#FFFFFF"
           strokeWidth="3.2"
           strokeLinecap="round"
-          opacity="0.88"
+          opacity="0.92"
         />
-        <circle cx={29.5} cy={57.5} r={1.8} fill="#FFFFFF" opacity="0.85" />
+        <circle cx={29.5} cy={57.5} r={1.8} fill="#FFFFFF" opacity="0.88" />
         {/* Bottom-Right Caustic Glass Rim Reflection */}
         <path
           d="M 61 78.5 C 66.5 76 70.5 71 72 65"
           stroke="#FFFFFF"
           strokeWidth="1.9"
           strokeLinecap="round"
-          opacity="0.58"
+          opacity="0.65"
         />
 
-        {/* Crisp Sacred Ink Outline around the Transparent Glass Sphere */}
+        {/* Luminous 3-Color Prism Glass Rim around the Transparent Crystal Sphere */}
         <circle
           cx={CX}
           cy={CY}
-          r={R + 1}
+          r={R + 0.9}
           fill="none"
-          stroke="#1A1429"
-          strokeWidth="2.1"
+          stroke={`url(#${uid}-crystal-rim)`}
+          strokeWidth="1.9"
         />
 
-        {/* Decorative Sacred Waistband / Gold Filigree Arc across lower glass */}
+        {/* Decorative Brushed-Gold Waistband Arc across lower glass */}
         <path
           d="M 27 68 Q 50 76 73 68"
           fill="none"
           stroke={`url(#${uid}-sacred-gold)`}
-          strokeWidth="2.1"
+          strokeWidth="1.9"
           strokeLinecap="round"
-          opacity="0.9"
+          opacity="0.92"
         />
-        <MiniStar x={50} y={72} r={3.6} fill="#FFD426" stroke="#1A1429" />
+        <MiniStar x={50} y={72} r={3.6} fill="#FFD426" stroke="#D69E00" />
 
-        {/* === SACRED ENGRAVED COLLAR & OPEN MOUTH RIM === */}
-        {/* Neck Collar Band */}
+        {/* === SCULPTED AMETHYST COLLAR & OPEN MOUTH RIM === */}
         <path
           d="M 31 32 L 69 32 L 66 39.5 Q 50 43.5 34 39.5 Z"
           fill={`url(#${uid}-sacred-metal)`}
-          stroke="#1A1429"
-          strokeWidth="1.9"
+          stroke="#4620B3"
+          strokeWidth="1.15"
           strokeLinejoin="round"
         />
-        {/* Sacred Golden Collar Studs */}
-        <MiniStar x={50} y={37.8} r={3.4} fill="#FFD426" stroke="#1A1429" />
+        <MiniStar x={50} y={37.8} r={3.3} fill="#FFD426" stroke="#D69E00" />
         <circle cx={39.5} cy={36.8} r={1.5} fill="#93D2FF" />
         <circle cx={60.5} cy={36.8} r={1.5} fill="#93D2FF" />
 
@@ -753,8 +756,8 @@ export function OriasAtelierCauldron({
           rx={21.5}
           ry={5.6}
           fill={`url(#${uid}-sacred-gold)`}
-          stroke="#1A1429"
-          strokeWidth="1.9"
+          stroke="#D69E00"
+          strokeWidth="1.2"
         />
         {/* Glowing Swirling Meniscus Opening Inside the Mouth */}
         <ellipse
@@ -763,11 +766,12 @@ export function OriasAtelierCauldron({
           rx={16.5}
           ry={3.3}
           fill={`url(#${uid}-meniscus)`}
-          stroke="#1A1429"
-          strokeWidth="1.15"
+          stroke="#FFFFFF"
+          strokeOpacity="0.6"
+          strokeWidth="0.9"
         />
         {/* Bright Sparkle Glint on Rim */}
-        <ellipse cx={42} cy={30.4} rx={4.5} ry={1.1} fill="#FFFFFF" opacity="0.72" />
+        <ellipse cx={42} cy={30.4} rx={4.5} ry={1.1} fill="#FFFFFF" opacity="0.82" />
       </g>
     </svg>
   );

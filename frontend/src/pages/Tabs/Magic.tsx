@@ -23,19 +23,23 @@ const SIHIR_CODE_TABS = [
   {
     id: 'animasi',
     label: 'Animasi Tab Sihir',
-    title: 'OriasMagicTabs.css — Summon Aliran Energi & Partikel Bintang',
-    code: `/* 1. Tab Tongkat Sihir — Muncul Mengikuti Aliran Energi */
+    title: 'OriasMagicTabsFx.tsx — 60fps Canvas Spell Wave & Starlight Vortex Recall',
+    code: `/* 1. Summon: 60fps Double-Helix Prism Comet Wave + Materialisasi Kabut Kristal */
 @keyframes orias-magic-tab-summon {
-  0%   { opacity: 0; transform: translateX(-16px) translateY(6px) scale(0.68); filter: blur(4px); }
-  62%  { opacity: 1; transform: translateX(2px) translateY(-2.5px) scale(1.06); filter: blur(0); }
+  0%   { opacity: 0; transform: translateX(-14px) translateY(3px) scale(0.76); filter: blur(5px); }
+  64%  { opacity: 1; transform: translateX(1.5px) translateY(-1.5px) scale(1.04); filter: blur(0); }
   100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
 }
 
-/* 2. Menghilang Jadi 16 Partikel Bintang */
-@keyframes orias-magic-stardust-poof {
-  0%   { opacity: 0; transform: translate(0, 0) scale(0.25) rotate(0deg); }
-  26%  { opacity: 1; transform: translate(calc(var(--dx) * 0.42), calc(var(--dy) * 0.42)) scale(1.22); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.15) rotate(var(--rot)); }
+/* 2. Vanish: Kontraksi + Partikel Bintang Canvas Tersedot Balik ke Tombol Tongkat Sihir */
+@keyframes orias-magic-tab-vanish {
+  0%   { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translateX(-24px) translateY(-4px) scale(0.56); filter: blur(5px); }
+}
+
+/* 3. Tombol Tongkat Sihir 3D Arcane Relic + Prism Shockwave Ring saat diklik */
+.orias-wand-shockwave {
+  animation: orias-wand-shockwave 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }`,
   },
   {

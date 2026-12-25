@@ -1,10 +1,10 @@
 import { useId } from 'react';
-import type { OriasBackgroundStyle } from '../../lib/utils/Backgrounds/background';
+import type { OriasBackgroundStyle } from '../../../lib/utils/Backgrounds/background';
 import type {
   OriasClickEffectStyle,
   OriasCursorTrailStyle,
   OriasTypingEffectStyle,
-} from '../../lib/utils/Effect/clickEffect';
+} from '../../../lib/utils/Effect/clickEffect';
 
 /* ============================================================================
  * Miniature Live Visual Previews for OriasAtelierPanel Cards

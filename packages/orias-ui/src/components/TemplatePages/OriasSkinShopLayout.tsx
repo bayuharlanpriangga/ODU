@@ -4,7 +4,7 @@ import { OriasBadge, type OriasBadgeTone } from '../AvatarTag/OriasBadge';
 import { OriasButton } from '../Buttons/OriasButton';
 import { OriasBloopIcon } from '../Icons/UIIcons/OriasBloopIcon';
 import { OriasChatBubbleSkin } from '../Skins/ChatBubble/OriasChatBubbleSkin';
-import { OriasEmptyState } from '../Notifications/OriasEmptyState';
+import { OriasEmptyState } from '../Notifications/Empty/OriasEmptyState';
 import { OriasModal } from '../Modals/OriasModal';
 import { OriasNameSkin } from '../Skins/NameSkin/OriasNameSkin';
 import { OriasProfileBanner } from '../Skins/ProfileBanner/OriasProfileBanner';

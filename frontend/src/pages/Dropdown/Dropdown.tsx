@@ -281,6 +281,7 @@ export function Dropdown() {
             value={envValue}
             onChange={setEnvValue}
             options={ENV_OPTIONS}
+            searchable
             size="sm"
           />
           <p className="text-[11px] text-[#545A6E]">
@@ -443,12 +444,12 @@ export function Dropdown() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`inline-flex transition-transform ${
+                  className={`orias-dropdown-chevron-gem w-6 h-6 rounded-full inline-flex items-center justify-center ${
                     stageOpen ? 'rotate-180' : ''
                   }`}
-                  style={{ transitionDuration: `${220 * speedMultiplier}ms` }}
+                  style={{ transitionDuration: `${260 * speedMultiplier}ms` }}
                 >
-                  <OriasAnimatedIcon iconId="chevron-down" size={16} variant="duotone-purple" compact />
+                  <OriasAnimatedIcon iconId="chevron-down" size={13} variant="duotone-purple" compact />
                 </span>
               </button>
 
@@ -492,8 +493,8 @@ export function Dropdown() {
                         animMode === 'cascade' ? 'orias-dropdown-item-cascade' : ''
                       } ${
                         isSelected
-                          ? 'orias-nav-active text-[#1A1429]'
-                          : 'border border-transparent text-[#1A1429] hover:bg-[#EFEAFE]/55'
+                          ? 'orias-dropdown-item-selected text-[#1A1429]'
+                          : 'border border-transparent text-[#1A1429] hover:bg-[#EFEAFE]/60'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2.5">

@@ -5,13 +5,13 @@ import {
   getAmbientDpr,
   isReducedMotion,
   observeOriasCanvas,
-} from '../../lib/utils/canvasRuntime';
+} from '../../../lib/utils/canvasRuntime';
 import {
   INTERPRETATION_TONE_PALETTES,
   buildFractalLightningSegments,
   type OriasInterpretationPoint,
   type OriasInterpretationTone,
-} from '../../lib/utils/Modals/interpretation';
+} from '../../../lib/utils/Modals/interpretation';
 
 export interface ActiveCanvasStrike {
   id: number;

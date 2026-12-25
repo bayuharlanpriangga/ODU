@@ -79,6 +79,8 @@ export interface OriasSideNavigationProps {
   mobileAriaLabel?: string;
   collapseLabel?: string;
   expandLabel?: string;
+  /** Optional normalized page scroll progress (`0..1`) that gently rotates the active item's Citrine star */
+  scrollProgress?: number;
   footer?: ReactNode;
   mobileFooter?: ReactNode;
   className?: string;
@@ -166,6 +168,7 @@ export function OriasSideNavigation({
   mobileAriaLabel = 'Navigasi mobile',
   collapseLabel = 'Sempitkan navigasi samping',
   expandLabel = 'Bentangkan navigasi samping',
+  scrollProgress,
   footer,
   mobileFooter,
   className = '',
@@ -210,6 +213,7 @@ export function OriasSideNavigation({
   });
 
   const asideRef = useRef<HTMLElement | null>(null);
+  const glassSheenRef = useRef<HTMLSpanElement | null>(null);
   const portalStageRef = useRef<HTMLDivElement | null>(null);
   const constellationRef = useRef<HTMLDivElement | null>(null);
   const lastWheelSpinRef = useRef(0);
@@ -512,6 +516,24 @@ export function OriasSideNavigation({
     height: 40,
     visible: false,
   });
+  const [hoveredOrderIdx, setHoveredOrderIdx] = useState<number | null>(null);
+
+  // Fallback window scroll progress if caller does not pass `scrollProgress`
+  const [windowScrollPct, setWindowScrollPct] = useState(0);
+  useEffect(() => {
+    if (scrollProgress !== undefined || typeof window === 'undefined') return;
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setWindowScrollPct(Math.min(1, Math.max(0, window.scrollY / max)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [scrollProgress]);
+
+  const effectiveScrollProgress = scrollProgress ?? windowScrollPct;
+  const starScrollDeg = Math.round(Math.min(1, Math.max(0, effectiveScrollProgress)) * 360);
 
   const [tooltip, setTooltip] = useState<CollapsedTooltipState | null>(null);
   const [hasTopFade, setHasTopFade] = useState(false);
@@ -786,18 +808,25 @@ export function OriasSideNavigation({
   const renderBrandGem = (size: 'desktop' | 'mobile') => {
     if (brand.logo) return brand.logo;
     const boxClass =
-      size === 'desktop' ? 'w-6 h-6 rounded-[8px]' : 'w-7 h-7 rounded-[9px]';
-    const starSize = size === 'desktop' ? 12 : 13;
+      size === 'desktop' ? 'w-7 h-7 rounded-[10px]' : 'w-8 h-8 rounded-[11px]';
+    const starSize = size === 'desktop' ? 14 : 15;
     return (
       <span
         aria-hidden="true"
-        className={`relative inline-flex ${boxClass} items-center justify-center shrink-0 border border-white/35 shadow-[0_2.5px_0_0_#31128A,0_6px_12px_-4px_rgba(82,39,204,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3`}
+        className={`relative inline-flex ${boxClass} items-center justify-center shrink-0 border border-white/55 shadow-[0_3.5px_0_0_#341391,0_10px_18px_-6px_rgba(82,39,204,0.52),inset_0_2px_1px_rgba(255,255,255,0.65),inset_0_-2px_4px_rgba(36,12,108,0.35)] transition-transform duration-200 group-hover:scale-108 group-hover:-rotate-4`}
         style={{
           background:
-            'linear-gradient(145deg, #6E45F0 0%, #5227CC 68%, #49A6F2 100%)',
+            'radial-gradient(circle at 28% 22%, #9E82FF 0%, #6A3EE6 44%, #4D22C4 78%, #3A7EE6 100%)',
         }}
       >
-        <NavStarSparkle size={starSize} />
+        {/* Crisp 3D Glass Top Specular Pill */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[3px] left-[4px] right-[4px] h-[4px] rounded-full bg-gradient-to-b from-white/80 to-white/10"
+        />
+        <span className="relative z-10 drop-shadow-[0_1.5px_2px_rgba(42,14,120,0.45)]">
+          <NavStarSparkle size={starSize} />
+        </span>
       </span>
     );
   };
@@ -811,6 +840,12 @@ export function OriasSideNavigation({
     const displayLabel = item.shortLabel ?? item.label;
     const vortexTick = options?.vortexTick ?? 0;
     const vortexAnim = vortexTick > 0 ? 'orias-vortex-item-in' : undefined;
+
+    // Subtle tactile magnetic wave offset when sweeping cursor vertically across items
+    const waveDist =
+      !railCollapsed && hoveredOrderIdx !== null ? Math.abs(orderIdx - hoveredOrderIdx) : 99;
+    const waveOffsetPx =
+      waveDist === 0 ? 5 : waveDist === 1 ? 2.5 : waveDist === 2 ? 1 : 0;
 
     return (
       <li
@@ -828,10 +863,21 @@ export function OriasSideNavigation({
           }}
           type="button"
           onClick={() => handleSelectItem(item.id)}
-          onMouseEnter={(e) => handleItemPointerEnter(item, isActive, e.currentTarget)}
-          onFocus={(e) => handleItemPointerEnter(item, isActive, e.currentTarget)}
-          onMouseLeave={() => setTooltip(null)}
-          onBlur={() => setTooltip(null)}
+          onMouseEnter={(e) => {
+            setHoveredOrderIdx(orderIdx);
+            handleItemPointerEnter(item, isActive, e.currentTarget);
+          }}
+          onFocus={(e) => {
+            setHoveredOrderIdx(orderIdx);
+            handleItemPointerEnter(item, isActive, e.currentTarget);
+          }}
+          onMouseLeave={() => {
+            setTooltip(null);
+          }}
+          onBlur={() => {
+            setTooltip(null);
+            setHoveredOrderIdx(null);
+          }}
           aria-current={isActive ? 'page' : undefined}
           aria-label={railCollapsed ? displayLabel : undefined}
           className={`group relative w-full px-[11px] py-2.5 rounded-[13px] text-left text-sm flex items-center justify-between gap-2 whitespace-nowrap overflow-hidden transition-[color,transform,padding] duration-200 active:scale-[0.985] cursor-pointer ${
@@ -840,11 +886,21 @@ export function OriasSideNavigation({
               : 'text-[#545A6E] hover:text-[#1A1429] font-medium'
           }`}
         >
-          <span className="inline-flex items-center gap-2.5 min-w-0">
-            {/* Fixed 22px icon anchor: stays aligned at crisp Tactile Clay 3D 20px */}
+          <span
+            style={{
+              transform: waveOffsetPx > 0 ? `translate3d(${waveOffsetPx}px, 0, 0)` : undefined,
+              transition: 'transform 220ms cubic-bezier(0.22, 1.2, 0.36, 1)',
+            }}
+            className="inline-flex items-center gap-2.5 min-w-0"
+          >
+            {/* Fixed 22px icon anchor: crisp 3D elevation on active & hover */}
             <span
               data-nav-icon-slot={item.id}
-              className="w-[22px] h-[22px] inline-flex items-center justify-center shrink-0"
+              className={`w-[22px] h-[22px] inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-112 group-hover:-rotate-3 ${
+                isActive
+                  ? 'drop-shadow-[0_3px_4px_rgba(82,39,204,0.24)]'
+                  : 'drop-shadow-[0_2px_2px_rgba(82,39,204,0.12)] group-hover:drop-shadow-[0_4px_6px_rgba(82,39,204,0.26)]'
+              }`}
             >
               {item.icon ? (
                 item.icon
@@ -876,7 +932,7 @@ export function OriasSideNavigation({
             </span>
           </span>
 
-          {/* Twinkling 4-Point Citrine Star Sparkle on Active Item or Badge */}
+          {/* Scroll-Synced Spinning 4-Point Citrine Star Sparkle on Active Item or Badge */}
           {isActive ? (
             <span
               key={`star-${item.id}-${landTick}`}
@@ -889,7 +945,15 @@ export function OriasSideNavigation({
                 <span className="orias-nav-star-halo pointer-events-none absolute inset-0 rounded-full bg-[#FFD426]/45" />
               )}
               <span className="orias-nav-star-land inline-flex items-center justify-center">
-                <NavStarSparkle size={13} />
+                <span
+                  style={{
+                    transform: `rotate(${starScrollDeg}deg)`,
+                    transition: 'transform 140ms ease-out',
+                  }}
+                  className="inline-flex items-center justify-center will-change-transform"
+                >
+                  <NavStarSparkle size={13} />
+                </span>
               </span>
             </span>
           ) : item.badge !== undefined && !railCollapsed ? (
@@ -1230,18 +1294,48 @@ export function OriasSideNavigation({
 
   return (
     <>
-      {/* Desktop Side Navigation — Floating Luminous Crystal Rail + Comet Ribbon Glide */}
+      {/* Desktop Side Navigation — 3D Full-HD Sculpted Crystal Prism Tablet + Comet Ribbon Glide */}
       <aside
         ref={asideRef}
         data-testid="side-navigation"
         data-collapsed={railCollapsed ? 'true' : 'false'}
         data-grouped={isGrouped ? 'true' : 'false'}
+        onMouseMove={(e) => {
+          const asideEl = asideRef.current;
+          const sheenEl = glassSheenRef.current;
+          if (!asideEl || !sheenEl) return;
+          const rect = asideEl.getBoundingClientRect();
+          const gx = Math.round(e.clientX - rect.left);
+          const gy = Math.round(e.clientY - rect.top);
+          sheenEl.style.background = `radial-gradient(180px circle at ${gx}px ${gy}px, rgba(255,255,255,0.72) 0%, rgba(236,230,255,0.22) 45%, rgba(255,255,255,0) 76%)`;
+          sheenEl.style.opacity = '1';
+        }}
+        onMouseLeave={() => {
+          if (glassSheenRef.current) {
+            glassSheenRef.current.style.opacity = '0';
+          }
+        }}
         className={`orias-sidebar-prism ${
-          embedded ? 'block relative h-full' : 'hidden lg:block sticky top-0 h-screen'
-        } shrink-0 overflow-x-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          embedded
+            ? 'block relative h-full'
+            : 'hidden lg:block sticky top-2.5 my-2.5 ml-2.5 h-[calc(100vh-20px)]'
+        } shrink-0 overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           railCollapsed ? 'w-[68px]' : 'w-[256px]'
         } ${className}`}
       >
+        {/* Crisp 3D Beveled Top Crystal Crown Highlight */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[2px] left-5 right-5 h-[3px] rounded-full bg-gradient-to-r from-white/30 via-white/95 to-white/30 z-20"
+        />
+
+        {/* Interactive Optical 3D Glass Surface Glaze Following Cursor */}
+        <span
+          ref={glassSheenRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 transition-opacity duration-300 z-0"
+        />
+
         {/* Glowing Orias Gradient Edge Rail Sweep on Fold/Unfold */}
         {railPulseKey > 0 && (
           <span
@@ -1251,8 +1345,8 @@ export function OriasSideNavigation({
           />
         )}
 
-        <div className="flex flex-col h-full">
-          {/* Header with Locked Crystal Brand Gem + Icon-Tucked Gliding Arrow Toggle */}
+        <div className="relative z-10 flex flex-col h-full">
+          {/* Header with Locked 3D Crystal Brand Gem + Sculpted Toggle */}
           <div className="relative shrink-0 h-16">
             <button
               type="button"
@@ -1260,7 +1354,7 @@ export function OriasSideNavigation({
               tabIndex={railCollapsed ? -1 : 0}
               aria-hidden={railCollapsed ? true : undefined}
               aria-label={brand.ariaLabel ?? brand.title}
-              className={`group absolute left-[22px] top-[20px] inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.03em] text-[#1A1429] active:scale-[0.98] transition-transform whitespace-nowrap ${
+              className={`group absolute left-[20px] top-[18px] inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-[-0.03em] text-[#1A1429] active:scale-[0.98] transition-transform whitespace-nowrap ${
                 railCollapsed ? 'pointer-events-none' : 'cursor-pointer'
               }`}
             >
@@ -1317,7 +1411,7 @@ export function OriasSideNavigation({
                     transform: arrowVisible ? 'scale(1)' : 'scale(0.72)',
                     transition: tuckTransition,
                   }}
-                  className="absolute z-20 w-8 h-8 inline-flex items-center justify-center rounded-[10px] text-[#545A6E] hover:text-[#5227CC] cursor-pointer will-change-transform"
+                  className="absolute z-20 w-8 h-8 inline-flex items-center justify-center rounded-[11px] text-[#545A6E] hover:text-[#5227CC] hover:bg-white/90 hover:shadow-[0_2.5px_0_rgba(196,184,240,0.68),0_6px_12px_-6px_rgba(82,39,204,0.26),inset_0_1px_0_#FFFFFF] cursor-pointer will-change-transform"
                 >
                   <span
                     style={{
@@ -1338,6 +1432,12 @@ export function OriasSideNavigation({
                 </button>
               );
             })()}
+
+            {/* Subtle 3D Etched Crystal Hairline Beneath Header */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 inset-x-4 h-[1.5px] bg-gradient-to-r from-transparent via-[#D8CEF9]/85 to-transparent shadow-[0_1px_0_rgba(255,255,255,0.95)]"
+            />
           </div>
 
           {/* Arcane Astrolabe Dial (Rotating Wizard Realm Compass — Grouped Mode Only) */}
@@ -1350,6 +1450,7 @@ export function OriasSideNavigation({
               onScroll={updateNavFades}
               onMouseLeave={() => {
                 setHoverGhost((g) => ({ ...g, visible: false }));
+                setHoveredOrderIdx(null);
                 setTooltip(null);
               }}
               aria-label={desktopAriaLabel}
@@ -1389,7 +1490,7 @@ export function OriasSideNavigation({
                 className="orias-nav-hover-ghost absolute top-0 left-3 right-3 z-0 will-change-transform"
               />
 
-              {/* Floating Magical Active Highlight Pill (Comet Ribbon Glide) */}
+              {/* Floating 3D Sculpted Active Crystal Keycap Pill (Comet Ribbon Glide) */}
               {pill.ready && (
                 <div
                   aria-hidden="true"
@@ -1409,10 +1510,15 @@ export function OriasSideNavigation({
                     isGliding ? 'orias-nav-comet-gliding' : ''
                   }`}
                 >
+                  {/* Crisp 3D Glass Top Specular Highlight Inside Active Keycap */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[2px] left-3 right-3 h-[3px] rounded-full bg-gradient-to-r from-white/40 via-white/95 to-white/40"
+                  />
                   {landTick > 0 && (
                     <span
                       key={`comet-shimmer-${landTick}`}
-                      className="orias-nav-comet-shimmer pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+                      className="orias-nav-comet-shimmer pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-white/80 to-transparent"
                     />
                   )}
                 </div>
@@ -1454,7 +1560,7 @@ export function OriasSideNavigation({
         </div>
       </aside>
 
-      {/* Floating Crystal Tooltip & Astral Constellation Deck portaled to document.body so position:fixed never drifts inside transformed ancestors */}
+      {/* Floating Crystal Tooltip & Astral Constellation Deck portaled to document.body */}
       {typeof document !== 'undefined' &&
         tooltip &&
         !constellationOpen &&

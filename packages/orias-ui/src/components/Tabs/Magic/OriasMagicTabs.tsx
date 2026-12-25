@@ -6,8 +6,9 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
 } from 'react';
-import { OriasAnimatedIcon } from '../Icons/UIIcons/OriasIcon';
+import { OriasAnimatedIcon } from '../../Icons/UIIcons/OriasIcon';
 import {
   calculateSlingshotBridge,
   computeTargetTabScrollLeft,
@@ -16,11 +17,20 @@ import {
   resolveMagicWandActiveLabel,
   type HorizontalSlideState,
   type SlingshotBridge,
-} from '../../lib/physics/Tabs/tabs';
+} from '../../../lib/physics/Tabs/tabs';
+import { OriasMagicTabsFx, type MagicTabSpawnTarget } from './OriasMagicTabsFx';
 
 export interface OriasMagicTabOption<T extends string> {
   id: T;
   label: string;
+  /** Optional custom leading icon or element */
+  icon?: ReactNode;
+  /** Built-in Orias animated icon ID shortcut */
+  iconId?: string;
+  /** Optional compact trailing counter */
+  badge?: string | number;
+  /** Disable individual tab */
+  disabled?: boolean;
 }
 
 type MagicTabPhase = 'closed' | 'summoning' | 'open' | 'vanishing';
@@ -31,38 +41,6 @@ interface IndicatorBox {
   width: number;
   height: number;
 }
-
-interface StarParticle {
-  id: number;
-  leftPct: number;
-  topPct: number;
-  dx: number;
-  dy: number;
-  rot: number;
-  size: number;
-  delayMs: number;
-  color: string;
-  stroke: string;
-}
-
-const VANISH_STAR_PARTICLES: StarParticle[] = [
-  { id: 1, leftPct: 5, topPct: 48, dx: -14, dy: -26, rot: 72, size: 12, delayMs: 0, color: '#FFD426', stroke: '#E5B800' },
-  { id: 2, leftPct: 11, topPct: 24, dx: 6, dy: -32, rot: -84, size: 9, delayMs: 22, color: '#49A6F2', stroke: '#0A549E' },
-  { id: 3, leftPct: 18, topPct: 72, dx: -10, dy: -20, rot: 95, size: 11, delayMs: 36, color: '#FFD426', stroke: '#E5B800' },
-  { id: 4, leftPct: 24, topPct: 38, dx: 12, dy: -34, rot: 110, size: 14, delayMs: 18, color: '#7B57E8', stroke: '#5227CC' },
-  { id: 5, leftPct: 31, topPct: 62, dx: -8, dy: -28, rot: -68, size: 10, delayMs: 48, color: '#93D2FF', stroke: '#49A6F2' },
-  { id: 6, leftPct: 38, topPct: 28, dx: 10, dy: -36, rot: 88, size: 13, delayMs: 30, color: '#FFD426', stroke: '#E5B800' },
-  { id: 7, leftPct: 44, topPct: 74, dx: -12, dy: -24, rot: -92, size: 9, delayMs: 56, color: '#FFFFFF', stroke: '#49A6F2' },
-  { id: 8, leftPct: 50, topPct: 42, dx: 8, dy: -35, rot: 120, size: 15, delayMs: 40, color: '#FFD426', stroke: '#E5B800' },
-  { id: 9, leftPct: 57, topPct: 22, dx: -9, dy: -30, rot: -75, size: 11, delayMs: 65, color: '#49A6F2', stroke: '#0A549E' },
-  { id: 10, leftPct: 63, topPct: 68, dx: 14, dy: -26, rot: 82, size: 10, delayMs: 52, color: '#7B57E8', stroke: '#5227CC' },
-  { id: 11, leftPct: 70, topPct: 36, dx: -7, dy: -34, rot: 104, size: 13, delayMs: 72, color: '#FFD426', stroke: '#E5B800' },
-  { id: 12, leftPct: 76, topPct: 76, dx: 11, dy: -22, rot: -86, size: 9, delayMs: 60, color: '#93D2FF', stroke: '#49A6F2' },
-  { id: 13, leftPct: 82, topPct: 30, dx: 16, dy: -32, rot: 98, size: 14, delayMs: 82, color: '#FFD426', stroke: '#E5B800' },
-  { id: 14, leftPct: 88, topPct: 60, dx: -6, dy: -28, rot: -108, size: 11, delayMs: 74, color: '#49A6F2', stroke: '#0A549E' },
-  { id: 15, leftPct: 93, topPct: 40, dx: 18, dy: -30, rot: 90, size: 12, delayMs: 92, color: '#7B57E8', stroke: '#5227CC' },
-  { id: 16, leftPct: 97, topPct: 66, dx: 14, dy: -22, rot: -70, size: 9, delayMs: 98, color: '#FFD426', stroke: '#E5B800' },
-];
 
 export interface OriasMagicTabsProps<T extends string> {
   tabs: readonly OriasMagicTabOption<T>[];
@@ -90,13 +68,11 @@ export interface OriasMagicTabsProps<T extends string> {
 }
 
 /**
- * OriasMagicTabs — Trackless Magic Wand Summoner Tabs with Chromatic Prism Slingshot
- * - Zero outer capsule track wrapper: tabs float freely beside the Magic Wand button.
- * - Horizontal Slide: stays on a single row and smoothly slides (drag, touch, wheel, or edge arrows) when tabs overflow.
- * - Smart Wand Label: displays the active tab label inside the Magic Wand button whenever a non-default tab is active.
- * - Summon: flowing 4-color wind-energy ribbon + sequential pop-in.
- * - Switch: full 3-channel Chromatic Prism Slingshot highlight glide (Ungu · Biru Ice · Kuning).
- * - Vanish: 16-particle starlight poof dissipation.
+ * OriasMagicTabs — 3D Full-HD Arcane Relic Magic Wand Tabs with 60fps Canvas Spell FX
+ * - Hero 3D Arcane Relic wand trigger with prism shockwave burst & recall absorption pulse.
+ * - Summon: 60fps double-helix prism comet wave sweeping the exact strip width + mist materialization.
+ * - Switch: 3D sculpted crystal keycap with soft 3-channel chromatic prism refraction slingshot + magnetic hover lens.
+ * - Vanish: exact-position starlight vortex recall spiraling smoothly back into the Magic Wand.
  */
 export function OriasMagicTabs<T extends string>({
   tabs,
@@ -119,8 +95,10 @@ export function OriasMagicTabs<T extends string>({
   const uid = useId().replace(/:/g, '');
   const [tabPhase, setTabPhase] = useState<MagicTabPhase>(defaultOpen ? 'open' : 'closed');
   const [wandCastTick, setWandCastTick] = useState(0);
+  const [wandAbsorbTick, setWandAbsorbTick] = useState(0);
 
   // Horizontal slide viewport & strip refs
+  const tabsRegionRef = useRef<HTMLDivElement>(null);
   const scrollViewportRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -128,6 +106,13 @@ export function OriasMagicTabs<T extends string>({
   const prevValueRef = useRef<T>(value);
   const slingshotTimersRef = useRef<number[]>([]);
   const magicTimerRef = useRef<number | null>(null);
+
+  // FX canvas metrics captured at exact summon/vanish trigger
+  const [fxMetrics, setFxMetrics] = useState<{
+    width: number;
+    height: number;
+    targets: MagicTabSpawnTarget[];
+  }>({ width: 420, height: 44, targets: [] });
 
   // Pointer mouse-drag state (touch/pen uses native smooth horizontal pan)
   const dragRef = useRef<{
@@ -147,6 +132,8 @@ export function OriasMagicTabs<T extends string>({
 
   const [box, setBox] = useState<IndicatorBox | null>(null);
   const [trailBox, setTrailBox] = useState<IndicatorBox | null>(null);
+  const [hoverBox, setHoverBox] = useState<IndicatorBox | null>(null);
+  const [hoveredId, setHoveredId] = useState<T | null>(null);
   const [slingshotPhase, setSlingshotPhase] = useState<'idle' | 'stretching' | 'settling'>('idle');
   const [phaseDurationMs, setPhaseDurationMs] = useState(0);
   const [trailDir, setTrailDir] = useState<1 | -1>(1);
@@ -189,6 +176,33 @@ export function OriasMagicTabs<T extends string>({
     };
   };
 
+  const captureFxMetrics = useCallback((): {
+    width: number;
+    height: number;
+    targets: MagicTabSpawnTarget[];
+  } => {
+    const region = tabsRegionRef.current;
+    const viewport = scrollViewportRef.current;
+    const regionRect = region?.getBoundingClientRect();
+    const width = Math.max(160, Math.round(regionRect?.width ?? viewport?.clientWidth ?? 420));
+    const height = Math.max(40, Math.round(regionRect?.height ?? 44));
+
+    const targets: MagicTabSpawnTarget[] = [];
+    if (regionRect) {
+      for (const tab of tabs) {
+        const el = buttonRefs.current[tab.id];
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        const cx = r.left - regionRect.left + r.width / 2;
+        const cy = r.top - regionRect.top + r.height / 2;
+        if (cx >= -12 && cx <= width + 18) {
+          targets.push({ x: cx, y: cy, width: r.width });
+        }
+      }
+    }
+    return { width, height, targets };
+  }, [tabs]);
+
   const syncSlideState = useCallback(() => {
     const viewport = scrollViewportRef.current;
     if (!viewport) {
@@ -220,12 +234,20 @@ export function OriasMagicTabs<T extends string>({
     };
   }, []);
 
+  // Measure real strip dimensions immediately on summon mount so 60fps Canvas matches exact strip width
+  useLayoutEffect(() => {
+    if (tabPhase === 'summoning') {
+      setFxMetrics(captureFxMetrics());
+    }
+  }, [tabPhase, captureFxMetrics]);
+
   // Measure & animate Chromatic Prism Slingshot indicator whenever visible or active tab changes
   useLayoutEffect(() => {
     if (!isTabsVisible) {
       prevBoxRef.current = null;
       setBox(null);
       setTrailBox(null);
+      setHoveredId(null);
       setSlingshotPhase('idle');
       return;
     }
@@ -269,7 +291,7 @@ export function OriasMagicTabs<T extends string>({
       return;
     }
 
-    // Phase 1: 3-Channel Optical Bridge Stretch across origin -> target
+    // Phase 1: Soft 3-Channel Optical Refraction Stretch across origin -> target
     const stretched: IndicatorBox = {
       left: bridge.bridgeLeft,
       top: nextBox.top,
@@ -282,7 +304,7 @@ export function OriasMagicTabs<T extends string>({
     setBox(stretched);
     setTrailBox(stretched);
 
-    // Phase 2: Precision Crystal Snap into target tab + shimmer & Citrine star
+    // Phase 2: Precision 3D Crystal Keycap Snap into target tab + shimmer & Citrine star
     const tSnap = window.setTimeout(() => {
       setSlingshotPhase('settling');
       setPhaseDurationMs(bridge.settleDurationMs);
@@ -300,6 +322,15 @@ export function OriasMagicTabs<T extends string>({
     prevValueRef.current = value;
   }, [value, isTabsVisible, speedMultiplier]);
 
+  // Keep magnetic hover lens locked to hovered inactive tab
+  useLayoutEffect(() => {
+    if (!hoveredId || hoveredId === value || tabPhase !== 'open') return;
+    const measured = measureTab(hoveredId);
+    if (measured) {
+      setHoverBox(measured);
+    }
+  }, [hoveredId, value, tabPhase]);
+
   // Keep indicator locked and horizontal slide state synced on resize & scroll
   useEffect(() => {
     const strip = stripRef.current;
@@ -311,7 +342,6 @@ export function OriasMagicTabs<T extends string>({
     const handleScroll = () => syncSlideState();
     viewport.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Non-passive wheel listener translates vertical wheel into horizontal slide when overflowing
     const handleWheel = (event: WheelEvent) => {
       if (viewport.scrollWidth <= viewport.clientWidth + 4) return;
       if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
@@ -441,25 +471,31 @@ export function OriasMagicTabs<T extends string>({
   const handleToggleMagicTabs = () => {
     clearMagicTimer();
     clearSlingshotTimers();
+    setHoveredId(null);
     setWandCastTick((n) => n + 1);
+
+    const mult = Math.max(0.5, speedMultiplier);
 
     if (tabPhase === 'closed' || tabPhase === 'vanishing') {
       setTabPhase('summoning');
       magicTimerRef.current = window.setTimeout(() => {
         setTabPhase('open');
         magicTimerRef.current = null;
-      }, 650);
+      }, Math.round(640 * mult));
     } else {
+      setFxMetrics(captureFxMetrics());
       setTabPhase('vanishing');
       magicTimerRef.current = window.setTimeout(() => {
         setTabPhase('closed');
+        setWandAbsorbTick((n) => n + 1);
         magicTimerRef.current = null;
-      }, 540);
+      }, Math.round(520 * mult));
     }
   };
 
   const handleSelect = (nextId: T) => {
-    if (nextId === value) return;
+    const target = tabs.find((t) => t.id === nextId);
+    if (target?.disabled || nextId === value) return;
     const fromIdx = tabs.findIndex((t) => t.id === value);
     const toIdx = tabs.findIndex((t) => t.id === nextId);
     const dir = getTabDirection(fromIdx, toIdx);
@@ -470,11 +506,14 @@ export function OriasMagicTabs<T extends string>({
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
     const delta = event.key === 'ArrowRight' ? 1 : -1;
-    const nextIdx = (idx + delta + tabs.length) % tabs.length;
-    const nextTab = tabs[nextIdx];
-    if (nextTab) {
-      handleSelect(nextTab.id);
-      buttonRefs.current[nextTab.id]?.focus();
+    for (let step = 1; step <= tabs.length; step++) {
+      const nextIdx = (idx + delta * step + tabs.length) % tabs.length;
+      const nextTab = tabs[nextIdx];
+      if (nextTab && !nextTab.disabled) {
+        handleSelect(nextTab.id);
+        buttonRefs.current[nextTab.id]?.focus();
+        break;
+      }
     }
   };
 
@@ -486,6 +525,13 @@ export function OriasMagicTabs<T extends string>({
   const showChromaticTrails =
     tabPhase === 'open' && slingshotPhase !== 'idle' && trailBox !== null;
 
+  const showHoverLens =
+    tabPhase === 'open' &&
+    slingshotPhase === 'idle' &&
+    hoveredId !== null &&
+    hoveredId !== value &&
+    hoverBox !== null;
+
   const activeIndex = Math.max(
     0,
     tabs.findIndex((t) => t.id === value)
@@ -495,36 +541,35 @@ export function OriasMagicTabs<T extends string>({
     tabPhase === 'summoning'
       ? 'orias-magic-tab-summon'
       : tabPhase === 'vanishing'
-      ? 'orias-magic-tab-vanish'
-      : '';
+        ? 'orias-magic-tab-vanish'
+        : '';
 
   const indicatorPhaseDelay =
     tabPhase === 'summoning'
-      ? `${activeIndex * 68}ms`
+      ? `${Math.min(activeIndex, 8) * 48 * speedMultiplier}ms`
       : tabPhase === 'vanishing'
-      ? `${activeIndex * 26}ms`
-      : undefined;
+        ? `${Math.min(activeIndex, 8) * 20 * speedMultiplier}ms`
+        : undefined;
 
   const baseWandLabel = isWandActive ? wandAriaLabelOpen : wandAriaLabelClosed;
   const computedWandAriaLabel = hasActiveWandLabel
     ? `${baseWandLabel} (Aktif: ${activeWandLabel})`
     : baseWandLabel;
 
-  // Soft background-agnostic fade mask when horizontal overflow is active
   const showLeftSlide = tabPhase === 'open' && slideState.canScrollLeft;
   const showRightSlide = tabPhase === 'open' && slideState.canScrollRight;
   const viewportMask =
     showLeftSlide && showRightSlide
-      ? 'linear-gradient(to right, transparent 0px, black 34px, black calc(100% - 34px), transparent 100%)'
+      ? 'linear-gradient(to right, transparent 0px, black 38px, black calc(100% - 38px), transparent 100%)'
       : showLeftSlide
-      ? 'linear-gradient(to right, transparent 0px, black 34px, black 100%)'
-      : showRightSlide
-      ? 'linear-gradient(to right, black 0px, black calc(100% - 34px), transparent 100%)'
-      : undefined;
+        ? 'linear-gradient(to right, transparent 0px, black 38px, black 100%)'
+        : showRightSlide
+          ? 'linear-gradient(to right, black 0px, black calc(100% - 38px), transparent 100%)'
+          : undefined;
 
   return (
     <div className={`flex items-center gap-2.5 min-w-0 max-w-full ${className}`}>
-      {/* Magic Wand Toggle Button — displays active non-default tab label inside */}
+      {/* Hero 3D Arcane Relic Magic Wand Button */}
       <button
         type="button"
         data-testid={wandTestId}
@@ -534,10 +579,21 @@ export function OriasMagicTabs<T extends string>({
         aria-label={computedWandAriaLabel}
         title={computedWandAriaLabel}
         onClick={handleToggleMagicTabs}
-        className={`relative h-10 rounded-[12px] inline-flex items-center justify-center shrink-0 cursor-pointer transition-all duration-200 ${
+        className={`orias-wand-relic-btn h-10 inline-flex items-center justify-center shrink-0 cursor-pointer ${
           hasActiveWandLabel ? 'px-3 gap-2' : 'w-10'
-        } ${isWandHighlighted ? 'orias-tab-active' : 'orias-dropdown-trigger'}`}
+        } ${isWandHighlighted ? 'orias-wand-relic-active' : ''} ${
+          wandAbsorbTick > 0 && !isTabsVisible ? 'orias-wand-absorb-pulse' : ''
+        }`}
       >
+        {/* Expanding Prism Shockwave Ring on Every Wand Cast */}
+        {wandCastTick > 0 && (
+          <span
+            key={`shockwave-${wandCastTick}`}
+            aria-hidden="true"
+            className="orias-wand-shockwave"
+          />
+        )}
+
         <span
           key={`wand-cast-${wandCastTick}`}
           className={`inline-flex items-center justify-center shrink-0 ${
@@ -565,7 +621,7 @@ export function OriasMagicTabs<T extends string>({
         {isWandHighlighted && (
           <span
             aria-hidden="true"
-            className="orias-nav-star-land pointer-events-none absolute -top-1 -right-1 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.45)]"
+            className="orias-nav-star-land pointer-events-none absolute -top-1 -right-1 inline-flex drop-shadow-[0_1.5px_3px_rgba(229,184,0,0.52)]"
           >
             <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
               <path
@@ -584,9 +640,10 @@ export function OriasMagicTabs<T extends string>({
         <span className="text-xs text-[#545A6E] truncate">{collapsedHint}</span>
       )}
 
-      {/* Trackless Floating Magic Category Tabs with Horizontal Slide & Chromatic Prism Slingshot */}
+      {/* Trackless Floating Magic Category Tabs with 60fps Canvas Spell FX & 3D Slingshot */}
       {isTabsVisible && (
         <div
+          ref={tabsRegionRef}
           id={`magic-tabs-${uid}`}
           data-testid={tabsTestId}
           data-magic-phase={tabPhase}
@@ -596,76 +653,44 @@ export function OriasMagicTabs<T extends string>({
           aria-label={ariaLabel}
           className="relative flex items-center min-w-0 max-w-full overflow-visible"
         >
-          {/* Flowing Wind Energy Stream sweeping rightward on summon */}
+          {/* 60fps High-DPI Arcane Spell Canvas: Summon Prism Wave OR Vanish Starlight Recall */}
           {tabPhase === 'summoning' && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-3 -inset-y-2.5 z-30 overflow-visible"
-            >
-              <div
-                className="orias-magic-wind-gust absolute inset-y-2 left-0 w-2/3 rounded-full blur-[6px]"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(82,39,204,0.04) 0%, rgba(73,166,242,0.34) 48%, rgba(255,212,38,0.42) 82%, rgba(255,212,38,0) 100%)',
-                }}
-              />
-              <svg
-                className="w-full h-full overflow-visible"
-                viewBox="0 0 460 56"
-                preserveAspectRatio="none"
-                fill="none"
-              >
-                <defs>
-                  <linearGradient id={`wind-grad-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#5227CC" />
-                    <stop offset="48%" stopColor="#49A6F2" />
-                    <stop offset="84%" stopColor="#FFD426" />
-                    <stop offset="100%" stopColor="#FFFFFF" />
-                  </linearGradient>
-                  <linearGradient id={`wind-sub-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#93D2FF" />
-                    <stop offset="55%" stopColor="#FFD426" />
-                    <stop offset="100%" stopColor="#5227CC" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M -6 30 C 48 8, 92 48, 152 24 C 212 4, 264 46, 330 22 C 378 6, 420 34, 468 20"
-                  stroke={`url(#wind-grad-${uid})`}
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  className="orias-magic-wind-path"
-                  style={{
-                    filter: 'drop-shadow(0 0 5px rgba(73, 166, 242, 0.72))',
-                  }}
-                />
-                <path
-                  d="M -2 38 C 58 24, 118 10, 178 36 C 238 52, 300 12, 368 34 C 408 44, 438 26, 466 30"
-                  stroke={`url(#wind-sub-${uid})`}
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  className="orias-magic-wind-path-sub"
-                  style={{
-                    filter: 'drop-shadow(0 0 4px rgba(255, 212, 38, 0.78))',
-                  }}
-                />
-              </svg>
-            </div>
+            <OriasMagicTabsFx
+              key={`fx-summon-${wandCastTick}`}
+              mode="summon"
+              stageWidth={fxMetrics.width}
+              stageHeight={fxMetrics.height}
+              targets={fxMetrics.targets}
+              speedMultiplier={speedMultiplier}
+            />
           )}
 
-          {/* Left Slide Arrow Control (only visible when scrolled right) */}
+          {tabPhase === 'vanishing' && (
+            <OriasMagicTabsFx
+              key={`fx-vanish-${wandCastTick}`}
+              mode="vanish"
+              stageWidth={fxMetrics.width}
+              stageHeight={fxMetrics.height}
+              targets={fxMetrics.targets}
+              speedMultiplier={speedMultiplier}
+              testId="magic-vanish-particles"
+            />
+          )}
+
+          {/* Left 3D Floating Crystal Chevron Control */}
           {showLeftSlide && (
             <button
               type="button"
               data-testid="magic-tabs-slide-left"
               aria-label="Geser tab ke kiri"
               onClick={() => handleSlideBy(-1)}
-              className="absolute left-0 z-30 w-7 h-7 rounded-[9px] bg-white/95 backdrop-blur-xs border border-[#D4DBE6] text-[#1A1429] hover:border-[#49A6F2] hover:text-[#5227CC] shadow-[0_3px_10px_-3px_rgba(82,39,204,0.24)] inline-flex items-center justify-center cursor-pointer transition-all duration-150"
+              className="orias-magic-slide-btn absolute left-0 z-30 w-7.5 h-7.5 text-[#3B2680] inline-flex items-center justify-center cursor-pointer"
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M10 3.5L5.5 8L10 12.5"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -673,13 +698,13 @@ export function OriasMagicTabs<T extends string>({
             </button>
           )}
 
-          {/* Horizontal Scrollable Viewport (single row, generous vertical padding prevents Citrine star clipping) */}
+          {/* Horizontal Scrollable Viewport */}
           <div
             ref={scrollViewportRef}
             data-testid="magic-tabs-scroll-viewport"
             onPointerDown={handleViewportPointerDown}
             onClickCapture={handleViewportClickCapture}
-            className={`orias-no-scrollbar w-full min-w-0 overflow-x-auto py-2 -my-2 px-1 select-none ${
+            className={`orias-no-scrollbar w-full min-w-0 overflow-x-auto py-2.5 -my-2.5 px-1 select-none ${
               slideState.isOverflowing
                 ? isDragging
                   ? 'cursor-grabbing'
@@ -692,25 +717,41 @@ export function OriasMagicTabs<T extends string>({
               WebkitMaskImage: viewportMask,
             }}
           >
-            {/* Open Trackless Single-Row Strip (NO outer capsule box!) */}
+            {/* Open Trackless Single-Row Strip */}
             <div
               ref={stripRef}
+              onMouseLeave={() => setHoveredId(null)}
               className="relative inline-flex flex-nowrap items-center gap-1.5 w-max"
             >
-              {/* 3-Channel Chromatic Prism Trails (Ungu Royal · Biru Ice · Kuning Cerah) */}
+              {/* Magnetic Gliding Optical Glass Hover Lens */}
+              <span
+                aria-hidden="true"
+                className="orias-tab-hover-lens"
+                style={{
+                  opacity: showHoverLens ? 1 : 0,
+                  width: hoverBox?.width ?? 0,
+                  height: hoverBox?.height ?? 0,
+                  transform: hoverBox
+                    ? `translate3d(${hoverBox.left}px, ${hoverBox.top}px, 0)`
+                    : 'translate3d(0, 0, 0)',
+                }}
+              />
+
+              {/* Soft 3-Channel Chromatic Prism Refraction Aura Trails */}
               {showChromaticTrails && trailBox && (
                 <>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-0 rounded-[11px]"
+                    className="pointer-events-none absolute z-0 rounded-[12px]"
                     style={{
-                      left: trailBox.left - trailDir * 4,
+                      left: trailBox.left - trailDir * 5,
                       top: trailBox.top,
                       width: trailBox.width,
                       height: trailBox.height,
-                      background: 'rgba(82, 39, 204, 0.18)',
-                      border: '1px solid rgba(82, 39, 204, 0.48)',
-                      opacity: slingshotPhase === 'stretching' ? 0.95 : 0,
+                      background:
+                        'linear-gradient(108deg, rgba(106, 62, 230, 0.34) 0%, rgba(124, 90, 240, 0.14) 100%)',
+                      filter: 'blur(2.5px)',
+                      opacity: slingshotPhase === 'stretching' ? 0.92 : 0,
                       transition: `left ${phaseDurationMs}ms ${easing} 0ms, width ${phaseDurationMs}ms ${easing} 0ms, opacity ${Math.round(
                         phaseDurationMs * 0.9
                       )}ms ease-out`,
@@ -718,32 +759,34 @@ export function OriasMagicTabs<T extends string>({
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-0 rounded-[11px]"
+                    className="pointer-events-none absolute z-0 rounded-[12px]"
                     style={{
                       left: trailBox.left,
                       top: trailBox.top,
                       width: trailBox.width,
                       height: trailBox.height,
-                      background: 'rgba(73, 166, 242, 0.22)',
-                      border: '1px solid rgba(73, 166, 242, 0.58)',
+                      background:
+                        'linear-gradient(108deg, rgba(73, 166, 242, 0.36) 0%, rgba(147, 210, 255, 0.22) 100%)',
+                      filter: 'blur(2px)',
                       opacity: slingshotPhase === 'stretching' ? 0.9 : 0,
-                      transition: `left ${phaseDurationMs}ms ${easing} ${24 * speedMultiplier}ms, width ${phaseDurationMs}ms ${easing} ${24 * speedMultiplier}ms, opacity ${Math.round(
+                      transition: `left ${phaseDurationMs}ms ${easing} ${22 * speedMultiplier}ms, width ${phaseDurationMs}ms ${easing} ${22 * speedMultiplier}ms, opacity ${Math.round(
                         phaseDurationMs * 0.9
                       )}ms ease-out`,
                     }}
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-0 rounded-[11px]"
+                    className="pointer-events-none absolute z-0 rounded-[12px]"
                     style={{
-                      left: trailBox.left + trailDir * 4,
+                      left: trailBox.left + trailDir * 5,
                       top: trailBox.top,
                       width: trailBox.width,
                       height: trailBox.height,
-                      background: 'rgba(255, 212, 38, 0.26)',
-                      border: '1px solid rgba(255, 212, 38, 0.72)',
+                      background:
+                        'linear-gradient(108deg, rgba(255, 212, 38, 0.28) 0%, rgba(255, 232, 128, 0.42) 100%)',
+                      filter: 'blur(2.5px)',
                       opacity: slingshotPhase === 'stretching' ? 0.92 : 0,
-                      transition: `left ${phaseDurationMs}ms ${easing} ${48 * speedMultiplier}ms, width ${phaseDurationMs}ms ${easing} ${48 * speedMultiplier}ms, opacity ${Math.round(
+                      transition: `left ${phaseDurationMs}ms ${easing} ${44 * speedMultiplier}ms, width ${phaseDurationMs}ms ${easing} ${44 * speedMultiplier}ms, opacity ${Math.round(
                         phaseDurationMs * 0.9
                       )}ms ease-out`,
                     }}
@@ -751,33 +794,39 @@ export function OriasMagicTabs<T extends string>({
                 </>
               )}
 
-              {/* Primary Gliding Crystal Slingshot Highlight */}
+              {/* Primary 3D Sculpted Crystal Keycap Slingshot Highlight */}
               {box && (
                 <div
                   aria-hidden="true"
                   data-testid="orias-magic-tab-indicator"
-                  className={`orias-tab-active !absolute z-0 pointer-events-none overflow-visible rounded-[11px] ${indicatorPhaseAnimClass}`}
+                  className={`orias-tab-active !absolute z-0 pointer-events-none overflow-visible rounded-[12px] ${indicatorPhaseAnimClass}`}
                   style={{
                     left: box.left,
                     top: box.top,
                     width: box.width,
                     height: box.height,
                     animationDelay: indicatorPhaseDelay,
+                    animationDuration:
+                      tabPhase === 'summoning'
+                        ? `${360 * speedMultiplier}ms`
+                        : tabPhase === 'vanishing'
+                          ? `${320 * speedMultiplier}ms`
+                          : undefined,
                     transition:
                       slingshotPhase === 'idle'
                         ? 'none'
                         : `left ${phaseDurationMs}ms ${easing}, top ${phaseDurationMs}ms ${easing}, width ${phaseDurationMs}ms ${easing}, height ${phaseDurationMs}ms ${easing}`,
                   }}
                 >
-                  {/* Clipped diagonal prism shimmer sweep on landing */}
-                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[10px]">
+                  {/* Clipped diagonal prism sheen sweep on landing */}
+                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[11px]">
                     {snapTick > 0 && (
                       <span
                         key={`magic-shimmer-${snapTick}`}
                         className="orias-nav-comet-shimmer absolute inset-y-0 left-0 w-1/2"
                         style={{
                           background:
-                            'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.88) 50%, rgba(255,255,255,0) 100%)',
+                            'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 50%, rgba(255,255,255,0) 100%)',
                           animationDuration: `${380 * speedMultiplier}ms`,
                         }}
                       />
@@ -786,7 +835,7 @@ export function OriasMagicTabs<T extends string>({
                   {/* Twinkling 4-Point Citrine Star perched on top-right crystal corner */}
                   <span
                     key={`magic-star-${snapTick}`}
-                    className="absolute -top-1 -right-1 z-20 inline-flex items-center justify-center drop-shadow-[0_1px_2px_rgba(229,184,0,0.45)]"
+                    className="absolute -top-1 -right-1 z-20 inline-flex items-center justify-center drop-shadow-[0_1.5px_3px_rgba(229,184,0,0.52)]"
                     style={
                       snapTick > 0
                         ? {
@@ -814,14 +863,20 @@ export function OriasMagicTabs<T extends string>({
                   tabPhase === 'summoning'
                     ? 'orias-magic-tab-summon'
                     : tabPhase === 'vanishing'
-                    ? 'orias-magic-tab-vanish'
-                    : '';
+                      ? 'orias-magic-tab-vanish'
+                      : '';
                 const animStyle: CSSProperties | undefined =
                   tabPhase === 'summoning'
-                    ? { animationDelay: `${idx * 68}ms` }
+                    ? {
+                        animationDelay: `${Math.min(idx, 10) * 44 * speedMultiplier}ms`,
+                        animationDuration: `${360 * speedMultiplier}ms`,
+                      }
                     : tabPhase === 'vanishing'
-                    ? { animationDelay: `${idx * 26}ms` }
-                    : undefined;
+                      ? {
+                          animationDelay: `${Math.min(idx, 10) * 18 * speedMultiplier}ms`,
+                          animationDuration: `${320 * speedMultiplier}ms`,
+                        }
+                      : undefined;
 
                 return (
                   <button
@@ -831,88 +886,72 @@ export function OriasMagicTabs<T extends string>({
                     }}
                     type="button"
                     role="tab"
+                    disabled={tab.disabled}
                     aria-selected={isActive}
                     tabIndex={isActive ? 0 : -1}
+                    onMouseEnter={() => {
+                      if (!tab.disabled) setHoveredId(tab.id);
+                    }}
                     onClick={() => handleSelect(tab.id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     style={animStyle}
-                    className={`orias-tab-item relative z-10 shrink-0 px-3.5 py-2 rounded-[11px] text-xs font-semibold whitespace-nowrap cursor-pointer border border-transparent ${animClass} ${
-                      isActive ? 'text-[#1A1429]' : 'text-[#545A6E]'
-                    }`}
+                    className={`orias-tab-item relative z-10 shrink-0 px-3.5 py-2 rounded-[11px] text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 border border-transparent ${animClass} ${
+                      tab.disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'
+                    } ${isActive ? 'text-[#1A1429]' : 'text-[#585F76]'}`}
                   >
-                    {tab.label}
+                    {tab.icon ? (
+                      <span className="inline-flex items-center justify-center shrink-0">
+                        {tab.icon}
+                      </span>
+                    ) : tab.iconId ? (
+                      <OriasAnimatedIcon
+                        iconId={tab.iconId}
+                        size={14}
+                        variant={isActive ? 'duotone-purple' : 'duotone-ice'}
+                        burstKey={isActive ? snapTick : 0}
+                        compact
+                      />
+                    ) : null}
+                    <span>{tab.label}</span>
+                    {tab.badge !== undefined && (
+                      <span
+                        className={`px-1.5 py-0.2 rounded-full font-mono text-[10px] font-bold leading-4 transition-colors ${
+                          isActive
+                            ? 'bg-white/90 text-[#5227CC] border border-[#DDD4FC]'
+                            : 'bg-[#EFEAFE]/75 text-[#6659A8] border border-[#E2DAF8]'
+                        }`}
+                      >
+                        {tab.badge}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right Slide Arrow Control (only visible when overflowing to the right) */}
+          {/* Right 3D Floating Crystal Chevron Control */}
           {showRightSlide && (
             <button
               type="button"
               data-testid="magic-tabs-slide-right"
               aria-label="Geser tab ke kanan"
               onClick={() => handleSlideBy(1)}
-              className="absolute right-0 z-30 w-7 h-7 rounded-[9px] bg-white/95 backdrop-blur-xs border border-[#D4DBE6] text-[#1A1429] hover:border-[#49A6F2] hover:text-[#5227CC] shadow-[0_3px_10px_-3px_rgba(82,39,204,0.24)] inline-flex items-center justify-center cursor-pointer transition-all duration-150"
+              className="orias-magic-slide-btn absolute right-0 z-30 w-7.5 h-7.5 text-[#3B2680] inline-flex items-center justify-center cursor-pointer"
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M6 3.5L10.5 8L6 12.5"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
             </button>
           )}
-
-          {/* Starlight Particle Poof when tabs magically vanish */}
-          {tabPhase === 'vanishing' && (
-            <div
-              aria-hidden="true"
-              data-testid="magic-vanish-particles"
-              className="pointer-events-none absolute inset-0 overflow-visible z-40"
-            >
-              {VANISH_STAR_PARTICLES.map((p) => (
-                <span
-                  key={p.id}
-                  className="orias-magic-stardust inline-flex items-center justify-center"
-                  style={
-                    {
-                      left: `${p.leftPct}%`,
-                      top: `${p.topPct}%`,
-                      animationDelay: `${p.delayMs}ms`,
-                      '--dx': `${p.dx}px`,
-                      '--dy': `${p.dy}px`,
-                      '--rot': `${p.rot}deg`,
-                    } as CSSProperties
-                  }
-                >
-                  <svg
-                    width={p.size}
-                    height={p.size}
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    style={{
-                      filter: 'drop-shadow(0 0 4px rgba(255, 212, 38, 0.55))',
-                    }}
-                  >
-                    <path
-                      d="M8 0.6L9.95 6.05L15.4 8L9.95 9.95L8 15.4L6.05 9.95L0.6 8L6.05 6.05L8 0.6Z"
-                      fill={p.color}
-                      stroke={p.stroke}
-                      strokeWidth="0.7"
-                    />
-                  </svg>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </div>
   );
 }
-

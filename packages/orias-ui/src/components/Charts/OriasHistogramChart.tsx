@@ -6,6 +6,16 @@ import {
   type OriasChartTone,
 } from '../../lib/utils/Charts/base';
 import { computeHistogram } from '../../lib/utils/Charts/stat';
+import {
+  OriasChartCrystalPrism3D,
+  OriasChartEmpty,
+  OriasChartFloorShelf,
+  OriasChartStage,
+  OriasChartStar,
+  OriasChartTelemetryRail,
+  OriasChartTooltip,
+} from './OriasChartPrimitives';
+import { OriasChartEnergyFx, type ChartEnergyCurve } from './OriasChartEnergyFx';
 
 export interface OriasHistogramChartProps {
   /** Raw numeric sample observations */
@@ -27,15 +37,16 @@ export interface OriasHistogramChartProps {
 }
 
 const VB_WIDTH = 720;
-const PAD_TOP = 30;
-const PAD_RIGHT = 24;
-const PAD_BOTTOM = 42;
-const PAD_LEFT = 50;
+const PAD_TOP = 34;
+const PAD_RIGHT = 28;
+const PAD_BOTTOM = 44;
+const PAD_LEFT = 54;
 
 /**
- * OriasHistogramChart — Magical Crystal Distribution Histogram + Normal Bell Curve
- * Renders faceted crystal pillars, +-1σ Biru Ice aurora band, golden Citrine normal
- * comet curve, Mean star beacon, and interactive starlight bin spotlight tooltip.
+ * OriasHistogramChart — True 3D Isometric Crystal Monolith Histogram + 60fps Comet Bell Curve
+ * - Every bin is a 3-face 3D isometric crystal prism grounded on a 3D frosted crystal plinth
+ * - Hovering levitates the 3D bin monolith upward with radiant prism illumination
+ * - 60fps Canvas starlight comet glides smoothly along the Gaussian normal bell curve
  */
 export function OriasHistogramChart({
   data,
@@ -44,7 +55,7 @@ export function OriasHistogramChart({
   showNormalCurve = true,
   showStdBand = true,
   unit = '',
-  height = 290,
+  height = 304,
   ariaLabel = 'Histogram distribusi kristal dengan kurva normal Orias',
   className = '',
   testId = 'orias-histogram-chart',
@@ -55,7 +66,7 @@ export function OriasHistogramChart({
   const hist = useMemo(() => computeHistogram(data, bins), [data, bins]);
   const style = getOriasSeriesStyle(0, tone);
 
-  const vbHeight = Math.max(230, height);
+  const vbHeight = Math.max(240, height);
   const plotW = VB_WIDTH - PAD_LEFT - PAD_RIGHT;
   const plotH = vbHeight - PAD_TOP - PAD_BOTTOM;
   const baselineY = PAD_TOP + plotH;
@@ -70,23 +81,43 @@ export function OriasHistogramChart({
   const yForCount = (c: number) =>
     baselineY - (yScale.max > 0 ? Math.max(0, c) / yScale.max : 0) * plotH;
 
-  const normalPath = useMemo(() => {
-    if (!showNormalCurve || hist.normalCurve.length < 2) return null;
+  const { normalPath, normalPoints } = useMemo(() => {
+    if (!showNormalCurve || hist.normalCurve.length < 2) {
+      return { normalPath: null, normalPoints: [] as { x: number; y: number }[] };
+    }
     const pts = hist.normalCurve.map((p) => ({
       x: xForVal(p.x),
       y: yForCount(p.expectedCount),
     }));
-    return buildSmoothAreaPath(pts, baselineY);
+    return {
+      normalPath: buildSmoothAreaPath(pts, baselineY),
+      normalPoints: pts,
+    };
   }, [showNormalCurve, hist.normalCurve, hist.min, xSpan, yScale.max, plotW, plotH, baselineY]);
+
+  const energyCurves: ChartEnergyCurve[] = useMemo(
+    () =>
+      normalPoints.length >= 2
+        ? [
+            {
+              id: 'normal-bell',
+              color: '#6E42EE',
+              glow: '#FFD426',
+              points: normalPoints,
+            },
+          ]
+        : [],
+    [normalPoints]
+  );
 
   if (hist.total === 0) {
     return (
-      <div
-        data-testid={testId}
-        className={`rounded-[16px] border border-dashed border-[#CBD5E1] bg-[#F8FAFF] p-8 text-center text-sm text-[#545A6E] ${className}`}
-      >
-        Belum ada data numerik untuk membuat histogram distribusi.
-      </div>
+      <OriasChartEmpty
+        testId={testId}
+        title="Distribusi Belum Tersedia"
+        message="Belum ada data numerik untuk membentuk histogram distribusi."
+        className={className}
+      />
     );
   }
 
@@ -99,294 +130,381 @@ export function OriasHistogramChart({
       : PAD_TOP + 16;
 
   const activeBinObj = hoverBin !== null ? hist.bins[hoverBin] ?? null : null;
+  const activeBinCx = activeBinObj ? xForVal(activeBinObj.midpoint) : PAD_LEFT;
+  const activeBinTopY = activeBinObj ? yForCount(activeBinObj.count) : PAD_TOP;
 
   return (
     <div data-testid={testId} className={`space-y-3.5 ${className}`}>
-      {/* Descriptive Telemetry Ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#F4F0FF] border border-[#D4C5FC] px-2.5 py-1 font-mono text-[11px] font-bold text-[#5227CC] tabular-nums">
-            <span>μ</span>
-            <span>{hist.mean}{unit ? ` ${unit}` : ''}</span>
+      {/* Unified 3D Crystal Glass Telemetry Rail */}
+      <OriasChartTelemetryRail
+        items={[
+          {
+            id: 'mean',
+            label: 'μ',
+            value: `${hist.mean}${unit ? ` ${unit}` : ''}`,
+            dotColor: '#7C5AF0',
+            accentColor: '#5227CC',
+          },
+          {
+            id: 'sd',
+            label: 'σ',
+            value: `${hist.stdDev}`,
+            dotColor: '#49A6F2',
+            accentColor: '#0A549E',
+          },
+          {
+            id: 'skew',
+            label: 'Skew',
+            value: hist.skewness >= 0 ? `+${hist.skewness}` : `${hist.skewness}`,
+            dotColor: '#FFD426',
+            accentColor: '#876200',
+          },
+        ]}
+        trailing={
+          <span className="font-mono text-[11px] font-semibold text-[#646D85] tabular-nums">
+            n = {hist.total} observasi · {hist.bins.length} bin
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#E5F4FF] border border-[#93D2FF] px-2.5 py-1 font-mono text-[11px] font-bold text-[#0A549E] tabular-nums">
-            <span>σ</span>
-            <span>{hist.stdDev}</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#FFF8D4] border border-[#F2D572] px-2.5 py-1 font-mono text-[11px] font-bold text-[#7A5B00] tabular-nums">
-            <span>Skew</span>
-            <span>{hist.skewness >= 0 ? `+${hist.skewness}` : hist.skewness}</span>
-          </span>
-        </div>
+        }
+      />
 
-        <span className="font-mono text-[11px] font-semibold text-[#545A6E] tabular-nums">
-          n = {hist.total} observasi · {hist.bins.length} bin
-        </span>
-      </div>
+      {/* Main 3D Isometric Crystal Monolith Histogram Stage */}
+      <OriasChartStage onMouseLeave={() => setHoverBin(null)}>
+        <div className="relative w-full">
+          <svg
+            role="img"
+            aria-label={ariaLabel}
+            viewBox={`0 0 ${VB_WIDTH} ${vbHeight}`}
+            className="w-full h-auto overflow-visible select-none"
+          >
+            <defs>
+              <linearGradient id={`${uid}-front`} x1="0" y1="0" x2="0.15" y2="1">
+                <stop offset="0%" stopColor={style.fillStart} stopOpacity="0.96" />
+                <stop offset="62%" stopColor={style.fillEnd} stopOpacity="0.88" />
+                <stop offset="100%" stopColor={style.stroke} stopOpacity="0.82" />
+              </linearGradient>
+              <linearGradient id={`${uid}-side`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={style.stroke} stopOpacity="0.94" />
+                <stop offset="100%" stopColor={style.text} stopOpacity="0.82" />
+              </linearGradient>
+              <linearGradient id={`${uid}-top`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="56%" stopColor={style.softBg} />
+                <stop offset="100%" stopColor={style.fillStart} />
+              </linearGradient>
+              <linearGradient id={`${uid}-hi-front`} x1="0" y1="0" x2="0.1" y2="1">
+                <stop offset="0%" stopColor="#FFE578" />
+                <stop offset="48%" stopColor="#49A6F2" />
+                <stop offset="100%" stopColor="#6E42EE" />
+              </linearGradient>
+              <linearGradient id={`${uid}-hi-side`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#49A6F2" />
+                <stop offset="100%" stopColor="#3B1899" />
+              </linearGradient>
+              <linearGradient id={`${uid}-hi-top`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="60%" stopColor="#FFF7C4" />
+                <stop offset="100%" stopColor="#FFD426" />
+              </linearGradient>
+              <linearGradient id={`${uid}-aurora`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#93D2FF" stopOpacity="0.28" />
+                <stop offset="55%" stopColor="#C4B5FD" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#93D2FF" stopOpacity="0.02" />
+              </linearGradient>
+              <linearGradient id={`${uid}-bell`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#49A6F2" />
+                <stop offset="50%" stopColor="#FFD426" />
+                <stop offset="100%" stopColor="#6E42EE" />
+              </linearGradient>
+              <linearGradient id={`${uid}-bell-fill`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FFD426" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#FFD426" stopOpacity="0" />
+              </linearGradient>
+            </defs>
 
-      {/* Main Interactive Crystal Histogram Canvas */}
-      <div className="relative rounded-[18px] border border-[#DCE6F7] bg-gradient-to-b from-[#FFFFFF] via-[#FBFBFF] to-[#F4F8FF] p-3 sm:p-4 overflow-hidden">
-        <svg
-          role="img"
-          aria-label={ariaLabel}
-          viewBox={`0 0 ${VB_WIDTH} ${vbHeight}`}
-          className="w-full h-auto overflow-visible select-none"
-          onMouseLeave={() => setHoverBin(null)}
-        >
-          <defs>
-            <linearGradient id={`${uid}-pillar`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={style.fillStart} stopOpacity="0.96" />
-              <stop offset="65%" stopColor={style.fillEnd} stopOpacity="0.88" />
-              <stop offset="100%" stopColor={style.stroke} stopOpacity="0.72" />
-            </linearGradient>
-            <linearGradient id={`${uid}-pillar-hi`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFD426" />
-              <stop offset="45%" stopColor="#49A6F2" />
-              <stop offset="100%" stopColor="#5227CC" />
-            </linearGradient>
-            <linearGradient id={`${uid}-aurora`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#93D2FF" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#93D2FF" stopOpacity="0.04" />
-            </linearGradient>
-            <linearGradient id={`${uid}-bell`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#49A6F2" />
-              <stop offset="50%" stopColor="#FFD426" />
-              <stop offset="100%" stopColor="#5227CC" />
-            </linearGradient>
-            <linearGradient id={`${uid}-bell-fill`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFD426" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="#FFD426" stopOpacity="0" />
-            </linearGradient>
-          </defs>
+            {/* Horizontal Crystal Gridlines & Y Ticks */}
+            {yScale.ticks.map((tick) => {
+              const y = yForCount(tick);
+              return (
+                <g key={`y-${tick}`}>
+                  {tick !== 0 && (
+                    <line
+                      x1={PAD_LEFT}
+                      y1={y}
+                      x2={PAD_LEFT + plotW}
+                      y2={y}
+                      stroke="rgba(180, 194, 228, 0.36)"
+                      strokeWidth="1"
+                      strokeDasharray="3 5"
+                    />
+                  )}
+                  <text
+                    x={PAD_LEFT - 11}
+                    y={y + 3.5}
+                    textAnchor="end"
+                    className="fill-[#646D85] font-mono text-[10.5px] font-semibold"
+                  >
+                    {tick}
+                  </text>
+                </g>
+              );
+            })}
 
-          {/* Horizontal Crystal Gridlines & Y Ticks */}
-          {yScale.ticks.map((tick) => {
-            const y = yForCount(tick);
-            return (
-              <g key={`y-${tick}`}>
+            {/* 3D Frosted Crystal Floor Plinth */}
+            <OriasChartFloorShelf
+              x={PAD_LEFT}
+              width={plotW}
+              baselineY={baselineY}
+              depthX={12}
+              depthY={8}
+              uid={uid}
+            />
+
+            {/* ±1 Sigma Prism Aurora Curtain */}
+            {showStdBand && hist.stdDev > 0 && stdRightX > stdLeftX && (
+              <g className="pointer-events-none">
+                <rect
+                  x={stdLeftX}
+                  y={PAD_TOP}
+                  width={stdRightX - stdLeftX}
+                  height={plotH}
+                  rx="12"
+                  fill={`url(#${uid}-aurora)`}
+                />
                 <line
-                  x1={PAD_LEFT}
-                  y1={y}
-                  x2={PAD_LEFT + plotW}
-                  y2={y}
-                  stroke={tick === 0 ? '#CBD5E1' : '#E6ECF7'}
-                  strokeWidth={tick === 0 ? '1.4' : '1'}
-                  strokeDasharray={tick === 0 ? undefined : '4 5'}
+                  x1={stdLeftX}
+                  y1={PAD_TOP + 4}
+                  x2={stdLeftX}
+                  y2={baselineY}
+                  stroke="#93D2FF"
+                  strokeOpacity="0.55"
+                  strokeDasharray="3 4"
+                />
+                <line
+                  x1={stdRightX}
+                  y1={PAD_TOP + 4}
+                  x2={stdRightX}
+                  y2={baselineY}
+                  stroke="#93D2FF"
+                  strokeOpacity="0.55"
+                  strokeDasharray="3 4"
                 />
                 <text
-                  x={PAD_LEFT - 10}
-                  y={y + 4}
-                  textAnchor="end"
-                  className="fill-[#64708A] font-mono text-[10px] font-semibold"
+                  x={(stdLeftX + stdRightX) / 2}
+                  y={PAD_TOP + 13}
+                  textAnchor="middle"
+                  className="fill-[#0A549E] font-mono text-[9.5px] font-bold opacity-85"
                 >
-                  {tick}
+                  ±1σ (68%)
                 </text>
               </g>
-            );
-          })}
+            )}
 
-          {/* +-1 Sigma Biru Ice Aurora Curtain */}
-          {showStdBand && hist.stdDev > 0 && stdRightX > stdLeftX && (
-            <g>
-              <rect
-                x={stdLeftX}
-                y={PAD_TOP}
-                width={stdRightX - stdLeftX}
-                height={plotH}
-                rx="8"
-                fill={`url(#${uid}-aurora)`}
-              />
-              <text
-                x={(stdLeftX + stdRightX) / 2}
-                y={PAD_TOP + 12}
-                textAnchor="middle"
-                className="fill-[#0A549E] font-mono text-[9px] font-bold opacity-80"
-              >
-                ±1σ (68%)
-              </text>
-            </g>
-          )}
+            {/* True 3-Face 3D Isometric Crystal Histogram Monoliths */}
+            {hist.bins.map((bin, idx) => {
+              const x0 = xForVal(bin.start);
+              const x1 = xForVal(bin.end);
+              const gap = Math.min(12, Math.max(6, (x1 - x0) * 0.2));
+              const barW = Math.max(12, x1 - x0 - gap);
+              const depthX = Math.min(10, Math.max(6, barW * 0.26));
+              const depthY = Math.round(depthX * 0.68);
+              const barX = x0 + (x1 - x0 - barW - depthX * 0.6) / 2;
+              const barY = yForCount(bin.count);
+              const barH = Math.max(0, baselineY - barY);
+              const isHovered = hoverBin === idx;
+              const isDimmed = hoverBin !== null && !isHovered;
 
-          {/* Crystal Vial Histogram Bars */}
-          {hist.bins.map((bin, idx) => {
-            const x0 = xForVal(bin.start);
-            const x1 = xForVal(bin.end);
-            const gap = Math.min(8, Math.max(3, (x1 - x0) * 0.12));
-            const barW = Math.max(8, x1 - x0 - gap);
-            const barX = x0 + gap / 2;
-            const barY = yForCount(bin.count);
-            const barH = Math.max(0, baselineY - barY);
-            const isHovered = hoverBin === idx;
-
-            return (
-              <g
-                key={bin.index}
-                className="cursor-pointer"
-                onMouseEnter={() => setHoverBin(idx)}
-              >
-                {/* Hover Vertical Starlight Beam */}
-                {isHovered && (
-                  <rect
-                    x={barX - 3}
-                    y={PAD_TOP}
-                    width={barW + 6}
-                    height={plotH}
-                    rx="10"
-                    fill="#93D2FF"
-                    opacity="0.18"
-                  />
-                )}
-
-                {/* Main Faceted Crystal Pillar */}
-                {barH > 0 && (
-                  <g
-                    className="orias-stat-bar-rise"
-                    style={{
-                      transformOrigin: `${barX + barW / 2}px ${baselineY}px`,
-                      animationDelay: `${idx * 45}ms`,
-                    }}
-                  >
+              return (
+                <g
+                  key={bin.index}
+                  className="cursor-pointer"
+                  onMouseEnter={() => setHoverBin(idx)}
+                  style={{
+                    opacity: isDimmed ? 0.48 : 1,
+                    transition: 'opacity 180ms ease',
+                  }}
+                >
+                  {isHovered && (
                     <rect
-                      x={barX}
-                      y={barY}
-                      width={barW}
-                      height={barH}
-                      rx={Math.min(10, barW / 3)}
-                      fill={isHovered ? `url(#${uid}-pillar-hi)` : `url(#${uid}-pillar)`}
-                      stroke={isHovered ? '#1A1429' : style.stroke}
-                      strokeWidth={isHovered ? '1.8' : '1.2'}
-                      className="transition-all duration-200"
+                      x={x0 + 2}
+                      y={PAD_TOP - 4}
+                      width={Math.max(12, x1 - x0 - 4)}
+                      height={plotH + 4}
+                      rx="12"
+                      fill="#93D2FF"
+                      opacity="0.18"
                     />
-                    {/* Left Specular Crystal Glint */}
-                    {barH > 14 && (
-                      <rect
-                        x={barX + 3.5}
-                        y={barY + 5}
-                        width={Math.max(2.5, Math.min(5, barW * 0.14))}
-                        height={Math.max(4, barH - 12)}
-                        rx="3"
-                        fill="#FFFFFF"
-                        opacity="0.34"
-                      />
-                    )}
-                    {/* Top Meniscus Crystal Crown Highlight */}
-                    <line
-                      x1={barX + 5}
-                      y1={barY + 2.2}
-                      x2={barX + barW - 5}
-                      y2={barY + 2.2}
-                      stroke="#FFFFFF"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      opacity="0.82"
-                    />
-                  </g>
-                )}
+                  )}
 
-                {/* Tiny Citrine Star Glint Above Hovered Pillar */}
-                {isHovered && barH > 0 && (
-                  <path
-                    d={`M ${barX + barW / 2} ${barY - 14} L ${barX + barW / 2 + 2.4} ${barY - 9.4} L ${barX + barW / 2 + 7} ${barY - 7} L ${barX + barW / 2 + 2.4} ${barY - 4.6} L ${barX + barW / 2} ${barY} L ${barX + barW / 2 - 2.4} ${barY - 4.6} L ${barX + barW / 2 - 7} ${barY - 7} L ${barX + barW / 2 - 2.4} ${barY - 9.4} Z`}
-                    fill="#FFD426"
-                    stroke="#C99200"
-                    strokeWidth="0.9"
+                  {barH > 0 && (
+                    <ellipse
+                      cx={barX + barW / 2 + depthX * 0.45}
+                      cy={baselineY + 1}
+                      rx={barW * 0.54}
+                      ry={2.8}
+                      fill={isHovered ? '#6E42EE' : style.stroke}
+                      fillOpacity={isHovered ? 0.3 : 0.14}
+                    />
+                  )}
+
+                  {barH > 0 && (
+                    <g
+                      className="orias-stat-bar-rise"
+                      style={{
+                        transformOrigin: `${barX + barW / 2}px ${baselineY}px`,
+                        animationDelay: `${idx * 42}ms`,
+                      }}
+                    >
+                      <g
+                        style={{
+                          transform: isHovered ? 'translateY(-6px)' : 'translateY(0)',
+                          transition: 'transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+                        }}
+                      >
+                        <OriasChartCrystalPrism3D
+                          x={barX}
+                          y={barY}
+                          width={barW}
+                          height={barH}
+                          depthX={depthX}
+                          depthY={depthY}
+                          frontFill={isHovered ? `url(#${uid}-hi-front)` : `url(#${uid}-front)`}
+                          sideFill={isHovered ? `url(#${uid}-hi-side)` : `url(#${uid}-side)`}
+                          topFill={isHovered ? `url(#${uid}-hi-top)` : `url(#${uid}-top)`}
+                          glowColor={isHovered ? '#6E42EE' : style.stroke}
+                          active={isHovered}
+                        />
+                      </g>
+                    </g>
+                  )}
+
+                  {isHovered && barH > 0 && (
+                    <OriasChartStar
+                      cx={barX + barW / 2 + depthX * 0.5}
+                      cy={Math.max(PAD_TOP - 10, barY - depthY - 14)}
+                      radius={6}
+                      fill="#FFD426"
+                    />
+                  )}
+
+                  <rect
+                    x={x0}
+                    y={PAD_TOP}
+                    width={Math.max(4, x1 - x0)}
+                    height={plotH}
+                    fill="transparent"
                   />
-                )}
 
-                {/* Invisible Full-Height Hit Area for Smooth Hovering */}
-                <rect
-                  x={x0}
-                  y={PAD_TOP}
-                  width={Math.max(4, x1 - x0)}
-                  height={plotH}
-                  fill="transparent"
+                  {(hist.bins.length <= 10 || idx % 2 === 0) && (
+                    <text
+                      x={barX + barW / 2}
+                      y={baselineY + 20}
+                      textAnchor="middle"
+                      className={`font-mono text-[10.5px] transition-colors ${
+                        isHovered ? 'fill-[#5227CC] font-bold' : 'fill-[#646D85] font-semibold'
+                      }`}
+                    >
+                      {bin.midpoint.toFixed(0)}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+            {/* Illuminated Gaussian Normal Comet Bell Curve */}
+            {normalPath && (
+              <g className="pointer-events-none">
+                <path d={normalPath.areaPath} fill={`url(#${uid}-bell-fill)`} />
+                <path
+                  d={normalPath.linePath}
+                  fill="none"
+                  stroke="#FFD426"
+                  strokeWidth="9"
+                  strokeLinecap="round"
+                  opacity="0.24"
                 />
-
-                {/* X-Axis Bin Edge Labels (Show cleanly without crowding) */}
-                {(hist.bins.length <= 10 || idx % 2 === 0) && (
-                  <text
-                    x={barX + barW / 2}
-                    y={baselineY + 18}
-                    textAnchor="middle"
-                    className={`font-mono text-[10px] font-semibold transition-colors ${
-                      isHovered ? 'fill-[#5227CC]' : 'fill-[#64708A]'
-                    }`}
-                  >
-                    {bin.midpoint.toFixed(0)}
-                  </text>
-                )}
+                <path
+                  d={normalPath.linePath}
+                  fill="none"
+                  stroke={`url(#${uid}-bell)`}
+                  strokeWidth="3.4"
+                  strokeLinecap="round"
+                  className="orias-stat-curve-draw"
+                />
+                <path
+                  d={normalPath.linePath}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  opacity="0.72"
+                  transform="translate(0 -0.9)"
+                />
               </g>
-            );
-          })}
+            )}
 
-          {/* Glowing Gaussian Normal Comet Bell Curve */}
-          {normalPath && (
+            {/* Mean Vertical Starlight Axis + Radiant Citrine Star Beacon */}
             <g className="pointer-events-none">
-              <path d={normalPath.areaPath} fill={`url(#${uid}-bell-fill)`} />
-              <path
-                d={normalPath.linePath}
-                fill="none"
-                stroke="#FFD426"
-                strokeWidth="7"
-                strokeLinecap="round"
-                opacity="0.22"
+              <line
+                x1={meanX}
+                y1={Math.max(PAD_TOP, peakNormalY)}
+                x2={meanX}
+                y2={baselineY}
+                stroke="#6E42EE"
+                strokeWidth="1.65"
+                strokeDasharray="4 4"
+                opacity="0.72"
               />
-              <path
-                d={normalPath.linePath}
-                fill="none"
-                stroke={`url(#${uid}-bell)`}
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                className="orias-stat-curve-draw"
+              <OriasChartStar
+                cx={meanX}
+                cy={Math.max(PAD_TOP - 2, peakNormalY)}
+                radius={8.8}
+                fill="#FFD426"
+                haloColor="#FFD426"
+                haloOpacity={0.38}
               />
             </g>
-          )}
+          </svg>
 
-          {/* Mean Vertical Starlight Axis + Citrine Star Beacon */}
-          <g className="pointer-events-none">
-            <line
-              x1={meanX}
-              y1={Math.max(PAD_TOP, peakNormalY)}
-              x2={meanX}
-              y2={baselineY}
-              stroke="#5227CC"
-              strokeWidth="1.6"
-              strokeDasharray="4 4"
-              opacity="0.72"
-            />
-            <path
-              d={`M ${meanX} ${Math.max(PAD_TOP - 8, peakNormalY - 9)} L ${meanX + 3.2} ${Math.max(PAD_TOP - 2, peakNormalY - 2.6)} L ${meanX + 9.5} ${Math.max(PAD_TOP + 1, peakNormalY + 0.5)} L ${meanX + 3.2} ${Math.max(PAD_TOP + 4, peakNormalY + 3.6)} L ${meanX} ${Math.max(PAD_TOP + 10, peakNormalY + 10)} L ${meanX - 3.2} ${Math.max(PAD_TOP + 4, peakNormalY + 3.6)} L ${meanX - 9.5} ${Math.max(PAD_TOP + 1, peakNormalY + 0.5)} L ${meanX - 3.2} ${Math.max(PAD_TOP - 2, peakNormalY - 2.6)} Z`}
-              fill="#FFD426"
-              stroke="#1A1429"
-              strokeWidth="1.3"
-            />
-          </g>
-        </svg>
+          {/* 60fps Starlight Comet Gliding Along Normal Bell Curve + Bin Hover Sparks */}
+          <OriasChartEnergyFx
+            mode="ribbon-flow"
+            vbWidth={VB_WIDTH}
+            vbHeight={vbHeight}
+            curves={energyCurves}
+            burstPoints={
+              activeBinObj && activeBinObj.count > 0
+                ? [{ x: activeBinCx, y: activeBinTopY, color: '#FFD426' }]
+                : []
+            }
+            burstKey={hoverBin !== null ? `bin-${hoverBin}` : undefined}
+          />
+        </div>
 
-        {/* Floating Orias Prism Tooltip */}
+        {/* Magnetic Spring-Gliding 3D Crystal Lens Tooltip */}
         {activeBinObj && (
-          <div
-            role="status"
-            className="pointer-events-none absolute top-3 right-3 rounded-[14px] border-[1.5px] border-[#93D2FF] bg-white/96 backdrop-blur-md px-3.5 py-2.5 shadow-[0_6px_22px_-8px_rgba(82,39,204,0.32)] text-xs space-y-1 min-w-[168px]"
+          <OriasChartTooltip
+            xPct={(activeBinCx / VB_WIDTH) * 100}
+            yPct={Math.max(12, Math.min(62, (activeBinTopY / vbHeight) * 100))}
+            className="min-w-[178px] text-xs space-y-1.5"
           >
-            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5227CC]">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5227CC] pb-1 border-b border-[#E6ECF8]">
               Interval [{activeBinObj.start} – {activeBinObj.end}]
             </p>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[#545A6E]">Frekuensi</span>
+              <span className="text-[#585F76]">Frekuensi</span>
               <strong className="font-mono text-[#1A1429] tabular-nums">
                 {activeBinObj.count} ({activeBinObj.percent}%)
               </strong>
             </div>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[#545A6E]">Titik Tengah</span>
+              <span className="text-[#585F76]">Titik Tengah</span>
               <strong className="font-mono text-[#0A549E] tabular-nums">
                 {activeBinObj.midpoint}{unit ? ` ${unit}` : ''}
               </strong>
             </div>
-          </div>
+          </OriasChartTooltip>
         )}
-      </div>
+      </OriasChartStage>
     </div>
   );
 }

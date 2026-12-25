@@ -75,31 +75,31 @@ export interface OriasLikertOption {
 
 export const ORIAS_LIKERT_OPTIONS: readonly OriasLikertOption[] = [
   {
-    value: 3,
+    value: -3,
     keyHint: '1',
-    shortLabel: 'Sangat Setuju',
-    fullLabel: 'Sangat Setuju',
-    side: 'agree',
+    shortLabel: 'Sangat Tidak',
+    fullLabel: 'Sangat Tidak Setuju',
+    side: 'disagree',
     weight: 3,
     tiltDeg: -13,
     compassDeg: -72,
   },
   {
-    value: 2,
+    value: -2,
     keyHint: '2',
-    shortLabel: 'Setuju',
-    fullLabel: 'Setuju',
-    side: 'agree',
+    shortLabel: 'Tidak Setuju',
+    fullLabel: 'Tidak Setuju',
+    side: 'disagree',
     weight: 2,
     tiltDeg: -8.5,
     compassDeg: -48,
   },
   {
-    value: 1,
+    value: -1,
     keyHint: '3',
-    shortLabel: 'Agak Setuju',
-    fullLabel: 'Agak Setuju',
-    side: 'agree',
+    shortLabel: 'Agak Tidak',
+    fullLabel: 'Agak Tidak Setuju',
+    side: 'disagree',
     weight: 1,
     tiltDeg: -4,
     compassDeg: -24,
@@ -115,31 +115,31 @@ export const ORIAS_LIKERT_OPTIONS: readonly OriasLikertOption[] = [
     compassDeg: 0,
   },
   {
-    value: -1,
+    value: 1,
     keyHint: '5',
-    shortLabel: 'Agak Tidak',
-    fullLabel: 'Agak Tidak Setuju',
-    side: 'disagree',
+    shortLabel: 'Agak Setuju',
+    fullLabel: 'Agak Setuju',
+    side: 'agree',
     weight: 1,
     tiltDeg: 4,
     compassDeg: 24,
   },
   {
-    value: -2,
+    value: 2,
     keyHint: '6',
-    shortLabel: 'Tidak Setuju',
-    fullLabel: 'Tidak Setuju',
-    side: 'disagree',
+    shortLabel: 'Setuju',
+    fullLabel: 'Setuju',
+    side: 'agree',
     weight: 2,
     tiltDeg: 8.5,
     compassDeg: 48,
   },
   {
-    value: -3,
+    value: 3,
     keyHint: '7',
-    shortLabel: 'Sangat Tidak',
-    fullLabel: 'Sangat Tidak Setuju',
-    side: 'disagree',
+    shortLabel: 'Sangat Setuju',
+    fullLabel: 'Sangat Setuju',
+    side: 'agree',
     weight: 3,
     tiltDeg: 13,
     compassDeg: 72,
@@ -493,4 +493,144 @@ export function computePersonalityScores(
     answeredCount,
     totalCount: questions.length,
   };
+}
+
+/**
+ * Clamps the horizontal center position of the floating Kaca Magis (scrying preview lens)
+ * inside its trail container while letting the energy beam remain anchored to `nodeCenterX`.
+ */
+export function clampScryingLensX(
+  nodeCenterX: number,
+  containerWidth: number,
+  lensWidth: number,
+  edgePadding = 10
+): number {
+  if (containerWidth <= 0) return nodeCenterX;
+  const effectiveHalf = Math.min(lensWidth / 2, Math.max(0, containerWidth / 2 - edgePadding));
+  const minX = edgePadding + effectiveHalf;
+  const maxX = Math.max(minX, containerWidth - edgePadding - effectiveHalf);
+  return Math.min(maxX, Math.max(minX, nodeCenterX));
+}
+
+/**
+ * Finds the next unanswered question index starting after `afterIndex` (wrapping around to 0).
+ * Returns -1 when every question has been answered.
+ */
+export function findNextUnansweredIndex(
+  questions: readonly OriasPersonalityQuestion[],
+  answers: Readonly<Record<string, OriasLikertValue>>,
+  afterIndex = -1
+): number {
+  const total = questions.length;
+  if (total === 0) return -1;
+  for (let offset = 1; offset <= total; offset += 1) {
+    const idx = (afterIndex + offset + total) % total;
+    if (answers[questions[idx].id] === undefined) {
+      return idx;
+    }
+  }
+  return -1;
+}
+
+export interface OriasCloudSpherePoint {
+  index: number;
+  x: number;
+  y: number;
+  z: number;
+  /** Organic radial multiplier (0.82..1.08) so tiles nestle naturally at varied depths inside cloud puffs */
+  radialFactor: number;
+}
+
+export interface OriasProjectedSpherePoint {
+  /** Horizontal offset from sphere center in pixels */
+  sx: number;
+  /** Vertical offset from sphere center in pixels */
+  sy: number;
+  /** Rotated normalized depth (-1.1 far back .. +1.1 front) */
+  sz: number;
+  /** Perspective scale factor */
+  scale: number;
+  /** Normalized depth in [0, 1] where 1 is closest to viewer */
+  depthNorm: number;
+}
+
+/**
+ * Generates deterministic 3D Golden-Angle Fibonacci sphere coordinates for any number of questions
+ * (scales cleanly from 12 to hundreds of questions with natural depth nesting inside volumetric clouds).
+ */
+export function buildCloudSphereNodes(count: number): OriasCloudSpherePoint[] {
+  const safeCount = Math.max(0, Math.floor(count));
+  if (safeCount === 0) return [];
+  if (safeCount === 1) {
+    return [{ index: 0, x: 0, y: 0, z: 1, radialFactor: 1 }];
+  }
+
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const points: OriasCloudSpherePoint[] = [];
+
+  for (let i = 0; i < safeCount; i += 1) {
+    // Keep poles slightly inset so tiles never bunch awkwardly at exact +/-90deg
+    const y = 1 - ((i + 0.5) / safeCount) * 2;
+    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = goldenAngle * i;
+    const x = Math.cos(theta) * radiusAtY;
+    const z = Math.sin(theta) * radiusAtY;
+    // Deterministic organic radial offset so crystals tuck between cloud layers
+    const jitter = Math.sin(i * 12.9898 + 4.1414) * 43758.5453;
+    const frac = jitter - Math.floor(jitter);
+    const radialFactor = 0.86 + frac * 0.2;
+
+    points.push({ index: i, x, y, z, radialFactor });
+  }
+
+  return points;
+}
+
+/**
+ * Rotates a 3D sphere point by yaw (`rotY`) then pitch (`rotX`) and applies perspective projection.
+ */
+export function projectSpherePoint(
+  point: Pick<OriasCloudSpherePoint, 'x' | 'y' | 'z' | 'radialFactor'>,
+  rotX: number,
+  rotY: number,
+  radiusPx: number,
+  fovPx = 680
+): OriasProjectedSpherePoint {
+  const r = radiusPx * point.radialFactor;
+  const px = point.x * r;
+  const py = point.y * r;
+  const pz = point.z * r;
+
+  // Yaw around Y axis
+  const cosY = Math.cos(rotY);
+  const sinY = Math.sin(rotY);
+  const x1 = px * cosY + pz * sinY;
+  const z1 = -px * sinY + pz * cosY;
+
+  // Pitch around X axis
+  const cosX = Math.cos(rotX);
+  const sinX = Math.sin(rotX);
+  const y2 = py * cosX - z1 * sinX;
+  const z2 = py * sinX + z1 * cosX;
+
+  const safeDenom = Math.max(120, fovPx - z2);
+  const scale = fovPx / safeDenom;
+  const sx = x1 * scale;
+  const sy = y2 * scale;
+  const sz = radiusPx > 0 ? z2 / radiusPx : 0;
+  const depthNorm = Math.min(1, Math.max(0, (sz + 1.08) / 2.16));
+
+  return { sx, sy, sz, scale, depthNorm };
+}
+
+/**
+ * Computes `(rotX, rotY)` angles that smoothly spin the 3D cloud sphere so `point` faces the viewer (+Z).
+ */
+export function computeTargetRotationForPoint(
+  point: Pick<OriasCloudSpherePoint, 'x' | 'y' | 'z'>
+): { rotX: number; rotY: number } {
+  const rotY = -Math.atan2(point.x, point.z);
+  const horiz = Math.hypot(point.x, point.z);
+  const rotX = Math.atan2(point.y, horiz);
+  return { rotX, rotY };
 }

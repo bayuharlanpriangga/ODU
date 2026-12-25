@@ -12,6 +12,7 @@ interface SideNavigationProps {
   activePage: DocPageId;
   railCollapsed: boolean;
   mobileOpen: boolean;
+  scrollProgress?: number;
   bursts: Record<string, number>;
   onNavigate: (id: DocPageId) => void;
   onToggleCollapse: () => void;
@@ -30,6 +31,7 @@ export function SideNavigation({
   activePage,
   railCollapsed,
   mobileOpen,
+  scrollProgress,
   bursts,
   onNavigate,
   onToggleCollapse,
@@ -50,6 +52,7 @@ export function SideNavigation({
       onToggleCollapse={() => onToggleCollapse()}
       mobileOpen={mobileOpen}
       onCloseMobile={onCloseMobile}
+      scrollProgress={scrollProgress}
       bursts={bursts}
       onTriggerBurst={onTriggerBurst}
       desktopAriaLabel="Navigasi dokumentasi"

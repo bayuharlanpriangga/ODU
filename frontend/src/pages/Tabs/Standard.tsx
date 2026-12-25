@@ -10,28 +10,40 @@ import {
 
 type DemoTabId = 'ringkasan' | 'analitik' | 'tim' | 'tagihan';
 
-const DEMO_TABS: { id: DemoTabId; label: string; summary: string; metric: string }[] = [
+const DEMO_TABS: {
+  id: DemoTabId;
+  label: string;
+  iconId: string;
+  badge?: number;
+  summary: string;
+  metric: string;
+}[] = [
   {
     id: 'ringkasan',
     label: 'Ringkasan',
+    iconId: 'spark-prism',
     summary: 'Status layanan inti dan kesiapan ruang kerja.',
     metric: '99,98% aktif',
   },
   {
     id: 'analitik',
     label: 'Analitik',
+    iconId: 'globe',
     summary: 'Performa latensi API dan distribusi trafik harian.',
     metric: 'p95 42ms · 148rb req',
   },
   {
     id: 'tim',
     label: 'Tim',
+    iconId: 'shield',
+    badge: 14,
     summary: 'Kolaborator aktif, peran akses, dan undangan tertunda.',
     metric: '14 anggota · 3 peran',
   },
   {
     id: 'tagihan',
     label: 'Tagihan',
+    iconId: 'crown',
     summary: 'Paket Studio Orias dengan perpanjangan otomatis.',
     metric: 'Aktif · 12 hari lagi',
   },
@@ -109,9 +121,9 @@ export function ExampleTabs() {
           setActive(next);
         }}
         tabs={[
-          { id: 'ringkasan', label: 'Ringkasan' },
-          { id: 'analitik', label: 'Analitik' },
-          { id: 'tim', label: 'Tim' },
+          { id: 'ringkasan', label: 'Ringkasan', iconId: 'spark-prism' },
+          { id: 'analitik', label: 'Analitik', iconId: 'globe' },
+          { id: 'tim', label: 'Tim', iconId: 'shield', badge: 14 },
         ]}
       />
       <OriasTabPanel panelKey={active} direction={dir} className="orias-card-prism p-5">
@@ -187,7 +199,7 @@ export function Biasa() {
             speedMultiplier={speedMultiplier}
             fullWidth
             className="max-w-xl"
-            tabs={DEMO_TABS.map(({ id, label }) => ({ id, label }))}
+            tabs={DEMO_TABS.map(({ id, label, iconId, badge }) => ({ id, label, iconId, badge }))}
           />
 
           <OriasTabPanel

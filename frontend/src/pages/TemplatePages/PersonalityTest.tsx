@@ -65,6 +65,7 @@ export function TesKepribadian() {
     >
       <OriasPlaygroundCard
         title="01. Tes Kepribadian"
+        overflowVisible
         testId="template-tes-kepribadian-playground"
       >
         <div className="space-y-4">

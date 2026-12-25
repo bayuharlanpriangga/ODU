@@ -60,7 +60,7 @@ const EMPTY_CODE_TABS = [
   {
     id: 'basic',
     label: 'OriasEmptyState',
-    title: 'OriasEmptyState.tsx — Status Kosong, Pencarian Nihil, Offline & Error',
+    title: 'OriasEmptyState.tsx — Diorama Snowglobe Kristal 3D + Portal Aksi Reaktif',
     code: `import { OriasEmptyState } from '@bayuharlanpriangga/orias-ui';
 
 export function EmptyProjectsView({ onCreate }: { onCreate: () => void }) {

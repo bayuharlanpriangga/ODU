@@ -4,6 +4,7 @@ import {
   OriasAnimatedIcon,
   OriasButton,
   OriasDropDown,
+  OriasInput,
   useIconBursts,
 } from '@orias/ui';
 import { validateDemoForm, type DemoFormErrors } from '../../data/docShowcase';
@@ -12,48 +13,81 @@ const FORM_CODE_TABS = [
   {
     id: 'style',
     label: 'Style Formulir',
-    title: 'OriasForms.css — Input Prisma 4 Warna',
-    code: `/* Input Prisma: Border Gradien 4 Warna saat Fokus */
+    title: 'OriasForms.css — 3D Carved Crystal Well & Focus Prism',
+    code: `/* Idle: Carved Crystal Well (Cekungan Kaca Optik Ungu-Perak) */
 .orias-input-prism {
-  border-radius: 13px;
-  border: 1.5px solid #D4DBE6;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  caret-color: #6A3EE6;
+  background-image:
+    linear-gradient(180deg, #F6F4FF 0%, #FFFFFF 36%, #FAFBFD 100%),
+    linear-gradient(135deg, #D8CEFA 0%, #CEDFF6 52%, #E5DEF8 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 2px 4px -1px rgba(82, 39, 204, 0.085),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.98),
+    0 2.5px 0 0 rgba(203, 194, 240, 0.56);
 }
 
+/* Focus: Elevated 3D Prism Bevel */
 .orias-input-prism:focus {
   outline: none;
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(180deg, #FFFFFF 0%, #FCFDFF 100%) padding-box,
-    linear-gradient(110deg, #5227CC 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%) border-box;
-  box-shadow: 0 0 0 3.5px rgba(147, 210, 255, 0.36);
+  transform: translateY(-1.5px);
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #FDFCFF 54%, #F8FBFF 100%),
+    linear-gradient(108deg, #6A3EE6 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
+  box-shadow:
+    0 4px 0 -0.5px rgba(147, 198, 252, 0.72),
+    0 0 0 4px rgba(147, 210, 255, 0.24),
+    0 14px 26px -12px rgba(82, 39, 204, 0.3);
 }`,
   },
   {
     id: 'animasi',
     label: 'Animasi Formulir',
-    title: 'OriasForms.css — Animasi Fokus Bintang Sudut',
-    code: `/* Bintang Sudut Muncul Membal saat Kolom Input Aktif */
-.orias-input-wrap:focus-within .orias-input-focus-star {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease;
+    title: 'OriasForms.css — Optical Sheen, Typing Twinkle & Error Shake',
+    code: `/* Kilau Kaca Optik Sekali Sapu saat Fokus */
+.orias-input-wrap:focus-within .orias-input-sheen::after {
+  animation: orias-input-sheen-glide 680ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Bintang Sudut Berdenyut Halus Tiap Karakter Diketik */
+.orias-star-typing-twinkle {
+  animation: orias-star-typing-twinkle 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Getaran Pegas Ringan saat Validasi Error */
+.orias-input-shake {
+  animation: orias-input-error-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }`,
   },
   {
     id: 'komponen',
     label: 'Komponen Formulir',
     title: 'OriasInput.tsx — Pemakaian React + Tailwind',
-    code: `<label className="block text-xs font-semibold text-[#1A1429]">
-  Nama Ruang Kerja
-  <div className="orias-input-wrap relative mt-1.5">
-    <input
-      type="text"
-      placeholder="Contoh: Analitik Produksi"
-      className="orias-input-prism w-full h-11 px-3.5 text-sm text-[#1A1429]"
-    />
-  </div>
-</label>`,
+    code: `import { OriasInput, OriasDropDown } from '@orias/ui';
+
+<OriasInput
+  label="Nama Ruang Kerja"
+  required
+  size="md"
+  clearable
+  value={projectName}
+  onChange={(e) => setProjectName(e.target.value)}
+  onClear={() => setProjectName('')}
+  status={projectName.trim().length >= 3 ? 'success' : 'default'}
+  placeholder="Contoh: Inti Layanan SaaS"
+/>
+
+<OriasInput
+  label="Kolom Pencarian Cepat"
+  type="search"
+  size="md"
+  iconId="search"
+  clearable
+  placeholder="Cari kunci atau layanan..."
+/>`,
   },
 ] as const;
 
@@ -70,6 +104,8 @@ function CitrineStar({ size = 10 }: { size?: number }) {
   );
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function Input() {
   const [projectName, setProjectName] = useState('');
   const [email, setEmail] = useState('');
@@ -78,6 +114,9 @@ export function Input() {
   const [errors, setErrors] = useState<DemoFormErrors>({});
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const { bursts, triggerBurst } = useIconBursts();
+
+  const isNameValid = projectName.trim().length >= 3 && !errors.projectName;
+  const isEmailValid = EMAIL_PATTERN.test(email.trim()) && !errors.email;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -109,127 +148,73 @@ export function Input() {
 
         <form onSubmit={handleSubmit} noValidate className="p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label
-                htmlFor="form-workspace-name"
-                className="block text-xs font-semibold text-[#1A1429]"
-              >
-                Nama Ruang Kerja *
-              </label>
-              <div className="orias-input-wrap relative mt-1.5">
-                <input
-                  id="form-workspace-name"
-                  type="text"
-                  value={projectName}
-                  onChange={(e) => {
-                    setProjectName(e.target.value);
-                    if (errors.projectName) setErrors((p) => ({ ...p, projectName: undefined }));
-                  }}
-                  placeholder="Contoh: Inti Layanan SaaS"
-                  aria-invalid={Boolean(errors.projectName)}
-                  className={`orias-input-prism w-full h-11 px-3.5 text-sm text-[#1A1429] placeholder:text-[#8A91A6] ${
-                    errors.projectName ? 'orias-input-prism-error' : ''
-                  }`}
-                />
-                <span
-                  aria-hidden="true"
-                  className="orias-input-focus-star pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.5)]"
-                >
-                  <CitrineStar size={12} />
-                </span>
-              </div>
-              {errors.projectName && (
-                <p role="alert" className="mt-1.5 text-xs font-medium text-[#8E1932]">
-                  {errors.projectName}
-                </p>
-              )}
-            </div>
+            <OriasInput
+              id="form-workspace-name"
+              label="Nama Ruang Kerja"
+              required
+              size="md"
+              clearable
+              value={projectName}
+              onChange={(e) => {
+                setProjectName(e.target.value);
+                if (errors.projectName) setErrors((p) => ({ ...p, projectName: undefined }));
+              }}
+              onClear={() => {
+                setProjectName('');
+                if (errors.projectName) setErrors((p) => ({ ...p, projectName: undefined }));
+              }}
+              status={isNameValid ? 'success' : 'default'}
+              error={errors.projectName}
+              placeholder="Contoh: Inti Layanan SaaS"
+            />
 
-            <div>
-              <label
-                htmlFor="form-admin-email"
-                className="block text-xs font-semibold text-[#1A1429]"
-              >
-                Email Administrator *
-              </label>
-              <div className="orias-input-wrap relative mt-1.5">
-                <input
-                  id="form-admin-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
-                  }}
-                  placeholder="admin@perusahaan.id"
-                  aria-invalid={Boolean(errors.email)}
-                  className={`orias-input-prism w-full h-11 px-3.5 text-sm text-[#1A1429] placeholder:text-[#8A91A6] ${
-                    errors.email ? 'orias-input-prism-error' : ''
-                  }`}
-                />
-                <span
-                  aria-hidden="true"
-                  className="orias-input-focus-star pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.5)]"
-                >
-                  <CitrineStar size={12} />
-                </span>
-              </div>
-              {errors.email && (
-                <p role="alert" className="mt-1.5 text-xs font-medium text-[#8E1932]">
-                  {errors.email}
-                </p>
-              )}
-            </div>
+            <OriasInput
+              id="form-admin-email"
+              type="email"
+              label="Email Administrator"
+              required
+              size="md"
+              clearable
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+              }}
+              onClear={() => {
+                setEmail('');
+                if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+              }}
+              status={isEmailValid ? 'success' : 'default'}
+              error={errors.email}
+              placeholder="admin@perusahaan.id"
+            />
 
-            <div>
-              <label
-                htmlFor="form-scope-select"
-                className="block text-xs font-semibold text-[#1A1429]"
-              >
-                Jenis Produk
-              </label>
-              <div className="mt-1.5">
-                <OriasDropDown
-                  id="form-scope-select"
-                  value={scope}
-                  onChange={setScope}
-                  ariaLabel="Jenis Produk"
-                  options={[
-                    { value: 'Aplikasi SaaS', label: 'Aplikasi SaaS' },
-                    { value: 'Dasbor Analitik', label: 'Dasbor Analitik' },
-                    { value: 'Portal Dokumentasi', label: 'Portal Dokumentasi' },
-                  ]}
-                />
-              </div>
-            </div>
+            <OriasDropDown
+              id="form-scope-select"
+              label="Jenis Produk"
+              size="md"
+              value={scope}
+              onChange={setScope}
+              ariaLabel="Jenis Produk"
+              options={[
+                { value: 'Aplikasi SaaS', label: 'Aplikasi SaaS' },
+                { value: 'Dasbor Analitik', label: 'Dasbor Analitik' },
+                { value: 'Portal Dokumentasi', label: 'Portal Dokumentasi' },
+              ]}
+            />
 
-            <div>
-              <label
-                htmlFor="form-search-sample"
-                className="block text-xs font-semibold text-[#1A1429]"
-              >
-                Kolom Pencarian Cepat
-              </label>
-              <div className="orias-input-wrap relative mt-1.5">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none inline-flex z-10">
-                  <OriasAnimatedIcon iconId="search" size={16} variant="duotone-ice" compact />
-                </span>
-                <input
-                  id="form-search-sample"
-                  type="search"
-                  value={searchFilter}
-                  onChange={(e) => setSearchFilter(e.target.value)}
-                  placeholder="Cari kunci atau layanan..."
-                  className="orias-input-prism w-full h-11 pl-10 pr-3.5 text-sm text-[#1A1429] placeholder:text-[#8A91A6]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="orias-input-focus-star pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex drop-shadow-[0_1px_2px_rgba(229,184,0,0.5)]"
-                >
-                  <CitrineStar size={12} />
-                </span>
-              </div>
-            </div>
+            <OriasInput
+              id="form-search-sample"
+              type="search"
+              label="Kolom Pencarian Cepat"
+              size="md"
+              iconId="search"
+              clearable
+              value={searchFilter}
+              onChange={(e) => setSearchFilter(e.target.value)}
+              onClear={() => setSearchFilter('')}
+              placeholder="Cari kunci atau layanan..."
+            />
           </div>
 
           <div className="pt-5 border-t border-[#E5EAF5] flex flex-wrap items-center justify-between gap-4">

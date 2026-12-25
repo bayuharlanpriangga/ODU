@@ -11,29 +11,29 @@ import {
   type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { OriasScrollArea } from '../Bars/OriasScrollBar';
+import { OriasScrollArea } from '../../Bars/OriasScrollBar';
 import {
   OriasInterpretationContext,
   useOriasInterpretation,
   useOptionalOriasInterpretation,
   type OriasInterpretationContextValue,
-} from '../../lib/context/OriasInterpretationContext';
+} from '../../../lib/context/OriasInterpretationContext';
 import {
   INTERPRETATION_TONE_PALETTES,
   resolveNextInterpretationIndex,
   type OriasInterpretationItem,
   type OriasInterpretationPoint,
   type OriasInterpretationTone,
-} from '../../lib/utils/Modals/interpretation';
-import { Star4 } from '../Metaphysics/shared';
-import { type OriasMetaphysicsSystem } from '../Metaphysics/modalShared';
-import { OriasInterpretationAstrologyModal } from '../Metaphysics/Astrology/OriasInterpretationAstrologyModal';
-import { OriasInterpretationHumanDesignModal } from '../Metaphysics/HumanDesign/OriasInterpretationHumanDesignModal';
-import { OriasInterpretationTarotModal } from '../Metaphysics/Tarot/OriasInterpretationTarotModal';
-import { OriasInterpretationTzolkinModal } from '../Metaphysics/Tzolkin/OriasInterpretationTzolkinModal';
-import { OriasInterpretationBaziModal } from '../Metaphysics/Bazi/OriasInterpretationBaziModal';
-import { OriasInterpretationNumerologyModal } from '../Metaphysics/Numerology/OriasInterpretationNumerologyModal';
-import { OriasInterpretationZiWeiModal } from '../Metaphysics/ZiWei/OriasInterpretationZiWeiModal';
+} from '../../../lib/utils/Modals/interpretation';
+import { Star4 } from '../../Metaphysics/shared';
+import { type OriasMetaphysicsSystem } from '../../Metaphysics/modalShared';
+import { OriasInterpretationAstrologyModal } from '../../Metaphysics/Astrology/OriasInterpretationAstrologyModal';
+import { OriasInterpretationHumanDesignModal } from '../../Metaphysics/HumanDesign/OriasInterpretationHumanDesignModal';
+import { OriasInterpretationTarotModal } from '../../Metaphysics/Tarot/OriasInterpretationTarotModal';
+import { OriasInterpretationTzolkinModal } from '../../Metaphysics/Tzolkin/OriasInterpretationTzolkinModal';
+import { OriasInterpretationBaziModal } from '../../Metaphysics/Bazi/OriasInterpretationBaziModal';
+import { OriasInterpretationNumerologyModal } from '../../Metaphysics/Numerology/OriasInterpretationNumerologyModal';
+import { OriasInterpretationZiWeiModal } from '../../Metaphysics/ZiWei/OriasInterpretationZiWeiModal';
 import {
   ArcaneViewportFlowCanvas,
   BrutalStrikeCanvas,

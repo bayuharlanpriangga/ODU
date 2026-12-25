@@ -28,9 +28,10 @@ export function MobileFilterSheet() {
       <OriasBottomSheet
         open={open}
         onClose={() => setOpen(false)}
+        iconId="spark-prism"
         title="Saring Koleksi Artefak"
-        subtitle="Tarik pegangan tongkat di atas ke bawah untuk menutup."
         height="auto"
+        snapDetents
         footer={
           <div className="flex justify-end gap-2">
             <OriasButton variant="outline" size="sm" onClick={() => setOpen(false)}>
@@ -77,11 +78,6 @@ export function BottomSheet() {
         }
       >
         <div className="w-full max-w-xl mx-auto flex flex-col items-center gap-4 py-4 text-center">
-          <p className="text-xs sm:text-sm text-[#545A6E]">
-            Dirancang khusus untuk kenyamanan ibu jari di mobile maupun desktop — tarik pegangan
-            <span className="font-bold text-[#5227CC]"> ✦ ━━━ ✦ </span>
-            ke bawah untuk menutup dengan fisika elastis.
-          </p>
           <OriasButton
             variant="primary"
             size="md"
@@ -97,25 +93,21 @@ export function BottomSheet() {
         open={open}
         onClose={() => setOpen(false)}
         height={height}
+        iconId="spark-prism"
         title="Saring & Urutkan Katalog"
-        subtitle="Tarik pegangan atas ke bawah atau klik backdrop untuk menutup."
+        subtitle="Pilih urutan koleksi untuk langsung diterapkan."
         footer={
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-bold text-[#5227CC]">
-              ✦ Urutan: {selectedSort}
-            </span>
-            <div className="flex items-center gap-2">
-              <OriasButton variant="outline" size="sm" onClick={() => setOpen(false)}>
-                <span>Batal</span>
-              </OriasButton>
-              <OriasButton variant="primary" size="sm" onClick={() => setOpen(false)}>
-                <span>Terapkan</span>
-              </OriasButton>
-            </div>
+          <div className="flex items-center justify-end gap-2">
+            <OriasButton variant="outline" size="sm" onClick={() => setOpen(false)}>
+              <span>Batal</span>
+            </OriasButton>
+            <OriasButton variant="primary" size="sm" onClick={() => setOpen(false)}>
+              <span>Terapkan</span>
+            </OriasButton>
           </div>
         }
       >
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {[
             { id: 'populer', title: 'Paling Populer', desc: 'Diurutkan dari koleksi favorit komunitas' },
             { id: 'terbaru', title: 'Rilis Terbaru', desc: 'Tampilkan komponen & aset yang baru tiba' },
@@ -127,26 +119,37 @@ export function BottomSheet() {
                 key={opt.id}
                 type="button"
                 onClick={() => setSelectedSort(opt.id)}
-                className={`w-full rounded-[16px] p-3.5 text-left border-2 transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                className={`w-full rounded-[16px] p-3.5 text-left transition-all flex items-center justify-between gap-3 cursor-pointer ${
                   active
-                    ? 'border-[#5227CC] bg-gradient-to-r from-[#F5F0FF] via-[#EFF7FF] to-[#FFFDF2] shadow-[0_3px_0_rgba(82,39,204,0.2)]'
-                    : 'border-[#E2E8F5] bg-white hover:border-[#93D2FF]'
+                    ? 'orias-dropdown-item-selected'
+                    : 'border border-[#E5E0F8] bg-white/85 hover:border-[#C5B8F6] hover:bg-[#FAF8FF]'
                 }`}
               >
                 <div>
-                  <p className="font-display text-sm font-extrabold text-[#1A1429]">
+                  <p className="font-display text-sm font-bold text-[#1A1429]">
                     {opt.title}
                   </p>
-                  <p className="text-xs text-[#6F7894] mt-0.5">{opt.desc}</p>
+                  <p className="text-xs text-[#585F76] mt-0.5">{opt.desc}</p>
                 </div>
                 <span
-                  className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold ${
+                  aria-hidden="true"
+                  className={`w-5 h-5 rounded-full inline-flex items-center justify-center transition-all shrink-0 ${
                     active
-                      ? 'bg-[#5227CC] text-[#FFD426]'
-                      : 'border border-[#CBD5E1] text-transparent'
+                      ? 'bg-gradient-to-br from-[#6A3EE6] via-[#49A6F2] to-[#FFD426] text-white shadow-[0_2px_6px_rgba(82,39,204,0.3)]'
+                      : 'border border-[#D5CEF0] bg-white'
                   }`}
                 >
-                  ✦
+                  {active && (
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M3.5 8.3L6.6 11.4L12.7 4.8"
+                        stroke="currentColor"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
                 </span>
               </button>
             );

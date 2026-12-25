@@ -104,11 +104,12 @@ export function DocsShell({
         hasActiveBg ? 'bg-transparent' : 'bg-[#F4F5F8]'
       }`}
     >
-      {/* Side Navigation (Desktop Rail + Mobile Slide-Over) */}
+      {/* Side Navigation (Desktop Floating Crystal Island + Mobile Slide-Over) */}
       <SideNavigation
         activePage={activePage}
         railCollapsed={railCollapsed}
         mobileOpen={mobileOpen}
+        scrollProgress={scrollProgress}
         bursts={bursts}
         onNavigate={handleNavigate}
         onToggleCollapse={() => setRailCollapsed((c) => !c)}

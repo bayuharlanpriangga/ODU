@@ -66,6 +66,8 @@ export function TokenExportModal({ open, onClose }: TokenExportModalProps) {
       open={open}
       onClose={onClose}
       size="lg"
+      iconId="download"
+      expandable
       testId="token-export-modal"
       title="Bawa Identitas Orias ke Semua Web Anda"
       footer={

@@ -34,34 +34,32 @@ const MODAL_CODE_TABS = [
   {
     id: 'animasi',
     label: 'Animasi Modal',
-    title: 'OriasModal.css — Pop-In Pegas Magis & Bintang Sudut',
-    code: `/* Muncul Melambung Lembut dari Pusat Layar */
+    title: 'OriasModal.css — Origin-Bloom Open, Return Exit & Elastic Recoil',
+    code: `/* 1. Origin-Bloom: Mekar dari Arah Tombol yang Diklik */
 @keyframes orias-modal-pop {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.93);
-    filter: blur(4px);
+    transform: perspective(1200px) translate3d(var(--orias-modal-ox), var(--orias-modal-oy), 0) scale(0.84) rotateX(6deg);
+    filter: blur(5px);
   }
-  65% {
+  64% {
     opacity: 1;
-    transform: translateY(-2px) scale(1.012);
+    transform: perspective(1200px) translate3d(0, -2px, 0) scale(1.012);
     filter: blur(0);
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) scale(1); }
 }
 
-.orias-modal-prism {
-  animation: orias-modal-pop 340ms cubic-bezier(0.22, 1.3, 0.36, 1) both;
+/* 2. Return Exit: Melipat Halus Kembali ke Titik Asal */
+@keyframes orias-modal-bloom-out {
+  0%   { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: perspective(1200px) translate3d(var(--orias-modal-ox), var(--orias-modal-oy), 0) scale(0.86) rotateX(5deg); filter: blur(4px); }
 }`,
   },
   {
     id: 'komponen',
     label: 'Komponen Modal',
-    title: 'ExampleModal.tsx — Pemakaian OriasModal React',
+    title: 'ExampleModal.tsx — Spatial Living Crystal OriasModal',
     code: `import { useState } from 'react';
 import { OriasButton, OriasModal } from '@bayuharlanpriangga/orias-ui';
 
@@ -78,6 +76,9 @@ export function ExampleModal() {
         open={open}
         onClose={() => setOpen(false)}
         size="md"
+        iconId="modal-prism"
+        draggable
+        expandable
         title="Buat Proyek Ekosistem"
         footer={
           <div className="ml-auto flex items-center gap-2.5">
@@ -91,7 +92,7 @@ export function ExampleModal() {
         }
       >
         <p className="text-sm text-[#545A6E]">
-          Konfigurasi proyek otomatis mewarisi token warna, tipografi, dan gerak Orias.
+          Header bisa digeser untuk membaca halaman di belakangnya (tanpa blur), dan klik-ganda header untuk kembali ke tengah.
         </p>
       </OriasModal>
     </>
@@ -227,63 +228,65 @@ export function Biasa({ onOpenExport }: BiasaModalProps) {
         <CodeBlock tabs={MODAL_CODE_TABS} />
       </section>
 
-      {/* Live Form Modal */}
+      {/* Live Form Modal — Clean Spatial Draggable Crystal Showcase */}
       <OriasModal
         open={formOpen}
         onClose={() => setFormOpen(false)}
         size="md"
+        iconId="modal-prism"
+        draggable
         testId="demo-form-modal"
         title="Daftarkan Proyek Ekosistem"
         subtitle="Proyek baru akan langsung memakai token desain Putih Perak, Biru Ice, Ungu Royal, dan Kuning Cerah."
         footer={
-          <>
-            <span className="text-xs text-[#545A6E]">Tekan Esc atau klik luar untuk menutup.</span>
-            <div className="flex items-center gap-2.5 ml-auto">
-              <OriasButton variant="outline" size="sm" onClick={() => setFormOpen(false)}>
-                <span>Batal</span>
-              </OriasButton>
-              <OriasButton
-                variant="primary"
-                size="sm"
-                iconId="check-bezel"
-                data-testid="submit-form-modal"
-                onClick={handleSaveForm}
-              >
-                <span>Simpan Proyek</span>
-              </OriasButton>
-            </div>
-          </>
+          <div className="flex items-center justify-end gap-2.5 w-full">
+            <OriasButton variant="outline" size="sm" onClick={() => setFormOpen(false)}>
+              <span>Batal</span>
+            </OriasButton>
+            <OriasButton
+              variant="primary"
+              size="sm"
+              iconId="check-bezel"
+              data-testid="submit-form-modal"
+              onClick={handleSaveForm}
+            >
+              <span>Simpan Proyek</span>
+            </OriasButton>
+          </div>
         }
       >
         <div className="space-y-4">
           <OriasInput
             id="orias-modal-project-name"
             label="Nama Aplikasi"
+            required
+            clearable
+            size="md"
             type="text"
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
+            onClear={() => setProjectName('')}
             placeholder="Contoh: Orias CRM"
           />
 
-          <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-[#1A1429]">
-              Jalur Produk Ekosistem
-            </span>
-            <OriasDropDown
-              ariaLabel="Pilih jalur produk ekosistem"
-              value={projectTier}
-              onChange={setProjectTier}
-              options={[...TIER_OPTIONS]}
-            />
-          </div>
+          <OriasDropDown
+            label="Jalur Produk Ekosistem"
+            ariaLabel="Pilih jalur produk ekosistem"
+            size="md"
+            value={projectTier}
+            onChange={setProjectTier}
+            options={[...TIER_OPTIONS]}
+          />
         </div>
       </OriasModal>
 
-      {/* Live Confirmation Modal */}
+      {/* Live Confirmation Modal — Demonstrates Elastic Backdrop Recoil */}
       <OriasModal
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         size="sm"
+        iconId="alert-chamfer"
+        dismissOnBackdrop={false}
         testId="demo-confirm-modal"
         title="Terbitkan Versi Token v1.4?"
         footer={

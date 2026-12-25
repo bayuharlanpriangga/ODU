@@ -17,7 +17,7 @@ import {
   type OriasChatBubbleSkinId,
 } from '../../Skins/ChatBubble/OriasChatBubbleSkin';
 import { OriasDrawer } from '../../Modals/OriasDrawer';
-import { OriasEmptyState } from '../../Notifications/OriasEmptyState';
+import { OriasEmptyState } from '../../Notifications/Empty/OriasEmptyState';
 import { OriasInput, OriasTextarea } from '../../Forms/OriasInput';
 import { OriasNameSkin, type OriasNameSkinId } from '../../Skins/NameSkin/OriasNameSkin';
 import { OriasProfileBanner, type OriasProfileSkinId } from '../../Skins/ProfileBanner/OriasProfileBanner';

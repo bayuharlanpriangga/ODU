@@ -33,6 +33,8 @@ export function FilterDrawerDemo() {
         onClose={() => setOpen(false)}
         placement="right" // 'right' | 'left' | 'bottom' | 'top'
         size="md"         // 'sm' | 'md' | 'lg'
+        iconId="sidebar"
+        resizable
         title="Ringkasan Pesanan"
         subtitle="Periksa item sebelum melanjutkan pembayaran."
         footer={
@@ -143,6 +145,8 @@ export function Drawer() {
           onClose={() => setOpen(false)}
           placement={placement}
           size={size}
+          iconId="sidebar"
+          resizable
           title="Keranjang Pesanan"
           subtitle="3 item · Pengiriman Kilat"
           testId="demo-orias-drawer"
@@ -171,13 +175,13 @@ export function Drawer() {
           }
         >
           <div className="space-y-4">
-            <div className="rounded-[16px] bg-[#FAF8FF] border border-[#E4DBFA] p-3.5 flex items-center gap-3">
+            <div className="rounded-[16px] bg-gradient-to-r from-[#F7F3FF] via-[#FFFFFF] to-[#F1F8FF] border border-[#E2DAF8] p-3.5 flex items-center gap-3 shadow-[inset_0_1.5px_0_rgba(255,255,255,1),0_2px_0_rgba(196,188,238,0.4)]">
               <OriasAvatar name="Nadia Kusuma" size="md" ring status="online" />
               <div className="min-w-0">
                 <p className="font-display text-sm font-bold text-[#1A1429] truncate">
                   Nadia Kusuma
                 </p>
-                <p className="text-xs text-[#545A6E]">Pengiriman Kilat · Jakarta Selatan</p>
+                <p className="text-xs text-[#585F76]">Pengiriman Kilat · Jakarta Selatan</p>
               </div>
             </div>
 
@@ -185,7 +189,7 @@ export function Drawer() {
               {CART_ITEMS.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-[14px] border border-[#E4EBF7] bg-white p-3 flex items-center justify-between gap-3"
+                  className="rounded-[15px] border border-[#E5E0F8] bg-white/90 hover:border-[#C7B8F8] hover:bg-[#FAF8FF]/90 p-3.5 flex items-center justify-between gap-3 transition-colors shadow-[0_2px_0_rgba(206,198,240,0.34),inset_0_1px_0_rgba(255,255,255,1)]"
                 >
                   <div className="min-w-0">
                     <p className="font-display text-xs font-bold text-[#1A1429] truncate">

@@ -1,6 +1,6 @@
 import type { OriasZiWeiSiHuaId } from '../../../../lib/catalogs/Metaphysics/ziWei';
 import type { OriasInterpretationItem } from '../../../../lib/utils/Modals/interpretation';
-import { useOptionalOriasInterpretation } from '../../../Modals/OriasInterpretationModal';
+import { useOptionalOriasInterpretation } from '../../../Modals/Interpretation/OriasInterpretationModal';
 
 /**
  * Shared Orias Prism Light tokens & Imperial Purple Star Observatory helpers

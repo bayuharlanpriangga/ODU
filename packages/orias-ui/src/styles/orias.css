@@ -494,25 +494,26 @@
   -ms-overflow-style: none;
 }
 
-/* Signature Orias Magical & Playful Active Highlights (Floating Prism Pill + Comet Ribbon Glide) */
+/* Signature Orias Magical & Playful Active Highlights (3D Sculpted Crystal Keycap + Comet Ribbon Glide) */
 .orias-nav-active,
 .orias-nav-comet-pill {
-  border-radius: 13px;
-  border: 1.5px solid transparent;
+  border-radius: 14px;
+  border: 1.75px solid transparent;
   background-image:
     linear-gradient(
-      108deg,
-      rgba(239, 234, 254, 0.96) 0%,
-      rgba(229, 244, 255, 0.96) 52%,
-      rgba(255, 248, 212, 0.95) 100%
+      112deg,
+      rgba(243, 238, 255, 0.98) 0%,
+      rgba(235, 246, 255, 0.98) 52%,
+      rgba(255, 248, 214, 0.97) 100%
     ),
-    var(--orias-scrollbar-gradient-x);
+    linear-gradient(120deg, #6A3EE6 0%, #49A6F2 50%, #FFD426 100%);
   background-origin: border-box;
   background-clip: padding-box, border-box;
   box-shadow:
-    0 3px 0 0 rgba(147, 210, 255, 0.68),
-    0 8px 18px -8px rgba(82, 39, 204, 0.26),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    0 4px 0 0 rgba(176, 200, 246, 0.82),
+    0 12px 24px -10px rgba(82, 39, 204, 0.34),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(106, 62, 230, 0.09);
 }
 
 .orias-nav-active {
@@ -522,10 +523,10 @@
 
 .orias-nav-comet-gliding {
   box-shadow:
-    0 4px 0 0 rgba(147, 210, 255, 0.85),
-    0 12px 26px -6px rgba(82, 39, 204, 0.38),
-    0 0 18px -2px rgba(73, 166, 242, 0.45),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    0 5px 0 0 rgba(162, 198, 248, 0.9),
+    0 14px 28px -8px rgba(82, 39, 204, 0.42),
+    0 0 20px -2px rgba(73, 166, 242, 0.46),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
 }
 
 @keyframes orias-comet-shimmer {
@@ -584,57 +585,56 @@
   animation: orias-nav-star-halo 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* 3D Full-HD Sculpted Crystal Keycap for Active Tabs */
 .orias-tab-active {
   position: relative;
   color: #1A1429;
-  border-radius: 11px;
+  border-radius: 12px;
   border: 1.5px solid transparent;
   background-image:
+    radial-gradient(circle at 12% 0%, rgba(235, 227, 255, 0.86) 0%, rgba(235, 227, 255, 0) 46%),
+    radial-gradient(circle at 92% 100%, rgba(255, 245, 198, 0.78) 0%, rgba(255, 245, 198, 0) 52%),
     linear-gradient(
-      108deg,
-      rgba(239, 234, 254, 0.96) 0%,
-      rgba(229, 244, 255, 0.96) 52%,
-      rgba(255, 248, 212, 0.95) 100%
+      110deg,
+      rgba(244, 240, 255, 0.98) 0%,
+      rgba(241, 249, 255, 0.98) 54%,
+      rgba(255, 250, 224, 0.96) 100%
     ),
-    var(--orias-scrollbar-gradient-x);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+    linear-gradient(108deg, #6A3EE6 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
   box-shadow:
-    0 2.5px 0 0 rgba(147, 210, 255, 0.72),
-    0 6px 14px -6px rgba(82, 39, 204, 0.24),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    0 3px 0 -0.5px rgba(145, 186, 248, 0.78),
+    0 10px 20px -9px rgba(82, 39, 204, 0.32),
+    0 2px 6px -2px rgba(73, 166, 242, 0.24),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(106, 62, 230, 0.08);
 }
 
-/* Enchanted Archmage Tab Track (Hollow Transparent Interior + Crisp 4-Color Orias Prism Outline) */
+/* 3D Full-HD Carved Optical Crystal Tray (track="enchanted") */
 .orias-tabs-track-enchanted {
   position: relative;
-  border-radius: 15px;
-  background: transparent;
-}
-
-.orias-tabs-track-enchanted::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(
-    105deg,
-    rgba(82, 39, 204, 0.56) 0%,
-    rgba(73, 166, 242, 0.72) 48%,
-    rgba(147, 210, 255, 0.8) 74%,
-    rgba(255, 212, 38, 0.86) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 0;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(235, 228, 255, 0.65) 0%, rgba(235, 228, 255, 0) 48%),
+    radial-gradient(circle at 94% 100%, rgba(255, 247, 212, 0.5) 0%, rgba(255, 247, 212, 0) 48%),
+    linear-gradient(
+      180deg,
+      rgba(244, 241, 255, 0.9) 0%,
+      rgba(252, 252, 255, 0.94) 48%,
+      rgba(243, 248, 255, 0.9) 100%
+    ),
+    linear-gradient(110deg, rgba(138, 102, 245, 0.52) 0%, rgba(99, 181, 247, 0.6) 52%, rgba(255, 212, 38, 0.68) 100%);
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  box-shadow:
+    inset 0 2.5px 5px -1px rgba(82, 39, 204, 0.11),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 1),
+    0 3px 0 -0.5px rgba(194, 186, 238, 0.56),
+    0 10px 22px -14px rgba(82, 39, 204, 0.22);
 }
 
 .orias-tabs-track-none {
@@ -643,60 +643,191 @@
   box-shadow: none;
 }
 
-/* Playful Archmage Hover-Before-Click for Standard & Magic Tabs */
+/* Magnetic Gliding Optical Glass Hover Lens (Standard & Magic Tabs) */
+.orias-tab-hover-lens {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 11px;
+  border: 1px solid rgba(138, 102, 245, 0.22);
+  background: linear-gradient(
+    114deg,
+    rgba(242, 237, 255, 0.84) 0%,
+    rgba(232, 245, 255, 0.84) 58%,
+    rgba(255, 249, 224, 0.74) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 2px 0 -0.5px rgba(186, 182, 240, 0.42),
+    0 6px 14px -8px rgba(82, 39, 204, 0.2);
+  transition:
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+  will-change: transform, width, height, opacity;
+}
+
+/* Clean Tactile Interactive Tab Item (no noisy ::after unicode stars) */
 .orias-tab-item {
   position: relative;
   transition:
-    transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
     color 160ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 200ms ease;
-}
-
-.orias-tab-item::after {
-  content: "✦";
-  position: absolute;
-  top: 1px;
-  right: 3px;
-  font-size: 9px;
-  line-height: 1;
-  color: #E5A800;
-  text-shadow: 0 0 6px rgba(255, 212, 38, 0.85);
-  opacity: 0;
-  transform: scale(0.25) rotate(-42deg);
-  pointer-events: none;
-  transition:
-    opacity 180ms ease,
-    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 150ms ease;
 }
 
 .orias-tab-item[aria-selected="false"]:not(:disabled):hover {
-  color: #1A1429;
-  transform: translateY(-1.5px);
-  border-color: rgba(73, 166, 242, 0.46);
-  background: linear-gradient(
-    118deg,
-    rgba(245, 239, 255, 0.92) 0%,
-    rgba(233, 246, 255, 0.92) 55%,
-    rgba(255, 250, 224, 0.92) 100%
-  );
-  box-shadow:
-    0 2.5px 0 0 rgba(147, 210, 255, 0.56),
-    0 8px 16px -8px rgba(82, 39, 204, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.orias-tab-item[aria-selected="false"]:not(:disabled):hover::after {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
+  color: #2E1E6B;
 }
 
 .orias-tab-item[aria-selected="false"]:not(:disabled):active {
-  transform: translateY(0.5px) scale(0.975);
+  transform: scale(0.97);
+}
+
+/* Hero 3D Arcane Relic Button for OriasMagicTabs Wand Trigger */
+@keyframes orias-wand-shockwave {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.68);
+  }
+}
+
+@keyframes orias-wand-absorb-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 3.5px 0 -0.5px rgba(145, 186, 248, 0.78),
+      0 10px 20px -9px rgba(82, 39, 204, 0.34),
+      0 0 0 0 rgba(255, 212, 38, 0.65),
+      inset 0 2px 1px rgba(255, 255, 255, 1);
+  }
+  42% {
+    transform: scale(1.07);
+    box-shadow:
+      0 4px 0 -0.5px rgba(145, 186, 248, 0.82),
+      0 12px 26px -8px rgba(82, 39, 204, 0.42),
+      0 0 0 6px rgba(255, 212, 38, 0.22),
+      inset 0 2px 1px rgba(255, 255, 255, 1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.orias-wand-relic-btn {
+  position: relative;
+  border-radius: 13px;
+  border: 1.5px solid transparent;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(239, 233, 255, 0.88) 0%, rgba(239, 233, 255, 0) 52%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F4FF 56%, #EFF6FF 100%),
+    linear-gradient(135deg, #C7B7FA 0%, #9FD2FC 56%, #F6DC78 100%);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow:
-    0 1px 0 0 rgba(147, 210, 255, 0.48),
-    0 3px 8px -5px rgba(82, 39, 204, 0.2);
+    0 3.5px 0 -0.5px rgba(182, 174, 236, 0.68),
+    0 9px 18px -10px rgba(82, 39, 204, 0.26),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(106, 62, 230, 0.06);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    background-image 200ms ease;
+}
+
+.orias-wand-relic-btn:hover {
+  transform: translateY(-1.5px);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(239, 233, 255, 0.94) 0%, rgba(239, 233, 255, 0) 56%),
+    linear-gradient(180deg, #FFFFFF 0%, #F6F2FF 52%, #EBF5FF 100%),
+    linear-gradient(115deg, #7A54EE 0%, #49A6F2 54%, #FFD426 100%);
+  box-shadow:
+    0 4.5px 0 -0.5px rgba(147, 198, 252, 0.78),
+    0 14px 24px -10px rgba(82, 39, 204, 0.34),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-wand-relic-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.orias-wand-relic-active {
+  background-image:
+    radial-gradient(circle at 14% 0%, rgba(236, 228, 255, 0.9) 0%, rgba(236, 228, 255, 0) 48%),
+    radial-gradient(circle at 92% 100%, rgba(255, 244, 196, 0.85) 0%, rgba(255, 244, 196, 0) 52%),
+    linear-gradient(115deg, #F5F0FF 0%, #EDF7FF 52%, #FFF9DE 100%),
+    linear-gradient(108deg, #6A3EE6 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 3.5px 0 -0.5px rgba(145, 186, 248, 0.8),
+    0 11px 22px -9px rgba(82, 39, 204, 0.34),
+    0 0 0 3px rgba(147, 210, 255, 0.2),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(106, 62, 230, 0.08);
+}
+
+.orias-wand-shockwave {
+  pointer-events: none;
+  position: absolute;
+  inset: -3px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  background: linear-gradient(112deg, #6A3EE6 0%, #49A6F2 52%, #FFD426 100%) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: orias-wand-shockwave 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.orias-wand-absorb-pulse {
+  animation: orias-wand-absorb-pulse 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* 3D Floating Crystal Chevron Medallion for Magic Tabs Overflow Controls */
+.orias-magic-slide-btn {
+  border-radius: 10px;
+  border: 1.25px solid transparent;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 240, 255, 0.96) 62%, rgba(235, 246, 255, 0.96) 100%),
+    linear-gradient(135deg, #C7B7FA 0%, #8FD0FF 55%, #FFE066 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 2.5px 0 -0.5px rgba(176, 170, 236, 0.6),
+    0 8px 16px -6px rgba(82, 39, 204, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    color 150ms ease;
+}
+
+.orias-magic-slide-btn:hover {
+  transform: scale(1.08);
+  color: #5227CC;
+  box-shadow:
+    0 3px 0 -0.5px rgba(147, 198, 252, 0.72),
+    0 10px 20px -6px rgba(82, 39, 204, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-magic-slide-btn:active {
+  transform: scale(0.94);
 }
 
 /* Global Playful Hover for Sidebar Navigation Items */
@@ -750,16 +881,18 @@
  * & Arcane Sigil Portal Wizard Group Summoning System
  * ============================================================================ */
 .orias-nav-hover-ghost {
-  border-radius: 13px;
+  border-radius: 14px;
   background: linear-gradient(
-    108deg,
-    rgba(239, 234, 254, 0.72) 0%,
-    rgba(229, 244, 255, 0.68) 56%,
-    rgba(255, 249, 222, 0.62) 100%
+    112deg,
+    rgba(244, 240, 255, 0.84) 0%,
+    rgba(238, 247, 255, 0.8) 56%,
+    rgba(255, 250, 228, 0.72) 100%
   );
   box-shadow:
-    inset 0 0 0 1px rgba(124, 77, 255, 0.2),
-    0 6px 16px -10px rgba(82, 39, 204, 0.22);
+    0 2.5px 0 0 rgba(204, 194, 244, 0.52),
+    0 8px 18px -10px rgba(82, 39, 204, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1px rgba(124, 90, 240, 0.16);
   pointer-events: none;
 }
 
@@ -1376,11 +1509,11 @@
 @keyframes orias-dropdown-pop {
   0% {
     opacity: 0;
-    transform: translateY(-7px) scale(0.95);
+    transform: translateY(-8px) scale(0.96);
   }
-  65% {
+  68% {
     opacity: 1;
-    transform: translateY(1.5px) scale(1.012);
+    transform: translateY(1.5px) scale(1.008);
   }
   100% {
     opacity: 1;
@@ -1388,39 +1521,168 @@
   }
 }
 
+@keyframes orias-dropdown-pop-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-1.5px) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orias-dropdown-value-morph {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.orias-dropdown-value-morph {
+  animation: orias-dropdown-value-morph 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .orias-dropdown-prism {
-  border-radius: 16px;
-  border: 1.5px solid transparent;
+  border-radius: 18px;
+  border: 1.75px solid transparent;
   background-image:
-    linear-gradient(160deg, #FFFFFF 0%, #FCF9FF 54%, #F2F8FF 100%),
-    linear-gradient(135deg, #CFC3FF 0%, #93D2FF 52%, #FFE36E 100%);
-  background-origin: border-box;
+    radial-gradient(circle at 12% 0%, rgba(237, 231, 255, 0.78) 0%, rgba(237, 231, 255, 0) 44%),
+    radial-gradient(circle at 92% 10%, rgba(226, 243, 255, 0.72) 0%, rgba(226, 243, 255, 0) 46%),
+    radial-gradient(circle at 88% 100%, rgba(255, 246, 206, 0.52) 0%, rgba(255, 246, 206, 0) 48%),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.97) 0%, rgba(251, 249, 255, 0.96) 54%, rgba(244, 249, 255, 0.97) 100%),
+    linear-gradient(135deg, #8B68F2 0%, #63B5F7 54%, #FFE066 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 5px 0 -1px rgba(178, 174, 238, 0.62),
+    0 22px 44px -14px rgba(64, 34, 152, 0.28),
+    0 8px 18px -10px rgba(73, 166, 242, 0.2),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -3px 8px rgba(106, 62, 230, 0.06);
+  transform-origin: top center;
+  animation: orias-dropdown-pop 240ms cubic-bezier(0.34, 1.42, 0.64, 1) both;
+}
+
+.orias-dropdown-prism[data-placement='top'] {
+  transform-origin: bottom center;
+  animation-name: orias-dropdown-pop-up;
+}
+
+.orias-dropdown-hover-pill {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(138, 102, 245, 0.2);
+  background: linear-gradient(
+    112deg,
+    rgba(238, 232, 255, 0.68) 0%,
+    rgba(229, 244, 255, 0.72) 60%,
+    rgba(255, 249, 224, 0.56) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 4px 12px -6px rgba(82, 39, 204, 0.16);
+  transition:
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+  will-change: transform, height, opacity;
+}
+
+.orias-dropdown-item-selected {
+  border: 1.25px solid transparent;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(241, 235, 255, 0.96) 0%,
+      rgba(233, 246, 255, 0.95) 58%,
+      rgba(255, 248, 214, 0.92) 100%
+    ),
+    linear-gradient(115deg, rgba(106, 62, 230, 0.45) 0%, rgba(73, 166, 242, 0.48) 54%, rgba(255, 212, 38, 0.62) 100%);
+  background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
   box-shadow:
-    0 4px 0 0 rgba(147, 210, 255, 0.56),
-    0 20px 38px -14px rgba(82, 39, 204, 0.28),
-    0 0 0 1px rgba(255, 212, 38, 0.22),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  transform-origin: top left;
-  animation: orias-dropdown-pop 240ms cubic-bezier(0.34, 1.48, 0.64, 1) both;
+    0 2px 0 -0.5px rgba(178, 174, 238, 0.48),
+    0 6px 14px -8px rgba(82, 39, 204, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+}
+
+.orias-dropdown-chevron-gem {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1ECFF 65%, #E6F2FF 100%);
+  border: 1px solid rgba(138, 102, 245, 0.22);
+  box-shadow:
+    0 1.5px 0 rgba(180, 172, 236, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 180ms ease,
+    background-image 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.orias-input-prism-open .orias-dropdown-chevron-gem {
+  border-color: rgba(106, 62, 230, 0.36);
+  background: linear-gradient(155deg, #F4EEFF 0%, #E6F4FF 60%, #FFF7D2 100%);
+  box-shadow:
+    0 1.5px 0 rgba(147, 210, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 /* ============================================================================
- * Magical & Playful Side Navigation (Desktop Crystal Rail + Mobile Floating Sheet)
+ * Magical & Playful Side Navigation (3D Full-HD Sculpted Crystal Prism Tablet)
  * ============================================================================ */
 .orias-sidebar-prism {
-  background:
-    radial-gradient(circle at 18% 0%, rgba(239, 234, 254, 0.72) 0%, rgba(239, 234, 254, 0) 44%),
-    radial-gradient(circle at 96% 18%, rgba(229, 244, 255, 0.78) 0%, rgba(229, 244, 255, 0) 48%),
-    radial-gradient(circle at 15% 100%, rgba(255, 248, 212, 0.45) 0%, rgba(255, 248, 212, 0) 42%),
-    linear-gradient(180deg, #FFFFFF 0%, #FBFCFF 100%);
-  border-top-right-radius: 24px;
-  border-bottom-right-radius: 24px;
-  border-right: 1.5px solid rgba(203, 214, 240, 0.85);
+  border-radius: 26px;
+  border: 2px solid transparent;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(235, 228, 255, 0.84) 0%, rgba(235, 228, 255, 0) 42%),
+    radial-gradient(circle at 96% 18%, rgba(224, 242, 255, 0.76) 0%, rgba(224, 242, 255, 0) 46%),
+    radial-gradient(circle at 16% 100%, rgba(255, 244, 198, 0.56) 0%, rgba(255, 244, 198, 0) 44%),
+    linear-gradient(174deg, #FFFFFF 0%, #FAF8FF 48%, #F4F8FF 100%),
+    linear-gradient(150deg, #6E42EE 0%, #49A6F2 48%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
   box-shadow:
-    3px 0 0 0 rgba(147, 210, 255, 0.28),
-    12px 0 32px -18px rgba(82, 39, 204, 0.2),
-    inset -1px 0 0 rgba(255, 255, 255, 0.95);
+    0 7px 0 -1px rgba(196, 184, 242, 0.85),
+    4px 0 0 -1px rgba(186, 214, 248, 0.45),
+    12px 24px 44px -18px rgba(64, 34, 152, 0.28),
+    4px 12px 24px -12px rgba(73, 166, 242, 0.22),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 2px 0 1px rgba(255, 255, 255, 0.88),
+    inset 0 -4px 10px rgba(106, 62, 230, 0.08);
+}
+
+@keyframes orias-brand-gem-pulse {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  38% {
+    transform: scale(1.16) rotate(-8deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-brand-gem-pulse {
+  animation: orias-brand-gem-pulse 460ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .orias-mobile-sheet-prism {
@@ -1441,68 +1703,229 @@
 }
 
 /* ============================================================================
- * Magical & Playful Form Inputs & Selects (Luminous 4-Color Gradient Focus)
+ * Magical & Playful Form Inputs & Selects (3D Full-HD Carved Crystal Well)
  * ============================================================================ */
+@keyframes orias-input-sheen-glide {
+  0% {
+    opacity: 0;
+    transform: translateX(-115%) skewX(-22deg);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+@keyframes orias-input-error-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-5px);
+  }
+  38% {
+    transform: translateX(4.5px);
+  }
+  58% {
+    transform: translateX(-3px);
+  }
+  78% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes orias-star-typing-twinkle {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  42% {
+    transform: scale(1.36) rotate(28deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-field-label {
+  transition: color 180ms ease;
+}
+
+.orias-field-group:focus-within .orias-field-label {
+  color: #5227CC;
+}
+
+.orias-field-required {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8F7AE8;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease, filter 180ms ease;
+}
+
+.orias-field-group:focus-within .orias-field-required {
+  color: #E5B000;
+  transform: scale(1.2) rotate(22deg);
+  filter: drop-shadow(0 0 4px rgba(255, 212, 38, 0.75));
+}
+
 .orias-input-prism {
-  border-radius: 13px;
-  border: 1.5px solid #D4DBE6;
-  background-image: linear-gradient(180deg, #FFFFFF 0%, #F5F8FD 100%);
-  box-shadow:
-    0 2px 0 0 rgba(212, 219, 230, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  transition:
-    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 200ms ease,
-    border-color 180ms ease,
-    background-image 200ms ease;
-}
-
-.orias-input-prism:hover:not(:focus):not(:disabled) {
-  border-color: #93D2FF;
-  box-shadow:
-    0 2.5px 0 0 rgba(147, 210, 255, 0.62),
-    0 6px 14px -10px rgba(82, 39, 204, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
-.orias-input-prism:focus,
-.orias-input-prism-open {
-  outline: none;
-  transform: translateY(-1px);
-  border-color: transparent;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  caret-color: #6A3EE6;
   background-image:
-    linear-gradient(180deg, #FFFFFF 0%, #FCFDFF 100%),
-    var(--orias-scrollbar-gradient-x);
-  background-origin: border-box;
+    linear-gradient(180deg, #F6F4FF 0%, #FFFFFF 36%, #FAFBFD 100%),
+    linear-gradient(135deg, #D8CEFA 0%, #CEDFF6 52%, #E5DEF8 100%);
+  background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
   box-shadow:
-    0 3px 0 0 rgba(147, 210, 255, 0.72),
-    0 0 0 4px rgba(147, 210, 255, 0.28),
-    0 10px 22px -10px rgba(82, 39, 204, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    inset 0 2px 4px -1px rgba(82, 39, 204, 0.085),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.98),
+    0 2.5px 0 0 rgba(203, 194, 240, 0.56),
+    0 5px 12px -9px rgba(82, 39, 204, 0.16);
+  transition:
+    transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 210ms ease,
+    background-image 200ms ease,
+    color 160ms ease;
+}
+
+.orias-input-prism:hover:not(:focus):not(:disabled):not(.orias-input-prism-open) {
+  transform: translateY(-0.5px);
+  background-image:
+    linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 42%, #F8FBFF 100%),
+    linear-gradient(120deg, #BAA5FA 0%, #8FD0FF 54%, #F7DF7E 100%);
+  box-shadow:
+    inset 0 1.5px 3px -1px rgba(82, 39, 204, 0.06),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 1),
+    0 3px 0 0 rgba(168, 152, 238, 0.52),
+    0 8px 18px -12px rgba(82, 39, 204, 0.24);
+}
+
+.orias-input-prism:focus {
+  outline: none;
+  transform: translateY(-1.5px);
+  border-color: transparent;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(237, 231, 255, 0.55) 0%, rgba(237, 231, 255, 0) 42%),
+    radial-gradient(circle at 96% 100%, rgba(255, 245, 202, 0.45) 0%, rgba(255, 245, 202, 0) 44%),
+    linear-gradient(180deg, #FFFFFF 0%, #FDFCFF 54%, #F8FBFF 100%),
+    linear-gradient(108deg, #6A3EE6 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 4px 0 -0.5px rgba(147, 198, 252, 0.72),
+    0 0 0 4px rgba(147, 210, 255, 0.24),
+    0 14px 26px -12px rgba(82, 39, 204, 0.3),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(106, 62, 230, 0.06);
+}
+
+/* Open dropdown trigger: anchored frosted crystal bridge so floating popover owns top z-depth */
+.orias-input-prism-open,
+.orias-input-prism-open:focus {
+  outline: none;
+  transform: translateY(0);
+  border-color: transparent;
+  background-image:
+    linear-gradient(180deg, #F8F5FF 0%, #FFFFFF 55%, #F5FAFF 100%),
+    linear-gradient(110deg, rgba(106, 62, 230, 0.72) 0%, rgba(73, 166, 242, 0.74) 56%, rgba(255, 212, 38, 0.8) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 2.5px 0 -0.5px rgba(164, 154, 236, 0.5),
+    0 0 0 3px rgba(147, 210, 255, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-input-prism-success {
+  border-color: transparent;
+  background-image:
+    linear-gradient(180deg, #FAFDFC 0%, #FFFFFF 44%, #F4FBF8 100%),
+    linear-gradient(115deg, #6A3EE6 0%, #49A6F2 42%, #34D399 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1.5px 3px -1px rgba(16, 185, 129, 0.08),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.98),
+    0 2.5px 0 0 rgba(125, 211, 252, 0.45),
+    0 6px 14px -10px rgba(16, 185, 129, 0.22);
+}
+
+.orias-input-prism-success:focus {
+  transform: translateY(-1.5px);
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F7FDFB 100%),
+    linear-gradient(112deg, #6A3EE6 0%, #49A6F2 42%, #10B981 100%);
+  box-shadow:
+    0 4px 0 -0.5px rgba(52, 211, 153, 0.44),
+    0 0 0 4px rgba(110, 231, 183, 0.22),
+    0 12px 24px -12px rgba(16, 185, 129, 0.26),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
 }
 
 .orias-input-prism-error {
   border-color: transparent;
+  caret-color: #E11D48;
   background-image:
-    linear-gradient(180deg, #FFFDFD 0%, #FFF5F7 100%),
-    linear-gradient(90deg, #E11D48 0%, #FB7185 55%, #FFD426 100%);
-  background-origin: border-box;
+    linear-gradient(180deg, #FFF7F8 0%, #FFFFFF 42%, #FFF5F7 100%),
+    linear-gradient(96deg, #E11D48 0%, #FB7185 56%, #FFD426 100%);
+  background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
   box-shadow:
-    0 2.5px 0 0 rgba(251, 113, 133, 0.48),
-    0 0 0 3px rgba(251, 113, 133, 0.18);
+    inset 0 2px 4px -1px rgba(225, 29, 72, 0.08),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.98),
+    0 2.5px 0 0 rgba(251, 113, 133, 0.46),
+    0 0 0 3px rgba(251, 113, 133, 0.16);
 }
 
 .orias-input-prism-error:focus {
   border-color: transparent;
+  transform: translateY(-1.5px);
   background-image:
     linear-gradient(180deg, #FFFFFF 0%, #FFF7F8 100%),
-    linear-gradient(90deg, #E11D48 0%, #FB7185 55%, #FFD426 100%);
+    linear-gradient(96deg, #E11D48 0%, #FB7185 56%, #FFD426 100%);
   box-shadow:
-    0 3px 0 0 rgba(251, 113, 133, 0.56),
-    0 0 0 4px rgba(251, 113, 133, 0.24),
-    0 8px 18px -10px rgba(225, 29, 72, 0.3);
+    0 4px 0 -0.5px rgba(251, 113, 133, 0.56),
+    0 0 0 4px rgba(251, 113, 133, 0.22),
+    0 12px 22px -12px rgba(225, 29, 72, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-input-shake {
+  animation: orias-input-error-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.orias-input-sheen {
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 12.5px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orias-input-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(196, 226, 255, 0.28) 76%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transform: translateX(-115%) skewX(-22deg);
+}
+
+.orias-input-wrap:focus-within .orias-input-sheen::after {
+  animation: orias-input-sheen-glide 680ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .orias-input-focus-star {
@@ -1513,10 +1936,44 @@
     transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.orias-input-wrap:focus-within .orias-input-focus-star,
-.orias-input-wrap-open .orias-input-focus-star {
+.orias-input-wrap:focus-within .orias-input-focus-star {
   opacity: 1;
   transform: scale(1) rotate(0deg);
+}
+
+.orias-input-wrap-open .orias-input-focus-star {
+  opacity: 0.92;
+  transform: scale(0.86) rotate(12deg);
+}
+
+.orias-star-typing-twinkle {
+  display: inline-flex;
+  animation: orias-star-typing-twinkle 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-input-clear-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1ECFF 100%);
+  border: 1px solid rgba(138, 102, 245, 0.24);
+  color: #6E58C8;
+  box-shadow:
+    0 1.5px 0 rgba(186, 178, 236, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-image 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.orias-input-clear-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(106, 62, 230, 0.48);
+  color: #5227CC;
+  background: linear-gradient(160deg, #F5F0FF 0%, #E6F4FF 100%);
+}
+
+.orias-input-clear-btn:active {
+  transform: scale(0.92);
 }
 
 /* ============================================================================
@@ -2467,16 +2924,13 @@
 @keyframes orias-magic-tab-summon {
   0% {
     opacity: 0;
-    transform: translateX(-16px) translateY(6px) scale(0.68);
-    filter: blur(4px);
+    transform: translateX(-14px) translateY(3px) scale(0.76);
+    filter: blur(5px);
   }
-  62% {
+  64% {
     opacity: 1;
-    transform: translateX(2px) translateY(-2.5px) scale(1.06);
+    transform: translateX(1.5px) translateY(-1.5px) scale(1.04);
     filter: blur(0px);
-  }
-  84% {
-    transform: translateX(0) translateY(0.5px) scale(0.985);
   }
   100% {
     opacity: 1;
@@ -2487,23 +2941,23 @@
 
 .orias-magic-tab-summon {
   opacity: 0;
-  animation: orias-magic-tab-summon 360ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: orias-magic-tab-summon 360ms cubic-bezier(0.34, 1.48, 0.64, 1) forwards;
 }
 
 @keyframes orias-magic-tab-vanish {
   0% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(0) scale(1);
     filter: blur(0px);
   }
   42% {
     opacity: 0.72;
-    transform: translateY(-4px) scale(0.92);
-    filter: blur(1.2px);
+    transform: translateX(-8px) translateY(-2px) scale(0.9);
+    filter: blur(1.4px);
   }
   100% {
     opacity: 0;
-    transform: translateY(-13px) scale(0.54);
+    transform: translateX(-24px) translateY(-4px) scale(0.56);
     filter: blur(5px);
   }
 }
@@ -2623,40 +3077,408 @@
 }
 
 /* ============================================================================
-   MAGICAL & PLAYFUL MODAL PRISM, TOASTS & FULLSCREEN LOADING AURORA
+   SPATIAL LIVING CRYSTAL MODAL (FULL HD +++)
+   Origin-Bloom Open/Return Exit, Crystal-Clear Zero-Blur Scrim, Draggable
+   Header, Seamless Unified Surface, Elastic Recoil & Cursor Optical Sheen
    ============================================================================ */
+
+@keyframes orias-modal-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes orias-modal-backdrop-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 
 @keyframes orias-modal-pop {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.92);
+    transform: perspective(1200px) translate3d(var(--orias-modal-ox, 0px), var(--orias-modal-oy, 20px), 0) scale(0.84) rotateX(6deg);
+    filter: blur(5px);
   }
-  62% {
+  64% {
     opacity: 1;
-    transform: translateY(-2.5px) scale(1.014);
+    transform: perspective(1200px) translate3d(0, -2px, 0) scale(1.012) rotateX(0deg);
+    filter: blur(0px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    filter: blur(0px);
   }
 }
 
+@keyframes orias-modal-bloom-out {
+  0% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(var(--orias-modal-ox, 0px), var(--orias-modal-oy, 16px), 0) scale(0.86) rotateX(5deg);
+    filter: blur(4px);
+  }
+}
+
+@keyframes orias-modal-recoil {
+  0%, 100% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.024);
+  }
+  65% {
+    transform: scale(0.992);
+  }
+}
+
+@keyframes orias-modal-sheen-pass {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%) skewX(-20deg);
+  }
+  28% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(210%) skewX(-20deg);
+  }
+}
+
+/* Crystal-Clear Zero-Blur Scrim so underlying page remains 100% readable when dragging modal */
+.orias-modal-backdrop {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(124, 90, 240, 0.05) 0%, rgba(22, 16, 40, 0.2) 100%);
+  transition:
+    opacity 220ms ease,
+    background 240ms ease;
+  animation: orias-modal-backdrop-in 240ms ease-out both;
+}
+
+.orias-modal-backdrop-shifted {
+  background: rgba(22, 16, 40, 0.08);
+}
+
+.orias-modal-backdrop-closing {
+  animation: orias-modal-backdrop-out 210ms ease-in forwards;
+}
+
 .orias-modal-prism {
-  border-radius: 22px;
-  border: 1.5px solid transparent;
+  border-radius: 28px;
+  border: 2px solid transparent;
   background-image:
-    radial-gradient(circle at 8% 0%, rgba(239, 234, 254, 0.72) 0%, rgba(239, 234, 254, 0) 42%),
-    radial-gradient(circle at 96% 4%, rgba(255, 248, 212, 0.7) 0%, rgba(255, 248, 212, 0) 38%),
-    linear-gradient(168deg, #FFFFFF 0%, #FAFBFD 56%, #F3F8FF 100%),
-    linear-gradient(135deg, #5227CC 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
-  background-origin: padding-box, padding-box, padding-box, border-box;
-  background-clip: padding-box, padding-box, padding-box, border-box;
+    radial-gradient(circle at var(--orias-mx, 18%) var(--orias-my, 6%), rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(ellipse 72% 30% at 50% 0%, rgba(235, 226, 255, 0.92) 0%, rgba(224, 242, 255, 0.5) 48%, rgba(255, 255, 255, 0) 82%),
+    radial-gradient(circle at 95% 6%, rgba(255, 244, 194, 0.82) 0%, rgba(255, 244, 194, 0) 38%),
+    radial-gradient(circle at 12% 100%, rgba(232, 224, 255, 0.62) 0%, rgba(232, 224, 255, 0) 44%),
+    radial-gradient(circle at 86% 100%, rgba(224, 242, 255, 0.68) 0%, rgba(224, 242, 255, 0) 44%),
+    linear-gradient(174deg, rgba(255, 255, 255, 0.99) 0%, rgba(250, 248, 255, 0.985) 52%, rgba(243, 248, 255, 0.99) 100%),
+    linear-gradient(128deg, #6E42EE 0%, #49A6F2 46%, #93D2FF 70%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
   box-shadow:
-    0 5px 0 0 rgba(147, 210, 255, 0.52),
-    0 28px 60px -18px rgba(26, 20, 41, 0.42),
-    0 0 0 1px rgba(255, 212, 38, 0.24),
+    0 7.5px 0 -1px rgba(186, 180, 240, 0.86),
+    0 34px 72px -18px rgba(46, 20, 120, 0.38),
+    0 12px 30px -12px rgba(73, 166, 242, 0.26),
+    0 0 0 1px rgba(255, 212, 38, 0.2),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1),
+    inset 2px 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 10px rgba(106, 62, 230, 0.07);
+  animation: orias-modal-pop 340ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+  transition:
+    max-width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.orias-modal-prism-active {
+  box-shadow:
+    0 8px 0 -1px rgba(147, 198, 252, 0.9),
+    0 38px 80px -16px rgba(64, 30, 162, 0.44),
+    0 0 0 3.5px rgba(147, 210, 255, 0.26),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -4px 10px rgba(106, 62, 230, 0.08);
+}
+
+.orias-modal-prism-closing {
+  animation: orias-modal-bloom-out 220ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
+}
+
+.orias-modal-prism-recoil {
+  animation: orias-modal-recoil 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  box-shadow:
+    0 7.5px 0 -1px rgba(255, 212, 38, 0.68),
+    0 34px 72px -18px rgba(82, 39, 204, 0.46),
+    0 0 0 4px rgba(255, 212, 38, 0.32),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-modal-sheen-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.orias-modal-sheen-layer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(196, 228, 255, 0.28) 74%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: orias-modal-sheen-pass 760ms cubic-bezier(0.22, 1, 0.36, 1) 80ms 1 both;
+}
+
+/* Machined 3D Crystal Header Controls */
+.orias-modal-ctrl-btn {
+  border-radius: 10px;
+  border: 1.25px solid transparent;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F5F2FF 62%, #EEF6FF 100%),
+    linear-gradient(135deg, #D8CEFA 0%, #C7E0FA 56%, #F2E4A8 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 2px 0 -0.5px rgba(182, 174, 236, 0.56),
     inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  animation: orias-modal-pop 320ms cubic-bezier(0.34, 1.42, 0.64, 1) both;
+  transition:
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    color 150ms ease,
+    background-image 180ms ease;
+}
+
+.orias-modal-ctrl-btn:hover {
+  transform: translateY(-1px) scale(1.04);
+  color: #5227CC;
+  background-image:
+    linear-gradient(160deg, #FFFFFF 0%, #F2ECFF 58%, #E6F4FF 100%),
+    linear-gradient(125deg, #7A54EE 0%, #49A6F2 56%, #FFD426 100%);
+  box-shadow:
+    0 3px 0 -0.5px rgba(147, 198, 252, 0.72),
+    0 8px 16px -8px rgba(82, 39, 204, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-modal-ctrl-btn:active {
+  transform: translateY(0.5px) scale(0.94);
+}
+
+.orias-modal-ctrl-btn-active {
+  color: #5227CC;
+  background-image:
+    linear-gradient(135deg, #F3EDFF 0%, #E7F5FF 55%, #FFF8D4 100%),
+    linear-gradient(115deg, #6A3EE6 0%, #49A6F2 52%, #FFD426 100%);
+  box-shadow:
+    0 2px 0 -0.5px rgba(147, 198, 252, 0.72),
+    0 0 0 2.5px rgba(147, 210, 255, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+/* ============================================================================
+ * ORIAS BANNER — Crystal Herald Ticket (Full HD +++)
+ * True Transparent Semicircular Notches, Per-Tone Tri-Color Orias Prism Harmony,
+ * Cursor Optical Sheen, Action Stamp Sweep & Smooth Fold-Out Dismiss
+ * ============================================================================ */
+@keyframes orias-banner-stamp-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%) skewX(-22deg);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(230%) skewX(-22deg);
+  }
+}
+
+@keyframes orias-banner-beacon-ping {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.14;
+    transform: scale(1.26);
+  }
+}
+
+@keyframes orias-banner-dismiss-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    max-height: 220px;
+  }
+  45% {
+    opacity: 0.35;
+    transform: translate3d(28px, 0, 0) scale(0.98);
+    max-height: 160px;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(42px, 0, 0) scale(0.95);
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.orias-banner-ticket-wrap {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter:
+    drop-shadow(0 3.5px 0 var(--orias-banner-lip, rgba(182, 184, 240, 0.62)))
+    drop-shadow(0 14px 24px var(--orias-banner-glow, rgba(82, 39, 204, 0.14)));
+}
+
+.orias-banner-ticket-wrap:hover {
+  transform: translateY(-1.5px);
+  filter:
+    drop-shadow(0 4.5px 0 var(--orias-banner-lip, rgba(164, 186, 246, 0.72)))
+    drop-shadow(0 18px 30px var(--orias-banner-glow, rgba(82, 39, 204, 0.2)));
+}
+
+/* During ticket tear & arcane paper burn, move drop-shadow onto each torn half so Canvas flames stay crisp */
+.orias-banner-tearing,
+.orias-banner-tearing:hover {
+  z-index: 30;
+  overflow: visible;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+  transition:
+    height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orias-banner-collapsing {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  margin-block: 0 !important;
+}
+
+.orias-banner-half-shadow {
+  filter:
+    drop-shadow(0 3.5px 0 var(--orias-banner-lip, rgba(182, 184, 240, 0.62)))
+    drop-shadow(0 14px 24px var(--orias-banner-glow, rgba(82, 39, 204, 0.14)));
+}
+
+.orias-banner-dismissing {
+  overflow: hidden;
+  pointer-events: none;
+  animation: orias-banner-dismiss-out 220ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.orias-banner-ticket {
+  position: relative;
+  border: 1.75px solid transparent;
+  background-image:
+    radial-gradient(circle at var(--orias-mx, 14%) var(--orias-my, 50%), rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 32%),
+    var(--orias-banner-surface),
+    var(--orias-banner-rim);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 6px rgba(106, 62, 230, 0.04);
+}
+
+.orias-banner-ticket-notched {
+  -webkit-mask-image:
+    radial-gradient(circle 7.5px at var(--orias-notch-x) 0, transparent 7px, #000 7.5px),
+    radial-gradient(circle 7.5px at var(--orias-notch-x) 100%, transparent 7px, #000 7.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 7.5px at var(--orias-notch-x) 0, transparent 7px, #000 7.5px),
+    radial-gradient(circle 7.5px at var(--orias-notch-x) 100%, transparent 7px, #000 7.5px);
+  mask-composite: intersect;
+}
+
+.orias-banner-stamp-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.orias-banner-stamp-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.84) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: orias-banner-stamp-sweep 520ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.orias-banner-beacon-ring {
+  animation: orias-banner-beacon-ping 2.6s ease-in-out infinite;
+}
+
+.orias-banner-action-keycap {
+  border: 1.25px solid transparent;
+  background-image:
+    var(--orias-banner-btn-surface),
+    var(--orias-banner-btn-rim);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 2.5px 0 -0.5px var(--orias-banner-btn-lip, rgba(164, 184, 246, 0.56)),
+    0 6px 14px -8px rgba(82, 39, 204, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    filter 160ms ease;
+}
+
+.orias-banner-action-keycap:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3.5px 0 -0.5px var(--orias-banner-btn-lip, rgba(147, 198, 252, 0.72)),
+    0 10px 18px -8px rgba(82, 39, 204, 0.32),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-banner-action-keycap:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow:
+    0 1px 0 0 var(--orias-banner-btn-lip, rgba(164, 184, 246, 0.56)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* ============================================================================
@@ -3464,20 +4286,133 @@
 }
 
 /* ============================================================================
- * ORIAS CRYSTAL CHARTS & DIAGRAMS
- * 4-Color Crystal Data Surfaces, Floating Prism Tooltip & Smooth Motion
+ * ORIAS CRYSTAL OBSERVATORY CHARTS & DIAGRAMS (Full-HD+++)
+ * Sculpted 3D Crystal Stage, Spring-Gliding Lens Tooltip, Telemetry Rail,
+ * Living Beacon Pulse, Radial Explode Donut & Zero-Black-Outline Craft
  * ============================================================================ */
 
-.orias-chart-tooltip {
-  border-radius: 12px;
+.orias-chart-stage {
+  border-radius: 22px;
   border: 1.5px solid transparent;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 249, 255, 0.97) 100%) padding-box,
-    linear-gradient(115deg, #5227CC 0%, #49A6F2 54%, #93D2FF 78%, #FFD426 100%) border-box;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 18%) var(--orias-my, 16%),
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0) 36%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(249, 248, 255, 0.95) 54%,
+      rgba(242, 248, 255, 0.96) 100%
+    ),
+    linear-gradient(
+      122deg,
+      rgba(124, 90, 240, 0.38) 0%,
+      rgba(73, 166, 242, 0.42) 52%,
+      rgba(255, 212, 38, 0.44) 100%
+    );
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow:
-    0 12px 26px -10px rgba(26, 20, 41, 0.24),
-    0 3px 10px -4px rgba(82, 39, 204, 0.18);
-  backdrop-filter: blur(8px);
+    0 3px 0 -0.5px rgba(182, 186, 242, 0.42),
+    0 16px 34px -22px rgba(82, 39, 204, 0.2),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-chart-telemetry-rail {
+  border-radius: 14px;
+  border: 1.25px solid transparent;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 247, 255, 0.95) 100%),
+    linear-gradient(115deg, rgba(124, 90, 240, 0.36) 0%, rgba(73, 166, 242, 0.38) 54%, rgba(255, 212, 38, 0.42) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 2.5px 0 -0.5px rgba(184, 188, 242, 0.42),
+    0 10px 22px -14px rgba(82, 39, 204, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-chart-legend-pill {
+  border-radius: 11px;
+  border: 1px solid rgba(206, 214, 238, 0.65);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 255, 0.92) 100%);
+  box-shadow:
+    0 2px 0 -0.5px rgba(184, 188, 242, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.orias-chart-legend-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(124, 90, 240, 0.48);
+  box-shadow:
+    0 3px 0 -0.5px rgba(147, 198, 252, 0.56),
+    0 8px 18px -10px rgba(82, 39, 204, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-chart-tooltip {
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 249, 255, 0.96) 62%, rgba(255, 252, 240, 0.96) 100%),
+    linear-gradient(120deg, #6E42EE 0%, #49A6F2 50%, #93D2FF 76%, #FFD426 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 3px 0 -0.5px rgba(164, 184, 246, 0.52),
+    0 18px 36px -14px rgba(59, 24, 153, 0.26),
+    0 6px 16px -6px rgba(73, 166, 242, 0.2),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  backdrop-filter: blur(10px);
+}
+
+.orias-chart-tooltip-glide {
+  transition:
+    left 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 140ms ease;
+}
+
+.orias-chart-crosshair-glide {
+  transition: transform 155ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes orias-chart-node-pulse {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: scale(1.45);
+  }
+}
+
+.orias-chart-node-pulse {
+  animation: orias-chart-node-pulse 2s ease-in-out infinite;
+}
+
+@keyframes orias-chart-ripple-burst {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.orias-chart-ripple-burst {
+  animation: orias-chart-ripple-burst 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes orias-chart-bar-rise {
@@ -3498,7 +4433,7 @@
 .orias-chart-bar-rise {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: orias-chart-bar-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-chart-bar-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes orias-chart-area-reveal {
@@ -3531,7 +4466,7 @@
 .orias-chart-line-draw {
   stroke-dasharray: 102;
   stroke-dashoffset: 102;
-  animation: orias-chart-line-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-chart-line-draw 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes orias-chart-area-sweep {
@@ -3544,13 +4479,13 @@
 }
 
 .orias-chart-area-sweep {
-  animation: orias-chart-area-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-chart-area-sweep 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes orias-chart-donut-spin {
   0% {
     opacity: 0;
-    transform: rotate(-18deg) scale(0.94);
+    transform: rotate(-20deg) scale(0.92);
   }
   100% {
     opacity: 1;
@@ -3561,7 +4496,65 @@
 .orias-chart-donut-spin {
   transform-box: fill-box;
   transform-origin: center center;
-  animation: orias-chart-donut-spin 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-chart-donut-spin 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-chart-donut-medallion {
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-image:
+    radial-gradient(circle at 32% 22%, #FFFFFF 0%, #F5F1FF 62%, #E5F3FF 100%),
+    linear-gradient(135deg, rgba(124, 90, 240, 0.56) 0%, rgba(73, 166, 242, 0.58) 52%, rgba(255, 212, 38, 0.64) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 6px 0 -1px rgba(164, 174, 240, 0.56),
+    0 16px 28px -10px rgba(82, 39, 204, 0.28),
+    inset 0 2.5px 2px rgba(255, 255, 255, 1);
+}
+
+@keyframes orias-spark-photon {
+  0% {
+    stroke-dashoffset: 118;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -20;
+    opacity: 0;
+  }
+}
+
+.orias-spark-photon {
+  stroke-dasharray: 16 110;
+  stroke-dashoffset: 118;
+  animation: orias-spark-photon 2.8s cubic-bezier(0.38, 0.08, 0.56, 0.92) infinite;
+}
+
+.orias-heatmap-3d-tile {
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    opacity 180ms ease;
+}
+
+.orias-heatmap-3d-well {
+  box-shadow:
+    inset 0 3px 8px rgba(82, 39, 204, 0.1),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-spark-photon,
+  .orias-chart-node-pulse {
+    animation: none;
+  }
 }
 
 @keyframes orias-chart-skeleton-shimmer {
@@ -3576,13 +4569,14 @@
 .orias-chart-skeleton {
   background: linear-gradient(
     90deg,
-    #E9ECF2 0%,
-    #F4F7FC 40%,
-    #E5F4FF 55%,
-    #E9ECF2 100%
+    #ECEBF8 0%,
+    #F5F4FF 34%,
+    #E4F3FF 54%,
+    #FFF8DA 68%,
+    #ECEBF8 100%
   );
-  background-size: 220% 100%;
-  animation: orias-chart-skeleton-shimmer 1.6s ease-in-out infinite;
+  background-size: 240% 100%;
+  animation: orias-chart-skeleton-shimmer 1.65s ease-in-out infinite;
 }
 
 /* ============================================================================
@@ -5965,18 +6959,64 @@
   animation: orias-atelier-portal-ring-in 420ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
+/* 3D Full-HD+++ Luminous Crystal Studio Shell for OriasAtelierPanel & OriasAiChatBubble */
 .orias-atelier-archmage-shell {
-  border-radius: 24px;
-  border: 2.25px solid transparent;
+  border-radius: 28px;
+  border: 2px solid transparent;
   background-image:
-    linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%),
-    linear-gradient(135deg, #5227CC 0%, #7C5AF0 28%, #49A6F2 56%, #FFD426 84%, #5227CC 100%);
+    radial-gradient(circle at var(--orias-mx, 18%) var(--orias-my, 8%), rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(ellipse 74% 30% at 50% 0%, rgba(235, 226, 255, 0.9) 0%, rgba(224, 242, 255, 0.52) 48%, rgba(255, 255, 255, 0) 82%),
+    radial-gradient(circle at 95% 6%, rgba(255, 244, 194, 0.78) 0%, rgba(255, 244, 194, 0) 38%),
+    radial-gradient(circle at 12% 100%, rgba(232, 224, 255, 0.56) 0%, rgba(232, 224, 255, 0) 44%),
+    linear-gradient(174deg, rgba(255, 255, 255, 0.99) 0%, rgba(250, 248, 255, 0.985) 52%, rgba(243, 248, 255, 0.99) 100%),
+    linear-gradient(132deg, #6E42EE 0%, #49A6F2 46%, #93D2FF 70%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 7.5px 0 -1px rgba(186, 180, 240, 0.86),
+    0 32px 68px -18px rgba(46, 20, 120, 0.36),
+    0 12px 28px -12px rgba(73, 166, 242, 0.26),
+    0 0 0 1px rgba(255, 212, 38, 0.2),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1),
+    inset 2px 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 10px rgba(106, 62, 230, 0.07);
+}
+
+.orias-atelier-tile {
+  border-radius: 16px;
+  border: 1.5px solid #E5DFF8;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 247, 255, 0.92) 100%);
+  box-shadow:
+    0 2.5px 0 -0.5px rgba(206, 198, 240, 0.48),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms ease,
+    border-color 180ms ease,
+    background-image 200ms ease;
+}
+
+.orias-atelier-tile:hover {
+  transform: translateY(-2px);
+  border-color: #BFA8FA;
+  box-shadow:
+    0 4px 0 -0.5px rgba(164, 184, 246, 0.56),
+    0 10px 20px -10px rgba(82, 39, 204, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-atelier-tile-active {
+  border-radius: 16px;
+  border: 1.75px solid transparent;
+  background-image:
+    linear-gradient(135deg, rgba(244, 239, 255, 0.98) 0%, rgba(238, 247, 255, 0.98) 54%, rgba(255, 250, 224, 0.96) 100%),
+    linear-gradient(120deg, #6E42EE 0%, #49A6F2 50%, #FFD426 100%);
   background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
   box-shadow:
-    0 8px 0 0 rgba(59, 24, 153, 0.42),
-    0 32px 68px -18px rgba(26, 20, 41, 0.58),
-    0 0 0 1px rgba(255, 212, 38, 0.38);
+    0 3.5px 0 -0.5px rgba(147, 198, 252, 0.72),
+    0 12px 22px -10px rgba(82, 39, 204, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
 }
 
 /* OriasAtelierTrigger — Sacred Transparent Magic Cauldron Live Brew Animations */
@@ -6099,35 +7139,452 @@
   }
 }
 
-/* Orias Personality Test Question Slide */
-@keyframes orias-personality-slide-next {
+/* Orias Personality Test — Silky Curved Orb Suction (Next) & Starlight Conjure Settle (Prev) */
+@keyframes orias-deck-absorb-into-orb {
   0% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 26px);
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+  20% {
+    opacity: 0.98;
+    clip-path: inset(2% 4% 2% 4% round 46px);
+    transform: translate3d(
+        calc(var(--orb-dx, -240px) * 0.1),
+        calc(var(--orb-dy, -230px) * 0.18 - 10px),
+        0
+      )
+      scale(0.92, 0.94)
+      rotate(-3deg);
+  }
+  48% {
+    opacity: 0.9;
+    clip-path: inset(8% 16% 8% 16% round 240px);
+    transform: translate3d(
+        calc(var(--orb-dx, -240px) * 0.48),
+        calc(var(--orb-dy, -230px) * 0.6 - 14px),
+        0
+      )
+      scale(0.52, 0.56)
+      rotate(-12deg);
+  }
+  78% {
+    opacity: 0.66;
+    clip-path: inset(16% 24% 16% 24% round 320px);
+    transform: translate3d(
+        calc(var(--orb-dx, -240px) * 0.88),
+        calc(var(--orb-dy, -230px) * 0.92 - 4px),
+        0
+      )
+      scale(0.18, 0.2)
+      rotate(-24deg);
+  }
+  100% {
     opacity: 0;
-    transform: translateX(26px) scale(0.98);
+    clip-path: inset(24% 30% 24% 30% round 400px);
+    transform: translate3d(var(--orb-dx, -240px), var(--orb-dy, -230px), 0)
+      scale(0.04, 0.04)
+      rotate(-34deg);
+  }
+}
+
+@keyframes orias-cball-absorb {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.2);
+  }
+  64% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes orias-cball-absorb-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes orias-deck-enter-from-stack {
+  0% {
+    opacity: 0.32;
+    transform: translate3d(0, 24px, -44px) scale(0.925);
+    filter: brightness(0.95);
+  }
+  60% {
+    opacity: 0.96;
+    transform: translate3d(0, 2px, -4px) scale(0.992);
+    filter: brightness(0.99);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes orias-deck-magic-dissolve {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.965);
+    filter: blur(8px) brightness(1.14);
+  }
+}
+
+@keyframes orias-deck-conjure-settle {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.982);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orias-instrument-morph {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes orias-pan-gems-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(-10px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) translateY(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.orias-deck-absorb-into-orb {
+  transform-origin: center center;
+  animation: orias-deck-absorb-into-orb 700ms cubic-bezier(0.38, 0.04, 0.62, 0.96) forwards;
+}
+
+.orias-cball-absorb {
+  animation: orias-cball-absorb 460ms cubic-bezier(0.22, 1.42, 0.36, 1) both;
+}
+
+.orias-cball-absorb-ring {
+  animation: orias-cball-absorb-ring 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orias-deck-enter-from-stack {
+  transform-origin: center bottom;
+  animation: orias-deck-enter-from-stack 660ms cubic-bezier(0.22, 1.08, 0.36, 1) 110ms both;
+}
+
+.orias-deck-magic-dissolve {
+  transform-origin: center center;
+  animation: orias-deck-magic-dissolve 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.orias-deck-conjure-settle {
+  transform-origin: center center;
+  animation: orias-deck-conjure-settle 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-instrument-morph {
+  animation: orias-instrument-morph 340ms cubic-bezier(0.22, 1.18, 0.36, 1) both;
+}
+
+.orias-pan-gems-pop {
+  transform-origin: center bottom;
+  animation: orias-pan-gems-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes orias-cball-swirl {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes orias-cball-levitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes orias-cball-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scaleX(0.76);
+    opacity: 0.22;
+  }
+}
+
+@keyframes orias-cloud-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes orias-cloud-bloom-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(16px);
+    filter: blur(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-2px);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.orias-cball-swirl {
+  animation: orias-cball-swirl 11s linear infinite;
+}
+
+.orias-cball-levitate {
+  animation: orias-cball-levitate 3.4s ease-in-out infinite;
+}
+
+.orias-cball-shadow {
+  animation: orias-cball-shadow 3.4s ease-in-out infinite;
+}
+
+.orias-cloud-backdrop-in {
+  animation: orias-cloud-backdrop-in 240ms ease-out both;
+}
+
+.orias-cloud-bloom-in {
+  animation: orias-cloud-bloom-in 340ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+/* Orias Personality Test — Stacked Mystery Deck & Kaca Magis Scrying Trail */
+@keyframes orias-personality-slide-next {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) translateY(6px) rotate(1.3deg) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
   }
 }
 
 @keyframes orias-personality-slide-prev {
   0% {
     opacity: 0;
-    transform: translateX(-26px) scale(0.98);
+    transform: translateX(-28px) translateY(6px) rotate(-1.3deg) scale(0.975);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes orias-scrying-charge {
+  0% {
+    stroke-dashoffset: 125.66;
+    opacity: 0.7;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes orias-scrying-manifest {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.91);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes orias-scrying-dissolve {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(7px) scale(0.93);
+    filter: blur(3px);
+  }
+}
+
+@keyframes orias-scrying-sheen {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
+}
+
+@keyframes orias-scrying-sparkle {
+  0%, 100% {
+    transform: scale(0.88) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.18) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orias-scrying-beam {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scaleY(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes orias-seal-awakened {
+  0%, 100% {
+    box-shadow: 0 8px 20px -6px rgba(229, 184, 0, 0.55), 0 0 14px rgba(255, 212, 38, 0.45);
+  }
+  50% {
+    box-shadow: 0 10px 26px -4px rgba(229, 184, 0, 0.78), 0 0 26px rgba(255, 212, 38, 0.8);
   }
 }
 
 .orias-personality-slide-next {
-  animation: orias-personality-slide-next 300ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  animation: orias-personality-slide-next 320ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
 }
 
 .orias-personality-slide-prev {
-  animation: orias-personality-slide-prev 300ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  animation: orias-personality-slide-prev 320ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+.orias-scrying-charge-ring {
+  animation: orias-scrying-charge var(--charge-dur, 320ms) cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+}
+
+.orias-scrying-manifest {
+  transform-origin: bottom center;
+  animation: orias-scrying-manifest 240ms cubic-bezier(0.22, 1.32, 0.36, 1) both;
+}
+
+.orias-scrying-dissolve {
+  transform-origin: bottom center;
+  animation: orias-scrying-dissolve 170ms ease-in both;
+}
+
+.orias-scrying-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.72) 46%,
+    rgba(255, 212, 38, 0.22) 52%,
+    rgba(147, 210, 255, 0.25) 58%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: orias-scrying-sheen 3.2s ease-in-out infinite;
+}
+
+.orias-scrying-sparkle {
+  animation: orias-scrying-sparkle 2.4s ease-in-out infinite;
+}
+
+.orias-scrying-beam {
+  transform-origin: bottom center;
+  animation: orias-scrying-beam 1.6s ease-in-out infinite;
+}
+
+.orias-seal-awakened {
+  animation: orias-seal-awakened 2s ease-in-out infinite;
+}
+
+.orias-scrying-track-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.orias-scrying-track-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-deck-absorb-into-orb,
+  .orias-cball-absorb,
+  .orias-cball-absorb-ring,
+  .orias-deck-enter-from-stack,
+  .orias-deck-magic-dissolve,
+  .orias-deck-conjure-settle,
+  .orias-instrument-morph,
+  .orias-pan-gems-pop,
+  .orias-brand-gem-pulse,
+  .orias-cball-swirl,
+  .orias-cball-levitate,
+  .orias-cball-shadow,
+  .orias-cloud-backdrop-in,
+  .orias-cloud-bloom-in,
+  .orias-personality-slide-next,
+  .orias-personality-slide-prev,
+  .orias-scrying-manifest,
+  .orias-scrying-dissolve,
+  .orias-scrying-sheen,
+  .orias-scrying-sparkle,
+  .orias-scrying-beam,
+  .orias-seal-awakened {
+    animation: none;
+  }
 }
 
 /* ============================================================================
@@ -7100,64 +8557,216 @@
  * ORIAS BATCH 1 — Drawer, Skeleton Prism Wave, Empty State & Avatar/Tag Motion
  * ============================================================================ */
 
+/* ============================================================================
+ * ORIAS DRAWER — Floating Sculpted Crystal Wing (3D Perspective Hinge + Edge Resize)
+ * ============================================================================ */
 @keyframes orias-drawer-in-right {
   0% {
     opacity: 0;
-    transform: translate3d(36px, 0, 0) scale(0.985);
+    transform: perspective(1400px) translate3d(104%, 0, 0) rotateY(-5deg);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg);
+  }
+}
+
+@keyframes orias-drawer-out-right {
+  0% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(102%, 0, 0) rotateY(-4deg);
   }
 }
 
 @keyframes orias-drawer-in-left {
   0% {
     opacity: 0;
-    transform: translate3d(-36px, 0, 0) scale(0.985);
+    transform: perspective(1400px) translate3d(-104%, 0, 0) rotateY(5deg);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg);
+  }
+}
+
+@keyframes orias-drawer-out-left {
+  0% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(-102%, 0, 0) rotateY(4deg);
   }
 }
 
 @keyframes orias-drawer-in-bottom {
   0% {
     opacity: 0;
-    transform: translate3d(0, 40px, 0) scale(0.99);
+    transform: perspective(1400px) translate3d(0, 102%, 0) rotateX(5deg);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+@keyframes orias-drawer-out-bottom {
+  0% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, 102%, 0) rotateX(4deg);
   }
 }
 
 @keyframes orias-drawer-in-top {
   0% {
     opacity: 0;
-    transform: translate3d(0, -36px, 0) scale(0.99);
+    transform: perspective(1400px) translate3d(0, -102%, 0) rotateX(-5deg);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+@keyframes orias-drawer-out-top {
+  0% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, -102%, 0) rotateX(-4deg);
   }
 }
 
 .orias-drawer-in-right {
-  animation: orias-drawer-in-right 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-drawer-in-right 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-drawer-out-right {
+  animation: orias-drawer-out-right 230ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
 }
 
 .orias-drawer-in-left {
-  animation: orias-drawer-in-left 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-drawer-in-left 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-drawer-out-left {
+  animation: orias-drawer-out-left 230ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
 }
 
 .orias-drawer-in-bottom {
-  animation: orias-drawer-in-bottom 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-drawer-in-bottom 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-drawer-out-bottom {
+  animation: orias-drawer-out-bottom 230ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
 }
 
 .orias-drawer-in-top {
-  animation: orias-drawer-in-top 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-drawer-in-top 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-drawer-out-top {
+  animation: orias-drawer-out-top 230ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
+}
+
+/* Zero-blur crystal-clear scrim so workspace beside drawer remains razor-sharp */
+.orias-drawer-backdrop {
+  background: rgba(22, 16, 40, 0.2);
+  transition: background 220ms ease, opacity 220ms ease;
+  animation: orias-modal-backdrop-in 220ms ease-out both;
+}
+
+.orias-drawer-backdrop-resizing {
+  background: rgba(22, 16, 40, 0.08);
+}
+
+.orias-drawer-backdrop-closing {
+  animation: orias-modal-backdrop-out 210ms ease-in forwards;
+}
+
+/* Sculpted 3D Full-HD Crystal Prism Blade Shell (True Tri-Color Harmony + 3D Slab Depth) */
+.orias-drawer-wing {
+  border: 2px solid transparent;
+  background-image:
+    radial-gradient(circle at var(--orias-mx, 14%) var(--orias-my, 16%), rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 12% 0%, rgba(235, 226, 255, 0.88) 0%, rgba(235, 226, 255, 0) 44%),
+    radial-gradient(circle at 96% 18%, rgba(224, 242, 255, 0.78) 0%, rgba(224, 242, 255, 0) 46%),
+    radial-gradient(circle at 18% 100%, rgba(255, 244, 198, 0.68) 0%, rgba(255, 244, 198, 0) 46%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.99) 0%, rgba(250, 248, 255, 0.985) 50%, rgba(243, 248, 255, 0.99) 100%),
+    linear-gradient(152deg, #6E42EE 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 7px 0 -1px rgba(190, 182, 240, 0.82),
+    -5px 0 0 -1px rgba(180, 206, 248, 0.45),
+    -18px 20px 54px -18px rgba(56, 28, 138, 0.34),
+    0 14px 32px -14px rgba(73, 166, 242, 0.24),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1),
+    inset 2px 0 1px rgba(255, 255, 255, 0.92),
+    inset 0 -4px 10px rgba(106, 62, 230, 0.07);
+}
+
+.orias-drawer-wing-resizing {
+  box-shadow:
+    0 7px 0 -1px rgba(154, 196, 250, 0.88),
+    -5px 0 0 -1px rgba(147, 210, 255, 0.62),
+    -20px 20px 60px -16px rgba(82, 39, 204, 0.4),
+    0 0 0 3.5px rgba(147, 210, 255, 0.26),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1);
+}
+
+/* Integrated 3D Sculpted Crystal Edge Tab Grip */
+.orias-drawer-grip-housing {
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F4F0FF 55%, #EAF5FF 100%),
+    linear-gradient(155deg, #8F6CF4 0%, #5EB4F7 52%, #FFE066 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 3px 0 -0.5px rgba(176, 172, 236, 0.65),
+    0 8px 18px -6px rgba(64, 34, 152, 0.32),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms ease;
+}
+
+.orias-drawer-grip-zone:hover .orias-drawer-grip-housing,
+.orias-drawer-grip-active .orias-drawer-grip-housing {
+  transform: scale(1.08);
+  box-shadow:
+    0 4px 0 -0.5px rgba(147, 198, 252, 0.8),
+    0 12px 24px -6px rgba(82, 39, 204, 0.42),
+    0 0 0 3px rgba(147, 210, 255, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-drawer-grip-pill {
+  background: linear-gradient(180deg, #7A54EE 0%, #49A6F2 54%, #FFD426 100%);
+  opacity: 0.72;
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.orias-drawer-grip-zone:hover .orias-drawer-grip-pill,
+.orias-drawer-grip-active .orias-drawer-grip-pill {
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(106, 62, 230, 0.5);
 }
 
 @keyframes orias-skeleton-wave {
@@ -7187,12 +8796,283 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -6.5px, 0);
+  }
+}
+
+@keyframes orias-empty-dome-shake {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  18% {
+    transform: scale(1.04, 0.96) rotate(-5.5deg);
+  }
+  38% {
+    transform: scale(0.97, 1.035) rotate(5deg);
+  }
+  58% {
+    transform: scale(1.02, 0.985) rotate(-3deg);
+  }
+  78% {
+    transform: scale(0.995, 1.01) rotate(1.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes orias-empty-art-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(8px);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-2px);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes orias-empty-art-boop {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  26% {
+    transform: scale(1.1, 0.91) translateY(-5px);
+  }
+  56% {
+    transform: scale(0.95, 1.06) translateY(-2px);
+  }
+  80% {
+    transform: scale(1.02, 0.98) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes orias-empty-star-bob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+@keyframes orias-empty-wing-l {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes orias-empty-wing-r {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes orias-empty-bolt-pulse {
+  0%, 100% {
+    opacity: 0.95;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateY(2px) scale(0.96);
+  }
+}
+
+@keyframes orias-empty-portal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orias-empty-portal-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
   }
 }
 
 .orias-empty-float {
-  animation: orias-empty-float 3.8s ease-in-out infinite;
+  animation: orias-empty-float 4s ease-in-out infinite;
+}
+
+.orias-empty-dome-shake {
+  animation: orias-empty-dome-shake 560ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+.orias-empty-art-enter {
+  animation: orias-empty-art-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-empty-art-boop {
+  animation: orias-empty-art-boop 540ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+.orias-empty-star-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-empty-star-bob 2.8s ease-in-out infinite;
+}
+
+.orias-empty-wing-left {
+  transform-origin: 36px 54px;
+  animation: orias-empty-wing-l 2.6s ease-in-out infinite;
+}
+
+.orias-empty-wing-right {
+  transform-origin: 84px 54px;
+  animation: orias-empty-wing-r 2.6s ease-in-out infinite;
+}
+
+.orias-empty-art-boop .orias-empty-wing-left {
+  animation-duration: 0.42s;
+}
+
+.orias-empty-art-boop .orias-empty-wing-right {
+  animation-duration: 0.42s;
+}
+
+.orias-empty-lid-left {
+  transform-origin: 32px 54px;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-empty-lid-right {
+  transform-origin: 88px 54px;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-empty-art-boop .orias-empty-lid-left {
+  transform: rotate(-10deg);
+}
+
+.orias-empty-art-boop .orias-empty-lid-right {
+  transform: rotate(10deg);
+}
+
+.orias-empty-bolt-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orias-empty-bolt-pulse 2.2s ease-in-out infinite;
+}
+
+.orias-empty-crystal-stage {
+  position: relative;
+  border: 1.5px solid transparent;
+  background-image:
+    radial-gradient(circle at var(--orias-mx, 50%) var(--orias-my, 32%), rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(155deg, rgba(248, 246, 255, 0.94) 0%, rgba(255, 255, 255, 0.97) 52%, rgba(242, 249, 255, 0.95) 100%),
+    linear-gradient(120deg, rgba(124, 90, 240, 0.42) 0%, rgba(73, 166, 242, 0.42) 52%, rgba(255, 212, 38, 0.45) 100%);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow:
+    0 3px 0 -0.5px rgba(186, 188, 242, 0.44),
+    0 18px 38px -22px rgba(82, 39, 204, 0.2),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
+}
+
+/* Reactive 3D Perspective Prism Portal Ring Beneath the Levitating Snowglobe */
+.orias-empty-portal-wrap {
+  width: 100%;
+  height: 44px;
+  transform: perspective(480px) rotateX(73deg);
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 320ms ease;
+  filter: drop-shadow(0 0 10px var(--orias-empty-portal-glow, rgba(110, 66, 238, 0.32)));
+}
+
+.orias-empty-portal-active {
+  transform: perspective(480px) rotateX(71deg) scale(1.13);
+  filter: drop-shadow(0 0 18px var(--orias-empty-portal-glow, rgba(110, 66, 238, 0.56)));
+}
+
+.orias-empty-portal-ring {
+  position: absolute;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(124, 90, 240, 0.85) 0deg,
+    rgba(73, 166, 242, 0.9) 115deg,
+    rgba(255, 212, 38, 0.92) 215deg,
+    rgba(255, 255, 255, 0.95) 285deg,
+    rgba(124, 90, 240, 0.85) 360deg
+  );
+  -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  opacity: 0.72;
+  animation: orias-empty-portal-spin 11s linear infinite;
+  transition: opacity 260ms ease;
+}
+
+.orias-empty-portal-active .orias-empty-portal-ring {
+  opacity: 1;
+  animation-duration: 2.3s;
+}
+
+.orias-empty-portal-inner {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(124, 90, 240, 0.42);
+  opacity: 0.68;
+  animation: orias-empty-portal-spin-rev 16s linear infinite;
+  transition: opacity 260ms ease, border-color 260ms ease;
+}
+
+.orias-empty-portal-active .orias-empty-portal-inner {
+  opacity: 0.95;
+  border-color: rgba(73, 166, 242, 0.72);
+  animation-duration: 4s;
+}
+
+.orias-empty-portal-core {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.34) 0%,
+    rgba(147, 210, 255, 0.22) 52%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  opacity: 0.75;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.orias-empty-portal-active .orias-empty-portal-core {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orias-empty-float,
+  .orias-empty-star-bob,
+  .orias-empty-wing-left,
+  .orias-empty-wing-right,
+  .orias-empty-bolt-pulse,
+  .orias-empty-portal-ring,
+  .orias-empty-portal-inner {
+    animation: none;
+  }
 }
 
 .orias-avatar-group:hover > .orias-avatar-stack-item {
@@ -10579,16 +12459,115 @@
 @keyframes orias-sheet-rise-in {
   0% {
     opacity: 0;
-    transform: translateY(48px) scale(0.97);
+    transform: perspective(1200px) translate3d(0, 72px, 0) scale(0.96) rotateX(6deg);
   }
-  70% {
+  68% {
     opacity: 1;
-    transform: translateY(-4px) scale(1.005);
+    transform: perspective(1200px) translate3d(0, -3px, 0) scale(1.006) rotateX(0deg);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
   }
+}
+
+@keyframes orias-sheet-drop-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0) scale(0.97);
+  }
+}
+
+@keyframes orias-sheet-detent-glow {
+  0% {
+    opacity: 0.9;
+    transform: scaleX(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.12);
+  }
+}
+
+.orias-sheet-rise-in {
+  animation: orias-sheet-rise-in 360ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.orias-sheet-drop-out {
+  animation: orias-sheet-drop-out 240ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
+}
+
+/* Levitating 3D Full-HD Porcelain-Crystal Canopy (Crisp Horizontal Prism Arch + 3D Slab Depth) */
+.orias-sheet-canopy {
+  border: 2px solid transparent;
+  background-image:
+    radial-gradient(circle at var(--orias-mx, 50%) var(--orias-my, 6%), rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(ellipse 76% 32% at 50% 0%, rgba(235, 226, 255, 0.92) 0%, rgba(224, 242, 255, 0.56) 48%, rgba(255, 255, 255, 0) 82%),
+    radial-gradient(circle at 92% 8%, rgba(255, 244, 194, 0.8) 0%, rgba(255, 244, 194, 0) 38%),
+    radial-gradient(circle at 12% 100%, rgba(232, 224, 255, 0.58) 0%, rgba(232, 224, 255, 0) 44%),
+    linear-gradient(178deg, rgba(255, 255, 255, 0.99) 0%, rgba(250, 248, 255, 0.985) 54%, rgba(243, 248, 255, 0.99) 100%),
+    linear-gradient(104deg, #6E42EE 0%, #49A6F2 46%, #93D2FF 70%, #FFD426 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    0 7px 0 -1px rgba(186, 180, 240, 0.84),
+    0 -16px 46px -18px rgba(72, 36, 168, 0.28),
+    0 28px 64px -18px rgba(42, 20, 110, 0.38),
+    0 10px 24px -12px rgba(73, 166, 242, 0.26),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -4px 10px rgba(106, 62, 230, 0.07);
+}
+
+.orias-sheet-canopy-dragging {
+  box-shadow:
+    0 7px 0 -1px rgba(147, 198, 252, 0.9),
+    0 -20px 54px -16px rgba(82, 39, 204, 0.36),
+    0 28px 64px -18px rgba(42, 20, 110, 0.42),
+    0 0 0 3.5px rgba(147, 210, 255, 0.26),
+    inset 0 2.5px 1px rgba(255, 255, 255, 1);
+}
+
+/* Sculpted Recessed Crystal Handle Trough & Gleaming Floating Pill */
+.orias-sheet-handle-trough {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(235, 229, 252, 0.85) 0%, rgba(246, 249, 255, 0.9) 100%);
+  border: 1px solid rgba(206, 196, 242, 0.72);
+  box-shadow:
+    inset 0 1.5px 3px rgba(82, 39, 204, 0.12),
+    0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease, border-color 180ms ease;
+}
+
+.orias-sheet-handle-trough-active {
+  border-color: rgba(106, 62, 230, 0.42);
+  transform: scale(1.06);
+  box-shadow:
+    inset 0 1px 2px rgba(82, 39, 204, 0.1),
+    0 0 0 3px rgba(147, 210, 255, 0.24),
+    0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-sheet-handle-bar {
+  background: linear-gradient(90deg, #7A54EE 0%, #49A6F2 52%, #FFD426 100%);
+  opacity: 0.78;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1.5px 4px -1px rgba(82, 39, 204, 0.3);
+  transition:
+    width 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.orias-sheet-handle-bar-active {
+  opacity: 1;
+  box-shadow:
+    0 0 14px rgba(106, 62, 230, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 @keyframes orias-ctx-portal-burst {
