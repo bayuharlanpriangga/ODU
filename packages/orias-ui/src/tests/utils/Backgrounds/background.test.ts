@@ -1,12 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  generateBokehOrbs,
-  generateFireflies,
-  generateLevitationShards,
-  generateMeteorTrails,
-  generateRuneFlakes,
-  generateStarlightField,
+  ORIAS_BACKGROUND_CATALOG,
+  normalizeOriasBackgroundStyle,
   resolveBackgroundOpacityScale,
 } from '../../../lib/utils/Backgrounds/background.ts';
 
@@ -17,28 +13,18 @@ test('resolveBackgroundOpacityScale orders subtle < medium < vivid', () => {
   assert.ok(s < m && m < v);
 });
 
-test('all deterministic Orias background generators produce stable, bounded outputs', () => {
-  const starsA = generateStarlightField(20, 2026);
-  const starsB = generateStarlightField(20, 2026);
-  assert.equal(starsA.length, 20);
-  assert.deepEqual(starsA, starsB);
+test('ORIAS_BACKGROUND_CATALOG defines 8 unique static cute illustrated wallpapers', () => {
+  assert.equal(ORIAS_BACKGROUND_CATALOG.length, 8);
+  const ids = new Set(ORIAS_BACKGROUND_CATALOG.map((b) => b.id));
+  assert.equal(ids.size, 8);
+  assert.ok(ORIAS_BACKGROUND_CATALOG.every((b) => b.swatches.length === 3 && b.name.length > 0));
+});
 
-  const meteors = generateMeteorTrails(8, 7741);
-  assert.equal(meteors.length, 8);
-
-  const orbs = generateBokehOrbs(10, 5519);
-  assert.equal(orbs.length, 10);
-
-  const runes = generateRuneFlakes(18, 9183);
-  assert.equal(runes.length, 18);
-  assert.ok(runes.every((r) => r.glyph.length > 0 && r.durationSec >= 10));
-
-  const shards = generateLevitationShards(4421);
-  assert.equal(shards.length, 6);
-  assert.equal(shards.filter((s) => s.side === 'left').length, 3);
-  assert.equal(shards.filter((s) => s.side === 'right').length, 3);
-
-  const flies = generateFireflies(14, 6302);
-  assert.equal(flies.length, 14);
-  assert.ok(flies.every((f) => f.bottomPct >= 10 && f.bottomPct <= 80));
+test('normalizeOriasBackgroundStyle preserves current themes and maps legacy animated IDs cleanly', () => {
+  assert.equal(normalizeOriasBackgroundStyle('starlight-mix'), 'starlight-mix');
+  assert.equal(normalizeOriasBackgroundStyle('witch-cats'), 'witch-cats');
+  assert.equal(normalizeOriasBackgroundStyle('aurora-prism'), 'starlight-mix');
+  assert.equal(normalizeOriasBackgroundStyle('firefly-cloudscape'), 'sleepy-clouds');
+  assert.equal(normalizeOriasBackgroundStyle('spell-bloom'), 'crystal-garden');
+  assert.equal(normalizeOriasBackgroundStyle('unknown-legacy'), 'starlight-mix');
 });

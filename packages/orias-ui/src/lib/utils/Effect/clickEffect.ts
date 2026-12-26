@@ -301,7 +301,7 @@ export interface OriasExperienceState {
 export const DEFAULT_ORIAS_BACKGROUND_SETTING: OriasBackgroundSetting = {
   variant: 'none',
   intensity: 'medium',
-  animated: true,
+  animated: false,
 };
 
 export const DEFAULT_ORIAS_EXPERIENCE_STATE: OriasExperienceState = {

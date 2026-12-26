@@ -12,54 +12,41 @@ import { validateDemoForm, type DemoFormErrors } from '../../data/docShowcase';
 const FORM_CODE_TABS = [
   {
     id: 'style',
-    label: 'Style Formulir',
-    title: 'OriasForms.css — 3D Carved Crystal Well & Focus Prism',
-    code: `/* Idle: Carved Crystal Well (Cekungan Kaca Optik Ungu-Perak) */
-.orias-input-prism {
-  border-radius: 14px;
-  border: 1.5px solid transparent;
-  caret-color: #6A3EE6;
-  background-image:
-    linear-gradient(180deg, #F6F4FF 0%, #FFFFFF 36%, #FAFBFD 100%),
-    linear-gradient(135deg, #D8CEFA 0%, #CEDFF6 52%, #E5DEF8 100%);
-  background-origin: padding-box, border-box;
-  background-clip: padding-box, border-box;
-  box-shadow:
-    inset 0 2px 4px -1px rgba(82, 39, 204, 0.085),
-    inset 0 -1.5px 0 rgba(255, 255, 255, 0.98),
-    0 2.5px 0 0 rgba(203, 194, 240, 0.56);
+    label: 'Style Pensil 3D',
+    title: 'OriasInput.tsx — Full-HD 3D Sculpted Pencil Silhouette',
+    code: `/* OriasInput merender siluet pensil 3D presisi 1:1 (tanpa arsiran dalam):
+ * 1. Ujung Rautan Kiri: Kerucut kayu + mata grafit amethyst + 3 lengkungan khas rautan
+ * 2. Badan Pensil Tengah: Area tulis porselen bersih tanpa arsiran agar teks tajam
+ * 3. Ferrule Menonjol: Cincin pembatas logam 3D menonjol atas & bawah dengan 2 alur
+ * 4. Penghapus Bawaan: Kubah penghapus bulat di belakang (klik langsung untuk hapus!) */
+.orias-pencil-wrap {
+  filter: drop-shadow(0 5px 11px rgba(82, 39, 204, 0.13));
+  transition: transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 210ms ease;
 }
 
-/* Focus: Elevated 3D Prism Bevel */
-.orias-input-prism:focus {
-  outline: none;
+.orias-pencil-wrap[data-focused='true'] {
   transform: translateY(-1.5px);
-  background-image:
-    linear-gradient(180deg, #FFFFFF 0%, #FDFCFF 54%, #F8FBFF 100%),
-    linear-gradient(108deg, #6A3EE6 0%, #49A6F2 48%, #93D2FF 72%, #FFD426 100%);
-  box-shadow:
-    0 4px 0 -0.5px rgba(147, 198, 252, 0.72),
-    0 0 0 4px rgba(147, 210, 255, 0.24),
-    0 14px 26px -12px rgba(82, 39, 204, 0.3);
+  filter: drop-shadow(0 10px 20px rgba(82, 39, 204, 0.24))
+    drop-shadow(0 0 6px rgba(147, 210, 255, 0.34));
 }`,
   },
   {
     id: 'animasi',
-    label: 'Animasi Formulir',
-    title: 'OriasForms.css — Optical Sheen, Typing Twinkle & Error Shake',
-    code: `/* Kilau Kaca Optik Sekali Sapu saat Fokus */
-.orias-input-wrap:focus-within .orias-input-sheen::after {
-  animation: orias-input-sheen-glide 680ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+    label: 'Animasi Pensil',
+    title: 'OriasForms.css — Tip Star Twinkle, Sheen & Eraser Rub',
+    code: `/* Kilau Kaca Optik Menyapu di Dalam Badan Pensil saat Fokus */
+.orias-pencil-wrap:focus-within .orias-pencil-sheen-bar {
+  animation: orias-pencil-sheen-sweep 700ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
-/* Bintang Sudut Berdenyut Halus Tiap Karakter Diketik */
+/* Bintang Citrine Berpendar di Ujung Rautan Tiap Karakter Diketik */
 .orias-star-typing-twinkle {
   animation: orias-star-typing-twinkle 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* Getaran Pegas Ringan saat Validasi Error */
-.orias-input-shake {
-  animation: orias-input-error-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+/* Guncangan Halus Penghapus saat Menghapus Isi Kolom */
+.orias-pencil-erasing {
+  animation: orias-pencil-erase-rub 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }`,
   },
   {

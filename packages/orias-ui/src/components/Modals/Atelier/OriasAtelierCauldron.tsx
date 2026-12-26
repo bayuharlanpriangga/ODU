@@ -1,6 +1,7 @@
 import { useId, type CSSProperties } from 'react';
 import {
   ORIAS_BACKGROUND_CATALOG,
+  normalizeOriasBackgroundStyle,
   type OriasBackgroundStyle,
 } from '../../../lib/utils/Backgrounds/background';
 import {
@@ -58,8 +59,8 @@ function MiniStar({
 }
 
 /**
- * Renders a bespoke miniature swirling vortex representation of each of the 12 Orias Backgrounds
- * inside the transparent glass cauldron belly.
+ * Renders a cute miniature storybook landmark emblem representing each of the 8 Orias
+ * Full-HD scenic backgrounds inside the transparent glass cauldron belly.
  */
 function BackgroundBrewLayer({
   styleId,
@@ -88,191 +89,73 @@ function BackgroundBrewLayer({
     );
   }
 
+  const resolved = normalizeOriasBackgroundStyle(styleId);
+
   return (
-    <g className="orias-cauldron-swirl-cw">
-      {/* Invisible bounding anchor guarantees exact center-pivot rotation in all browsers */}
-      <circle cx={CX} cy={CY} r={R} fill="none" />
+    <g className="orias-cauldron-swirl-cw" stroke="#5E4A9C" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={CX} cy={CY} r={R} fill="none" stroke="none" />
+      <MiniStar x={35} y={46} r={2.8} fill={c3} />
+      <circle cx={65} cy={48} r={1.8} fill={c2} opacity="0.75" stroke="none" />
 
-      {styleId === 'aurora-prism' && (
+      {resolved === 'starlight-mix' && (
         <>
-          <path
-            d="M 27 56 Q 39 40 53 51 T 74 49 Q 66 72 48 68 T 27 56 Z"
-            fill={c1}
-            opacity="0.52"
-          />
-          <path
-            d="M 30 65 Q 45 50 61 62 T 73 68 Q 55 80 35 72 Z"
-            fill={c2}
-            opacity="0.46"
-          />
-          <path
-            d="M 38 44 Q 52 38 64 49 Q 54 57 42 52 Z"
-            fill={c3}
-            opacity="0.5"
-          />
+          <path d="M 41 68 L 41 53 L 50 43 L 59 53 L 59 68 Z" fill="#FFFFFF" />
+          <path d="M 39 54 L 50 41 L 61 54 Z" fill={c1} />
+          <path d="M 36 69 C 34 65 40 62 45 64 C 48 61 54 61 56 64 C 61 62 65 65 63 69 Z" fill="#FFFFFF" />
         </>
       )}
-
-      {styleId === 'constellation-grid' && (
+      {resolved === 'witch-cats' && (
         <>
-          <g stroke={c1} strokeWidth="0.9" opacity="0.65">
-            <line x1={32} y1={42} x2={68} y2={42} />
-            <line x1={28} y1={54} x2={72} y2={54} />
-            <line x1={32} y1={66} x2={68} y2={66} />
-            <line x1={38} y1={35} x2={38} y2={78} />
-            <line x1={50} y1={33} x2={50} y2={82} />
-            <line x1={62} y1={35} x2={62} y2={78} />
-          </g>
-          <MiniStar x={38} y={54} r={3.4} fill={c2} />
-          <MiniStar x={62} y={42} r={3.2} fill="#FFD426" />
-          <MiniStar x={50} y={66} r={3.6} fill={c1} />
+          <circle cx={50} cy={61} r={8.5} fill="#FFFFFF" />
+          <ellipse cx={50} cy={53} rx={12} ry={3} fill="#9B7BFF" />
+          <path d="M 43 52 L 51 41 L 57 52 Z" fill={c1} />
+          <circle cx={47} cy={61} r={1.1} fill="#5E4A9C" stroke="none" />
+          <circle cx={53} cy={61} r={1.1} fill="#5E4A9C" stroke="none" />
         </>
       )}
-
-      {styleId === 'starlight-drift' && (
+      {resolved === 'sleepy-clouds' && (
         <>
-          <MiniStar x={38} y={48} r={4.6} fill={c1} stroke="#1A1429" />
-          <MiniStar x={62} y={50} r={3.8} fill={c2} />
-          <MiniStar x={52} y={69} r={4.4} fill={c3} />
-          <MiniStar x={36} y={66} r={3.1} fill={c2} />
-          <MiniStar x={64} y={65} r={3.4} fill={c1} />
-          <circle cx={49} cy={43} r={1.8} fill={c1} />
-          <circle cx={47} cy={58} r={1.6} fill={c3} />
+          <path d="M 37 64 C 33 64 33 58 38 57 C 40 52 48 51 52 55 C 57 53 63 57 62 64 Z" fill="#FFFFFF" />
+          <circle cx={56} cy={49} r={5.5} fill={c3} />
         </>
       )}
-
-      {styleId === 'meteor-shower' && (
+      {resolved === 'sweet-bakery' && (
         <>
-          <g strokeLinecap="round">
-            <line x1={33} y1={45} x2={49} y2={55} stroke={c1} strokeWidth="2.4" />
-            <circle cx={49} cy={55} r={2.2} fill="#FFD426" />
-            <line x1={50} y1={40} x2={67} y2={50} stroke={c2} strokeWidth="2.2" />
-            <circle cx={67} cy={50} r={2} fill="#FFFFFF" />
-            <line x1={35} y1={63} x2={53} y2={73} stroke={c3} strokeWidth="2.3" />
-            <circle cx={53} cy={73} r={2.2} fill={c1} />
-            <line x1={53} y1={59} x2={68} y2={67} stroke={c1} strokeWidth="1.8" />
-          </g>
+          <path d="M 42 58 L 44 68 L 56 68 L 58 58 Z" fill="#D5ECFF" />
+          <path d="M 39 58 C 39 51 45 48 50 48 C 55 48 61 51 61 58 Z" fill="#EDE7FF" />
+          <MiniStar x={50} y={46} r={3.6} fill={c3} />
         </>
       )}
-
-      {styleId === 'astrolabe-rings' && (
+      {resolved === 'crystal-garden' && (
         <>
-          <circle cx={CX} cy={CY} r={18} fill="none" stroke={c1} strokeWidth="1.5" strokeDasharray="5 3" />
-          <circle cx={CX} cy={CY} r={11.5} fill="none" stroke={c2} strokeWidth="1.4" />
-          <circle cx={CX} cy={CY} r={5.5} fill="none" stroke={c3} strokeWidth="1.3" />
-          <circle cx={CX + 18} cy={CY} r={2.8} fill={c3} stroke="#1A1429" strokeWidth="0.7" />
-          <circle cx={CX - 11.5} cy={CY} r={2.4} fill={c2} />
-          <MiniStar x={CX} y={CY - 18} r={3.2} fill={c1} />
+          <rect x={46} y={58} width={8} height={10} rx={2} fill="#FFFFFF" />
+          <path d="M 38 59 C 38 48 44 45 50 45 C 56 45 62 48 62 59 Z" fill={c1} />
+          <circle cx={46} cy={52} r={2} fill="#FFFFFF" stroke="none" />
+          <circle cx={54} cy={54} r={1.6} fill={c3} stroke="none" />
         </>
       )}
-
-      {styleId === 'prism-bokeh' && (
+      {resolved === 'cozy-desk' && (
         <>
-          <circle cx={39} cy={51} r={7.5} fill={c1} opacity="0.45" stroke="#FFFFFF" strokeWidth="1" />
-          <circle cx={60} cy={52} r={6.5} fill={c2} opacity="0.5" stroke="#FFFFFF" strokeWidth="1" />
-          <circle cx={51} cy={68} r={8} fill={c3} opacity="0.42" stroke="#FFFFFF" strokeWidth="1" />
-          <circle cx={41} cy={67} r={4.5} fill={c2} opacity="0.55" />
-          <circle cx={63} cy={65} r={4} fill={c1} opacity="0.6" />
+          <path d="M 37 52 L 50 56 L 63 52 L 63 66 L 50 69 L 37 66 Z" fill={c1} />
+          <path d="M 39 51 Q 45 50 50 54 L 50 67 Q 45 63 39 64 Z" fill="#FFFFFF" />
+          <path d="M 61 51 Q 55 50 50 54 L 50 67 Q 55 63 61 64 Z" fill="#E6F4FF" />
         </>
       )}
-
-      {styleId === 'crystal-caustics' && (
+      {resolved === 'chibi-pets' && (
         <>
-          <path
-            d="M 27 52 Q 38 44 50 52 T 73 52"
-            fill="none"
-            stroke={c1}
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            opacity="0.72"
-          />
-          <path
-            d="M 27 61 Q 39 53 51 61 T 73 61"
-            fill="none"
-            stroke={c2}
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            opacity="0.78"
-          />
-          <path
-            d="M 30 70 Q 42 63 53 70 T 70 70"
-            fill="none"
-            stroke={c3}
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            opacity="0.72"
-          />
+          <ellipse cx={45} cy={49} rx={2.8} ry={6.5} transform="rotate(-12 45 49)" fill="#FFFFFF" />
+          <ellipse cx={55} cy={49} rx={2.8} ry={6.5} transform="rotate(12 55 49)" fill="#FFFFFF" />
+          <circle cx={50} cy={60} r={9} fill="#FFFFFF" />
+          <circle cx={47} cy={59.5} r={1.2} fill="#5E4A9C" stroke="none" />
+          <circle cx={53} cy={59.5} r={1.2} fill="#5E4A9C" stroke="none" />
         </>
       )}
-
-      {styleId === 'arcane-rune-snow' && (
-        <g fontFamily="serif" fontWeight="700" textAnchor="middle">
-          <text x={39} y={52} fontSize="10" fill={c1}>☾</text>
-          <text x={61} y={53} fontSize="10" fill={c3}>✦</text>
-          <text x={49} y={70} fontSize="10" fill={c2}>◈</text>
-          <text x={38} y={68} fontSize="8" fill={c3}>✧</text>
-          <text x={62} y={67} fontSize="8.5" fill={c1}>❖</text>
-        </g>
-      )}
-
-      {styleId === 'gravity-star-web' && (
+      {resolved === 'celestial-toys' && (
         <>
-          <g stroke={c2} strokeWidth="1.15" opacity="0.7">
-            <line x1={38} y1={47} x2={61} y2={48} />
-            <line x1={61} y1={48} x2={64} y2={66} />
-            <line x1={64} y1={66} x2={41} y2={70} />
-            <line x1={41} y1={70} x2={38} y2={47} />
-            <line x1={38} y1={47} x2={50} y2={58} />
-            <line x1={61} y1={48} x2={50} y2={58} />
-            <line x1={64} y1={66} x2={50} y2={58} />
-            <line x1={41} y1={70} x2={50} y2={58} />
-          </g>
-          <circle cx={50} cy={58} r={3.2} fill={c3} stroke="#1A1429" strokeWidth="0.7" />
-          <circle cx={38} cy={47} r={2.3} fill={c1} />
-          <circle cx={61} cy={48} r={2.3} fill={c2} />
-          <circle cx={64} cy={66} r={2.3} fill={c1} />
-          <circle cx={41} cy={70} r={2.3} fill={c3} />
-        </>
-      )}
-
-      {styleId === 'celestial-ribbons' && (
-        <>
-          <path d="M30,50 Q42,42 52,50 T72,50" stroke={c1} strokeWidth="2.8" strokeLinecap="round" fill="none" opacity="0.88" />
-          <path d="M28,59 Q40,67 52,59 T72,59" stroke={c2} strokeWidth="2.6" strokeLinecap="round" fill="none" opacity="0.85" />
-          <path d="M30,68 Q43,60 54,68 T72,68" stroke={c3} strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.9" />
-          <circle cx={49} cy={56} r={2} fill="#FFFFFF" />
-        </>
-      )}
-
-      {styleId === 'firefly-cloudscape' && (
-        <>
-          <ellipse cx={42} cy={64} rx={12} ry={6.5} fill="#FFFFFF" opacity="0.72" />
-          <ellipse cx={58} cy={62} rx={11} ry={6} fill={c2} opacity="0.52" />
-          <circle cx={39} cy={51} r={2.4} fill={c1} />
-          <circle cx={56} cy={47} r={2.8} fill={c1} />
-          <circle cx={63} cy={62} r={2.2} fill={c1} />
-          <circle cx={46} cy={67} r={2.5} fill={c3} />
-          <circle cx={51} cy={56} r={2} fill={c1} />
-        </>
-      )}
-
-      {styleId === 'spell-bloom' && (
-        <>
-          {Array.from({ length: 6 }).map((_, i) => {
-            const deg = i * 60;
-            return (
-              <path
-                key={i}
-                d={`M ${CX} ${CY - 2} Q ${CX + 5} ${CY - 10} ${CX} ${CY - 16} Q ${CX - 5} ${CY - 10} ${CX} ${CY - 2} Z`}
-                fill={i % 2 === 0 ? c1 : c3}
-                opacity="0.7"
-                stroke="#1A1429"
-                strokeWidth="0.6"
-                transform={`rotate(${deg} ${CX} ${CY})`}
-              />
-            );
-          })}
-          <circle cx={CX} cy={CY} r={3.5} fill={c2} stroke="#1A1429" strokeWidth="0.7" />
+          <circle cx={50} cy={58} r={10.5} fill="#FFFFFF" />
+          <path d="M 39.5 58 A 10.5 10.5 0 0 0 60.5 58 Z" fill={c1} />
+          <line x1={39.5} y1={58} x2={60.5} y2={58} />
+          <MiniStar x={50} y={52.5} r={3.2} fill={c3} />
         </>
       )}
     </g>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasAstrologyIcon,
-  OriasDatePicker,
+  OriasCalendarPicker,
   OriasPlaygroundCard,
   OriasTabs,
   OriasTimeDial,
@@ -55,7 +55,6 @@ export function CelestialDialCard() {
       value={time}
       onChange={setTime}
       format="24h"
-      showPresets
       showQuickInput
     />
   );
@@ -160,7 +159,7 @@ export function Waktu() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-            <OriasDatePicker
+            <OriasCalendarPicker
               label="Tanggal Lahir"
               mode="single"
               value={birthDate}

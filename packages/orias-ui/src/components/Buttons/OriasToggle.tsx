@@ -14,16 +14,16 @@ export interface OriasToggleProps {
 }
 
 const TOGGLE_SCALE_CLASS: Record<OriasToggleSize, string> = {
-  sm: 'scale-[0.82]',
+  sm: 'scale-[0.84]',
   md: '',
   lg: 'scale-[1.15]',
 };
 
 /**
- * OriasToggle — "Sakelar Bintang Prisma"
- * Magical & playful crystal capsule toggle with jelly squish-stretch glide,
- * glowing Citrine Star orb when active, ambient twinkling starlight inside the track,
- * and a soft circular burst halo on toggle.
+ * OriasToggle — "3D Celestial Flip-Coin Switch"
+ * Recessed 3D crystal sky capsule with mini cloud/crescent diorama (OFF) transitioning into
+ * starry royal-astral sky (ON), paired with a real 3D 180° flipping crystal medallion coin
+ * that glides across the track (Silver Porcelain Moon ↔ Radiant Citrine Star).
  */
 export function OriasToggle({
   checked,
@@ -44,7 +44,7 @@ export function OriasToggle({
     onChange(!checked);
   };
 
-  const thumbAnimClass = hasInteractedRef.current
+  const thumbSlideClass = hasInteractedRef.current
     ? checked
       ? 'orias-switch-thumb-on'
       : 'orias-switch-thumb-off'
@@ -60,30 +60,20 @@ export function OriasToggle({
       onClick={handleToggle}
       data-checked={checked ? 'true' : 'false'}
       data-size={resolvedSize}
-      className={`group relative inline-flex w-[54px] h-[30px] items-center rounded-full p-[3px] cursor-pointer select-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#93D2FF]/50 disabled:opacity-45 disabled:cursor-not-allowed origin-center ${TOGGLE_SCALE_CLASS[resolvedSize]} ${
-        checked
-          ? 'border border-[#7C5AF0]/70 shadow-[0_3px_0_0_#31128A,0_8px_18px_-6px_rgba(82,39,204,0.52),inset_0_1.5px_0_rgba(255,255,255,0.32)] hover:-translate-y-[1px]'
-          : 'border border-[#CBD5E6] bg-gradient-to-b from-[#E5EAF3] to-[#F1F5FB] shadow-[inset_0_2px_4px_rgba(26,20,41,0.09),0_2px_0_0_rgba(212,219,230,0.75)] hover:border-[#93D2FF]'
-      } ${className}`}
-      style={
-        checked
-          ? {
-              background:
-                'linear-gradient(112deg, #5227CC 0%, #4E6BE8 56%, #49A6F2 100%)',
-            }
-          : undefined
-      }
+      className={`orias-toggle-trough group relative inline-flex w-[60px] h-[32px] items-center rounded-full p-[3px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#93D2FF]/50 disabled:opacity-45 disabled:cursor-not-allowed origin-center ${
+        TOGGLE_SCALE_CLASS[resolvedSize]
+      } ${checked ? 'orias-toggle-trough-on' : 'orias-toggle-trough-off'} ${className}`}
     >
-      {/* Ambient twinkling starlight inside track when ON */}
+      {/* Mini Astral Starfield Diorama Inside Track (Visible when ON) */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-[7px] top-1/2 -translate-y-1/2 inline-flex items-center gap-0.5 transition-all duration-300 ${
-          checked ? 'opacity-100 scale-100' : 'opacity-0 scale-50'
+        className={`pointer-events-none absolute left-[8px] top-1/2 -translate-y-1/2 inline-flex items-center gap-0.5 transition-all duration-300 ${
+          checked ? 'opacity-100 scale-100 translate-x-0' : 'opacity-0 scale-50 -translate-x-2'
         }`}
       >
         <svg
-          width="10"
-          height="10"
+          width="11"
+          height="11"
           viewBox="0 0 16 16"
           fill="none"
           className={checked ? 'orias-switch-twinkle' : undefined}
@@ -93,18 +83,30 @@ export function OriasToggle({
             fill="#FFD426"
           />
         </svg>
-        <span className="w-1 h-1 rounded-full bg-white/90 -mt-2" />
+        <span className="w-1 h-1 rounded-full bg-white/95 -mt-2.5" />
+        <span className="w-1 h-1 rounded-full bg-[#93D2FF] mt-2 -ml-0.5" />
       </span>
 
-      {/* Subtle dormant ice crystal diamond inside track when OFF */}
+      {/* Mini Porcelain Cloud & Crescent Silhouette Inside Track (Visible when OFF) */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute right-[9px] top-1/2 -translate-y-1/2 w-2 h-2 rotate-45 rounded-[2px] border border-[#B8C4D8] bg-white/60 transition-all duration-250 ${
-          checked ? 'opacity-0 scale-50' : 'opacity-85 scale-100'
+        className={`pointer-events-none absolute right-[8px] top-1/2 -translate-y-1/2 inline-flex items-center transition-all duration-300 ${
+          checked ? 'opacity-0 scale-50 translate-x-2' : 'opacity-90 scale-100 translate-x-0'
         }`}
-      />
+      >
+        <svg width="16" height="12" viewBox="0 0 20 14" fill="none">
+          <path
+            d="M4.5 11.5C2.6 11.5 1.5 10.1 2.2 8.5C2.7 7.4 3.8 7 4.9 7.1C5.6 4.7 8 3.4 10.5 4C12.2 4.4 13.4 5.7 13.8 7.2C15.6 7.2 17 8.4 17 9.9C17 11.1 15.9 11.5 14.4 11.5H4.5Z"
+            fill="#FFFFFF"
+            fillOpacity="0.92"
+            stroke="#B9C6DF"
+            strokeWidth="1"
+          />
+          <circle cx="15.8" cy="3.4" r="1.4" fill="#9B82F2" fillOpacity="0.6" />
+        </svg>
+      </span>
 
-      {/* Expanding Starlight Burst Ring on Toggle */}
+      {/* Expanding Prism Shockwave Ring on Toggle */}
       {toggleTick > 0 && (
         <span
           key={`halo-${toggleTick}`}
@@ -112,42 +114,48 @@ export function OriasToggle({
           className={`orias-radio-halo pointer-events-none absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 ${
             checked
               ? 'right-[3px] border-[#FFD426] bg-[#FFD426]/25'
-              : 'left-[3px] border-[#93D2FF] bg-[#E5F4FF]/40'
+              : 'left-[3px] border-[#93D2FF] bg-[#E5F4FF]/45'
           }`}
         />
       )}
 
-      {/* Jelly-Glide Crystal Orb Thumb */}
+      {/* 3D Perspective Sliding & 180°-Flipping Celestial Crystal Coin */}
       <span
         key={`thumb-${toggleTick}`}
         style={
           !hasInteractedRef.current
-            ? { transform: checked ? 'translateX(24px)' : 'translateX(0px)' }
+            ? { transform: checked ? 'translateX(28px)' : 'translateX(0px)' }
             : undefined
         }
-        className={`relative z-10 inline-flex w-[22px] h-[22px] items-center justify-center rounded-full will-change-transform ${thumbAnimClass} ${
-          checked
-            ? 'bg-gradient-to-br from-[#FFF3A8] via-[#FFD426] to-[#EAB800] border border-[#FFF7C2] shadow-[0_2px_6px_rgba(26,20,41,0.28),0_0_10px_rgba(255,212,38,0.75)]'
-            : 'bg-gradient-to-b from-[#FFFFFF] to-[#EDF2FA] border border-[#CFD8E6] shadow-[0_2px_5px_rgba(26,20,41,0.14),inset_0_1px_0_rgba(255,255,255,1)]'
-        }`}
+        className={`orias-toggle-coin-carrier relative z-10 inline-block w-[24px] h-[24px] will-change-transform ${thumbSlideClass}`}
       >
-        {checked ? (
-          <svg
-            width="11"
-            height="11"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className={toggleTick > 0 ? 'orias-nav-star-land' : undefined}
-          >
-            <path
-              d="M8 1L9.85 6.15L15 8L9.85 9.85L8 15L6.15 9.85L1 8L6.15 6.15L8 1Z"
-              fill="#FFFFFF"
-            />
-          </svg>
-        ) : (
-          <span className="w-2 h-2 rounded-full bg-[#B9C5D9]/80" />
-        )}
+        <span
+          className={`orias-toggle-coin-inner relative block w-full h-full ${
+            checked ? 'orias-toggle-coin-flipped' : ''
+          }`}
+        >
+          {/* Front Face (OFF): Sculpted Silver-Porcelain Moon Crystal Coin */}
+          <span className="orias-toggle-coin-face orias-toggle-coin-off absolute inset-0 rounded-full flex items-center justify-center">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10.4 2.4A5.5 5.5 0 1 0 13.6 10.6A4.4 4.4 0 1 1 10.4 2.4Z"
+                fill="#7C5AF0"
+                fillOpacity="0.82"
+              />
+              <circle cx="11.6" cy="4.8" r="1" fill="#49A6F2" />
+            </svg>
+          </span>
+
+          {/* Back Face (ON): Radiant Citrine-Prism Star Medallion Coin */}
+          <span className="orias-toggle-coin-face orias-toggle-coin-on absolute inset-0 rounded-full flex items-center justify-center">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M8 1L9.9 6.1L15 8L9.9 9.9L8 15L6.1 9.9L1 8L6.1 6.1L8 1Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </span>
+        </span>
       </span>
     </button>
   );

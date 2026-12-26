@@ -1,16 +1,8 @@
 import { useState } from 'react';
-import {
-  OriasMagicTabs,
-  OriasTabPanel,
-  OriasTabs,
-  type OriasTagShape,
-} from '@orias/ui';
+import { OriasMagicTabs, OriasTabPanel } from '@orias/ui';
 import { Avatar } from './Avatar';
+import { Tag } from './Tag';
 import { Badge } from './Badge';
-import { Charm } from './Tag/Charm';
-import { Bookmark } from './Tag/Bookmark';
-import { Stamp } from './Tag/Stamp';
-import { Jelly } from './Tag/Jelly';
 
 type AvatarTagSubPage = 'avatar' | 'tag' | 'badge';
 
@@ -20,33 +12,9 @@ const AVATAR_TAG_TABS: readonly { id: AvatarTagSubPage; label: string }[] = [
   { id: 'badge', label: 'Badge' },
 ];
 
-const TAG_STYLE_SUB_TABS: readonly { id: OriasTagShape; label: string }[] = [
-  { id: 'charm', label: 'Charm' },
-  { id: 'bookmark', label: 'Bookmark' },
-  { id: 'stamp', label: 'Stamp' },
-  { id: 'jelly', label: 'Jelly 3D' },
-];
-
 export function AvatarTagPage() {
   const [activeSubPage, setActiveSubPage] = useState<AvatarTagSubPage>('avatar');
   const [direction, setDirection] = useState<1 | -1>(1);
-
-  const [tagStyle, setTagStyle] = useState<OriasTagShape>('charm');
-  const [tagDir, setTagDir] = useState<1 | -1>(1);
-
-  const renderTagStyle = () => {
-    switch (tagStyle) {
-      case 'bookmark':
-        return <Bookmark />;
-      case 'stamp':
-        return <Stamp />;
-      case 'jelly':
-        return <Jelly />;
-      case 'charm':
-      default:
-        return <Charm />;
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -59,8 +27,8 @@ export function AvatarTagPage() {
           value={activeSubPage}
           defaultTabId="avatar"
           ariaLabel="Sub-halaman kategori Avatar, Tag, dan Badge Orias"
-          wandAriaLabelOpen="Sembunyikan tab kategori Avatar dan Tag"
-          wandAriaLabelClosed="Tampilkan tab kategori Avatar dan Tag dengan tongkat sihir"
+          wandAriaLabelOpen="Sembunyikan tab kategori Avatar, Tag, dan Badge"
+          wandAriaLabelClosed="Tampilkan tab kategori Avatar, Tag, dan Badge dengan tongkat sihir"
           wandTestId="avatar-tag-magic-wand"
           tabsTestId="avatar-tag-magic-tabs"
           onChange={(next, dir) => {
@@ -74,21 +42,7 @@ export function AvatarTagPage() {
         {activeSubPage === 'avatar' ? (
           <Avatar />
         ) : activeSubPage === 'tag' ? (
-          <div className="space-y-6" data-testid="avatar-tag-subpage-tag">
-            <OriasTabs<OriasTagShape>
-              tabs={TAG_STYLE_SUB_TABS}
-              value={tagStyle}
-              size="sm"
-              ariaLabel="Sub-tab variasi bentuk Tag Orias"
-              onChange={(next, dir) => {
-                setTagDir(dir);
-                setTagStyle(next);
-              }}
-            />
-            <OriasTabPanel panelKey={tagStyle} direction={tagDir}>
-              {renderTagStyle()}
-            </OriasTabPanel>
-          </div>
+          <Tag />
         ) : (
           <Badge />
         )}

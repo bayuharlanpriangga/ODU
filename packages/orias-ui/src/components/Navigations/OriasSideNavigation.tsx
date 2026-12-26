@@ -8,7 +8,6 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
-  type WheelEvent,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasAnimatedIcon, useIconBursts } from '../Icons/UIIcons/OriasIcon';
@@ -214,6 +213,7 @@ export function OriasSideNavigation({
 
   const asideRef = useRef<HTMLElement | null>(null);
   const glassSheenRef = useRef<HTMLSpanElement | null>(null);
+  const astrolabeWheelRef = useRef<HTMLDivElement | null>(null);
   const portalStageRef = useRef<HTMLDivElement | null>(null);
   const constellationRef = useRef<HTMLDivElement | null>(null);
   const lastWheelSpinRef = useRef(0);
@@ -378,16 +378,25 @@ export function OriasSideNavigation({
     }
   }, [isGrouped, groups, activeGroupId]);
 
-  const handleAstrolabeWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (!isGrouped || !groups || groups.length <= 1) return;
-    if (Math.abs(event.deltaY) < 4 && Math.abs(event.deltaX) < 4) return;
-    event.preventDefault();
-    const now = Date.now();
-    if (now - lastWheelSpinRef.current < ASTROLABE_WHEEL_COOLDOWN_MS) return;
-    lastWheelSpinRef.current = now;
-    const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
-    shiftOrbitConstellation(delta > 0 ? 1 : -1);
-  };
+  useEffect(() => {
+    const el = astrolabeWheelRef.current;
+    if (!el || !isGrouped || groupList.length <= 1) return;
+
+    const handleAstrolabeWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) < 4 && Math.abs(event.deltaX) < 4) return;
+      if (event.cancelable) event.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelSpinRef.current < ASTROLABE_WHEEL_COOLDOWN_MS) return;
+      lastWheelSpinRef.current = now;
+      const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      shiftOrbitConstellation(delta > 0 ? 1 : -1);
+    };
+
+    el.addEventListener('wheel', handleAstrolabeWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', handleAstrolabeWheel);
+    };
+  }, [isGrouped, groupList.length, railCollapsed, shiftOrbitConstellation]);
 
   // Grab & Spin the Celestial Astrolabe Ring directly with pointer drag
   const handleStagePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -974,9 +983,9 @@ export function OriasSideNavigation({
     if (railCollapsed) {
       return (
         <div
+          ref={astrolabeWheelRef}
           className="shrink-0 px-3 pt-1 pb-2 flex flex-col items-center gap-2.5"
           data-testid="nav-astrolabe-collapsed"
-          onWheel={handleAstrolabeWheel}
         >
           <button
             type="button"
@@ -1017,12 +1026,12 @@ export function OriasSideNavigation({
     // Expanded 256px Rail: Grand Living Dimensional Portal Astrolabe (Zero Carousel Arrows!)
     return (
       <div
+        ref={astrolabeWheelRef}
         className="shrink-0 px-3 pt-1 pb-1.5 select-none"
         data-testid="nav-astrolabe-dial"
         data-active-realm={activeGroup.id}
         data-orbit-count={visibleOrbitGroups.length}
         data-total-realms={groupList.length}
-        onWheel={handleAstrolabeWheel}
       >
         {/* 196x196 Interactive Celestial Portal Stage (Drag Ring or Scroll to Spin Orbit) */}
         <div

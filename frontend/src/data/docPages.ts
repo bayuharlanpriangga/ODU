@@ -101,8 +101,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: 'Backgrounds',
     shortTitle: 'Backgrounds',
     description:
-      'Koleksi 12 style latar belakang kristal Orias (`OriasBackground`) siap pakai: Aurora Prism, Constellation Grid, Starlight Drift, Meteor Shower, Astrolabe Rings, Prism Bokeh, Crystal Caustics, Arcane Rune Snow, Gravity Star Web, Levitation Shards, Firefly Cloudscape, dan Prism Mandala.',
-    keywords: ['background', 'backgrounds', 'latar', 'latar belakang', 'canvas', 'aurora', 'grid', 'constellation', 'starlight', 'meteor', 'astrolabe', 'bokeh', 'caustics', 'rune', 'snow', 'gravity', 'web', 'shards', 'levitation', 'firefly', 'cloudscape', 'mandala', 'twilight', 'wallpaper'],
+      'Koleksi 8 pemandangan ilustrasi Full-HD statis khas Orias (`OriasBackground`) tanpa animasi: Istana Awan Orias, Desa Kucing Penyihir, Pelabuhan Awan Langit, Desa Kue & Ramuan, Lembah Taman Kristal, Menara Pustaka Sihir, Bukit Piknik Gemas, dan Kota Mainan & Kapsul.',
+    keywords: ['background', 'backgrounds', 'latar', 'latar belakang', 'wallpaper', 'pemandangan', 'scenery', 'lucu', 'ilustrasi', 'istana', 'kucing', 'awan', 'kue', 'taman', 'pustaka', 'piknik', 'mainan', 'statis'],
   },
   {
     id: 'effect',

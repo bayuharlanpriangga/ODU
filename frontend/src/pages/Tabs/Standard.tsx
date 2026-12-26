@@ -52,51 +52,35 @@ const DEMO_TABS: {
 const BIASA_CODE_TABS = [
   {
     id: 'style',
-    label: 'Style & Hover',
-    title: 'OriasTabs.css — Jalur Prisma Sihir & Hover Global',
-    code: `/* Jalur Pembungkus Tab Bergaya Garis Luar Prisma Sihir (track="enchanted") */
-.orias-tabs-track-enchanted {
+    label: 'Style Kapal & Laut',
+    title: 'OriasTabs.css — Jalur Laut Biru Perak Terbuka & Kapal 3D',
+    code: `/* Jalur Laut Biru Perak Orias Terbuka Tanpa Kotak Pembungkus (track="enchanted") */
+.orias-tabs-sea-channel {
   position: relative;
-  border-radius: 15px;
-  background: transparent;
-}
-
-.orias-tabs-track-enchanted::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(105deg, rgba(82, 39, 204, 0.56) 0%, rgba(73, 166, 242, 0.72) 48%, rgba(147, 210, 255, 0.8) 74%, rgba(255, 212, 38, 0.86) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Tanpa Jalur Pembungkus (track="none") */
-.orias-tabs-track-none {
   background: transparent;
   border: 0;
-  box-shadow: none;
+  filter: drop-shadow(0 5px 10px rgba(72, 114, 198, 0.14));
 }
 
-/* Efek Hover Playful Global (bisa dipasang di kartu/tombol mana pun) */
-.orias-hover-enchant:hover {
-  transform: translateY(-2px);
-  border-color: rgba(73, 166, 242, 0.62);
-  box-shadow: 0 3px 0 0 rgba(147, 210, 255, 0.62), 0 12px 24px -10px rgba(82, 39, 204, 0.28);
-}`,
+/* Lapisan z-index realistis agar lambung kapal tenggelam alami di laut terbuka:
+ * z-0  : Ombak laut belakang biru-perak Orias
+ * z-10 : Kapal layar 3D aktif (meluncur miring saat berlayar)
+ * z-20 : Ombak depan transparan + buih putih menutupi ~30% dasar lambung
+ * z-30 : Teks & ikon tab selalu tajam di atas garis air */`,
   },
   {
     id: 'animasi',
-    label: 'Animasi Slingshot',
-    title: 'OriasTabs.ts — Chromatic Prism Slingshot 3-Kanal',
-    code: `/* Chromatic Prism Slingshot (Merentang 3 Kanal -> Kunci Target) */
-const bridge = calculateSlingshotBridge(prevBox, nextBox, speedMultiplier);
-// Fase 1: Merentang jembatan optik (Ungu 0ms · Ice +24ms · Kuning +48ms)
-// Fase 2: Snap cepat ke tab tujuan + kilau diagonal + bintang sudut`,
+    label: 'Animasi Berlayar',
+    title: 'OriasTabs.tsx — Kapal Meluncur & Oleng Halus saat Bersandar',
+    code: `/* Saat pindah tab, kapal layar meluncur mulus melintasi jalur air
+ * dengan sedikit kemiringan arah angin (±3.2°) + jejak buih air,
+ * lalu bergoyang halus (orias-boat-dock-bob) saat bersandar di tab tujuan. */
+@keyframes orias-boat-dock-bob {
+  0%   { transform: translateY(0) rotate(0deg); }
+  38%  { transform: translateY(1.4px) rotate(-1.6deg); }
+  72%  { transform: translateY(-0.8px) rotate(0.9deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}`,
   },
   {
     id: 'komponen',
@@ -164,7 +148,7 @@ export function Biasa() {
                 onChange={(next) => setTrackStyle(next)}
                 size="xs"
                 tabs={[
-                  { id: 'enchanted', label: 'Magis' },
+                  { id: 'enchanted', label: 'Laut' },
                   { id: 'none', label: 'Tanpa Jalur' },
                 ]}
               />

@@ -1,24 +1,23 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { OriasCalendar, type OriasCalendarEvent, type OriasCalendarSize } from './OriasCalendar';
-import { OriasSvgIcon } from '../Icons/UIIcons/OriasIcon';
-import { OriasScrollArea } from '../Bars/OriasScrollBar';
-import { useOriasSize, type OriasGlobalSize } from '../../lib/context/OriasProvider';
+import { OriasSvgIcon } from '../../Icons/UIIcons/OriasIcon';
+import { useOriasSize, type OriasGlobalSize } from '../../../lib/context/OriasProvider';
 import {
   createCalendarDate,
   formatOriasDate,
   formatOriasDateRange,
   normalizeCalendarDate,
   type OriasDateRange,
-} from '../../lib/utils/DateTime/calendar';
+} from '../../../lib/utils/DateTime/calendar';
 
-export interface OriasDateRangePreset {
+export interface OriasCalendarRangePreset {
   id: string;
   label: string;
   getRange: () => OriasDateRange;
 }
 
-export interface OriasDatePickerProps {
+export interface OriasCalendarPickerProps {
   mode?: 'single' | 'range';
   value?: Date | null;
   onChange?: (date: Date | null) => void;
@@ -30,7 +29,7 @@ export interface OriasDatePickerProps {
   maxDate?: Date | null;
   weekStartsOn?: 0 | 1;
   events?: readonly OriasCalendarEvent[];
-  presets?: readonly OriasDateRangePreset[];
+  presets?: readonly OriasCalendarRangePreset[];
   clearable?: boolean;
   disabled?: boolean;
   /** Size preset for trigger and calendar popover ('sm' default, 'md', 'lg', or 'auto') */
@@ -43,6 +42,10 @@ export interface OriasDatePickerProps {
   className?: string;
   testId?: string;
 }
+
+/** Backwards-compatible aliases */
+export type OriasDateRangePreset = OriasCalendarRangePreset;
+export type OriasDatePickerProps = OriasCalendarPickerProps;
 
 const DATE_PICKER_TRIGGER_CFG: Record<
   OriasCalendarSize,
@@ -60,24 +63,24 @@ const DATE_PICKER_TRIGGER_CFG: Record<
     iconSize: 15,
     textSize: 'text-xs',
     popoverPad: 'p-2.5',
-    estWidth: 288,
-    estHeight: 310,
+    estWidth: 268,
+    estHeight: 336,
   },
   md: {
     triggerHeight: 'h-10 px-3 rounded-[12px]',
     iconSize: 17,
     textSize: 'text-xs',
     popoverPad: 'p-3',
-    estWidth: 332,
-    estHeight: 370,
+    estWidth: 308,
+    estHeight: 386,
   },
   lg: {
     triggerHeight: 'h-12 px-3.5 rounded-[12px]',
     iconSize: 18,
     textSize: 'text-sm',
     popoverPad: 'p-3.5',
-    estWidth: 364,
-    estHeight: 432,
+    estWidth: 340,
+    estHeight: 444,
   },
 };
 
@@ -121,11 +124,11 @@ export const DEFAULT_ORIAS_RANGE_PRESETS: OriasDateRangePreset[] = [
 ];
 
 /**
- * OriasDatePicker — Crystal Input Trigger + Floating Portal OriasCalendar
- * - Supports single date or analytics date-range mode with optional quick presets
+ * OriasCalendarPicker — 3D Crystal Input Trigger + Floating Portal OriasCalendar
+ * - Supports single date (`mode="single"`) or analytics date-range (`mode="range"`) with quick presets
  * - Auto-positions above or below trigger inside viewport via createPortal
  */
-export function OriasDatePicker({
+export function OriasCalendarPicker({
   mode = 'single',
   value = null,
   onChange,
@@ -146,7 +149,7 @@ export function OriasDatePicker({
   ariaLabel,
   className = '',
   testId = 'orias-date-picker',
-}: OriasDatePickerProps) {
+}: OriasCalendarPickerProps) {
   const uid = useId();
   const resolvedTriggerSize = useOriasSize(size);
   const resolvedCalSize = useOriasSize(calendarSize ?? size);
@@ -177,11 +180,11 @@ export function OriasDatePicker({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const popEl = popoverRef.current;
-    const estW = effectivePresets.length > 0 ? calCfg.estWidth + 150 : calCfg.estWidth;
+    const estW = effectivePresets.length > 0 ? calCfg.estWidth + 162 : calCfg.estWidth;
     const popW = popEl ? popEl.offsetWidth : Math.min(estW, window.innerWidth - 24);
     const popH = popEl ? popEl.offsetHeight : calCfg.estHeight;
     const pad = 12;
-    const gap = 8;
+    const gap = 10;
 
     const spaceBelow = window.innerHeight - rect.bottom - gap - pad;
     const spaceAbove = rect.top - gap - pad;
@@ -363,21 +366,16 @@ export function OriasDatePicker({
             aria-label={ariaLabel ?? label ?? 'Pemilih tanggal Orias'}
             data-testid={`${testId}-popover`}
             data-size={resolvedCalSize}
-            className={`orias-calendar-shell orias-calendar-popover fixed z-[90] max-w-[calc(100vw-24px)] overflow-hidden ${popoverClassName}`}
+            className={`orias-almanac-floating-popover orias-cal-pop-bloom fixed z-[90] max-w-[calc(100vw-24px)] overflow-visible ${popoverClassName}`}
             style={{
               top: coords.top,
               left: coords.left,
             }}
           >
-            <OriasScrollArea
-              surface="inset"
-              edgeInset={10}
-              viewportClassName={`${calCfg.popoverPad} max-h-[calc(100vh-24px)]`}
-            >
-            <div className="flex flex-col sm:flex-row gap-3 items-stretch">
+            <div className="flex flex-col sm:flex-row gap-2.5 items-start">
               {effectivePresets.length > 0 && (
-                <div className="sm:w-36 sm:border-r sm:border-[#E9ECF2] sm:pr-3 flex sm:flex-col flex-wrap gap-1.5 justify-start">
-                  <span className="hidden sm:block text-[11px] font-semibold text-[#646B82] px-2 pb-1">
+                <div className="orias-calendar-shell orias-calendar-popover p-2.5 sm:w-38 sm:mt-3 flex sm:flex-col flex-wrap gap-1.5 justify-start shrink-0">
+                  <span className="hidden sm:block font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A849E] px-2 pb-1">
                     Pintasan Cepat
                   </span>
                   {effectivePresets.map((preset) => (
@@ -386,7 +384,7 @@ export function OriasDatePicker({
                       type="button"
                       data-testid={`${testId}-preset-${preset.id}`}
                       onClick={() => handlePresetClick(preset)}
-                      className="px-2.5 py-2 rounded-[10px] text-xs font-semibold text-[#1A1429] text-left hover:bg-[#E5F4FF]/80 hover:text-[#5227CC] cursor-pointer transition-colors whitespace-nowrap"
+                      className="orias-cal-preset-btn px-2.5 py-2 rounded-[11px] text-xs font-semibold text-[#1A1429] text-left cursor-pointer whitespace-nowrap"
                     >
                       {preset.label}
                     </button>
@@ -406,14 +404,16 @@ export function OriasDatePicker({
                 events={events}
                 clearable={clearable}
                 size={resolvedCalSize}
-                borderless
                 testId={`${testId}-calendar`}
+                className="shrink-0"
               />
             </div>
-            </OriasScrollArea>
           </div>,
           document.body
         )}
     </div>
   );
 }
+
+/** Backwards-compatible alias */
+export const OriasDatePicker = OriasCalendarPicker;

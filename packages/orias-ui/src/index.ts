@@ -10,7 +10,7 @@ export * from './lib/context/OriasProvider';
 // AvatarTag
 export * from './components/AvatarTag/OriasAvatar';
 export * from './components/AvatarTag/OriasBadge';
-export * from './components/AvatarTag/Tag/OriasTag';
+export * from './components/AvatarTag/OriasTag';
 
 // Backgrounds
 export * from './components/Backgrounds/OriasBackground';
@@ -62,9 +62,9 @@ export * from './components/Charts/OriasScatterChart';
 export * from './components/Charts/OriasSparkline';
 
 // DateTime
-export * from './components/DateTime/OriasCalendar';
-export * from './components/DateTime/OriasDatePicker';
-export * from './components/DateTime/OriasTimePicker';
+export * from './components/DateTime/Calendar/OriasCalendar';
+export * from './components/DateTime/Calendar/OriasCalendarPicker';
+export * from './components/DateTime/Time/OriasTimePicker';
 
 // Dropdown
 export * from './components/Dropdown/OriasActionMenu';

@@ -1,5 +1,16 @@
 import { useId } from 'react';
-import type { OriasBackgroundStyle } from '../../../lib/utils/Backgrounds/background';
+import {
+  normalizeOriasBackgroundStyle,
+  type OriasBackgroundStyle,
+} from '../../../lib/utils/Backgrounds/background';
+import { StarlightKingdom } from '../../Backgrounds/StarlightKingdom';
+import { WitchCatVillage } from '../../Backgrounds/WitchCatVillage';
+import { SleepyCloudHarbor } from '../../Backgrounds/SleepyCloudHarbor';
+import { SweetPotionBakery } from '../../Backgrounds/SweetPotionBakery';
+import { CrystalGardenMeadow } from '../../Backgrounds/CrystalGardenMeadow';
+import { CozyMagicLibrary } from '../../Backgrounds/CozyMagicLibrary';
+import { ChibiPetPicnic } from '../../Backgrounds/ChibiPetPicnic';
+import { CelestialToyland } from '../../Backgrounds/CelestialToyland';
 import type {
   OriasClickEffectStyle,
   OriasCursorTrailStyle,
@@ -34,228 +45,21 @@ function Star4({
   );
 }
 
-/** 1. Background Mini-Canvas Preview (12 Styles) */
+/** 1. Background Mini-Canvas Preview (Authentic Live Thumbnail of Each Full-HD Scenery) */
 export function AtelierBackgroundPreview({ variant }: { variant: OriasBackgroundStyle }) {
   const uid = useId().replace(/:/g, '');
-  const aurId = `at-bg-aur-${uid}`;
-  const met1Id = `at-bg-met1-${uid}`;
-  const met2Id = `at-bg-met2-${uid}`;
+  const resolved = normalizeOriasBackgroundStyle(variant);
 
   return (
-    <div className="relative h-12 w-full rounded-[10px] overflow-hidden border border-[#DDE6F7] bg-gradient-to-br from-[#F9F7FF] via-[#FFFFFF] to-[#F0F7FF] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)]">
-      <svg
-        viewBox="0 0 120 48"
-        preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full block"
-        aria-hidden="true"
-      >
-        {variant === 'aurora-prism' && (
-          <>
-            <defs>
-              <linearGradient id={aurId} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#93D2FF" stopOpacity="0.85" />
-                <stop offset="52%" stopColor="#7C5AF0" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#FFD426" stopOpacity="0.8" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M-6 34 C 24 8, 54 44, 86 16 C 102 4, 114 14, 126 10 L 126 52 L -6 52 Z"
-              fill={`url(#${aurId})`}
-              fillOpacity="0.48"
-            />
-            <path
-              d="M-6 22 C 26 40, 56 6, 92 26 C 106 34, 116 24, 126 20"
-              fill="none"
-              stroke={`url(#${aurId})`}
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <Star4 cx={26} cy={13} r={3.4} fill="#FFD426" />
-            <Star4 cx={94} cy={12} r={2.8} fill="#7C5AF0" />
-          </>
-        )}
-
-        {variant === 'constellation-grid' && (
-          <>
-            <path
-              d="M12 0 Q 28 24 12 48 M36 0 Q 48 24 36 48 M60 0 Q 60 24 60 48 M84 0 Q 72 24 84 48 M108 0 Q 92 24 108 48"
-              stroke="#49A6F2"
-              strokeOpacity="0.35"
-              strokeWidth="1"
-              fill="none"
-            />
-            <path
-              d="M0 12 Q 60 20 120 12 M0 24 Q 60 24 120 24 M0 36 Q 60 28 120 36"
-              stroke="#5227CC"
-              strokeOpacity="0.3"
-              strokeWidth="1"
-              fill="none"
-            />
-            <circle cx="60" cy="24" r="10" fill="#93D2FF" fillOpacity="0.25" />
-            <Star4 cx={60} cy={24} r={4.5} fill="#5227CC" />
-            <circle cx="42" cy="18" r="2" fill="#FFD426" />
-            <circle cx="78" cy="30" r="2" fill="#49A6F2" />
-          </>
-        )}
-
-        {variant === 'starlight-drift' && (
-          <>
-            <rect width="120" height="48" fill="#F8F6FF" />
-            <Star4 cx={20} cy={15} r={5} fill="#FFD426" />
-            <Star4 cx={46} cy={32} r={3.8} fill="#5227CC" />
-            <Star4 cx={66} cy={14} r={6} fill="#49A6F2" />
-            <Star4 cx={94} cy={28} r={5.2} fill="#FFD426" />
-            <Star4 cx={108} cy={11} r={3.2} fill="#7C5AF0" />
-            <circle cx={34} cy={12} r={1.5} fill="#93D2FF" />
-            <circle cx={80} cy={38} r={1.8} fill="#7C5AF0" />
-            <circle cx={14} cy={38} r={1.6} fill="#49A6F2" />
-          </>
-        )}
-
-        {variant === 'meteor-shower' && (
-          <>
-            <defs>
-              <linearGradient id={met1Id} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#49A6F2" stopOpacity="0" />
-                <stop offset="100%" stopColor="#5227CC" />
-              </linearGradient>
-              <linearGradient id={met2Id} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#FFD426" stopOpacity="0" />
-                <stop offset="100%" stopColor="#E5B800" />
-              </linearGradient>
-            </defs>
-            <line x1="12" y1="6" x2="46" y2="28" stroke={`url(#${met1Id})`} strokeWidth="2.4" strokeLinecap="round" />
-            <Star4 cx={47} cy={29} r={4.2} fill="#5227CC" />
-            <line x1="48" y1="4" x2="86" y2="26" stroke={`url(#${met2Id})`} strokeWidth="2.8" strokeLinecap="round" />
-            <Star4 cx={87} cy={27} r={4.8} fill="#FFD426" />
-            <line x1="78" y1="12" x2="110" y2="36" stroke={`url(#${met1Id})`} strokeWidth="2" strokeLinecap="round" />
-            <Star4 cx={111} cy={37} r={3.5} fill="#49A6F2" />
-          </>
-        )}
-
-        {variant === 'astrolabe-rings' && (
-          <>
-            <ellipse cx="60" cy="24" rx="44" ry="15" transform="rotate(-12 60 24)" fill="none" stroke="#5227CC" strokeWidth="1.4" strokeDasharray="4 3" strokeOpacity="0.65" />
-            <ellipse cx="60" cy="24" rx="30" ry="18" transform="rotate(18 60 24)" fill="none" stroke="#49A6F2" strokeWidth="1.5" strokeOpacity="0.75" />
-            <circle cx="60" cy="24" r="10" fill="none" stroke="#FFD426" strokeWidth="1.6" />
-            <Star4 cx={60} cy={24} r={4.8} fill="#FFD426" />
-            <circle cx="96" cy="18" r="2.6" fill="#5227CC" />
-            <circle cx="28" cy="30" r="2.2" fill="#49A6F2" />
-          </>
-        )}
-
-        {variant === 'prism-bokeh' && (
-          <>
-            <circle cx="24" cy="28" r="14" fill="#93D2FF" fillOpacity="0.45" stroke="#49A6F2" strokeOpacity="0.6" strokeWidth="1" />
-            <circle cx="56" cy="18" r="16" fill="#FFD426" fillOpacity="0.34" stroke="#E5B800" strokeOpacity="0.6" strokeWidth="1" />
-            <circle cx="88" cy="30" r="15" fill="#7C5AF0" fillOpacity="0.32" stroke="#5227CC" strokeOpacity="0.55" strokeWidth="1" />
-            <circle cx="102" cy="12" r="8" fill="#93D2FF" fillOpacity="0.55" stroke="#FFFFFF" strokeWidth="1" />
-            <circle cx="20" cy="23" r="3" fill="#FFFFFF" fillOpacity="0.75" />
-            <circle cx="51" cy="13" r="3.5" fill="#FFFFFF" fillOpacity="0.75" />
-          </>
-        )}
-
-        {variant === 'crystal-caustics' && (
-          <>
-            <rect width="120" height="48" fill="#EFF8FF" />
-            <ellipse cx="42" cy="24" rx="28" ry="13" fill="none" stroke="#49A6F2" strokeOpacity="0.45" strokeWidth="1.6" />
-            <ellipse cx="42" cy="24" rx="16" ry="7.5" fill="none" stroke="#93D2FF" strokeWidth="1.8" />
-            <ellipse cx="78" cy="25" rx="26" ry="12" fill="none" stroke="#7C5AF0" strokeOpacity="0.38" strokeWidth="1.5" />
-            <ellipse cx="78" cy="25" rx="13" ry="6" fill="none" stroke="#FFD426" strokeOpacity="0.8" strokeWidth="1.6" />
-            <Star4 cx={58} cy={24} r={3.6} fill="#49A6F2" />
-          </>
-        )}
-
-        {variant === 'arcane-rune-snow' && (
-          <>
-            <text x="16" y="20" fontSize="12" fill="#5227CC" fontWeight="700">✦</text>
-            <text x="42" y="36" fontSize="13" fill="#49A6F2" fontWeight="700">☾</text>
-            <text x="66" y="18" fontSize="12" fill="#E5B800" fontWeight="700">◈</text>
-            <text x="92" y="34" fontSize="13" fill="#7C5AF0" fontWeight="700">✧</text>
-            <text x="104" y="15" fontSize="10" fill="#49A6F2" fontWeight="700">✦</text>
-            <circle cx="28" cy="36" r="1.8" fill="#93D2FF" />
-            <circle cx="80" cy="14" r="1.8" fill="#FFD426" />
-          </>
-        )}
-
-        {variant === 'gravity-star-web' && (
-          <>
-            <path
-              d="M16 32 L42 14 L64 26 L92 12 L106 34 M42 14 L34 40 L64 26 L84 40 L106 34 M16 32 L34 40 M64 26 L92 12"
-              stroke="#5227CC"
-              strokeOpacity="0.4"
-              strokeWidth="1.2"
-              fill="none"
-            />
-            {[
-              [16, 32, '#49A6F2'],
-              [42, 14, '#5227CC'],
-              [64, 26, '#FFD426'],
-              [92, 12, '#49A6F2'],
-              [106, 34, '#5227CC'],
-              [34, 40, '#7C5AF0'],
-              [84, 40, '#FFD426'],
-            ].map(([x, y, c], idx) => (
-              <circle
-                key={idx}
-                cx={x as number}
-                cy={y as number}
-                r={idx === 2 ? 3.4 : 2.3}
-                fill={c as string}
-                stroke="#FFFFFF"
-                strokeWidth="0.9"
-              />
-            ))}
-          </>
-        )}
-
-        {variant === 'celestial-ribbons' && (
-          <>
-            <path d="M-4 34 C 28 8, 56 42, 124 14" fill="none" stroke="#7C5AF0" strokeWidth="2.8" strokeOpacity="0.7" strokeLinecap="round" />
-            <path d="M-4 24 C 34 42, 74 4, 124 28" fill="none" stroke="#49A6F2" strokeWidth="2.6" strokeOpacity="0.75" strokeLinecap="round" />
-            <path d="M-4 14 C 42 26, 78 36, 124 10" fill="none" stroke="#FFD426" strokeWidth="2.2" strokeOpacity="0.85" strokeLinecap="round" />
-            <Star4 cx={58} cy={22} r={3.6} fill="#FFD426" />
-          </>
-        )}
-
-        {variant === 'firefly-cloudscape' && (
-          <>
-            <path d="M8 38 C 8 28, 20 24, 28 28 C 34 20, 48 22, 50 32 C 56 32, 58 38, 52 40 H 12 Z" fill="#E5F4FF" />
-            <path d="M68 40 C 68 30, 80 26, 88 30 C 94 22, 108 24, 110 34 C 116 34, 116 40, 110 42 H 72 Z" fill="#EFEAFE" />
-            <circle cx="34" cy="14" r="5" fill="#FFD426" fillOpacity="0.32" />
-            <circle cx="34" cy="14" r="2.2" fill="#FFD426" />
-            <circle cx="62" cy="18" r="6" fill="#FFD426" fillOpacity="0.38" />
-            <circle cx="62" cy="18" r="2.6" fill="#FFD426" />
-            <circle cx="88" cy="12" r="4.5" fill="#93D2FF" fillOpacity="0.45" />
-            <circle cx="88" cy="12" r="2" fill="#5227CC" />
-          </>
-        )}
-
-        {variant === 'spell-bloom' && (
-          <>
-            <g transform="translate(60 24)">
-              {[0, 60, 120, 180, 240, 300].map((deg, idx) => (
-                <ellipse
-                  key={deg}
-                  cx="0"
-                  cy="-10"
-                  rx="4.2"
-                  ry="8.5"
-                  transform={`rotate(${deg})`}
-                  fill={idx % 2 === 0 ? '#7C5AF0' : '#93D2FF'}
-                  fillOpacity="0.55"
-                  stroke="#5227CC"
-                  strokeOpacity="0.45"
-                  strokeWidth="0.8"
-                />
-              ))}
-              <Star4 cx={0} cy={0} r={5.2} fill="#FFD426" />
-            </g>
-            <Star4 cx={22} cy={14} r={3} fill="#49A6F2" />
-            <Star4 cx={98} cy={34} r={3.2} fill="#FFD426" />
-          </>
-        )}
-      </svg>
+    <div className="relative h-14 w-full rounded-[10px] overflow-hidden border border-[#DDE6F7] bg-[#F7F6FC] shadow-[inset_0_1px_2px_rgba(82,39,204,0.06)]">
+      {resolved === 'starlight-mix' && <StarlightKingdom uid={`pv-${uid}`} />}
+      {resolved === 'witch-cats' && <WitchCatVillage uid={`pv-${uid}`} />}
+      {resolved === 'sleepy-clouds' && <SleepyCloudHarbor uid={`pv-${uid}`} />}
+      {resolved === 'sweet-bakery' && <SweetPotionBakery uid={`pv-${uid}`} />}
+      {resolved === 'crystal-garden' && <CrystalGardenMeadow uid={`pv-${uid}`} />}
+      {resolved === 'cozy-desk' && <CozyMagicLibrary uid={`pv-${uid}`} />}
+      {resolved === 'chibi-pets' && <ChibiPetPicnic uid={`pv-${uid}`} />}
+      {resolved === 'celestial-toys' && <CelestialToyland uid={`pv-${uid}`} />}
     </div>
   );
 }

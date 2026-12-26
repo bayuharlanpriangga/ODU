@@ -643,6 +643,34 @@
   box-shadow: none;
 }
 
+/* Open-Air Orias Silver-Ice Wavy Sea Channel (Zero Outer Box!) */
+.orias-tabs-sea-channel {
+  position: relative;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 10px rgba(72, 114, 198, 0.14));
+}
+
+@keyframes orias-boat-dock-bob {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  38% {
+    transform: translateY(1.4px) rotate(-1.6deg);
+  }
+  72% {
+    transform: translateY(-0.8px) rotate(0.9deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.orias-boat-dock-bob {
+  animation: orias-boat-dock-bob 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 /* Magnetic Gliding Optical Glass Hover Lens (Standard & Magic Tabs) */
 .orias-tab-hover-lens {
   pointer-events: none;
@@ -1643,6 +1671,197 @@
 }
 
 /* ============================================================================
+ * Sculpted Full-HD 3D Opening Royal Envelope Dropdown + Sliding Letter Paper
+ * ============================================================================ */
+@keyframes orias-letter-slide-out {
+  0% {
+    opacity: 0.15;
+    transform: perspective(900px) translateY(-102%) rotateX(-16deg) scaleX(0.985);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(900px) translateY(3.5px) rotateX(2.4deg) scaleX(1);
+  }
+  82% {
+    opacity: 1;
+    transform: perspective(900px) translateY(-1px) rotateX(-0.8deg) scaleX(1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scaleX(1);
+  }
+}
+
+@keyframes orias-letter-slide-in {
+  0% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(900px) translateY(-102%) rotateX(-11deg) scaleX(0.98);
+  }
+}
+
+@keyframes orias-letter-slide-out-up {
+  0% {
+    opacity: 0.15;
+    transform: perspective(900px) translateY(102%) rotateX(16deg) scaleX(0.985);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(900px) translateY(-3.5px) rotateX(-2.4deg) scaleX(1);
+  }
+  82% {
+    opacity: 1;
+    transform: perspective(900px) translateY(1px) rotateX(0.8deg) scaleX(1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scaleX(1);
+  }
+}
+
+@keyframes orias-letter-slide-in-up {
+  0% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(900px) translateY(102%) rotateX(11deg) scaleX(0.98);
+  }
+}
+
+.orias-envelope-wrap {
+  filter: drop-shadow(0 5px 12px rgba(72, 34, 184, 0.13))
+    drop-shadow(0 1.5px 3px rgba(72, 34, 184, 0.08));
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 220ms ease;
+}
+
+.orias-envelope-wrap:hover:not([data-open='true']):not([data-disabled='true']) {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 9px 18px rgba(72, 34, 184, 0.19))
+    drop-shadow(0 2px 4px rgba(73, 166, 242, 0.12));
+}
+
+.orias-envelope-wrap[data-open='true'] {
+  filter: drop-shadow(0 11px 22px rgba(72, 34, 184, 0.22))
+    drop-shadow(0 0 6px rgba(147, 210, 255, 0.32));
+}
+
+.orias-envelope-wrap[data-open='true'] .orias-dropdown-chevron-gem {
+  border-color: rgba(106, 62, 230, 0.36);
+  background: linear-gradient(155deg, #F4EEFF 0%, #E6F4FF 60%, #FFF7D2 100%);
+  box-shadow:
+    0 1.5px 0 rgba(147, 210, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-envelope-flap-stage {
+  perspective: 860px;
+  z-index: 20;
+}
+
+.orias-envelope-flap-3d {
+  position: relative;
+  transform-origin: 50% 1.5px;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 360ms cubic-bezier(0.24, 1.24, 0.42, 1);
+  will-change: transform;
+}
+
+.orias-envelope-flap-open {
+  transform: rotateX(166deg);
+}
+
+.orias-envelope-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.orias-envelope-flap-back {
+  transform: rotateY(180deg);
+}
+
+.orias-envelope-chute {
+  perspective: 960px;
+}
+
+.orias-envelope-paper {
+  border-radius: 2px 2px 14px 14px;
+  border: 1.5px solid transparent;
+  border-top-width: 0;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(138, 102, 245, 0.04) 31px,
+      rgba(138, 102, 245, 0.04) 32px
+    ),
+    radial-gradient(circle at 12% 0%, rgba(237, 231, 255, 0.48) 0%, rgba(237, 231, 255, 0) 44%),
+    radial-gradient(circle at 92% 100%, rgba(255, 245, 200, 0.56) 0%, rgba(255, 245, 200, 0) 46%),
+    linear-gradient(178deg, #FFFFFF 0%, #FEFDFF 58%, #F7F4FF 100%),
+    linear-gradient(135deg, #8B68F2 0%, #63B5F7 54%, #FFE066 100%);
+  background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    inset 0 13px 16px -10px rgba(64, 30, 168, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.96),
+    0 3px 0 -0.5px rgba(214, 208, 244, 0.78),
+    0 6px 0 -2px rgba(176, 168, 234, 0.54),
+    0 20px 38px -12px rgba(56, 28, 148, 0.28);
+  transform-origin: top center;
+  animation: orias-letter-slide-out 420ms cubic-bezier(0.22, 1.04, 0.36, 1) 70ms both;
+  will-change: transform, opacity;
+}
+
+.orias-envelope-paper-crease {
+  background: linear-gradient(
+    180deg,
+    rgba(116, 86, 224, 0.065) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+}
+
+.orias-envelope-paper[data-closing='true'] {
+  animation: orias-letter-slide-in 220ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+.orias-envelope-paper[data-placement='top'] {
+  border-radius: 14px 14px 2px 2px;
+  border-top-width: 1.5px;
+  border-bottom-width: 0;
+  box-shadow:
+    inset 0 -13px 16px -10px rgba(64, 30, 168, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    0 -3px 0 -0.5px rgba(214, 208, 244, 0.72),
+    0 -18px 34px -12px rgba(56, 28, 148, 0.24);
+  transform-origin: bottom center;
+  animation: orias-letter-slide-out-up 420ms cubic-bezier(0.22, 1.04, 0.36, 1) 70ms both;
+}
+
+.orias-envelope-paper[data-placement='top'][data-closing='true'] {
+  animation: orias-letter-slide-in-up 220ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+.orias-envelope-paper::-webkit-scrollbar {
+  display: none;
+}
+
+.orias-envelope-paper {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* ============================================================================
  * Magical & Playful Side Navigation (3D Full-HD Sculpted Crystal Prism Tablet)
  * ============================================================================ */
 .orias-sidebar-prism {
@@ -1977,17 +2196,350 @@
 }
 
 /* ============================================================================
+ * Sculpted Full-HD 3D Precision Pencil Input (OriasInput)
+ * ============================================================================ */
+@keyframes orias-pencil-sheen-sweep {
+  0% {
+    transform: translateX(0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateX(340%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes orias-pencil-erase-rub {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(3.5px) rotate(0.45deg);
+  }
+  55% {
+    transform: translateX(-3px) rotate(-0.45deg);
+  }
+  80% {
+    transform: translateX(1.5px) rotate(0.2deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.orias-pencil-wrap {
+  filter: drop-shadow(0 5px 11px rgba(82, 39, 204, 0.13));
+  transition:
+    transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 210ms ease;
+}
+
+.orias-pencil-wrap:hover:not([data-focused='true']):not([data-disabled='true']) {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 8px 16px rgba(82, 39, 204, 0.19));
+}
+
+.orias-pencil-wrap[data-focused='true'] {
+  transform: translateY(-1.5px);
+  filter: drop-shadow(0 10px 20px rgba(82, 39, 204, 0.24))
+    drop-shadow(0 0 6px rgba(147, 210, 255, 0.34));
+}
+
+.orias-pencil-wrap[data-status='error'][data-focused='true'] {
+  filter: drop-shadow(0 10px 18px rgba(225, 29, 72, 0.22))
+    drop-shadow(0 0 5px rgba(251, 113, 133, 0.32));
+}
+
+.orias-pencil-wrap[data-status='success'][data-focused='true'] {
+  filter: drop-shadow(0 10px 18px rgba(16, 185, 129, 0.2))
+    drop-shadow(0 0 5px rgba(110, 231, 183, 0.34));
+}
+
+.orias-pencil-erasing {
+  animation: orias-pencil-erase-rub 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.orias-pencil-sheen-bar {
+  opacity: 0;
+  transform-box: fill-box;
+}
+
+.orias-pencil-wrap:focus-within .orias-pencil-sheen-bar {
+  animation: orias-pencil-sheen-sweep 700ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.orias-pencil-native-input {
+  caret-color: #6A3EE6;
+}
+
+.orias-pencil-wrap[data-status='error'] .orias-pencil-native-input {
+  caret-color: #E11D48;
+}
+
+.orias-pencil-native-input::-webkit-search-decoration,
+.orias-pencil-native-input::-webkit-search-cancel-button,
+.orias-pencil-native-input::-webkit-search-results-button,
+.orias-pencil-native-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.orias-pencil-native-input:-webkit-autofill,
+.orias-pencil-native-input:-webkit-autofill:hover,
+.orias-pencil-native-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1A1429;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+.orias-pencil-eraser-btn {
+  color: #8C4A7A;
+  background: transparent;
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.orias-pencil-eraser-btn:hover {
+  color: #5227CC;
+  background-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-53%) scale(1.12);
+}
+
+.orias-pencil-eraser-btn:active {
+  transform: translateY(-53%) scale(0.92);
+}
+
+.orias-pencil-tip-star {
+  transform: translateY(-54%) scale(0.35) rotate(-55deg);
+}
+
+.orias-pencil-wrap:focus-within .orias-pencil-tip-star {
+  opacity: 1;
+  transform: translateY(-54%) scale(1) rotate(0deg);
+}
+
+/* ============================================================================
  * Magical & Playful Radio Cards & Starlight Orb
  * ============================================================================ */
+/* Full-HD 3D Glossy Cartoon Egg Radio Animations & Sculpted Ribbon Plaque */
+@keyframes orias-egg-cap-pop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  42% {
+    transform: translateY(-4.2px) rotate(13deg);
+  }
+  72% {
+    transform: translateY(-1.8px) rotate(5deg);
+  }
+  100% {
+    transform: translateY(-2.6px) rotate(8deg);
+  }
+}
+
+.orias-egg-cap-closed {
+  transform: translateY(0) rotate(0deg);
+}
+
+.orias-egg-cap-open {
+  animation: orias-egg-cap-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes orias-egg-star-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-35deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.22) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-egg-star-peek {
+  animation: orias-egg-star-bloom 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 60ms both;
+}
+
+.orias-radio-plaque {
+  position: relative;
+  border-radius: 10px 18px 18px 10px;
+  border: 1.5px solid #D4DBE8;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 30%) var(--orias-my, 20%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0) 56%
+    ),
+    linear-gradient(180deg, #FFFFFF 0%, #F4F6FD 100%);
+  box-shadow:
+    0 3px 0 0 rgba(196, 206, 232, 0.78),
+    0 8px 18px -12px rgba(82, 39, 204, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    border-color 180ms ease;
+}
+
+.orias-radio-plaque:hover {
+  transform: translateY(-2px);
+  border-color: #93B8F8;
+  box-shadow:
+    0 4.5px 0 0 rgba(147, 198, 252, 0.74),
+    0 14px 24px -10px rgba(82, 39, 204, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-radio-plaque:active {
+  transform: translateY(1.5px) scale(0.985);
+}
+
+.orias-radio-plaque-active {
+  border-color: transparent;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 28%) var(--orias-my, 18%),
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0) 54%
+    ),
+    linear-gradient(
+      118deg,
+      rgba(242, 237, 255, 0.97) 0%,
+      rgba(232, 245, 255, 0.98) 54%,
+      rgba(255, 249, 218, 0.96) 100%
+    ),
+    linear-gradient(125deg, #6E42EE 0%, #49A6F2 52%, #FFD426 100%);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow:
+    0 4px 0 0 rgba(147, 196, 250, 0.82),
+    0 14px 26px -10px rgba(82, 39, 204, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-radio-spine-idle {
+  background: linear-gradient(180deg, #DDE4F4 0%, #C7D3EA 100%);
+}
+
+.orias-radio-spine-active {
+  background: linear-gradient(180deg, #6E42EE 0%, #49A6F2 55%, #FFD426 100%);
+  box-shadow: 0 0 10px rgba(110, 66, 238, 0.52);
+}
+
+/* Non-Conventional 3D Scalloped Wax-Seal Stamp & Folded-Ribbon Crystal Tag */
+@keyframes orias-seal-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.42) rotate(-18deg);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(0.88) rotate(6deg);
+  }
+  78% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-seal-stamp-in {
+  animation: orias-seal-stamp 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.orias-checkbox-tag {
+  border-radius: 16px 8px 16px 16px;
+  border: 1.5px solid #D4DBE8;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 30%) var(--orias-my, 20%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0) 56%
+    ),
+    linear-gradient(180deg, #FFFFFF 0%, #F5F7FE 100%);
+  box-shadow:
+    0 3px 0 0 rgba(196, 206, 232, 0.78),
+    0 8px 18px -12px rgba(82, 39, 204, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    border-color 180ms ease;
+}
+
+.orias-checkbox-tag:hover {
+  transform: translateY(-2px);
+  border-color: #93B8F8;
+  box-shadow:
+    0 4.5px 0 0 rgba(147, 198, 252, 0.74),
+    0 14px 24px -10px rgba(82, 39, 204, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-checkbox-tag:active {
+  transform: translateY(1.5px) scale(0.985);
+}
+
+.orias-checkbox-tag-active {
+  border-color: transparent;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 28%) var(--orias-my, 18%),
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0) 54%
+    ),
+    linear-gradient(
+      118deg,
+      rgba(242, 237, 255, 0.97) 0%,
+      rgba(232, 245, 255, 0.98) 54%,
+      rgba(255, 249, 218, 0.96) 100%
+    ),
+    linear-gradient(125deg, #6E42EE 0%, #49A6F2 52%, #FFD426 100%);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  box-shadow:
+    0 4px 0 0 rgba(147, 196, 250, 0.82),
+    0 14px 26px -10px rgba(82, 39, 204, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-checkbox-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.orias-checkbox-ribbon-idle {
+  background: linear-gradient(135deg, #E8EEF9 0%, #D5DFF2 100%);
+}
+
+.orias-checkbox-ribbon-active {
+  background: linear-gradient(135deg, #6E42EE 0%, #49A6F2 55%, #FFD426 100%);
+}
+
 .orias-radio-card {
   position: relative;
-  border-radius: 14px;
-  border: 1.5px solid #D4DBE6;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FD 100%);
+  border-radius: 15px;
+  border: 1.5px solid #D4DBE8;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 30%) var(--orias-my, 20%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0) 56%
+    ),
+    linear-gradient(180deg, #FFFFFF 0%, #F4F6FD 100%);
   box-shadow:
-    0 2.5px 0 0 rgba(212, 219, 230, 0.78),
-    0 6px 14px -10px rgba(82, 39, 204, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    0 3px 0 0 rgba(196, 206, 232, 0.78),
+    0 8px 18px -12px rgba(82, 39, 204, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
   transition:
     transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 220ms ease,
@@ -1998,42 +2550,84 @@
 
 .orias-radio-card:hover {
   transform: translateY(-2px);
-  border-color: #93D2FF;
+  border-color: #93B8F8;
   box-shadow:
-    0 4px 0 0 rgba(147, 210, 255, 0.68),
-    0 12px 20px -10px rgba(82, 39, 204, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 4.5px 0 0 rgba(147, 198, 252, 0.74),
+    0 14px 24px -10px rgba(82, 39, 204, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
 }
 
 .orias-radio-card:active {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(1.5px) scale(0.985);
 }
 
 .orias-radio-card-active {
   border-color: transparent;
   background-image:
-    linear-gradient(
-      112deg,
-      rgba(239, 234, 254, 0.95) 0%,
-      rgba(229, 244, 255, 0.96) 54%,
-      rgba(255, 248, 212, 0.94) 100%
+    radial-gradient(
+      circle at var(--orias-mx, 28%) var(--orias-my, 18%),
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0) 54%
     ),
-    var(--orias-scrollbar-gradient-x);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+    linear-gradient(
+      118deg,
+      rgba(241, 236, 255, 0.96) 0%,
+      rgba(232, 245, 255, 0.97) 54%,
+      rgba(255, 249, 218, 0.95) 100%
+    ),
+    linear-gradient(125deg, #6E42EE 0%, #49A6F2 52%, #FFD426 100%);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow:
-    0 3.5px 0 0 rgba(147, 210, 255, 0.78),
-    0 12px 22px -10px rgba(82, 39, 204, 0.28),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    0 4px 0 0 rgba(147, 196, 250, 0.8),
+    0 14px 26px -10px rgba(82, 39, 204, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
 }
 
 .orias-radio-card-active:hover {
   border-color: transparent;
-  transform: translateY(-2px);
+  transform: translateY(-2.5px);
   box-shadow:
-    0 4.5px 0 0 rgba(147, 210, 255, 0.88),
-    0 14px 24px -10px rgba(82, 39, 204, 0.34),
+    0 5px 0 0 rgba(147, 196, 250, 0.9),
+    0 16px 28px -10px rgba(82, 39, 204, 0.36),
     inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+/* 3D Concave Crystal Radio Socket & Rotating Compass Lock */
+.orias-radio-socket-idle {
+  border: 1.5px solid #C6D2E8;
+  background: linear-gradient(180deg, #ECEFF8 0%, #FFFFFF 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(82, 39, 204, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 1),
+    0 1.5px 0 rgba(206, 216, 236, 0.7);
+}
+
+.orias-radio-socket-active {
+  border: 1.5px solid rgba(124, 90, 240, 0.45);
+  background: linear-gradient(180deg, #E8E2FF 0%, #E7F5FF 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(82, 39, 204, 0.2),
+    0 2px 8px -2px rgba(73, 166, 242, 0.42);
+}
+
+@keyframes orias-radio-compass-lock {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-75deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) rotate(12deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-radio-compass-ring {
+  animation: orias-radio-compass-lock 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 @keyframes orias-radio-orb-pop {
@@ -2074,38 +2668,108 @@
 }
 
 /* ============================================================================
- * Magical & Playful Toggle Switch (Sakelar Bintang Prisma)
+ * 3D Celestial Flip-Coin Toggle Switch (Sakelar Koin Kristal Siang-Malam)
  * ============================================================================ */
+.orias-toggle-trough {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms ease,
+    background 320ms ease,
+    border-color 220ms ease;
+}
+
+.orias-toggle-trough-off {
+  border: 1.5px solid #CAD5E8;
+  background: linear-gradient(180deg, #E2E8F5 0%, #F3F6FC 68%, #FFFFFF 100%);
+  box-shadow:
+    inset 0 2.5px 6px rgba(59, 24, 153, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.95),
+    0 2.5px 0 0 rgba(196, 206, 230, 0.78);
+}
+
+.orias-toggle-trough-off:hover:not(:disabled) {
+  border-color: #93C4FA;
+  transform: translateY(-1px);
+}
+
+.orias-toggle-trough-on {
+  border: 1.5px solid rgba(147, 210, 255, 0.72);
+  background: linear-gradient(118deg, #4E22C8 0%, #6344EA 48%, #49A6F2 100%);
+  box-shadow:
+    inset 0 2.5px 6px rgba(26, 12, 78, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.32),
+    0 3px 0 0 #31128A,
+    0 10px 20px -6px rgba(82, 39, 204, 0.52);
+}
+
+.orias-toggle-trough-on:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 2.5px 6px rgba(26, 12, 78, 0.34),
+    0 4px 0 0 #31128A,
+    0 12px 24px -6px rgba(82, 39, 204, 0.6);
+}
+
+.orias-toggle-coin-carrier {
+  perspective: 220px;
+}
+
+.orias-toggle-coin-inner {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.orias-toggle-coin-flipped {
+  transform: rotateY(180deg);
+}
+
+.orias-toggle-coin-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.orias-toggle-coin-off {
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F1F5FF 64%, #D9E2F5 100%);
+  border: 1.25px solid #FFFFFF;
+  box-shadow:
+    0 2.5px 6px rgba(59, 24, 153, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-toggle-coin-on {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 32% 28%, #FFFCE0 0%, #FFE474 48%, #F2BE00 100%);
+  border: 1.25px solid #FFF9CE;
+  box-shadow:
+    0 2.5px 8px rgba(42, 16, 120, 0.35),
+    0 0 12px rgba(255, 212, 38, 0.8),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+}
+
 @keyframes orias-switch-thumb-on {
   0% {
     transform: translateX(0px) scale(1, 1);
   }
   32% {
-    transform: translateX(13px) scale(1.28, 0.82);
+    transform: translateX(15px) scale(1.18, 0.88);
   }
-  68% {
-    transform: translateX(26px) scale(0.92, 1.1);
-  }
-  86% {
-    transform: translateX(23px) scale(1.04, 0.97);
+  70% {
+    transform: translateX(30px) scale(0.95, 1.06);
   }
   100% {
-    transform: translateX(24px) scale(1, 1);
+    transform: translateX(28px) scale(1, 1);
   }
 }
 
 @keyframes orias-switch-thumb-off {
   0% {
-    transform: translateX(24px) scale(1, 1);
+    transform: translateX(28px) scale(1, 1);
   }
   32% {
-    transform: translateX(11px) scale(1.28, 0.82);
+    transform: translateX(13px) scale(1.18, 0.88);
   }
-  68% {
-    transform: translateX(-2px) scale(0.92, 1.1);
-  }
-  86% {
-    transform: translateX(1px) scale(1.04, 0.97);
+  70% {
+    transform: translateX(-2px) scale(0.95, 1.06);
   }
   100% {
     transform: translateX(0px) scale(1, 1);
@@ -2605,10 +3269,72 @@
   animation: orias-star-twinkle 1.6s ease-in-out infinite;
 }
 
-/* 2. Arcane Pop Button (Tactile 3D Crystal + Shimmer + Starburst Bounce) */
+/* 2. Authentic 3D Painted Cake Silhouette Button (Tapered Fluted Cup + Billowing Frosted Dome) */
+.orias-cake-btn {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 8px 14px rgba(82, 39, 204, 0.18));
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 200ms ease;
+}
+
+.orias-cake-btn-primary {
+  filter: drop-shadow(0 10px 18px rgba(82, 39, 204, 0.34));
+}
+
+.orias-cake-btn-ice {
+  filter: drop-shadow(0 10px 18px rgba(73, 166, 242, 0.28));
+}
+
+.orias-cake-btn-citrine {
+  filter: drop-shadow(0 10px 18px rgba(214, 164, 16, 0.26));
+}
+
+.orias-cake-btn-outline {
+  filter: drop-shadow(0 8px 16px rgba(82, 39, 204, 0.16));
+}
+
+.orias-cake-btn:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.025);
+  filter: drop-shadow(0 14px 22px rgba(82, 39, 204, 0.36));
+}
+
+.orias-cake-btn:not(:disabled):active {
+  transform: translateY(2.5px) scale(0.96, 0.92);
+  filter: drop-shadow(0 4px 8px rgba(82, 39, 204, 0.26));
+}
+
+.orias-cake-frosting-layer {
+  transform-origin: center 32px;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-cake-btn:not(:disabled):hover .orias-cake-frosting-layer {
+  transform: translateY(-1px) scaleY(1.04);
+}
+
+.orias-cake-btn:not(:disabled):active .orias-cake-frosting-layer {
+  transform: translateY(2px) scaleY(0.9);
+}
+
+@keyframes orias-cake-loading-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 8px 16px rgba(82, 39, 204, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 10px 24px rgba(73, 166, 242, 0.56));
+  }
+}
+
+.orias-cake-btn-loading {
+  animation: orias-cake-loading-pulse 1.4s ease-in-out infinite;
+}
+
+/* Legacy class fallback for any custom consumers using .orias-btn-arcane directly */
 .orias-btn-arcane {
   position: relative;
-  border-radius: 12px;
+  border-radius: 14px 14px 16px 16px;
   isolation: isolate;
   transition:
     transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -2616,165 +3342,208 @@
     filter 180ms ease;
 }
 
+/* Cursor-reactive crystal specular caustic sheen across cake cup */
 .orias-btn-arcane::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(
-    115deg,
-    transparent 18%,
-    rgba(255, 255, 255, 0.42) 48%,
-    rgba(255, 230, 120, 0.28) 54%,
-    transparent 76%
+  background: radial-gradient(
+    circle at var(--orias-mx, 50%) var(--orias-my, 40%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(147, 210, 255, 0.14) 36%,
+    transparent 68%
   );
-  background-size: 230% 100%;
-  background-position: 140% 0;
+  opacity: 0;
   pointer-events: none;
-  z-index: 0;
-  transition: background-position 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+  transition: opacity 200ms ease;
 }
 
 .orias-btn-arcane:not(:disabled):hover::before {
-  background-position: -65% 0;
-}
-
-.orias-btn-arcane::after {
-  content: "✦";
-  position: absolute;
-  top: -5px;
-  right: -3px;
-  font-size: 11px;
-  line-height: 1;
-  color: #FFD426;
-  text-shadow:
-    0 0 6px rgba(255, 212, 38, 0.9),
-    0 1px 2px rgba(26, 20, 41, 0.45);
-  opacity: 0;
-  transform: scale(0.2) rotate(-45deg);
-  pointer-events: none;
-  z-index: 5;
-  transition:
-    opacity 170ms ease,
-    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.orias-btn-arcane:not(:disabled):hover::after {
   opacity: 1;
-  transform: scale(1) rotate(0deg);
 }
 
-.orias-btn-arcane:not(:disabled):active::after {
-  opacity: 0.75;
-  transform: scale(1.25) rotate(24deg);
+/* Delicate vertical crystal cupcake pleats inside base cup */
+.orias-btn-cake-pleats {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 6px,
+    rgba(26, 20, 41, 0.04) 6px,
+    rgba(26, 20, 41, 0.04) 12px
+  );
+  mask-image: linear-gradient(180deg, transparent 22%, black 58%, black 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 22%, black 58%, black 100%);
+}
+
+.orias-btn-cake-frosting {
+  transform-origin: center top;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-btn-arcane:not(:disabled):hover .orias-btn-cake-frosting {
+  transform: translateY(-0.5px) scaleY(1.04);
+}
+
+.orias-btn-arcane:not(:disabled):active .orias-btn-cake-frosting {
+  transform: translateY(1px) scaleY(0.9);
+}
+
+@keyframes orias-btn-impact-ring {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.orias-btn-impact-ripple {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(147, 210, 255, 0.42) 48%,
+    rgba(255, 212, 38, 0.28) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: orias-btn-impact-ring 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .orias-btn-primary {
-  background: linear-gradient(180deg, #6B42EA 0%, #5227CC 100%);
+  background: linear-gradient(180deg, #744BF2 0%, #5B2FD6 56%, #491FC0 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1.25px solid rgba(196, 181, 253, 0.52);
   box-shadow:
-    0 4px 0 0 #31128A,
-    0 10px 20px -8px rgba(82, 39, 204, 0.48),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+    0 4.5px 0 0 #31128A,
+    0 12px 24px -8px rgba(82, 39, 204, 0.5),
+    inset 0 -3px 6px rgba(34, 10, 96, 0.25);
 }
 
 .orias-btn-primary:not(:disabled):hover {
-  transform: translateY(-2px);
+  transform: translateY(-2.5px);
   box-shadow:
-    0 6px 0 0 #31128A,
-    0 16px 26px -8px rgba(82, 39, 204, 0.56),
-    0 0 18px -4px rgba(147, 210, 255, 0.55),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    0 6.5px 0 0 #31128A,
+    0 18px 28px -8px rgba(82, 39, 204, 0.58),
+    0 0 20px -4px rgba(147, 210, 255, 0.58),
+    inset 0 -3px 6px rgba(34, 10, 96, 0.25);
 }
 
 .orias-btn-primary:not(:disabled):active {
-  transform: translateY(3px) scale(0.98);
+  transform: translateY(3px) scale(0.98, 0.96);
   box-shadow:
-    0 1px 0 0 #31128A,
-    0 4px 10px -4px rgba(82, 39, 204, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 1.5px 0 0 #31128A,
+    0 5px 12px -4px rgba(82, 39, 204, 0.44);
 }
 
 .orias-btn-ice {
-  background: linear-gradient(180deg, #EDF8FF 0%, #CCE9FF 100%);
-  color: #0A549E;
-  border: 1.5px solid #6CBEFF;
+  background: linear-gradient(180deg, #D9F0FF 0%, #B7E1FF 58%, #9BD2FC 100%);
+  color: #0D4B8C;
+  border: 1.35px solid #7CC5FA;
   box-shadow:
-    0 4px 0 0 #49A6F2,
-    0 10px 20px -10px rgba(73, 166, 242, 0.48),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+    0 4.5px 0 0 #499EEB,
+    0 12px 22px -10px rgba(73, 166, 242, 0.48),
+    inset 0 -3px 6px rgba(45, 128, 214, 0.16);
 }
 
 .orias-btn-ice:not(:disabled):hover {
-  transform: translateY(-2px);
+  transform: translateY(-2.5px);
   box-shadow:
-    0 6px 0 0 #49A6F2,
-    0 16px 26px -10px rgba(73, 166, 242, 0.58),
-    0 0 16px -4px rgba(147, 210, 255, 0.72),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    0 6.5px 0 0 #499EEB,
+    0 18px 28px -10px rgba(73, 166, 242, 0.58),
+    0 0 18px -4px rgba(147, 210, 255, 0.78);
 }
 
 .orias-btn-ice:not(:disabled):active {
-  transform: translateY(3px) scale(0.98);
+  transform: translateY(3px) scale(0.98, 0.96);
   box-shadow:
-    0 1px 0 0 #49A6F2,
-    0 4px 10px -6px rgba(73, 166, 242, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 1.5px 0 0 #499EEB,
+    0 5px 12px -6px rgba(73, 166, 242, 0.44);
 }
 
+/* Harmonious Crystal Prism Gold Cake Cup (Not Flat Solid Yellow) */
 .orias-btn-citrine {
-  background: linear-gradient(180deg, #FFE66B 0%, #FFD426 100%);
-  color: #1A1429;
-  border: 1.5px solid #F2BE00;
+  border: 1.4px solid transparent;
+  background-image:
+    linear-gradient(180deg, #FFF3B0 0%, #FFE066 56%, #F5C428 100%),
+    linear-gradient(125deg, #8E6EF7 0%, #49A6F2 48%, #E5B400 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  color: #2B1F4A;
   box-shadow:
-    0 4px 0 0 #CCA000,
-    0 10px 20px -8px rgba(229, 184, 0, 0.46),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+    0 4.5px 0 0 #CCA012,
+    0 12px 22px -8px rgba(218, 170, 0, 0.42),
+    inset 0 -3px 6px rgba(168, 120, 0, 0.16);
 }
 
 .orias-btn-citrine:not(:disabled):hover {
-  transform: translateY(-2px);
+  transform: translateY(-2.5px);
   box-shadow:
-    0 6px 0 0 #CCA000,
-    0 16px 26px -8px rgba(255, 212, 38, 0.62),
-    0 0 18px -4px rgba(255, 212, 38, 0.65),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+    0 6.5px 0 0 #CCA012,
+    0 18px 28px -8px rgba(242, 194, 24, 0.58),
+    0 0 18px -4px rgba(255, 212, 38, 0.65);
 }
 
 .orias-btn-citrine:not(:disabled):active {
-  transform: translateY(3px) scale(0.98);
+  transform: translateY(3px) scale(0.98, 0.96);
   box-shadow:
-    0 1px 0 0 #CCA000,
-    0 4px 10px -4px rgba(229, 184, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    0 1.5px 0 0 #CCA012,
+    0 5px 12px -4px rgba(218, 170, 0, 0.4);
 }
 
+/* Porcelain Meringue Prism Crystal Cup */
 .orias-btn-outline {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4F6FB 100%);
-  color: #1A1429;
-  border: 1.5px solid #CAD5E8;
+  border: 1.4px solid transparent;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F4F2FF 58%, #EBF3FF 100%),
+    linear-gradient(125deg, rgba(110, 66, 238, 0.55) 0%, rgba(73, 166, 242, 0.58) 54%, rgba(255, 212, 38, 0.6) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  color: #261B4A;
   box-shadow:
-    0 4px 0 0 #C5D1E6,
-    0 8px 18px -10px rgba(82, 39, 204, 0.16),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+    0 4.5px 0 0 rgba(176, 188, 236, 0.82),
+    0 10px 20px -10px rgba(82, 39, 204, 0.2),
+    inset 0 -3px 6px rgba(124, 90, 240, 0.08);
 }
 
 .orias-btn-outline:not(:disabled):hover {
-  transform: translateY(-2px);
-  border-color: #7B57E8;
+  transform: translateY(-2.5px);
   color: #5227CC;
   box-shadow:
-    0 6px 0 0 #A7C8F5,
-    0 14px 24px -10px rgba(82, 39, 204, 0.26),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    0 6.5px 0 0 rgba(147, 192, 248, 0.92),
+    0 16px 26px -10px rgba(82, 39, 204, 0.3),
+    0 0 16px -4px rgba(147, 210, 255, 0.6);
 }
 
 .orias-btn-outline:not(:disabled):active {
-  transform: translateY(3px) scale(0.98);
+  transform: translateY(3px) scale(0.98, 0.96);
   box-shadow:
-    0 1px 0 0 #A7C8F5,
-    0 4px 10px -6px rgba(82, 39, 204, 0.2);
+    0 1.5px 0 0 rgba(147, 192, 248, 0.85),
+    0 5px 12px -6px rgba(82, 39, 204, 0.24);
+}
+
+@keyframes orias-btn-loading-aura {
+  0%, 100% {
+    box-shadow:
+      0 4px 0 0 #31128A,
+      0 0 0 0 rgba(147, 210, 255, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 4px 0 0 #31128A,
+      0 0 0 5px rgba(147, 210, 255, 0);
+  }
+}
+
+.orias-btn-loading {
+  animation: orias-btn-loading-aura 1.4s ease-in-out infinite;
 }
 
 /* Jelly click bounce + 4-point Starlight Pop particles */
@@ -4580,78 +5349,380 @@
 }
 
 /* ============================================================================
- * ORIAS CRYSTAL CALENDAR & DATE PICKER
- * 4-Color Crystal Shell, Selected Royal Crystal Cell & Directional Month Glide
+ * ORIAS CRYSTAL CALENDAR & DATE PICKER (Full-HD+++ 3D Sculpted Crystal)
+ * 3D Keycap Day Tiles, 3D Page-Flip Transitions, Glass Range Bridge & Bloom
  * ============================================================================ */
 
 .orias-calendar-shell {
-  border-radius: 18px;
+  border-radius: 22px;
   border: 1.5px solid transparent;
-  background:
-    linear-gradient(165deg, #FFFFFF 0%, #FAFBFD 65%, #F6FAFF 100%) padding-box,
-    linear-gradient(125deg, #5227CC 0%, #49A6F2 48%, #93D2FF 76%, #FFD426 100%) border-box;
+  background-image:
+    radial-gradient(
+      circle at var(--orias-mx, 22%) var(--orias-my, 16%),
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 247, 255, 0.96) 58%, rgba(242, 249, 255, 0.97) 100%),
+    linear-gradient(125deg, #6E42EE 0%, #49A6F2 48%, #93D2FF 74%, #FFD426 100%);
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow:
-    0 12px 28px -16px rgba(82, 39, 204, 0.24),
-    0 3px 10px -4px rgba(73, 166, 242, 0.14);
+    0 4px 0 -0.5px rgba(178, 184, 242, 0.56),
+    0 20px 42px -20px rgba(82, 39, 204, 0.28),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
 }
 
 .orias-calendar-popover {
   box-shadow:
-    0 24px 56px -12px rgba(26, 20, 41, 0.22),
-    0 8px 24px -6px rgba(73, 166, 242, 0.24);
+    0 4.5px 0 -0.5px rgba(174, 182, 242, 0.56),
+    0 28px 60px -16px rgba(59, 24, 153, 0.28),
+    0 8px 24px -8px rgba(73, 166, 242, 0.22);
+}
+
+/* Unwrapped Floating 3D Almanac Popover — Lets Top Spiral Rings Hang Freely */
+.orias-almanac-floating-popover {
+  filter: drop-shadow(0 22px 34px rgba(59, 24, 153, 0.22))
+    drop-shadow(0 6px 14px rgba(73, 166, 242, 0.14));
+}
+
+@keyframes orias-cal-pop-bloom {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.orias-cal-pop-bloom {
+  animation: orias-cal-pop-bloom 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orias-cal-title-btn:hover {
+  background: linear-gradient(135deg, rgba(243, 237, 255, 0.9) 0%, rgba(232, 245, 255, 0.9) 100%);
+}
+
+.orias-cal-date-well {
+  background: linear-gradient(180deg, rgba(244, 246, 253, 0.72) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid rgba(220, 228, 246, 0.78);
+  box-shadow:
+    inset 0 2.5px 8px rgba(82, 39, 204, 0.05),
+    inset 0 -1px 0 rgba(255, 255, 255, 1);
+}
+
+/* ============================================================================
+ * 3D DESK FLIP-CRYSTAL ALMANAC — Spiral Spine, 3D Page Flip,
+ * Interactive Corner Page Curl & Spring-Gliding Magnetic Crystal Lens
+ * ============================================================================ */
+
+.orias-almanac-spine {
+  background: linear-gradient(
+    125deg,
+    rgba(244, 238, 255, 0.96) 0%,
+    rgba(241, 249, 255, 0.98) 54%,
+    rgba(255, 251, 230, 0.94) 100%
+  );
+  border-bottom: 1.25px solid rgba(214, 222, 244, 0.8);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 6px rgba(124, 90, 240, 0.05);
+}
+
+.orias-almanac-title-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 244, 255, 0.88) 100%);
+  border: 1.15px solid rgba(198, 206, 240, 0.72);
+  box-shadow:
+    0 2px 0 -0.5px rgba(182, 188, 240, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-almanac-title-pill:hover {
+  border-color: rgba(124, 90, 240, 0.52);
+  box-shadow:
+    0 3px 0 -0.5px rgba(147, 198, 252, 0.68),
+    0 8px 16px -8px rgba(82, 39, 204, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* True 3D Hinged Vertical Page Flip Over the Top Spiral Rings (rotateX) */
+@keyframes orias-almanac-flip-up {
+  0% {
+    opacity: 1;
+    transform: rotateX(0deg);
+    box-shadow: 0 4px 12px rgba(82, 39, 204, 0.12);
+    filter: brightness(1);
+  }
+  42% {
+    opacity: 0.98;
+    transform: rotateX(82deg);
+    box-shadow: 0 24px 36px rgba(82, 39, 204, 0.28);
+    filter: brightness(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(162deg);
+    box-shadow: 0 2px 4px rgba(82, 39, 204, 0);
+    filter: brightness(0.88);
+  }
+}
+
+@keyframes orias-almanac-flip-down {
+  0% {
+    opacity: 0;
+    transform: rotateX(158deg);
+    box-shadow: 0 2px 4px rgba(82, 39, 204, 0);
+    filter: brightness(0.88);
+  }
+  40% {
+    opacity: 0.96;
+    transform: rotateX(72deg);
+    box-shadow: 0 24px 36px rgba(82, 39, 204, 0.28);
+    filter: brightness(0.96);
+  }
+  84% {
+    opacity: 0.92;
+    transform: rotateX(-4deg);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(0deg);
+    box-shadow: 0 2px 8px rgba(82, 39, 204, 0.08);
+    filter: brightness(1);
+  }
+}
+
+.orias-almanac-flip-up {
+  transform-origin: center top;
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F2FF 65%, #EAF4FF 100%);
+  border-top: 1px solid rgba(164, 178, 240, 0.55);
+  animation: orias-almanac-flip-up 500ms cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+}
+
+.orias-almanac-flip-down {
+  transform-origin: center top;
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F2FF 65%, #EAF4FF 100%);
+  border-top: 1px solid rgba(164, 178, 240, 0.55);
+  animation: orias-almanac-flip-down 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Spring-Gliding Magnetic Crystal Magnifying Lens Over Date Matrix */
+.orias-almanac-magnetic-lens {
+  border-radius: 11px;
+  border: 1.35px solid transparent;
+  background-image:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.98) 0%, rgba(242, 238, 255, 0.72) 55%, rgba(226, 244, 255, 0.64) 100%),
+    linear-gradient(130deg, rgba(124, 90, 240, 0.62) 0%, rgba(73, 166, 242, 0.65) 54%, rgba(255, 212, 38, 0.68) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 4px 12px -4px rgba(82, 39, 204, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interactive 3D Translucent Corner Page Curl (Clean Diagonal Triangular Fold — Zero Square Box) */
+.orias-almanac-page-curl {
+  width: 24px;
+  height: 24px;
+  border-bottom-right-radius: 20px;
+  overflow: hidden;
+  transition: width 220ms cubic-bezier(0.34, 1.56, 0.64, 1), height 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-almanac-page-curl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(138, 122, 232, 0.28) 0%,
+    rgba(218, 228, 250, 0.9) 34%,
+    rgba(240, 245, 255, 0.96) 100%
+  );
+  transition: background 180ms ease;
+}
+
+.orias-almanac-page-curl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 100% 24%, 24% 100%, 0 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(236, 244, 255, 0.96) 55%,
+    rgba(255, 244, 206, 0.94) 100%
+  );
+  filter: drop-shadow(-2px -2px 4px rgba(82, 39, 204, 0.18));
+  transition: filter 180ms ease, background 180ms ease;
+}
+
+.orias-almanac-page-curl:hover {
+  width: 32px;
+  height: 32px;
+}
+
+.orias-almanac-page-curl:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(110, 66, 238, 0.42) 0%,
+    rgba(196, 212, 252, 0.94) 38%,
+    rgba(236, 244, 255, 0.98) 100%
+  );
+}
+
+.orias-almanac-page-curl:hover::after {
+  background: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #E6F4FF 52%,
+    #FFF4BA 100%
+  );
+  filter: drop-shadow(-3px -3px 6px rgba(82, 39, 204, 0.28));
+}
+
+/* Tactile 3D Sculpted Day Tile */
+.orias-calendar-day-tile {
+  border: 1px solid transparent;
+  transition:
+    transform 170ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+.orias-calendar-day-tile:hover {
+  color: #5227CC;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2EEFF 100%);
+  border-color: rgba(147, 178, 246, 0.62);
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 2.5px 0 -0.5px rgba(178, 184, 242, 0.62),
+    0 6px 12px -6px rgba(82, 39, 204, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-calendar-day-today {
+  color: #0A549E;
+  border: 1.25px solid transparent;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #E7F5FF 100%),
+    linear-gradient(135deg, #7C5AF0 0%, #49A6F2 60%, #FFD426 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 2px 0 -0.5px rgba(130, 192, 248, 0.68),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-calendar-day-today:hover {
+  transform: translateY(-1.5px);
 }
 
 .orias-calendar-day-selected {
-  background: linear-gradient(145deg, #6B42E8 0%, #5227CC 100%);
+  background: linear-gradient(148deg, #8660FA 0%, #6334E3 56%, #4E22C6 100%);
   color: #FFFFFF;
+  transform: translateY(-1.5px);
   box-shadow:
-    0 2.5px 0 0 #3A1899,
-    0 6px 14px -6px rgba(82, 39, 204, 0.55);
+    0 3px 0 0 #371596,
+    0 8px 18px -6px rgba(82, 39, 204, 0.56),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Continuous 4-Color Orias Crystal Gradient Range Ribbon (700% row-synced) */
+.orias-calendar-day-selected:active {
+  transform: translateY(0.5px);
+  box-shadow:
+    0 1px 0 0 #371596,
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Continuous 3D Luminous Glass Range Bridge (700% row-synced) */
 .orias-calendar-range-band {
   background-image: linear-gradient(
     95deg,
-    rgba(124, 90, 240, 0.24) 0%,
-    rgba(73, 166, 242, 0.27) 36%,
-    rgba(147, 210, 255, 0.34) 68%,
+    rgba(124, 90, 240, 0.22) 0%,
+    rgba(73, 166, 242, 0.28) 38%,
+    rgba(147, 210, 255, 0.34) 70%,
     rgba(255, 212, 38, 0.32) 100%
   );
   background-size: 700% 100%;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0 rgba(147, 210, 255, 0.32);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 0 rgba(124, 90, 240, 0.16);
 }
 
+.orias-cal-footer-btn {
+  border: 1.15px solid rgba(182, 188, 242, 0.65);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 100%);
+  box-shadow:
+    0 2px 0 -0.5px rgba(180, 184, 242, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+}
+
+.orias-cal-footer-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 -0.5px rgba(147, 198, 252, 0.68),
+    0 8px 16px -8px rgba(82, 39, 204, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-cal-footer-btn:active {
+  transform: translateY(0.5px);
+}
+
+.orias-cal-preset-btn {
+  border: 1px solid rgba(212, 220, 242, 0.78);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F8FE 100%);
+  box-shadow:
+    0 1.5px 0 -0.5px rgba(190, 198, 236, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, color 160ms ease;
+}
+
+.orias-cal-preset-btn:hover {
+  color: #5227CC;
+  border-color: rgba(124, 90, 240, 0.5);
+  background: linear-gradient(135deg, #F5F0FF 0%, #ECF6FF 100%);
+  transform: translateY(-1px);
+}
+
+/* 3D Perspective Page-Turn Transition on Calendar Month/Year Switch */
 @keyframes orias-cal-slide-next {
   0% {
     opacity: 0;
-    transform: translateX(18px) scale(0.985);
+    transform: perspective(860px) translateX(20px) rotateY(-12deg) scale(0.97);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: perspective(860px) translateX(0) rotateY(0deg) scale(1);
   }
 }
 
 @keyframes orias-cal-slide-prev {
   0% {
     opacity: 0;
-    transform: translateX(-18px) scale(0.985);
+    transform: perspective(860px) translateX(-20px) rotateY(12deg) scale(0.97);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: perspective(860px) translateX(0) rotateY(0deg) scale(1);
   }
 }
 
 .orias-cal-slide-next {
-  animation: orias-cal-slide-next 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-cal-slide-next 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .orias-cal-slide-prev {
-  animation: orias-cal-slide-prev 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: orias-cal-slide-prev 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Magical Stardust Particle Drift & Prism Veil Sweep on Calendar Slide */
@@ -5112,67 +6183,172 @@
 }
 
 /* ============================================================================
- * ORIAS CELESTIAL CHRONO-DIAL & TIME PICKER (Distinct Horology Aesthetic)
- * Sky-Phase Living Header, Astrolabe Dial Face & Star-Tipped Crystal Hand
+ * ORIAS CELESTIAL CHRONO-DIAL & 3D GLASS DRUM ROLLER (Full-HD+++)
+ * Living Horizon Arc, Recessed Crystal Astrolabe Bezel & Cylindrical Drum Wheels
  * ============================================================================ */
 
 .orias-chrono-shell {
-  border-radius: 22px;
+  border-radius: 24px;
   border: 1.5px solid transparent;
   background-image:
-    linear-gradient(180deg, #FFFFFF 0%, #F9FAFE 100%),
-    linear-gradient(142deg, #3B1899 0%, #7C5AF0 36%, #49A6F2 70%, #FFD426 100%);
-  background-origin: border-box;
+    linear-gradient(180deg, #FFFFFF 0%, #F7F9FF 100%),
+    linear-gradient(138deg, #6E42EE 0%, #49A6F2 52%, #93D2FF 78%, #FFD426 100%);
+  background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
   box-shadow:
-    0 5px 0 0 rgba(196, 206, 232, 0.72),
-    0 18px 38px -18px rgba(59, 24, 153, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    0 5px 0 -0.5px rgba(178, 184, 242, 0.62),
+    0 22px 44px -20px rgba(82, 39, 204, 0.32),
+    inset 0 2px 1px rgba(255, 255, 255, 0.98);
 }
 
 .orias-chrono-popover {
   box-shadow:
-    0 28px 64px -16px rgba(26, 20, 41, 0.28),
-    0 8px 24px -8px rgba(82, 39, 204, 0.24);
+    0 28px 64px -16px rgba(59, 24, 153, 0.3),
+    0 8px 24px -8px rgba(73, 166, 242, 0.24);
 }
 
 .orias-chrono-trigger {
   border-radius: 14px;
-  border: 1.5px solid #D4DBE6;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFE 100%);
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F7F8FE 100%),
+    linear-gradient(125deg, rgba(164, 174, 224, 0.72) 0%, rgba(147, 198, 248, 0.72) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
   box-shadow:
-    0 2.5px 0 0 rgba(212, 219, 230, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 2.5px 0 -0.5px rgba(190, 198, 236, 0.64),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
   transition:
-    border-color 180ms ease,
     box-shadow 180ms ease,
-    transform 180ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .orias-chrono-trigger:hover:not(:disabled) {
-  border-color: #7C5AF0;
+  transform: translateY(-1px);
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F5F4FF 100%),
+    linear-gradient(125deg, #7C5AF0 0%, #49A6F2 60%, #FFD426 100%);
   box-shadow:
-    0 3px 0 0 rgba(199, 180, 250, 0.85),
-    0 10px 20px -12px rgba(82, 39, 204, 0.26);
+    0 3.5px 0 -0.5px rgba(164, 178, 242, 0.72),
+    0 10px 20px -12px rgba(82, 39, 204, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
 }
 
 .orias-chrono-trigger-open {
-  border-color: #5227CC;
+  background-image:
+    linear-gradient(180deg, #FFFFFF 0%, #F4F2FF 100%),
+    linear-gradient(125deg, #6E42EE 0%, #49A6F2 56%, #FFD426 100%);
   box-shadow:
     0 0 0 3px rgba(124, 90, 240, 0.16),
-    0 3px 0 0 rgba(147, 210, 255, 0.85);
+    0 3px 0 -0.5px rgba(147, 210, 255, 0.82),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.orias-chrono-dial-bezel {
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(145deg, #FFFFFF 0%, #EEF1FD 100%),
+    linear-gradient(135deg, rgba(124, 90, 240, 0.56) 0%, rgba(73, 166, 242, 0.58) 54%, rgba(255, 212, 38, 0.62) 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 5px 0 -1px rgba(180, 186, 242, 0.52),
+    0 14px 28px -14px rgba(82, 39, 204, 0.26),
+    inset 0 2px 2px rgba(255, 255, 255, 1);
 }
 
 .orias-chrono-dial-face {
   background: radial-gradient(
-    circle at 50% 42%,
+    circle at 38% 30%,
     #FFFFFF 0%,
-    #F6F8FE 68%,
-    #ECEFFB 100%
+    #F7F8FF 56%,
+    #EAEFFA 100%
   );
   box-shadow:
-    inset 0 2px 10px rgba(82, 39, 204, 0.08),
-    0 0 0 1.5px rgba(203, 213, 235, 0.9);
+    inset 0 4px 14px rgba(82, 39, 204, 0.1),
+    inset 0 -3px 8px rgba(255, 255, 255, 0.95);
+}
+
+@keyframes orias-chrono-morph {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.orias-chrono-morph {
+  animation: orias-chrono-morph 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3D Flipping Celestial Meridiem Crystal Coin (AM Sun <-> PM Moon) */
+.orias-meridiem-coin-wrap {
+  perspective: 340px;
+}
+
+.orias-meridiem-coin-inner {
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-meridiem-coin-wrap:hover .orias-meridiem-coin-inner {
+  transform: scale(1.08);
+}
+
+.orias-meridiem-coin-inner.orias-meridiem-coin-pm {
+  transform: rotateY(180deg);
+}
+
+.orias-meridiem-coin-wrap:hover .orias-meridiem-coin-inner.orias-meridiem-coin-pm {
+  transform: rotateY(180deg) scale(1.08);
+}
+
+.orias-meridiem-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1.45px solid transparent;
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+}
+
+.orias-meridiem-face-am {
+  background-image:
+    radial-gradient(circle at 30% 24%, #FFFFFF 0%, #EEF6FF 58%, #EAE3FF 100%),
+    linear-gradient(135deg, #7C5AF0 0%, #49A6F2 54%, #FFD426 100%);
+  box-shadow:
+    0 2.5px 0 -0.5px rgba(154, 174, 240, 0.68),
+    0 6px 14px -4px rgba(73, 166, 242, 0.42),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+.orias-meridiem-face-pm {
+  transform: rotateY(180deg);
+  background-image:
+    radial-gradient(circle at 30% 24%, #A58BFF 0%, #6A42E8 56%, #4520B8 100%),
+    linear-gradient(135deg, #FFD426 0%, #93D2FF 52%, #C4B5FD 100%);
+  box-shadow:
+    0 2.5px 0 -0.5px #341492,
+    0 6px 16px -4px rgba(82, 39, 204, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+}
+
+.orias-chrono-input {
+  border: 1.25px solid rgba(186, 198, 236, 0.85);
+  background: linear-gradient(180deg, #F5F6FE 0%, #FFFFFF 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(82, 39, 204, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.orias-chrono-input:focus {
+  border-color: #6E42EE;
+  box-shadow:
+    0 0 0 3px rgba(124, 90, 240, 0.16),
+    inset 0 2px 4px rgba(82, 39, 204, 0.06);
 }
 
 /* ============================================================================
@@ -5261,35 +6437,74 @@
   box-shadow: inset 4px 0 0 0 #5227CC !important;
 }
 
+/* 3D Concave Porcelain Crystal Seal Checkbox + Light-Ink Stroke Draw */
 .orias-table-checkbox {
   position: relative;
   width: 18px;
   height: 18px;
-  border-radius: 6px;
+  border-radius: 6.5px;
   border: 1.5px solid #C6D3E8;
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #EFF2FA 0%, #FFFFFF 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(82, 39, 204, 0.12),
+    0 1.5px 0 rgba(206, 216, 236, 0.72);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition:
-    transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 160ms ease,
-    border-color 160ms ease,
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 180ms ease,
+    border-color 180ms ease,
     box-shadow 180ms ease;
 }
 
 .orias-table-checkbox:hover {
   border-color: #7C5AF0;
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .orias-table-checkbox-checked {
-  border-color: #5227CC;
-  background: linear-gradient(145deg, #6B42E8 0%, #5227CC 100%);
+  border-color: rgba(147, 210, 255, 0.85);
+  background: linear-gradient(142deg, #7D54F5 0%, #582BD6 58%, #49A6F2 100%);
   box-shadow:
-    0 2px 0 0 #31128A,
-    0 4px 10px -4px rgba(82, 39, 204, 0.52);
-  transform: scale(1.04);
+    0 2.5px 0 0 #31128A,
+    0 6px 14px -4px rgba(82, 39, 204, 0.56),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
+  transform: scale(1.06);
+}
+
+@keyframes orias-check-draw {
+  0% {
+    stroke-dashoffset: 20;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.orias-check-ink-draw {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 0;
+  animation: orias-check-draw 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes orias-check-star-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-45deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.22) rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.orias-check-tip-spark {
+  animation: orias-check-star-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms both;
 }
 
 @keyframes orias-table-shimmer {
@@ -8023,7 +9238,82 @@
  * ORIAS POPOVER, ACCORDION & GRIMOIRE ARTICLE CARD (Magis Playful Surfaces)
  * ============================================================================ */
 
-/* 1. OriasPopover — Interactive Crystal Floating Surfaces */
+/* 1. OriasPopover — Full-HD 3D Single-Roof Fairytale Cottage Popover Surfaces */
+.orias-cottage-popover {
+  filter: drop-shadow(0 18px 28px rgba(82, 39, 204, 0.22))
+    drop-shadow(0 6px 12px rgba(73, 166, 242, 0.14));
+}
+
+.orias-cottage-wall-prism {
+  border-left: 1.75px solid transparent;
+  border-right: 1.75px solid transparent;
+  border-bottom: 1.75px solid transparent;
+  border-top: 0;
+  background-image:
+    linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 45%, #F2F6FF 100%),
+    linear-gradient(145deg, #6E42EE 0%, #49A6F2 55%, #FFD426 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 4px 0 10px -6px rgba(124, 90, 240, 0.16),
+    inset -4px 0 10px -6px rgba(73, 166, 242, 0.16),
+    0 5px 0 0 rgba(147, 192, 248, 0.65);
+}
+
+.orias-cottage-wall-astral {
+  border-left: 1.75px solid transparent;
+  border-right: 1.75px solid transparent;
+  border-bottom: 1.75px solid transparent;
+  border-top: 0;
+  background-image:
+    linear-gradient(180deg, #23174E 0%, #1A1238 56%, #131F44 100%),
+    linear-gradient(145deg, #7C5AF0 0%, #49A6F2 55%, #FFD426 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 4px 0 12px -6px rgba(167, 139, 250, 0.25),
+    0 5px 0 0 rgba(48, 28, 118, 0.85);
+}
+
+.orias-cottage-wall-citrine {
+  border-left: 1.75px solid transparent;
+  border-right: 1.75px solid transparent;
+  border-bottom: 1.75px solid transparent;
+  border-top: 0;
+  background-image:
+    linear-gradient(180deg, #FFFDF2 0%, #FFF7D4 56%, #FFEB9C 100%),
+    linear-gradient(145deg, #7C5AF0 0%, #E5B800 54%, #49A6F2 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 4px 0 10px -6px rgba(218, 168, 16, 0.2),
+    0 5px 0 0 rgba(212, 163, 0, 0.56);
+}
+
+.orias-cottage-wall-ice {
+  border-left: 1.75px solid transparent;
+  border-right: 1.75px solid transparent;
+  border-bottom: 1.75px solid transparent;
+  border-top: 0;
+  background-image:
+    linear-gradient(180deg, #F7FBFF 0%, #FFFFFF 48%, #E2F3FF 100%),
+    linear-gradient(145deg, #49A6F2 0%, #93D2FF 52%, #6E42EE 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 4px 0 10px -6px rgba(73, 166, 242, 0.18),
+    0 5px 0 0 rgba(73, 166, 242, 0.48);
+}
+
+/* 3D Umbrella Badge gentle hover lift */
+.orias-umbrella-badge {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-umbrella-badge:hover {
+  transform: translateY(-2px) rotate(-1.2deg);
+}
+
 .orias-popover-prism {
   border: 2px solid transparent;
   background-image:
@@ -10522,12 +11812,28 @@
   animation: orias-tag-sheen-sweep 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* 3D Twist-Wrap Candy Tag Micro-Interactions */
+.orias-tag-3d-candy .orias-candy-tail-left,
+.orias-tag-3d-candy .orias-candy-tail-right {
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orias-tag-3d-candy:hover .orias-candy-tail-left {
+  transform: rotate(-7deg) scaleX(1.06);
+}
+
+.orias-tag-3d-candy:hover .orias-candy-tail-right {
+  transform: rotate(7deg) scaleX(1.06);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orias-tag-root,
   .orias-tag-interactive:hover,
   .orias-tag-interactive:active,
   .orias-tag-star-pop,
-  .orias-tag-interactive:hover .orias-tag-sheen {
+  .orias-tag-interactive:hover .orias-tag-sheen,
+  .orias-tag-3d-candy:hover .orias-candy-tail-left,
+  .orias-tag-3d-candy:hover .orias-candy-tail-right {
     animation: none;
     transform: none;
   }

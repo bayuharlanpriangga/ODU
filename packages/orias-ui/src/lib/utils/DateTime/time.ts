@@ -63,7 +63,7 @@ export const ORIAS_SKY_PHASES: Record<OriasSkyPhaseId, OriasSkyPhaseMeta> = {
     id: 'malam',
     label: 'Malam',
     subtitle: 'Langit Bintang',
-    gradientCss: 'linear-gradient(135deg, #21104F 0%, #371B82 58%, #1A1429 100%)',
+    gradientCss: 'linear-gradient(135deg, #4B28BF 0%, #6A46E8 54%, #8B72F7 100%)',
     accentHex: '#FFD426',
     badgeBg: '#EFEAFE',
     badgeBorder: '#B79CF8',

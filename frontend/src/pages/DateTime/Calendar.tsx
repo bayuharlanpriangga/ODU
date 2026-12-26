@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasCalendar,
-  OriasDatePicker,
+  OriasCalendarPicker,
   OriasPlaygroundCard,
   OriasTabs,
   createCalendarDate,
@@ -71,10 +71,10 @@ export function AnalyticsRangeCalendar() {
   },
   {
     id: 'datepicker',
-    label: 'DatePicker Popover',
-    title: 'OriasDatePicker.tsx — Input Pemilih Tanggal & Pintasan Dashboard',
+    label: 'CalendarPicker Popover',
+    title: 'OriasCalendarPicker.tsx — Input Pemilih Tanggal Tunggal & Rentang Dashboard',
     code: `import { useState } from 'react';
-import { OriasDatePicker, type OriasDateRange } from '@bayuharlanpriangga/orias-ui';
+import { OriasCalendarPicker, type OriasDateRange } from '@bayuharlanpriangga/orias-ui';
 
 export function DashboardDateFilters() {
   const [date, setDate] = useState<Date | null>(new Date());
@@ -82,13 +82,13 @@ export function DashboardDateFilters() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <OriasDatePicker
+      <OriasCalendarPicker
         label="Tanggal Jadwal"
         mode="single"
         value={date}
         onChange={setDate}
       />
-      <OriasDatePicker
+      <OriasCalendarPicker
         label="Periode Laporan"
         mode="range"
         rangeValue={range}
@@ -293,7 +293,7 @@ export function Kalender() {
         bodyClassName="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"
       >
         <div className="space-y-2">
-          <OriasDatePicker
+          <OriasCalendarPicker
             label="Tanggal Tunggal (Jadwal Rilis)"
             mode="single"
             value={pickerDate}
@@ -307,7 +307,7 @@ export function Kalender() {
         </div>
 
         <div className="space-y-2">
-          <OriasDatePicker
+          <OriasCalendarPicker
             label="Rentang Tanggal Analitik (dengan Pintasan Cepat)"
             mode="range"
             rangeValue={pickerRange}

@@ -46,10 +46,10 @@ test('ORIAS effect catalogs define complete unique click, cursor, typing, and so
   assert.ok(medium.countMultiplier < vivid.countMultiplier);
 });
 
-test('ORIAS_BACKGROUND_CATALOG covers all 12 Orias background styles', () => {
-  assert.equal(ORIAS_BACKGROUND_CATALOG.length, 12);
+test('ORIAS_BACKGROUND_CATALOG covers all 8 Orias cute static background styles', () => {
+  assert.equal(ORIAS_BACKGROUND_CATALOG.length, 8);
   const ids = new Set(ORIAS_BACKGROUND_CATALOG.map((b) => b.id));
-  assert.equal(ids.size, 12);
+  assert.equal(ids.size, 8);
 });
 
 test('applyBackgroundChoice handles page-only vs global scope and override clearing', () => {
@@ -57,26 +57,26 @@ test('applyBackgroundChoice handles page-only vs global scope and override clear
 
   state = applyBackgroundChoice(
     state,
-    { variant: 'aurora-prism', surface: 'light', intensity: 'medium', animated: true },
+    { variant: 'starlight-mix', surface: 'light', intensity: 'medium', animated: false },
     'global',
     'home'
   );
-  assert.equal(resolveEffectiveBackground(state, 'home').setting.variant, 'aurora-prism');
-  assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'aurora-prism');
+  assert.equal(resolveEffectiveBackground(state, 'home').setting.variant, 'starlight-mix');
+  assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'starlight-mix');
   assert.equal(resolveEffectiveBackground(state, 'timer').source, 'global');
 
   state = applyBackgroundChoice(
     state,
-    { variant: 'firefly-cloudscape', surface: 'twilight', intensity: 'vivid', animated: true },
+    { variant: 'sleepy-clouds', surface: 'twilight', intensity: 'vivid', animated: false },
     'page',
     'timer'
   );
-  assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'firefly-cloudscape');
+  assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'sleepy-clouds');
   assert.equal(resolveEffectiveBackground(state, 'timer').source, 'page');
-  assert.equal(resolveEffectiveBackground(state, 'home').setting.variant, 'aurora-prism');
+  assert.equal(resolveEffectiveBackground(state, 'home').setting.variant, 'starlight-mix');
 
   state = clearPageBackgroundOverride(state, 'timer');
-  assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'aurora-prism');
+  assert.equal(resolveEffectiveBackground(state, 'timer').setting.variant, 'starlight-mix');
   assert.equal(resolveEffectiveBackground(state, 'timer').source, 'global');
 });
 

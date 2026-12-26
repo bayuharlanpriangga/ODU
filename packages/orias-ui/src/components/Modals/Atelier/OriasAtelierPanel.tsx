@@ -314,7 +314,6 @@ export function OriasAtelierPanel({
   const bgCloseTimerRef = useRef<number | null>(null);
 
   const [draftIntensity, setDraftIntensity] = useState<OriasBackgroundIntensity>('medium');
-  const [draftAnimated, setDraftAnimated] = useState<boolean>(true);
   const [statusNote, setStatusNote] = useState('Background · Cursor · Typing');
   const [brewExcited, setBrewExcited] = useState(false);
 
@@ -526,7 +525,6 @@ export function OriasAtelierPanel({
     setBgModalClosing(false);
     const isCurrent = effectiveBg.variant === meta.id;
     setDraftIntensity(isCurrent ? effectiveBg.intensity : 'medium');
-    setDraftAnimated(isCurrent ? effectiveBg.animated : true);
     setInspectingBg(meta);
   };
 
@@ -1080,53 +1078,29 @@ export function OriasAtelierPanel({
               <OriasBackground
                 variant={inspectingBg.id}
                 intensity={draftIntensity}
-                animated={draftAnimated}
-                className="h-[124px] rounded-[16px] border border-[#E2DAF8] flex items-center justify-center"
-                contentClassName="flex flex-col items-center text-center px-4"
-              >
-                <span className="rounded-full px-3 py-1 font-mono text-[10px] font-bold bg-white/85 border border-[#DDD4FC] text-[#5227CC]">
-                  {draftAnimated ? 'Beranimasi' : 'Statis'}
-                </span>
-              </OriasBackground>
+                className="h-[144px] rounded-[16px] border border-[#E2DAF8]"
+              />
 
               <p className="text-xs text-[#585F76] leading-relaxed">
                 {inspectingBg.description}
               </p>
 
-              <div className="grid grid-cols-2 gap-2.5 text-[11px]">
-                <div className="rounded-[14px] border border-[#E5DFF8] bg-white/80 p-2.5 space-y-1.5">
-                  <span className="block font-mono text-[9.5px] font-bold uppercase text-[#6A718A]">
-                    Intensitas
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDraftIntensity((i) =>
-                        i === 'subtle' ? 'medium' : i === 'medium' ? 'vivid' : 'subtle'
-                      )
-                    }
-                    className="orias-modal-ctrl-btn w-full py-1.5 font-bold text-[#5227CC] cursor-pointer"
-                  >
-                    {draftIntensity === 'subtle'
-                      ? 'Halus'
-                      : draftIntensity === 'medium'
-                        ? 'Sedang'
-                        : 'Kuat'}
-                  </button>
-                </div>
-
-                <div className="rounded-[14px] border border-[#E5DFF8] bg-white/80 p-2.5 space-y-1.5">
-                  <span className="block font-mono text-[9.5px] font-bold uppercase text-[#6A718A]">
-                    Animasi
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setDraftAnimated((a) => !a)}
-                    className="orias-modal-ctrl-btn w-full py-1.5 font-bold text-[#1A1429] cursor-pointer"
-                  >
-                    {draftAnimated ? 'Beranimasi' : 'Statis'}
-                  </button>
-                </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#E5DFF8] bg-white/80 px-3 py-2">
+                <span className="font-mono text-[10px] font-bold uppercase text-[#6A718A]">
+                  Intensitas Pola
+                </span>
+                <OriasTabs<OriasBackgroundIntensity>
+                  tabs={[
+                    { id: 'subtle', label: 'Halus' },
+                    { id: 'medium', label: 'Sedang' },
+                    { id: 'vivid', label: 'Kuat' },
+                  ]}
+                  value={draftIntensity}
+                  onChange={setDraftIntensity}
+                  size="xs"
+                  track="none"
+                  ariaLabel="Intensitas pola background"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -1139,7 +1113,7 @@ export function OriasAtelierPanel({
                       {
                         variant: inspectingBg.id,
                         intensity: draftIntensity,
-                        animated: draftAnimated,
+                        animated: false,
                       },
                       'page'
                     )
@@ -1158,7 +1132,7 @@ export function OriasAtelierPanel({
                       {
                         variant: inspectingBg.id,
                         intensity: draftIntensity,
-                        animated: draftAnimated,
+                        animated: false,
                       },
                       'global'
                     )

@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { CodeBlock } from '../../../components/CodeBlock';
+import { CodeBlock } from '../../components/CodeBlock';
 import {
   OriasButton,
   OriasPlaygroundCard,
   OriasTabs,
   OriasTag,
-  type OriasTagShape,
   type OriasTagSize,
 } from '@orias/ui';
 
@@ -17,7 +16,7 @@ const FILTER_CATEGORIES = [
   { id: 'security', label: 'Keamanan', iconId: 'shield' },
 ] as const;
 
-const INITIAL_REMOVABLE_TAGS = [
+const INITIAL_REMOVABLE = [
   'React 19',
   'TypeScript',
   'Tailwind v4',
@@ -25,26 +24,39 @@ const INITIAL_REMOVABLE_TAGS = [
   'Design Tokens',
 ];
 
-export interface TagStyleShowcaseProps {
-  shape: OriasTagShape;
-  title: string;
-  codeTitle: string;
-  codeLabel: string;
-  code: string;
-  testIdPrefix: string;
-}
+const CANDY_CODE = `import { OriasTag } from '@orias/ui';
 
-export function TagStyleShowcase({
-  shape,
-  title,
-  codeTitle,
-  codeLabel,
-  code,
-  testIdPrefix,
-}: TagStyleShowcaseProps) {
+export function CandyDemo() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <OriasTag variant="prism" sparkle>
+        Prism
+      </OriasTag>
+
+      <OriasTag
+        variant="outline"
+        iconId="spark-prism"
+        selected
+        onClick={() => {}}
+      >
+        UI System
+      </OriasTag>
+
+      <OriasTag status="success" dot>
+        Terverifikasi
+      </OriasTag>
+
+      <OriasTag variant="prism" removable onRemove={() => {}}>
+        React 19
+      </OriasTag>
+    </div>
+  );
+}`;
+
+export function Tag() {
   const [size, setSize] = useState<OriasTagSize>('md');
   const [selectedFilters, setSelectedFilters] = useState<string[]>(['ui', 'motion']);
-  const [removableTags, setRemovableTags] = useState<string[]>(INITIAL_REMOVABLE_TAGS);
+  const [removableItems, setRemovableItems] = useState<string[]>(INITIAL_REMOVABLE);
 
   const toggleFilter = (id: string) => {
     setSelectedFilters((prev) =>
@@ -53,14 +65,14 @@ export function TagStyleShowcase({
   };
 
   return (
-    <div className="space-y-10" data-testid={`avatar-tag-subpage-tag-${testIdPrefix}`}>
+    <div className="space-y-10" data-testid="avatar-tag-subpage-candy">
       <OriasPlaygroundCard
-        title={title}
+        title="01. Candy"
         padding="lg"
-        testId={`tag-${testIdPrefix}-playground`}
+        testId="candy-playground"
         headerAction={
           <OriasTabs<OriasTagSize>
-            ariaLabel="Pilih ukuran tag"
+            ariaLabel="Pilih ukuran candy"
             value={size}
             onChange={setSize}
             size="xs"
@@ -79,16 +91,16 @@ export function TagStyleShowcase({
               Gaya Utama
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <OriasTag size={size} shape={shape} variant="prism" sparkle>
+              <OriasTag size={size} variant="prism" sparkle>
                 Prism
               </OriasTag>
-              <OriasTag size={size} shape={shape} variant="soft" iconId="spark-magic">
+              <OriasTag size={size} variant="soft" iconId="spark-magic">
                 Soft Amethyst
               </OriasTag>
-              <OriasTag size={size} shape={shape} variant="outline" dot>
+              <OriasTag size={size} variant="outline" dot>
                 Outline
               </OriasTag>
-              <OriasTag size={size} shape={shape} variant="solid" sparkle>
+              <OriasTag size={size} variant="solid" sparkle>
                 Solid Utama
               </OriasTag>
             </div>
@@ -104,7 +116,6 @@ export function TagStyleShowcase({
                 <OriasTag
                   key={cat.id}
                   size={size}
-                  shape={shape}
                   variant="outline"
                   iconId={cat.iconId}
                   selected={selectedFilters.includes(cat.id)}
@@ -120,13 +131,13 @@ export function TagStyleShowcase({
           <div className="pt-5 border-t border-[#E8EEF7] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold uppercase text-[#545A6E]">
-                Tag Hapus
+                Hapus Interaktif
               </p>
-              {removableTags.length < INITIAL_REMOVABLE_TAGS.length && (
+              {removableItems.length < INITIAL_REMOVABLE.length && (
                 <OriasButton
                   variant="outline"
                   size="sm"
-                  onClick={() => setRemovableTags(INITIAL_REMOVABLE_TAGS)}
+                  onClick={() => setRemovableItems(INITIAL_REMOVABLE)}
                   className="!h-7 !px-2.5 !text-[11px]"
                 >
                   <span>Pulihkan</span>
@@ -134,16 +145,15 @@ export function TagStyleShowcase({
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2.5 min-h-[36px]">
-              {removableTags.length > 0 ? (
-                removableTags.map((label) => (
+              {removableItems.length > 0 ? (
+                removableItems.map((label) => (
                   <OriasTag
                     key={label}
                     size={size}
-                    shape={shape}
                     variant="prism"
                     removable
                     onRemove={() =>
-                      setRemovableTags((prev) => prev.filter((item) => item !== label))
+                      setRemovableItems((prev) => prev.filter((item) => item !== label))
                     }
                   >
                     {label}
@@ -155,22 +165,22 @@ export function TagStyleShowcase({
             </div>
           </div>
 
-          {/* Semantic Status Badges */}
+          {/* Semantic Status */}
           <div className="pt-5 border-t border-[#E8EEF7] space-y-2.5">
             <p className="font-mono text-[10.5px] font-bold uppercase text-[#545A6E]">
               Status Semantik
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <OriasTag size={size} shape={shape} status="info" dot>
+              <OriasTag size={size} status="info" dot>
                 Diproses
               </OriasTag>
-              <OriasTag size={size} shape={shape} status="success" dot>
+              <OriasTag size={size} status="success" dot>
                 Terverifikasi
               </OriasTag>
-              <OriasTag size={size} shape={shape} status="warning" dot>
+              <OriasTag size={size} status="warning" dot>
                 Menunggu
               </OriasTag>
-              <OriasTag size={size} shape={shape} status="danger" dot>
+              <OriasTag size={size} status="danger" dot>
                 Dibatalkan
               </OriasTag>
             </div>
@@ -180,15 +190,15 @@ export function TagStyleShowcase({
 
       <section className="space-y-3">
         <h2 className="font-display text-xl font-bold text-[#1A1429]">
-          Spesifikasi Kode {codeLabel}
+          Spesifikasi Kode Candy
         </h2>
         <CodeBlock
           tabs={[
             {
-              id: shape,
-              label: codeLabel,
-              title: codeTitle,
-              code,
+              id: 'candy',
+              label: 'OriasTag',
+              title: 'Candy.tsx — Full-HD 3D Twist-Wrap Candy',
+              code: CANDY_CODE,
             },
           ]}
         />

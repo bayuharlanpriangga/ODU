@@ -11,14 +11,14 @@ import {
   type OriasBadgeSize,
 } from '@orias/ui';
 
-const BADGE_CODE_TABS = [
+const UMBRELLA_CODE_TABS = [
   {
-    id: 'cloud',
+    id: 'umbrella',
     label: 'OriasBadge',
-    title: 'BadgeDemo.tsx — Badge Awan Gembul Orias',
+    title: 'Umbrella.tsx — Full-HD 3D Umbrella',
     code: `import { OriasBadge } from '@bayuharlanpriangga/orias-ui';
 
-export function CloudBadgeDemo() {
+export function UmbrellaDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <OriasBadge tone="prism" live>
@@ -37,12 +37,12 @@ export function CloudBadgeDemo() {
   {
     id: 'counter',
     label: 'OriasCounterBadge',
-    title: 'CounterBadgeDemo.tsx — Counter Notifikasi',
+    title: 'CounterUmbrellaDemo.tsx — Counter Notifikasi Payung 3D',
     code: `import { OriasButton, OriasCounterBadge } from '@bayuharlanpriangga/orias-ui';
 
 export function NotificationTrigger() {
   return (
-    <OriasCounterBadge count={7} shape="cloud" tone="rose" pulse>
+    <OriasCounterBadge count={7} shape="umbrella" tone="rose" pulse>
       <OriasButton variant="outline" size="sm" iconId="bell">
         Notifikasi
       </OriasButton>
@@ -59,16 +59,16 @@ export function Badge() {
   const [notifCount, setNotifCount] = useState(7);
 
   return (
-    <div className="space-y-10 pb-12" data-testid="avatar-tag-subpage-badge">
-      {/* 01. Cloud Badge */}
+    <div className="space-y-10 pb-12" data-testid="avatar-tag-subpage-umbrella">
+      {/* 01. 3D Umbrella */}
       <OriasPlaygroundCard
-        title="01. Cloud Badge"
+        title="01. Umbrella"
         padding="lg"
-        testId="badge-cloud-playground"
+        testId="umbrella-playground"
         headerAction={
           <div className="flex flex-wrap items-center gap-2">
             <OriasTabs<OriasBadgeSize>
-              ariaLabel="Pilih ukuran badge"
+              ariaLabel="Pilih ukuran umbrella"
               value={size}
               onChange={setSize}
               size="xs"
@@ -135,11 +135,11 @@ export function Badge() {
         </div>
       </OriasPlaygroundCard>
 
-      {/* 02. Counter Badge */}
+      {/* 02. Counter */}
       <OriasPlaygroundCard
-        title="02. Counter Badge"
+        title="02. Counter"
         padding="lg"
-        testId="badge-counter-playground"
+        testId="umbrella-counter-playground"
         headerAction={
           <div className="flex items-center gap-2">
             <OriasButton
@@ -162,13 +162,13 @@ export function Badge() {
         }
       >
         <div className="flex flex-wrap items-center gap-7 py-2">
-          <OriasCounterBadge count={notifCount} shape="cloud" tone="rose" pulse>
+          <OriasCounterBadge count={notifCount} shape="umbrella" tone="rose" pulse>
             <OriasButton variant="outline" size="sm" iconId="bell">
               <span>Notifikasi</span>
             </OriasButton>
           </OriasCounterBadge>
 
-          <OriasCounterBadge count={128} max={99} shape="cloud" tone="amethyst">
+          <OriasCounterBadge count={128} max={99} shape="umbrella" tone="amethyst">
             <div className="h-11 w-11 rounded-[13px] border border-[#DCE5F5] bg-white flex items-center justify-center shadow-xs">
               <OriasAnimatedIcon iconId="mail" size={20} variant="duotone-purple" />
             </div>
@@ -184,7 +184,7 @@ export function Badge() {
         </div>
       </OriasPlaygroundCard>
 
-      <CodeBlock tabs={BADGE_CODE_TABS} />
+      <CodeBlock tabs={UMBRELLA_CODE_TABS} />
     </div>
   );
 }
